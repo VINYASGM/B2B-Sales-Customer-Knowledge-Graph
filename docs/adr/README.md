@@ -20,6 +20,9 @@ Autonomous agents consume significant context windows when reading raw codebases
 | [[0004-antigravity-knowledge-injection\|ADR-0004]] | Antigravity Knowledge Injection & Anti-Hallucination Policy | Accepted | 2026-09-12 |
 | [[0005-behavioral-skills-suite\|ADR-0005]] | Comprehensive Behavioral Skills Suite (Workflow & Cognitive Discipline) | Accepted | 2026-09-12 |
 | [[0006-coderabbit-review-gates-remediation\|ADR-0006]] | CodeRabbit Review Gates, Automated PR Dispatch & Autonomous Remediation Pass | Accepted | 2026-09-12 |
+| [[0007-domain-architecture-invariants\|ADR-0007]] | Core Domain & Trust Architecture Invariants for Customer Knowledge Graph | Accepted | 2026-12-01 |
+| [[0008-ux-dual-surface-and-trust-calibration\|ADR-0008]] | Role-Adaptive Dual-Surface UX, Graph-Hairball Prohibition & Trust Calibration | Accepted | 2026-12-01 |
+| [[0009-data-sla-security-compliance-wcag\|ADR-0009]] | Data Quality SLAs, Latency Tiers, Compliance (DPDP/GDPR/EU AI Act) & WCAG 2.2 AA | Accepted | 2026-12-01 |
 
 ---
 
