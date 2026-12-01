@@ -1,0 +1,21 @@
+{
+  "name": "customer-knowledge-graph-b2b-sales",
+  "version": "1.0.0",
+  "description": "Customer Knowledge Graph for B2B Sales — Workspace with Memory Substrate and Antigravity Safety Guardrails",
+  "main": "index.js",
+  "bin": {
+    "graphify": "./scripts/graphify-cli.js"
+  },
+  "scripts": {
+    "graphify": "node ./scripts/graphify-cli.js",
+    "test": "node ./tests/test-hooks.js"
+  },
+  "keywords": [
+    "antigravity",
+    "graphify",
+    "obsidian",
+    "guardrails"
+  ],
+  "author": "",
+  "license": "ISC"
+}
