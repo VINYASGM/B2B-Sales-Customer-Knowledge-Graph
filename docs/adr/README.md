@@ -23,6 +23,7 @@ Autonomous agents consume significant context windows when reading raw codebases
 | [[0007-domain-architecture-invariants\|ADR-0007]] | Core Domain & Trust Architecture Invariants for Customer Knowledge Graph | Accepted | 2026-12-01 |
 | [[0008-ux-dual-surface-and-trust-calibration\|ADR-0008]] | Role-Adaptive Dual-Surface UX, Graph-Hairball Prohibition & Trust Calibration | Accepted | 2026-12-01 |
 | [[0009-data-sla-security-compliance-wcag\|ADR-0009]] | Data Quality SLAs, Latency Tiers, Compliance (DPDP/GDPR/EU AI Act) & WCAG 2.2 AA | Accepted | 2026-12-01 |
+| [[0010-tech-stack-mvp-surfaces-and-connectors\|ADR-0010]] | Tech Stack, Private/Air-Gapped Deployment Topology, MVP Delivery Surfaces & Ingestion Scope | Accepted | 2026-12-02 |
 
 ---
 

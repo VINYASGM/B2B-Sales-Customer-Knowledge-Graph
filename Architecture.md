@@ -121,10 +121,19 @@ flowchart TD
 - **Scale & Supernode Isolation**: Guard against Stage-2 supernode hubs (generic webmail, national distributors) creating false edges, enforce Stage-3 cross-tenant isolation across graph/vector/MCP layers, and separate matching-rule authoring, merge/split approval, and CRM write-back publishing via administrative segregation of duties.
 - **DPDP/GDPR/EU AI Act & WCAG 2.2 AA By Construction**: Support 22-language DPDP notice versions, 90-day grievance & 72-hour breach readiness, B2C minor partitioning, GDPR Art. 17 anonymization + hashed tombstones, Art. 50 AI disclosures (no emotion recognition/individual credit scoring), and roving-tabindex keyboard + synchronized HTML table parity.
 
+#### 2.10 Selected Infrastructure, Runtime & Delivery Stack (`ADR-0010`)
+- **Self-Hostable Topology (`deploy/`)**: Single Docker Compose / K8s stack supporting private India VPC or strict air-gapped on-prem (`AIRGAPPED_MODE=true`). **Caddy** serves as single-origin TLS ingress (`/api/*`, `/mcp`, `/.well-known/*`, `/scim/v2/*` → FastAPI; `/*` → Next.js standalone) with `flush_interval -1` and no compression on `text/event-stream`.
+- **Core Backend (`apps/api/`)**: Python 3.13 + **FastAPI** + **Pydantic v2** + **SQLAlchemy 2.0 Async (`psycopg 3`)** + **Alembic**. Async jobs run via **Procrastinate** in a dedicated `procrastinate` Postgres schema (no Redis); atomic deferrals inside an open SQLAlchemy `AsyncSession` invoke Procrastinate's underlying SQL defer function on the active session (or a thin non-committing connection adapter, avoiding `PsycopgConnector` pool ownership/early commits).
+- **Unified Database (`PostgreSQL 17`)**: Self-hosted with `pgvector` (HNSW 1024d), `pg_trgm`, `btree_gist`, native RLS (`NOBYPASSRLS` + `FORCE ROW LEVEL SECURITY` + `SET LOCAL`), and monthly-partitioned `INSERT`-only `security_audit_logs` (hash-chained, pseudonymous metadata only, 12-month Procrastinate partition lifecycle).
+- **ER, Graph & AI Serving**: In-process **Python + DuckDB** (`Splink`, `rapidfuzz`, Indian GSTIN [`01–38`, `97`/`99`, accept-with-warning legacy `25`/`28`]/PAN/`+91`/suffix normalizer, `HippoRAG 2` Personalized PageRank). **PydanticAI** routes structured extraction/synthesis between strict India-only regional endpoints (Bedrock Mumbai/Hyderabad, Vertex `asia-south1`) and local `vLLM`/`Ollama`. A decoupled **HuggingFace TEI** container (`HF_HUB_OFFLINE=1`) serves **`Qwen/Qwen3-Embedding-0.6B`** (1024 dims).
+- **Auth & MCP**: OIDC / OAuth 2.1 Resource Server (JWKS, RFC 9728, RFC 8707) + minimal SCIM 2.0 receiver + Stateless Streamable-HTTP MCP Server in FastAPI.
+- **Frontend & Offline PWA (`apps/web/`)**: Next.js App Router (`output: "standalone"`) + Tailwind + `shadcn/ui` (Radix) + TanStack Query/Table + `@xyflow/react` (`@dagrejs/dagre` `<=25`-node scoped explorer synced to semantic HTML table) + Serwist (static shell only) + Dexie.js (tenant+user-scoped offline cache purged on logout/`401`/`403`).
+- **MVP Ingestion & Evals (`evals/`)**: Expanded Shadow-Mode CSV/JSON/NDJSON ingestion, pluggable `BaseConnector` interfaces (`Probe42`/`Tofler`, `GSTN`, `GeM`, `Zoho`/`HubSpot`) defaulting to local fixtures in `AIRGAPPED_MODE=true`, and seeded Synthetic Indian B2B Gold Eval Fixtures.
+
 ---
 
 ### 3. Workspace Engineering & Guardrail Architecture (Active Baseline)
 - **Antigravity Lifecycle Hooks** (`.antigravity/hooks.json`): `branch-guard`, `shell-sandbox`, `lint-enforcer`, `knowledge-injector`, `goal-pr-creator`.
-- **Codebase Memory Substrate**: `.antigravity/graph.json`, Obsidian ADRs (`docs/adr/`, `ADR-0001`–`ADR-0009`), and `docs/architecture/`.
+- **Codebase Memory Substrate**: `.antigravity/graph.json`, Obsidian ADRs (`docs/adr/`, `ADR-0001`–`ADR-0010`), and `docs/architecture/`.
 - **Behavioral Skills Suite** (`.agents/skills/`): `to-prd`, `design-an-interface`, `tdd`, `git-guardrails`, `think-first`, `simplify`, `surgical-edits`, `goal-driven-dev`, `coderabbit-remediate`.
 - **Review Gates**: `.coderabbit.yaml`, `.github/workflows/coderabbit.yml`, `.antigravity/scripts/parse-coderabbit-review.js`.
