@@ -14,7 +14,7 @@
    - **4-Layer Organizational Model**:
      1. `CommercialGroup` (Ultimate parent conglomerate / institution / university)
      2. `LegalEntity` (`CIN`, `PAN`, registered legal name)
-     3. `TaxUnit` (15-char `GSTIN` or `TDS`/`TCS` `TAN` registration; validates chars 3–12 and current Indian state codes including `26` Dadra & Nagar Haveli and Daman & Diu, `38` Ladakh)
+     3. `TaxUnit` (15-char `GSTIN` or `TDS`/`TCS` `TAN` registration; validates chars 3–12, active state codes `01–38` including `26` Dadra & Nagar Haveli and Daman & Diu and `38` Ladakh, special jurisdictions `97` Other Territory and `99` Centre Jurisdiction, and accept-with-warning legacy codes `25` pre-merger Daman & Diu and `28` pre-bifurcation Andhra Pradesh for older Tally exports)
      4. `OperationalSite / BuyingCenter` (plant, branch, warehouse, or autonomous university research lab / student club sharing `@*.ac.in` domain)
    - **Tiered Matching Funnel & Smart Blocking**: Avoids quadratic $n(n-1)/2$ comparisons via blocking keys → deterministic key match (`CIN`, `PAN`, `GSTIN`, verified email/phone) → probabilistic Fellegi-Sunter (`Splink` pattern) / ML / principle-based ER (`Senzing`/`Tilores`) → LLM tie-breaking only for borderline pairs. Handles Indian legal suffixes (`Pvt Ltd`, `Private Limited`, `P. Ltd.`), trade vs. legal name differences, generic webmail, catch-all domains, and non-identifying shared-email blacklists (e.g., national distributors).
    - **Cross-Reference Lineage (`xref`), Survivorship & Reversible Versioning**:
@@ -146,12 +146,31 @@
 
 ---
 
-### 9. Open Technical Choices (Pending Specification)
-1. **Primary Runtime**: Python (FastAPI / data & ER/NLP tooling) vs. TypeScript/Node.js vs. Polyglot (Python pipeline + TS API/UI/MCP).
-2. **Graph & Storage Engine**: PostgreSQL (relational + `pgvector` + Apache AGE / recursive CTEs) vs. Neo4j / Memgraph + Postgres hybrid vs. SQLite/DuckDB local-first MVP.
-3. **Entity Resolution Stack**: Deterministic rules + `Splink` / `dedupe` + embedding similarity (or `Senzing`/`Tilores`).
-4. **External Connectors**: Probe42 / Tofler (MCA/CIN/DIN), GSTN API, GeM tender feeds, official web search/extract APIs.
-5. **Primary Delivery Surface**: Web app + Slack/CRM sidebar + MCP server, or API/MCP-first + lightweight UI.
+### 9. Selected Technical Stack & MVP Scope (`ADR-0010`)
+1. **Deployment, Ingress & Monorepo Layout**:
+   - Self-hostable Docker Compose / K8s stack supporting private India VPC and air-gapped on-prem (`AIRGAPPED_MODE=true`) with zero external SaaS control plane.
+   - **Caddy** single-origin reverse proxy routing `/api/*`, `/mcp`, `/.well-known/*`, and `/scim/v2/*` to FastAPI and `/*` to Next.js (`flush_interval -1`, `text/event-stream` excluded from compression; ACME TLS in VPC mode, `tls internal`/customer PKI in air-gapped mode).
+   - Monorepo layout: `apps/api/` (`uv`, Python 3.13), `apps/web/` (Next.js standalone), `deploy/` (Compose/Caddy/K8s), `evals/` (Gold Eval fixtures).
+2. **Primary Runtime, Database & Transactional Queue**:
+   - **Backend**: Python 3.13 + **FastAPI** + **Pydantic v2** (`ruff`, `pyright`, `pytest`, `structlog` JSON stdout).
+   - **Storage**: Self-hosted **PostgreSQL 17** (`pgvector` HNSW, `pg_trgm`, `btree_gist` bi-temporal exclusions, adjacency/bi-temporal tables, native RLS via `NOBYPASSRLS` app role + `FORCE ROW LEVEL SECURITY` + transaction-scoped `SET LOCAL`).
+   - **Data Access & Migrations**: **SQLAlchemy 2.0 Async + `psycopg 3`** + **Alembic** (owner role with explicit SQL for RLS/constraints/HNSW; `procrastinate` schema excluded via `include_object`).
+   - **Async Queue**: **Procrastinate** (Postgres-backed, zero Redis); for atomic job deferral inside an open SQLAlchemy `AsyncSession`, call Procrastinate's underlying SQL defer function directly on the active session (or via a thin non-committing connection adapter, since `PsycopgConnector` expects to own an `AsyncConnectionPool`) so neither side commits or closes the transaction early.
+   - **Audit Log**: Monthly-partitioned `security_audit_logs` (`REVOKE UPDATE, DELETE, TRUNCATE` + blocking trigger + per-tenant hash chain, pseudonymous IDs/metadata only) with Procrastinate partition maintenance past 12 months.
+3. **Identity, SCIM & Pre-Retrieval Auth**:
+   - FastAPI as pure **OIDC / OAuth 2.1 Resource Server** (JWKS, RFC 9728 Protected Resource Metadata, RFC 8707 `aud`/scope enforcement for delegated MCP calls; local OIDC dev stub + optional Keycloak Compose profile) + minimal **SCIM 2.0** receiver endpoints.
+   - Pre-retrieval RLS prior to `pgvector` and DuckDB subgraph extraction; deterministic Python policy evaluator for field-level masking and privileged action auth.
+4. **Entity Resolution, Graph Retrieval & AI Model Stack**:
+   - **ER & Graph**: In-process **Python + DuckDB** for **Splink** (Fellegi-Sunter) + `rapidfuzz`, preceded by a deterministic Indian statutory normalizer (GSTIN checksum, active state codes `01–38` incl. `26`/`38` + `97`/`99` + accept-with-warning legacy `25`/`28`, embedded 10-char PAN extraction, `+91` E.164, legal-suffix canonicalization) + `HippoRAG 2` Personalized PageRank.
+   - **LLM Routing**: **PydanticAI** directly (no LiteLLM proxy) routing between strict India-only regional endpoints (**Bedrock Mumbai/Hyderabad** or **Vertex `asia-south1`**) in VPC mode and local **vLLM/Ollama** in `AIRGAPPED_MODE=true`, with explicit extraction vs. synthesis model tiering.
+   - **Embeddings**: Dedicated **HuggingFace TEI** container (`cpu` default, `gpu` override) serving **`Qwen/Qwen3-Embedding-0.6B`** at fixed **1024 dims** (`HF_HUB_OFFLINE=1`, last-token pooling, L2 norm, `--auto-truncate`, bounded `MAX_BATCH_TOKENS`, asymmetric `Instruct: ...\nQuery: ...` prefix on retrieval queries only).
+5. **Frontend, Visualization & Offline PWA**:
+   - **Next.js App Router (TypeScript)** (`output: "standalone"`) + **Tailwind CSS** + **shadcn/ui** (Radix UI) + **TanStack Query** + **TanStack Table**.
+   - Scoped `1–2` hop (`<= 25` nodes) explorer via **React Flow (`@xyflow/react`)** + **`@dagrejs/dagre`** sharing unified selection/filter state with a semantic TanStack `<table>` for WCAG 2.2 AA parity.
+   - **Serwist** (`@serwist/turbopack` or `--webpack` aligned with standalone) caching static shell only (never `/api/*`) + **Dexie.js** (IndexedDB) tenant+user-scoped offline briefs & capture queue purged immediately on logout / `401` / `403`.
+6. **MVP Surfaces & Initial Ingestion Connectors (Phase 2–4)**:
+   - **Surfaces**: Next.js Web Portal (`Account Hub`, `Territory Query Studio`, `Stewardship Workbench`, `Evidence Drawer`, `Timeline`) + Stateless Streamable-HTTP **MCP Server** (FastAPI, OAuth-delegated read-only tools) + OpenAPI/REST *(Slack/Teams, CRM sidebars, WhatsApp bots deferred to v1.1)*.
+   - **Ingestion**: Expanded Shadow-Mode CSV/JSON/NDJSON ingestion (CRM, ERP/Tally, Helpdesk, BOMs, anonymous web/quote-intent logs, email/call notes -> SHA-256 `RawEpisode`); pluggable typed `BaseConnector` interfaces (`Probe42`/`Tofler`, `GSTN`, `GeM`, `Zoho`/`HubSpot`) defaulting to local fixture/replay mode when `AIRGAPPED_MODE=true`; seeded Synthetic Indian B2B Gold Eval Fixtures (`evals/`).
 
 ---
 

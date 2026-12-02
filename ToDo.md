@@ -6,19 +6,19 @@
 - [x] Initialize fresh Git repository on `main` (`84144c6`) and verify baseline tests (`52 / 52` passing)
 - [x] Refresh Graphify AST topology (`.antigravity/graph.json` and `docs/architecture/`)
 
-## Phase 1: Product & Architecture Definition [IN PROGRESS]
+## Phase 1: Product & Architecture Definition [COMPLETED]
 - [x] Document core mandate, 4 interlocking pillars, and scoping boundary (`PRD.md`)
 - [x] Capture Mandatory (12), High-Value (8), Optional/Advanced (7), and Non-Obvious Edge-Case (9) requirements (`PRD.md`)
 - [x] Capture UI/UX exploration, trust calibration rules, navigation model, and 7 conceptual components (`PRD.md`, `TRD.md`, `Architecture.md`)
 - [x] Define stack-agnostic data contracts & architectural invariants (`TRD.md`, `Architecture.md`)
 - [x] Record domain architectural invariants ADR (`docs/adr/0007-domain-architecture-invariants.md`) and UX/trust calibration ADR (`docs/adr/0008-ux-dual-surface-and-trust-calibration.md`)
-- [ ] Confirm tech stack (runtime, graph/relational store, ER engine, LLM/embedding stack, frontend framework)
-- [ ] Confirm initial MVP data sources (CRM/ERP/WhatsApp/storefront datasets & Indian/public evidence connectors)
-- [ ] Confirm primary MVP delivery surface (Web UI, Slack/CRM sidebar, MCP server, CLI/API)
+- [x] Confirm tech stack (self-hosted Docker/K8s, Postgres 17 + pgvector/pg_trgm/btree_gist + RLS, Procrastinate, FastAPI + DuckDB/Splink + PydanticAI, HuggingFace TEI `Qwen3-Embedding-0.6B`, Next.js + shadcn/ui + React Flow + Dexie/Serwist, Caddy)
+- [x] Confirm initial MVP data sources (Expanded Shadow-Mode CSV/JSON/NDJSON ingestion, Indian statutory normalizer, pluggable `BaseConnector` interfaces defaulting to fixture/replay in `AIRGAPPED_MODE=true`, Synthetic Indian B2B Gold Eval Fixtures)
+- [x] Confirm primary MVP delivery surface (Next.js Web Portal + Stateless Streamable-HTTP MCP Server in FastAPI + OpenAPI/REST; Slack/CRM sidebars & WhatsApp bots deferred to v1.1)
 - [x] Record data, SLA, security, compliance & WCAG 2.2 baseline ADR (`docs/adr/0009-data-sla-security-compliance-wcag.md`)
-- [ ] Record stack selection ADR (`ADR-0010`)
+- [x] Record stack selection ADR (`docs/adr/0010-tech-stack-mvp-surfaces-and-connectors.md`)
 
-## Phase 2: Contracts, Compliance & Ingestion Substrate (Must-Have MVP) [PENDING]
+## Phase 2: Contracts, Compliance & Ingestion Substrate (Must-Have MVP) [IN PROGRESS]
 - [ ] Formalize module interfaces & schemas (`design-an-interface` skill) covering all 9 conceptual domains & 5 mandatory edge metadata layers
 - [ ] Implement strictly idempotent immutable `RawEpisode` store + `Ghost Erasure` bulk-null anomaly guard + visible connector staleness alerts (`FR-M1`, `EC-3`)
 - [ ] Implement unified suppression list (`<2%` pre-send hard-bounce gate), DPDP Section 3(c)(ii) & 22-language notice metadata, 90-day grievance & 48-hour pre-erasure workflows, 1-year security/access logs, 72-hour breach readiness, hashed erasure tombstones, and B2C minor/student partitioning (`FR-M12`, `EC-4`)

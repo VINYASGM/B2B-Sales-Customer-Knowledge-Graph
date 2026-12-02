@@ -40,6 +40,11 @@
   - `<2%` pre-send hard-bounce ceiling; 5 continuous data-health gauges; idempotent ingestion & offline durable retry queues
   - 4 latency tiers (`<=0.3s` client, `<=1.0s` pre-resolved brief, `1–8s` streaming NL query, `10s+` async jobs); Stage 1–3 scale protections (supernode isolation, cross-tenant isolation)
   - DPDP Act 2023/Rules 2025 (22-language notices, global suppression, 90d grievance, 48h pre-erasure, 1y logs, 72h breach readiness, B2C minor partitioning), CCPA/GDPR Art. 17 tombstones, EU AI Act (no call emotion recognition/individual credit scoring, Art. 50 disclosure), WCAG 2.2 Level AA
+- **Locked Tech Stack & MVP Scope (ADR-0010)**:
+  - **Monorepo & Infra**: `apps/api/` (Python 3.13 + FastAPI + `uv`), `apps/web/` (Next.js standalone), `deploy/` (Docker Compose / K8s + Caddy single-origin ingress), `evals/` (Synthetic Indian B2B Gold Eval Fixtures); supports private India VPC and `AIRGAPPED_MODE=true`.
+  - **Storage & Queue**: Self-hosted PostgreSQL 17 (`pgvector`, `pg_trgm`, `btree_gist`, native RLS `NOBYPASSRLS`/`FORCE ROW LEVEL SECURITY` + `SET LOCAL`, monthly-partitioned `INSERT`-only hash-chained `security_audit_logs`) + SQLAlchemy 2.0 Async (`psycopg 3`) + Alembic + Procrastinate (dedicated `procrastinate` schema, no Redis; atomic deferrals use Procrastinate's SQL defer function on the active `AsyncSession` or a non-committing adapter).
+  - **ER, Graph & AI**: In-process DuckDB + Splink + Indian statutory normalizer (GSTIN `01–38`, `97`/`99`, accept-with-warning legacy `25`/`28`) + HippoRAG 2 PPR; PydanticAI (strict India-only Bedrock Mumbai/Hyderabad or Vertex `asia-south1`, or local `vLLM`/`Ollama`); HuggingFace TEI (`Qwen/Qwen3-Embedding-0.6B`, 1024 dims, `HF_HUB_OFFLINE=1`).
+  - **Auth, Frontend & Surfaces**: OIDC/OAuth 2.1 Resource Server (RFC 9728, RFC 8707) + SCIM 2.0; Next.js + Tailwind + `shadcn/ui` + TanStack Query/Table + React Flow/Dagre (`<=25` nodes synced to `<table>`) + Serwist (static shell) + Dexie.js (purged on logout/`401`/`403`); MVP surfaces = Web Portal + Stateless Streamable-HTTP MCP Server + OpenAPI/REST.
 
 ## Environment Specifications
 - **Operating System**: Windows 11 (AMD64)
