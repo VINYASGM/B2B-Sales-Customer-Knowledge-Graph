@@ -1,6 +1,7 @@
 ---
 name: tdd
-description: Enforces the Red-Green-Refactor development methodology. Requires writing a failing automated test before authoring any production implementation, verifying test failure, writing minimal code to make it pass, and surgically refactoring while keeping tests green.
+description: >-
+  Enforces Red-Green-Refactor TDD: write failing test first, verify failure, minimal fix, refactor. Use when adding unit/regression tests to existing suites, features, or fixes; not for test plans (testing-strategy) or flaky tests (regression-and-failure-triage).
 ---
 
 # /tdd: Red-Green-Refactor Enforcement
@@ -9,6 +10,11 @@ This skill enforces strict Test-Driven Development (TDD). It guarantees that no 
 
 ## The Iron Law of TDD
 > **No production code may be authored unless it is directly preceded by a failing test that demonstrates the missing capability or reproducing bug.**
+
+## Non-Negotiable Checklist (Include in Output)
+- **RED Phase Isolation:** State the exact failing reason verified before implementing (e.g., `assert(reason.includes('Force-pushing'))`, distinct from syntax/setup errors or unrelated locks).
+- **Minimal Repo-Idiomatic Test:** Match the existing test harness and conventions with zero unrelated file edits.
+- **Exact Verification Command:** Name and run the exact verification command (e.g., `npm test` or `node ./tests/test-hooks.js`) and report its exit code.
 
 ---
 
@@ -58,3 +64,8 @@ flowchart LR
 * ❌ Writing a test and immediately assuming it fails without executing it.
 * ❌ Implementing speculative features or parameters not covered by the test assertions.
 * ❌ Modifying existing unrelated tests without explicit justification.
+
+## Output, Verification & Non-Use Conditions
+- **Output:** Summary of RED test command/failure reason, minimal GREEN change, REFACTOR cleanup, and final passing `npm test` exit code/counts.
+- **Related Skills:** `testing-strategy` (layered test plans & doubles), `regression-and-failure-triage` (flaky tests & legacy characterization), `git-guardrails` (commit on feature branch).
+- **Do NOT Use When:** Producing a high-level test plan without coding (`testing-strategy`).

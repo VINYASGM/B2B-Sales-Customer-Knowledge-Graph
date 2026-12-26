@@ -2,10 +2,12 @@
 /**
  * knowledge-injector.js
  * Antigravity PreInvocation Lifecycle Hook Handler
- * 
- * Injects persistent knowledge context before model invocation:
- * - Alerts the agent to .antigravity/graph.json (AST topology) and docs/adr/ (Obsidian ADRs).
- * - Enforces querying the topological graph during feature planning to avoid hallucinated dependencies.
+ *
+ * Debounced per official Antigravity hooks specification:
+ * - Only injects on invocationNum === 0 (start of a user turn) to prevent
+ *   context overload across multi-step tool-call loops.
+ * - Uses systemMessage ({ systemMessage: { systemMessage: "..." } }) instead
+ *   of deprecated ephemeralMessage.
  */
 
 const fs = require('fs');
@@ -21,33 +23,37 @@ function main() {
 
   process.stdin.on('end', () => {
     try {
+      const payload = inputBuffer.trim() ? JSON.parse(inputBuffer) : {};
+      // Fire once at turn start only; skip follow-up tool-result invocations
+      if (typeof payload.invocationNum === 'number' && payload.invocationNum > 0) {
+        process.stdout.write(JSON.stringify({ injectSteps: [] }));
+        return;
+      }
+
       const graphPath = path.resolve(__dirname, '..', 'graph.json');
       const adrPath = path.resolve(__dirname, '..', '..', 'docs', 'adr');
 
-      const graphExists = fs.existsSync(graphPath);
-      const adrExists = fs.existsSync(adrPath);
+      const sources = [];
+      if (fs.existsSync(graphPath)) sources.push('.antigravity/graph.json');
+      if (fs.existsSync(adrPath)) sources.push('docs/adr/');
 
-      let summary = 'Persistent Knowledge Sources Active:';
-      if (graphExists) {
-        summary += ' [1] Codebase AST topology mounted at .antigravity/graph.json (query this graph during feature planning to inspect ground-truth dependency chains).';
-      }
-      if (adrExists) {
-        summary += ' [2] Architecture Decision Records mounted at docs/adr/ (consult existing ADRs before proposing architectural changes).';
+      if (sources.length === 0) {
+        process.stdout.write(JSON.stringify({ injectSteps: [] }));
+        return;
       }
 
-      const message = `${summary} Anti-hallucination invariant: Do not assume or hallucinate dependency chains; inspect real nodes and links from .antigravity/graph.json.`;
+      const message = `Knowledge sources active: ${sources.join(', ')}. Inspect real graph nodes before declaring dependencies.`;
 
-      const response = {
+      process.stdout.write(JSON.stringify({
         injectSteps: [
           {
-            ephemeralMessage: message
+            systemMessage: {
+              systemMessage: message
+            }
           }
         ]
-      };
-
-      process.stdout.write(JSON.stringify(response));
-    } catch (err) {
-      // In case of error, emit empty step to avoid blocking the agent loop
+      }));
+    } catch {
       process.stdout.write(JSON.stringify({ injectSteps: [] }));
     }
   });

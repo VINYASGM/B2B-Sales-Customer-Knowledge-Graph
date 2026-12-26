@@ -1,37 +1,23 @@
 ---
 name: surgical-edits
-description: Enforces zero-collateral-damage code editing. Touches only what must change, matches existing style, preserves comments, and cleans up only orphaned code created by the change. Activate this skill when modifying existing codebases.
+description: >-
+  Zero-collateral-damage editing and safe repository placement (match style, preserve comments, clean only own orphans, avoid barrel/cycle traps). Use when modifying existing codebases; use reference-verified-cleanup for repo-wide dead-code deletion.
 ---
 
-# /surgical-edits: Zero-Blast-Radius Editing
+# Surgical Edits & File Placement Discipline
 
-Operationalizes **Rule 3: Surgical Changes**. Guarantees that code changes touch only what they must, leaving adjacent code, comments, and formatting undisturbed.
+Operationalizes **Rule 3: Surgical Changes**. Touches only what must change, leaving adjacent code, comments, and formatting undisturbed. For file-deletion verification and import/barrel hygiene rules, see [safe-file-ops-and-cleanup.md](../../references/safe-file-ops-and-cleanup.md).
 
-## The Iron Law of Surgical Edits
+## The Iron Law
 > **Touch only what you must. Clean up only your own mess. Every changed line must trace directly to the user's request.**
 
----
+## Editing & Placement Rules
+1. **Zero Adjacent Collateral Damage:** Never reformat untouched code, normalize whitespace, or refactor working modules unrelated to the task. Match existing naming, indentation, quotes, and line endings.
+2. **Comment & Documentation Integrity:** Preserve existing comments, docstrings, and license headers. Update *only* comments invalidated by your edit.
+3. **Orphaned Code Cleanup:** Remove imports, locals, or private helpers made unused **by your change**. Never silently delete pre-existing dead code elsewhere — report it (or use `reference-verified-cleanup` if requested).
+4. **Idiomatic Placement & Import Hygiene:** Place new files/assets beside matching feature/module conventions. Avoid expanding catch-all `index.*` barrel files that hide circular dependencies or bloat tree-shaking; verify no new dependency cycles against `.antigravity/graph.json`.
+5. **Traceability Verification:** Inspect `git diff` (or `git diff --staged`) before committing via `git-guardrails`: confirm every added/removed line traces directly to the prompt. Run `npm test` (or stack test command) to confirm zero regressions.
 
-## Surgical Modification Guidelines
-
-### 1. Zero Adjacent Collateral Damage
-- Do NOT reformat adjacent code, normalize whitespace, or re-align comments outside your edit target.
-- Do NOT refactor working modules that aren't broken just because you'd structure them differently.
-- Strictly match existing coding conventions, naming styles, indentation, and quoting.
-
-### 2. Comment & Documentation Integrity
-- Preserve existing comments, docstrings, and license headers.
-- If an existing comment is made inaccurate by your change, update *only that specific comment*.
-
-### 3. Orphaned Code Clean-up
-- If your change makes a previously used import, local variable, or private helper function unused:
-  - **Remove it** (clean up your own mess).
-  - Do NOT delete pre-existing dead code elsewhere in the file unless the user explicitly requested it (mention it instead).
-
-### 4. The Traceability Test
-- Perform a git diff review before committing:
-  ```bash
-  git diff --staged
-  ```
-- Ask: *"Can every single added or removed line be justified by the user's prompt?"*
-- If the answer is no, revert the extraneous lines immediately.
+## Output & Non-Use Conditions
+- **Output:** Exact list of modified/added files, confirmation that unrelated dirty files (`git status --short`) were untouched, and diff/test verification status.
+- **Do NOT Use When:** Performing authorized repo-wide dead-file/export removal (`reference-verified-cleanup`) or restructuring multiple parallel modules (`parallel-dev-orchestrator`).

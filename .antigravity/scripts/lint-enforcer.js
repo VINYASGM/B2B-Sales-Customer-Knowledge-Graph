@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync, execFileSync } = require('child_process');
+const { splitShellCommands, extractGitInvocation } = require('./branch-guard');
 
 const CACHE_DIR = path.resolve(__dirname, '..', '.cache');
 const CACHE_FILE = path.join(CACHE_DIR, 'modified_files.json');
@@ -159,8 +160,12 @@ function handlePreTool(payload) {
   const commandLine = (toolCall.args && toolCall.args.CommandLine) || '';
   const cwd = (toolCall.args && toolCall.args.Cwd) || process.cwd();
 
-  // Check if command is git commit
-  if (/\bgit(?:\.exe)?\s+commit\b/i.test(commandLine)) {
+  const isGitCommit = splitShellCommands(commandLine).some(sub => {
+    const inv = extractGitInvocation(sub, cwd);
+    return Boolean(inv && inv.action === 'commit');
+  });
+
+  if (isGitCommit) {
     const cache = loadCache();
     const activeErrors = validateTrackedFiles(cache);
     saveCache(cache);

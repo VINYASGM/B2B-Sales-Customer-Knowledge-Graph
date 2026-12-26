@@ -1,6 +1,6 @@
 ---
 name: think-first
-description: Enforces explicit pre-flight thinking before coding. Requires stating assumptions, surfacing trade-offs, considering simpler alternatives, and clarifying ambiguity before modifying code. Activate this skill before starting implementation on non-trivial tasks.
+description: Pre-flight reasoning before coding: state assumptions, surface ambiguity and trade-offs, find simpler options, and plan verifiable steps. Use before non-trivial edits; not for full architecture (system-design-architect) or implementing features (feature-dev).
 ---
 
 # /think-first: Pre-Flight Analysis & Explicit Assumptions
@@ -37,3 +37,6 @@ Structure the planned execution into clear, checkable steps:
 1. `[Step 1]` → verify: `[check]`
 2. `[Step 2]` → verify: `[check]`
 3. `[Step 3]` → verify: `[check]`
+
+## Non-Use Conditions
+- **Do NOT Use When:** Authoring full multi-module architectures (`system-design-architect`) or running full feature workflows (`feature-dev`).

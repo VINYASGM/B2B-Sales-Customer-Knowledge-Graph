@@ -1,6 +1,6 @@
 ---
 name: design-an-interface
-description: Enforces contract-first design. Requires strict schema, interface, type definition, and boundary specification prior to authoring any implementation logic. Activate this skill when creating new modules, APIs, data contracts, or component interfaces.
+description: Enforces contract-first design: strict types, schemas, error unions, and module/API boundaries before coding. Use for new module/service contracts; not for visual UI styling (ui-design), full architecture (system-design-architect), or implementation (feature-dev).
 ---
 
 # /design-an-interface: Contract-First Design
@@ -54,3 +54,6 @@ Before proceeding to TDD (`tdd`) or implementation:
 
 ### Step 4: Hand Off to TDD
 Once the interface is defined, pass the contract directly to the `tdd` skill to author tests mocking or calling the interface before writing production code.
+
+## Non-Use Conditions
+- **Do NOT Use When:** Styling UI components (`ui-design`), authoring full multi-module architectures (`system-design-architect`), or implementing full features (`feature-dev`).

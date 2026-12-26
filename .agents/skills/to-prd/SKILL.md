@@ -1,6 +1,7 @@
 ---
 name: to-prd
-description: Translates natural language prompts, feature requests, or user requirements into an atomic, machine-readable prd.json task list. Activate this skill whenever the user asks to plan a feature, break down requirements, formalize a PRD, or create a task list.
+description: >-
+  Translates natural language prompts or feature requests into an atomic, machine-readable prd.json task list. Use when breaking down requirements or creating a task list; not for architecture specs (system-design-architect).
 ---
 
 # /to-prd: Requirements Formalization
@@ -18,7 +19,6 @@ Transform ambiguous, natural language feature requests and user requirements int
 
 ```json
 {
-  "$schema": "https://antigravity.google/schemas/prd.json",
   "project": "project-name",
   "version": "1.0.0",
   "epic": {
@@ -66,14 +66,13 @@ Always order task dependencies following the Matt Pocock delivery sequence:
 4. **Integration & Docs Task**: Wire into the system and update governance docs.
 
 ### Step 3: Write and Verify `prd.json`
-Write the task list to the root or designated directory:
-```bash
-# Save to prd.json
-write_to_file "prd.json"
-```
+Write the task list to `prd.json` in the workspace root using `write_file`. *(Note: `prd.json` is gitignored and blocked from staging by `branch-guard.js` — never commit it.)*
 
 ### Step 4: Verification Checklist
-- [ ] Are all tasks uniquely numbered (`TASK-001`, `TASK-002`)?
-- [ ] Does every task have at least one verifiable automated acceptance criterion?
-- [ ] Are dependency cycles absent?
-- [ ] Does each task touch the minimal blast radius of files?
+- [ ] All tasks uniquely numbered (`TASK-001`, `TASK-002`) with no dependency cycles.
+- [ ] Every task has at least one verifiable automated pass/fail acceptance criterion.
+- [ ] Each task touches the minimal blast radius of files.
+- [ ] Output confirms file path, task count, dependency order, and reminder not to stage `prd.json`.
+
+### Non-Use Conditions
+- Do NOT use for quick single-step edits or bug fixes (go straight to `debug` / `surgical-edits`).

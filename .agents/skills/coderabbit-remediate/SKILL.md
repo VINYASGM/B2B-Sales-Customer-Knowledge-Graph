@@ -1,6 +1,7 @@
 ---
 name: coderabbit-remediate
-description: Autonomous CodeRabbit review gate and remediation pass. Ingests CodeRabbit review links or comment payloads, updates prd.json with atomic tasks, and runs an autonomous remediation pass using TDD and surgical edits. Activate this skill when the user pastes a CodeRabbit review link or asks to fix PR review comments.
+description: >-
+  Ingests CodeRabbit review links/comments into prd.json and runs TDD/surgical remediation passes, committing via git-guardrails (never staging prd.json). Use when fixing PR review findings; not for pre-merge manual reviews (use code-review).
 ---
 
 # /coderabbit-remediate: CodeRabbit Autonomous Remediation Pass
@@ -56,12 +57,17 @@ Run the project test suite to verify zero regressions:
 npm test
 ```
 
-### Step 4: Commit & Push to PR
-Stage only the remediated files and commit with a Conventional Commit message:
+### Step 4: Commit & Push to PR (Follow `git-guardrails`)
+Verify you are on the PR's feature branch (never `main`/`master`). Stage ONLY the remediated source/test files (**never stage `prd.json`** or secrets) and commit with a Conventional Commit message:
 ```bash
+git rev-parse --abbrev-ref HEAD
 git add <affected-files>
 git commit -m "fix(review): remediate CodeRabbit audit findings"
 git push origin <feature-branch>
 ```
 
 CodeRabbit will automatically detect the new commit and re-audit the PR.
+
+### Verification, Output & Non-Use Conditions
+- **Verify:** All `REMEDIATION-XXX` tasks marked `done` in local `prd.json`, `npm test` exits `0`, and `git status --short` confirms `prd.json` is not staged.
+- **Do NOT Use When:** Performing a pre-merge manual diff review without a CodeRabbit payload (use `code-review`).

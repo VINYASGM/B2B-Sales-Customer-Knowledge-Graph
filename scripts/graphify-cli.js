@@ -38,7 +38,10 @@ function parseArgs(argv) {
 }
 
 function runPython(args) {
-  const result = spawnSync('python', args, {
+  const pythonCommand =
+    process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python');
+
+  const result = spawnSync(pythonCommand, args, {
     stdio: 'inherit',
     encoding: 'utf8',
     cwd: process.cwd()
@@ -94,7 +97,7 @@ function main() {
   if (options.obsidian) {
     const obsidianDir = options.obsidian;
     console.log(`[graphify-bridge] Exporting Obsidian vault to ${obsidianDir}...`);
-    
+
     runPython(['-m', 'graphify', 'export', 'obsidian', '--dir', obsidianDir]);
     console.log(`[graphify-bridge] Obsidian vault generated at ${obsidianDir}`);
   }
