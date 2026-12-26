@@ -1,0 +1,65 @@
+"""Core application configuration and environment invariants."""
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ALLOWED_INDIA_VPC_REGIONS = frozenset({"ap-south-1", "ap-south-2", "asia-south1"})
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "B2B Sales Customer Knowledge Graph API"
+    environment: Literal["development", "staging", "production"] = "development"
+    airgapped_mode: bool = True
+    public_origin: str = "https://localhost"
+
+    # Database (SQLAlchemy 2.0 Async + psycopg 3)
+    database_url: str = "postgresql+psycopg://ckg_app:ckg_app_dev_only@localhost:5432/ckg"
+    migration_database_url: str | None = None
+
+    # Dedicated Embeddings Container (HuggingFace TEI)
+    tei_base_url: str = "http://localhost:8080"
+    tei_embedding_dims: int = 1024
+
+    # LLM Routing (India-only VPC regions or local vLLM/Ollama in airgapped mode)
+    llm_provider: Literal["local_vllm", "local_ollama", "bedrock", "vertex"] = "local_vllm"
+    llm_region: str = "local"
+
+    # OIDC / OAuth 2.1 Resource Server (RFC 9728 / RFC 8707)
+    oidc_issuer: str = "https://localhost/.well-known/oidc-dev"
+    oidc_audience: str = "ckg-api"
+    oidc_jwks_url: str = ""
+    oidc_dev_stub_enabled: bool = True
+    oidc_dev_stub_secret: str = Field(default="dev-only-change-in-production", min_length=16)
+
+    # Pseudonymous Audit Log HMAC Secret
+    audit_hmac_secret: str = Field(default="dev-only-audit-hmac-secret-change-me", min_length=16)
+
+    @model_validator(mode="after")
+    def validate_data_residency_and_security(self) -> Settings:
+        if not self.airgapped_mode and self.llm_provider in {"bedrock", "vertex"}:
+            if self.llm_region not in ALLOWED_INDIA_VPC_REGIONS:
+                raise ValueError(
+                    f"VPC LLM region '{self.llm_region}' violates India-only residency "
+                    f"(allowed: {sorted(ALLOWED_INDIA_VPC_REGIONS)})."
+                )
+        if self.environment == "production" and self.oidc_dev_stub_enabled:
+            raise ValueError("OIDC dev stub must be disabled in production.")
+        return self
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return cached Settings instance."""
+    return Settings()

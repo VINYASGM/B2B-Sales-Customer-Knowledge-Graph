@@ -1,0 +1,35 @@
+# Single-Origin Reverse Proxy (ADR-0010)
+# For AIRGAPPED_MODE=true, set CADDY_TLS_DIRECTIVE="tls internal" (or customer PKI cert/key paths).
+# For VPC mode with public DNS, set CADDY_SITE_ADDRESS=ckg.example.com and CADDY_TLS_DIRECTIVE="tls ops@example.com".
+
+{$CADDY_SITE_ADDRESS:localhost} {
+	{$CADDY_TLS_DIRECTIVE:tls internal}
+
+	# Compress non-streaming responses only; never buffer/compress SSE (text/event-stream)
+	encode {
+		zstd
+		gzip
+		match {
+			not header Content-Type text/event-stream*
+		}
+	}
+
+	@api_paths {
+		path /api/* /mcp /mcp/* /.well-known/* /scim/v2/* /health
+	}
+
+	handle @api_paths {
+		reverse_proxy api:8000 {
+			flush_interval -1
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+}
