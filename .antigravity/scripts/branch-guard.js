@@ -144,13 +144,44 @@ function splitShellCommands(commandLine) {
 }
 
 /**
+ * Tokenizes a command string while respecting single and double quotes.
+ */
+function tokenizeArgs(input) {
+  const tokens = [];
+  let current = '';
+  let quote = null;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === '\\' && quote !== "'" && i + 1 < input.length && (input[i + 1] === '"' || input[i + 1] === "'" || input[i + 1] === '\\')) {
+      current += input[++i];
+      continue;
+    }
+    if ((ch === '"' || ch === "'") && (!quote || quote === ch)) {
+      quote = quote ? null : ch;
+      continue;
+    }
+    if (/\s/.test(ch) && !quote) {
+      if (current) {
+        tokens.push(current);
+        current = '';
+      }
+      continue;
+    }
+    current += ch;
+  }
+  if (current) tokens.push(current);
+  return tokens;
+}
+
+/**
  * Extracts git subcommand action, args, and optional -C working directory override.
  */
 function extractGitInvocation(subCommand, defaultCwd) {
   const match = subCommand.match(/\bgit(?:\.exe)?\s+(.*)/i);
   if (!match) return null;
 
-  const tokens = match[1].trim().split(/\s+/).filter(Boolean);
+  const tokens = tokenizeArgs(match[1].trim());
   let effectiveCwd = defaultCwd;
   let idx = 0;
 
@@ -392,4 +423,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { isProtectedBranch, isSensitiveFile, findSensitiveFiles, findTrackedSensitiveFiles, inspectCommand, splitShellCommands };
+module.exports = { isProtectedBranch, isSensitiveFile, findSensitiveFiles, findTrackedSensitiveFiles, inspectCommand, splitShellCommands, extractGitInvocation, tokenizeArgs };

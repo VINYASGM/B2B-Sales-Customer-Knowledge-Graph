@@ -12,6 +12,22 @@ const { execFileSync } = require('child_process');
 const path = require('path');
 const { isProtectedBranch, findTrackedSensitiveFiles } = require('./branch-guard');
 
+function detectBaseBranch(cwd) {
+  for (const candidate of ['main', 'master', 'origin/main', 'origin/master']) {
+    try {
+      execFileSync('git', ['rev-parse', '--verify', candidate], {
+        cwd,
+        stdio: ['ignore', 'ignore', 'ignore'],
+        timeout: 3000
+      });
+      return candidate.replace(/^origin\//, '');
+    } catch {
+      // Try next candidate
+    }
+  }
+  return 'main';
+}
+
 function getGitBranch(cwd) {
   try {
     return execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
@@ -26,7 +42,7 @@ function getGitBranch(cwd) {
 }
 
 function hasUnpushedCommits(branch, cwd) {
-  for (const baseRef of ['main', 'origin/main']) {
+  for (const baseRef of ['main', 'master', 'origin/main', 'origin/master']) {
     try {
       const log = execFileSync('git', ['log', `${baseRef}..${branch}`, '--oneline'], {
         cwd,
@@ -70,18 +86,19 @@ function checkGhCli(cwd) {
 }
 
 function dispatchPr(currentBranch, cwd) {
+  const baseBranch = detectBaseBranch(cwd);
   const commitMsg = getLatestCommitMessage(cwd);
   const prTitle = commitMsg.split('\n')[0];
   const prBody = `## Summary
 Autonomous /goal queue execution completed on branch \`${currentBranch}\`.
 
-### Quality & Safety Checkpoints
-- [x] Antigravity Lifecycle Hooks validated (branch-guard, shell-sandbox, lint-enforcer).
-- [x] Automated unit and integration tests passing.
-- [x] Codebase topology verified.
+### Quality & Safety Checkpoints (verify before merge)
+- [ ] Antigravity Lifecycle Hooks passing (\`npm test\`).
+- [ ] Codebase topology refreshed (\`npm run graphify -- --output .antigravity/graph.json --obsidian docs/architecture\`).
+- [ ] Sensitive/ignored files excluded from PR diff.
 
 ### Automated Review Trigger
-@coderabbitai full review
+@coderabbitai review
 Audit for cyclomatic complexity (>10), security vulnerabilities, and logic bugs.
 `;
 
@@ -89,7 +106,7 @@ Audit for cyclomatic complexity (>10), security vulnerabilities, and logic bugs.
     // Emit diagnostics to stderr so stdout remains pure JSON for the hook contract
     console.error(`[goal-pr-creator] /goal queue exhausted on '${currentBranch}'. Ready for PR dispatch:`);
     console.error(`  git push -u origin ${currentBranch}`);
-    console.error(`  gh pr create --base main --title "${prTitle}"`);
+    console.error(`  gh pr create --base ${baseBranch} --title "${prTitle}"`);
     return;
   }
 
@@ -99,7 +116,7 @@ Audit for cyclomatic complexity (>10), security vulnerabilities, and logic bugs.
       stdio: ['ignore', 'pipe', 'pipe'],
       timeout: 30000
     });
-    execFileSync('gh', ['pr', 'create', '--base', 'main', '--head', currentBranch, '--title', prTitle, '--body', prBody], {
+    execFileSync('gh', ['pr', 'create', '--base', baseBranch, '--head', currentBranch, '--title', prTitle, '--body', prBody], {
       cwd,
       stdio: ['ignore', 'pipe', 'pipe'],
       timeout: 30000

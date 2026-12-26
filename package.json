@@ -8,7 +8,9 @@
   },
   "scripts": {
     "graphify": "node ./scripts/graphify-cli.js",
-    "test": "node ./tests/test-hooks.js"
+    "test": "node ./tests/test-hooks.js",
+    "audit:skills": "node ./scripts/audit-skills.js",
+    "eval:skills": "node ./scripts/score-skill-benchmark.js"
   },
   "keywords": [
     "antigravity",

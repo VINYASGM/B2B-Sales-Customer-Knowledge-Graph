@@ -41,7 +41,7 @@ We need an automated memory substrate that routes codebase context through struc
    - Serialized as `.antigravity/graph.json` for machine/agent parsing and exported as markdown notes and canvas in `docs/architecture/` for Obsidian exploration.
 2. **Obsidian ADR Vault (`docs/adr/`)**:
    - Standardized architectural decision records documenting decisions, alternatives, and invariants.
-   - Wikilinked directly to architectural components (`[[docs/architecture/index|Architecture Index]]`).
+   - Wikilinked directly to architectural components (`[[docs/architecture/graph.canvas|Architecture Canvas]]`).
 
 ### Positive Consequences
 * **90%+ Token Reduction**: Agents can query the graph topology or read targeted ADRs rather than reading entire directory trees.
