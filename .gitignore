@@ -19,6 +19,8 @@ secrets/
 # Cache & Build outputs
 .antigravity/.cache/
 graphify-out/
+.next/
+out/
 dist/
 build/
 

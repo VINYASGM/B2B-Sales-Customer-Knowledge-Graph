@@ -1,0 +1,28 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": { "$value": "{color.neutral.950}", "$description": "Primary dark page background" },
+      "raised": { "$value": "{color.neutral.850}", "$description": "Dark card and drawer background" },
+      "subtle": { "$value": "{color.neutral.800}", "$description": "Dark muted chip and table header surface" }
+    },
+    "text": {
+      "primary": { "$value": "{color.neutral.50}", "$description": "Primary readable dark mode ink" },
+      "secondary": { "$value": "{color.neutral.200}", "$description": "Secondary dark mode ink (APCA Lc 75+)" },
+      "onAction": { "$value": "{color.neutral.950}", "$description": "Dark ink on bright primary button" }
+    },
+    "border": {
+      "subtle": { "$value": "{color.neutral.800}", "$description": "Dark hairline dividers" },
+      "strong": { "$value": "{color.neutral.400}", "$description": "Dark interactive control borders" }
+    },
+    "action": {
+      "primary": { "$value": "{color.cobalt.400}", "$description": "Primary interactive button in dark mode" }
+    },
+    "status": {
+      "observed": { "$value": "{color.emerald.300}", "$description": "Observed Fact dark ink" },
+      "inference": { "$value": "{color.indigo.300}", "$description": "AI Inference dark ink" },
+      "warning": { "$value": "{color.amber.300}", "$description": "Contested/stale warning dark ink" },
+      "danger": { "$value": "{color.crimson.300}", "$description": "Active Fire and suppression dark ink" }
+    }
+  }
+}
