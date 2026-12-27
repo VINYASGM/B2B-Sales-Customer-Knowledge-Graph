@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   QueryClient,
   QueryClientProvider,
@@ -8,12 +8,6 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import {
-  ACCOUNTS,
-  INITIAL_FLAGS,
-  POSSIBLE_MATCHES,
-  SIGNALS,
-} from "@/data/fixtures";
 import { CkgApiClient } from "@/lib/api/client";
 import {
   cacheAccountBrief,
@@ -22,6 +16,8 @@ import {
 } from "@/lib/offline/db";
 import type {
   AccountRecord,
+  AuditEvent,
+  DataHealthGauge,
   FlaggedIssue,
   PossibleMatchCase,
   SignalItem,
@@ -30,17 +26,24 @@ import type {
 const TENANT_USER_KEY = "demo-tenant:rohan.deshmukh";
 
 interface AppStoreContextValue {
+  api: CkgApiClient;
   accounts: AccountRecord[];
   signals: SignalItem[];
   matches: PossibleMatchCase[];
   flags: FlaggedIssue[];
+  healthGauges: DataHealthGauge[];
+  auditEvents: AuditEvent[];
+  isLoading: boolean;
+  apiError: string | null;
   approvedDraftIds: string[];
   theme: "light" | "dark";
   toggleTheme: () => void;
   addFlag: (flag: Omit<FlaggedIssue, "id" | "reportedAt" | "status">) => void;
   resolveFlag: (id: string) => void;
   adjudicateMatch: (id: string, decision: "merged" | "split") => void;
+  rollbackMatch: (id: string) => void;
   approveDraft: (id: string) => void;
+  refreshAll: () => Promise<void>;
   logoutAndPurge: () => Promise<void>;
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
@@ -93,11 +96,12 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const { data: accounts = ACCOUNTS } = useQuery({
+  const accountsQuery = useQuery({
     queryKey: ["accounts"],
     queryFn: ({ signal }) => api.listAccounts(signal),
-    initialData: ACCOUNTS,
   });
+
+  const accounts = accountsQuery.data ?? [];
 
   // Cache account briefs in Dexie with 15-min DPDP TTL
   useEffect(() => {
@@ -106,23 +110,41 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     });
   }, [accounts]);
 
-  const { data: signals = SIGNALS } = useQuery({
+  const signalsQuery = useQuery({
     queryKey: ["signals"],
     queryFn: ({ signal }) => api.listSignals(signal),
-    initialData: SIGNALS,
   });
 
-  const { data: matches = POSSIBLE_MATCHES } = useQuery({
+  const matchesQuery = useQuery({
     queryKey: ["matches"],
     queryFn: ({ signal }) => api.listMatches(signal),
-    initialData: POSSIBLE_MATCHES,
   });
 
-  const { data: flags = INITIAL_FLAGS } = useQuery({
+  const flagsQuery = useQuery({
     queryKey: ["flags"],
     queryFn: ({ signal }) => api.listFlags(signal),
-    initialData: INITIAL_FLAGS,
   });
+
+  const healthQuery = useQuery({
+    queryKey: ["stewardship-health"],
+    queryFn: ({ signal }) => api.getStewardshipHealth(signal),
+  });
+
+  const auditQuery = useQuery({
+    queryKey: ["stewardship-audit"],
+    queryFn: ({ signal }) => api.listAuditEvents(signal),
+  });
+
+  const refreshAll = useCallback(async () => {
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["accounts"] }),
+      qc.invalidateQueries({ queryKey: ["signals"] }),
+      qc.invalidateQueries({ queryKey: ["matches"] }),
+      qc.invalidateQueries({ queryKey: ["flags"] }),
+      qc.invalidateQueries({ queryKey: ["stewardship-health"] }),
+      qc.invalidateQueries({ queryKey: ["stewardship-audit"] }),
+    ]);
+  }, [qc]);
 
   const addFlagMutation = useMutation({
     mutationFn: async (flag: Omit<FlaggedIssue, "id" | "reportedAt" | "status">) => {
@@ -133,43 +155,40 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
         throw err;
       }
     },
-    onMutate: async (flag) => {
-      const optimistic: FlaggedIssue = {
-        ...flag,
-        id: `flag-${Date.now()}`,
-        reportedAt: new Date().toISOString().slice(0, 10),
-        status: "open",
-      };
-      qc.setQueryData<FlaggedIssue[]>(["flags"], (prev = INITIAL_FLAGS) => [
-        optimistic,
-        ...prev,
-      ]);
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["flags"] });
+      void qc.invalidateQueries({ queryKey: ["stewardship-audit"] });
     },
   });
 
   const resolveFlagMutation = useMutation({
     mutationFn: (id: string) => api.resolveFlag(id),
-    onMutate: (id) => {
-      qc.setQueryData<FlaggedIssue[]>(["flags"], (prev = INITIAL_FLAGS) =>
-        prev.map((f) => (f.id === id ? { ...f, status: "resolved" } : f))
-      );
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["flags"] });
+      void qc.invalidateQueries({ queryKey: ["stewardship-audit"] });
     },
   });
 
   const adjudicateMatchMutation = useMutation({
     mutationFn: ({ id, decision }: { id: string; decision: "merged" | "split" }) =>
       api.adjudicateMatch(id, decision),
-    onMutate: ({ id, decision }) => {
-      qc.setQueryData<PossibleMatchCase[]>(["matches"], (prev = POSSIBLE_MATCHES) =>
-        prev.map((m) => (m.id === id ? { ...m, status: decision } : m))
-      );
+    onSuccess: () => {
+      void refreshAll();
+    },
+  });
+
+  const rollbackMatchMutation = useMutation({
+    mutationFn: (id: string) => api.rollbackMatch(id),
+    onSuccess: () => {
+      void refreshAll();
     },
   });
 
   const approveDraftMutation = useMutation({
     mutationFn: (id: string) => api.approveDraft(id),
-    onMutate: (id) => {
+    onSuccess: (_data, id) => {
       setApprovedDraftIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      void qc.invalidateQueries({ queryKey: ["stewardship-audit"] });
     },
   });
 
@@ -181,13 +200,28 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     setApprovedDraftIds([]);
   };
 
+  const firstError =
+    accountsQuery.error ||
+    signalsQuery.error ||
+    matchesQuery.error ||
+    flagsQuery.error;
+
   return (
     <AppStoreContext.Provider
       value={{
+        api,
         accounts,
-        signals,
-        matches,
-        flags,
+        signals: signalsQuery.data ?? [],
+        matches: matchesQuery.data ?? [],
+        flags: flagsQuery.data ?? [],
+        healthGauges: healthQuery.data ?? [],
+        auditEvents: auditQuery.data ?? [],
+        isLoading:
+          accountsQuery.isLoading ||
+          signalsQuery.isLoading ||
+          matchesQuery.isLoading ||
+          flagsQuery.isLoading,
+        apiError: firstError instanceof Error ? firstError.message : null,
         approvedDraftIds,
         theme,
         toggleTheme,
@@ -195,7 +229,9 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
         resolveFlag: (id) => resolveFlagMutation.mutate(id),
         adjudicateMatch: (id, decision) =>
           adjudicateMatchMutation.mutate({ id, decision }),
+        rollbackMatch: (id) => rollbackMatchMutation.mutate(id),
         approveDraft: (id) => approveDraftMutation.mutate(id),
+        refreshAll,
         logoutAndPurge,
         searchOpen,
         setSearchOpen,

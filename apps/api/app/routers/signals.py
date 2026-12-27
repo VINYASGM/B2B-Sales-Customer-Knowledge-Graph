@@ -2,22 +2,35 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 
-from app.routers import get_request_auth
+from app.graph.contracts import AuthContext
+from app.routers import record_audit_event, require_rest_auth
 
 router = APIRouter(prefix="/api", tags=["signals"])
 
 
 @router.get("/signals")
-async def list_signals(request: Request) -> list[dict[str, object]]:
+async def list_signals(
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
     repo = request.app.state.repo
-    signals = repo.list_signals(get_request_auth(request))
+    signals = repo.list_signals(auth)
     return [s.model_dump(by_alias=True) for s in signals]
 
 
 @router.post("/drafts/{draft_id}/approve")
-async def approve_draft(draft_id: str, request: Request) -> dict[str, object]:
+async def approve_draft(
+    draft_id: str,
+    request: Request,
+    _auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> dict[str, object]:
     repo = request.app.state.repo
     repo.approve_draft(draft_id)
+    record_audit_event(
+        request,
+        action="signal.draft.approve",
+        resource=f"draft:{draft_id}",
+    )
     return {"id": draft_id, "approved": True}

@@ -291,85 +291,99 @@ def _seed_accounts() -> list[AccountRecord]:
 class InMemoryGraphRepository:
     """Thread-safe in-memory repository used standalone prior to P1 DB adapter wiring."""
 
-    def __init__(self) -> None:
-        self._accounts = _seed_accounts()
-        self._signals: list[SignalItem] = [
-            SignalItem(
-                id="sig-1",
-                account_id="bajaj-precision-robotics",
-                account_name="Bajaj Precision Robotics Pvt. Ltd.",
-                title="NRND Gate Driver Swap Opportunity",
-                bucket="Hardware Design-In",
-                owner="Rohan Deshmukh",
-                detected_at="2026-12-25",
-                actionable=False,
-                suppressed_by_fire=True,
-                suppressed_by_dpdp=False,
-                suppression_reason="Active P1 fire ZENDESK-8841",
-                epistemic=EpistemicKind.AI_INFERENCE,
-                severity_tier="daily_digest",
-                recommended_action="Hold commercial pitch until ZENDESK-8841 closes",
-                draft_subject="NRND Drop-In Alternative",
-                draft_body="Draft held behind fire circuit breaker.",
-                provenance_summary="Tally + BOM + Zendesk",
-            ),
-            SignalItem(
-                id="sig-2",
-                account_id="kavach-ev-powertrains",
-                account_name="Kavach EV Powertrains Pvt. Ltd.",
-                title="GeM Bid Power Electronics Expansion",
-                bucket="Expansion",
-                owner="Ananya Iyer",
-                detected_at="2026-12-24",
-                actionable=True,
-                suppressed_by_fire=False,
-                suppressed_by_dpdp=False,
-                epistemic=EpistemicKind.OBSERVED_FACT,
-                severity_tier="critical_push",
-                recommended_action="Confirm BOM quantities ahead of GeM submission",
-                draft_subject="GeM Bid Component Readiness",
-                draft_body="Draft ready for human review.",
-                provenance_summary="GeM Tender + Tally",
-            ),
-        ]
-        self._matches: list[PossibleMatchCase] = [
-            PossibleMatchCase(
-                id="pm-1",
-                confidence=0.84,
-                reason="Embedded 10-char PAN match across MH-27 and KA-29 GSTINs",
-                left=PossibleMatchSide(
-                    name="Bajaj Precision Robotics Pvt. Ltd.",
-                    source="HubSpot CRM",
-                    pan="AABCB4821K",
-                    gstin="27AABCB4821K1Z4",
-                    city="Pune",
-                    email="s.kulkarni@bajajrobotics.in",
+    def __init__(self, *, seed: bool = True) -> None:
+        self._accounts = _seed_accounts() if seed else []
+        self._signals: list[SignalItem] = (
+            [
+                SignalItem(
+                    id="sig-1",
+                    account_id="bajaj-precision-robotics",
+                    account_name="Bajaj Precision Robotics Pvt. Ltd.",
+                    title="NRND Gate Driver Swap Opportunity",
+                    bucket="Hardware Design-In",
+                    owner="Rohan Deshmukh",
+                    detected_at="2026-12-25",
+                    actionable=False,
+                    suppressed_by_fire=True,
+                    suppressed_by_dpdp=False,
+                    suppression_reason="Active P1 fire ZENDESK-8841",
+                    epistemic=EpistemicKind.AI_INFERENCE,
+                    severity_tier="daily_digest",
+                    recommended_action="Hold commercial pitch until ZENDESK-8841 closes",
+                    draft_subject="NRND Drop-In Alternative",
+                    draft_body="Draft held behind fire circuit breaker.",
+                    provenance_summary="Tally + BOM + Zendesk",
                 ),
-                right=PossibleMatchSide(
-                    name="Bajaj Precision Robotics — Bengaluru",
-                    source="Tally Prime",
-                    pan="AABCB4821K",
-                    gstin="29AABCB4821K1Z0",
-                    city="Bengaluru",
-                    email="accounts.blr@bajajrobotics.in",
+                SignalItem(
+                    id="sig-2",
+                    account_id="kavach-ev-powertrains",
+                    account_name="Kavach EV Powertrains Pvt. Ltd.",
+                    title="GeM Bid Power Electronics Expansion",
+                    bucket="Expansion",
+                    owner="Ananya Iyer",
+                    detected_at="2026-12-24",
+                    actionable=True,
+                    suppressed_by_fire=False,
+                    suppressed_by_dpdp=False,
+                    epistemic=EpistemicKind.OBSERVED_FACT,
+                    severity_tier="critical_push",
+                    recommended_action="Confirm BOM quantities ahead of GeM submission",
+                    draft_subject="GeM Bid Component Readiness",
+                    draft_body="Draft ready for human review.",
+                    provenance_summary="GeM Tender + Tally",
                 ),
-                survivorship_winner="left",
-                status="pending",
-            )
-        ]
-        self._flags: list[FlaggedIssue] = [
-            FlaggedIssue(
-                id="flag-1",
-                account_id="bajaj-precision-robotics",
-                account_name="Bajaj Precision Robotics Pvt. Ltd.",
-                claim_label="Payment Terms Variance",
-                note="Confirm whether Net 60 in Tally supersedes Net 45 in CRM.",
-                reported_by="Rohan Deshmukh",
-                reported_at="2026-12-26",
-                status="open",
-            )
-        ]
+            ]
+            if seed
+            else []
+        )
+        self._matches: list[PossibleMatchCase] = (
+            [
+                PossibleMatchCase(
+                    id="pm-1",
+                    confidence=0.84,
+                    reason="Embedded 10-char PAN match across MH-27 and KA-29 GSTINs",
+                    left=PossibleMatchSide(
+                        account_id="bajaj-precision-robotics",
+                        name="Bajaj Precision Robotics Pvt. Ltd.",
+                        source="HubSpot CRM",
+                        pan="AABCB4821K",
+                        gstin="27AABCB4821K1Z4",
+                        city="Pune",
+                        email="s.kulkarni@bajajrobotics.in",
+                    ),
+                    right=PossibleMatchSide(
+                        name="Bajaj Precision Robotics — Bengaluru",
+                        source="Tally Prime",
+                        pan="AABCB4821K",
+                        gstin="29AABCB4821K1Z0",
+                        city="Bengaluru",
+                        email="accounts.blr@bajajrobotics.in",
+                    ),
+                    survivorship_winner="left",
+                    status="pending",
+                )
+            ]
+            if seed
+            else []
+        )
+        self._flags: list[FlaggedIssue] = (
+            [
+                FlaggedIssue(
+                    id="flag-1",
+                    account_id="bajaj-precision-robotics",
+                    account_name="Bajaj Precision Robotics Pvt. Ltd.",
+                    claim_label="Payment Terms Variance",
+                    note="Confirm whether Net 60 in Tally supersedes Net 45 in CRM.",
+                    reported_by="Rohan Deshmukh",
+                    reported_at="2026-12-26",
+                    status="open",
+                )
+            ]
+            if seed
+            else []
+        )
         self._approved_drafts: set[str] = set()
+        self._merge_snapshots: dict[str, tuple[list[AccountRecord], PossibleMatchCase]] = {}
 
     def _allowed(self, acc: AccountRecord, auth: AuthContext) -> bool:
         if acc.tenant_id != auth.tenant_id:
@@ -387,6 +401,14 @@ class InMemoryGraphRepository:
                 return acc
         return None
 
+    def upsert_account(self, account: AccountRecord, auth: AuthContext) -> AccountRecord:
+        for idx, existing in enumerate(self._accounts):
+            if existing.id == account.id and existing.tenant_id == auth.tenant_id:
+                self._accounts[idx] = account
+                return account
+        self._accounts.append(account)
+        return account
+
     def list_signals(self, auth: AuthContext) -> list[SignalItem]:
         allowed_ids = {a.id for a in self.list_accounts(auth)}
         return [s for s in self._signals if s.account_id in allowed_ids]
@@ -394,12 +416,133 @@ class InMemoryGraphRepository:
     def list_matches(self, auth: AuthContext) -> list[PossibleMatchCase]:
         return list(self._matches)
 
+    def upsert_match(self, match: PossibleMatchCase, auth: AuthContext) -> PossibleMatchCase:
+        for idx, existing in enumerate(self._matches):
+            if existing.id == match.id:
+                self._matches[idx] = match
+                return match
+        self._matches.insert(0, match)
+        return match
+
+    def _find_account_for_side(self, side: PossibleMatchSide) -> int | None:
+        for idx, acc in enumerate(self._accounts):
+            if side.account_id and acc.id == side.account_id:
+                return idx
+            if side.pan and side.pan != "UNKNOWN" and acc.hierarchy.pan == side.pan:
+                return idx
+        return None
+
     def adjudicate_match(self, match_id: str, decision: Literal["merged", "split"]) -> PossibleMatchCase | None:
         for idx, match in enumerate(self._matches):
             if match.id == match_id:
+                # Snapshot current account states and match for reversible rollback
+                if match_id not in self._merge_snapshots:
+                    self._merge_snapshots[match_id] = (
+                        [a.model_copy(deep=True) for a in self._accounts],
+                        match.model_copy(deep=True),
+                    )
                 updated = match.model_copy(update={"status": decision})
                 self._matches[idx] = updated
+
+                left_idx = self._find_account_for_side(match.left)
+                right_idx = self._find_account_for_side(match.right)
+                if left_idx is not None:
+                    left_acc = self._accounts[left_idx]
+                    next_ver = left_acc.contested_cluster.resolution_version + 1
+                    if decision == "split":
+                        self._accounts[left_idx] = left_acc.model_copy(
+                            update={
+                                "contested_cluster": ContestedClusterInfo(
+                                    is_contested=True,
+                                    reason=f"Split & rollup invalidated ({match_id})",
+                                    resolution_version=next_ver,
+                                )
+                            }
+                        )
+                    else:
+                        # Merge right GSTIN/claims into left if distinct account
+                        new_nodes = list(left_acc.graph_nodes)
+                        new_edges = list(left_acc.graph_edges)
+                        if (
+                            match.right.gstin
+                            and match.right.gstin != "UNKNOWN"
+                            and not any(n.statutory_id == match.right.gstin for n in new_nodes)
+                        ):
+                            tax_node_id = f"{left_acc.id}-gst-{match.right.gstin[:2]}"
+                            legal_node = next(
+                                (n for n in new_nodes if n.tier == HierarchyTier.LEGAL_ENTITY),
+                                None,
+                            )
+                            prov_id = left_acc.claims[0].provenance_id if left_acc.claims else "prov-merge"
+                            new_nodes.append(
+                                GraphNodeData(
+                                    id=tax_node_id,
+                                    label=f"{match.right.city} Tax Unit ({match.right.gstin[:2]})",
+                                    tier=HierarchyTier.TAX_UNIT,
+                                    statutory_id=match.right.gstin,
+                                    state_code=match.right.gstin[:2],
+                                    hop=1,
+                                    relationship="merged_tax_unit",
+                                    provenance_id=prov_id,
+                                    tenant_id=left_acc.tenant_id,
+                                    territory=left_acc.territory,
+                                )
+                            )
+                            if legal_node:
+                                new_edges.append(
+                                    GraphEdgeData(
+                                        id=f"e-merge-{match_id}",
+                                        source=legal_node.id,
+                                        target=tax_node_id,
+                                        label="has_tax_unit",
+                                        epistemic=EpistemicKind.OBSERVED_FACT,
+                                    )
+                                )
+                        self._accounts[left_idx] = left_acc.model_copy(
+                            update={
+                                "graph_nodes": new_nodes,
+                                "graph_edges": new_edges,
+                                "contested_cluster": ContestedClusterInfo(
+                                    is_contested=False,
+                                    reason=None,
+                                    resolution_version=next_ver,
+                                ),
+                            }
+                        )
+                        if right_idx is not None and right_idx != left_idx:
+                            self._accounts.pop(right_idx)
                 return updated
+        return None
+
+    def rollback_match(self, match_id: str) -> PossibleMatchCase | None:
+        for idx, match in enumerate(self._matches):
+            if match.id == match_id:
+                if match.status == "pending":
+                    return match
+                snapshot = self._merge_snapshots.pop(match_id, None)
+                if snapshot is not None:
+                    prev_accounts, prev_match = snapshot
+                    # Restore pre-merge accounts while bumping resolution_version to invalidate downstream caches
+                    restored: list[AccountRecord] = []
+                    for acc in prev_accounts:
+                        restored.append(
+                            acc.model_copy(
+                                update={
+                                    "contested_cluster": acc.contested_cluster.model_copy(
+                                        update={
+                                            "resolution_version": acc.contested_cluster.resolution_version + 2
+                                        }
+                                    )
+                                }
+                            )
+                        )
+                    self._accounts = restored
+                    reverted = prev_match.model_copy(update={"status": "pending"})
+                    self._matches[idx] = reverted
+                    return reverted
+                reverted = match.model_copy(update={"status": "pending"})
+                self._matches[idx] = reverted
+                return reverted
         return None
 
     def list_flags(self, auth: AuthContext) -> list[FlaggedIssue]:

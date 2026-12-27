@@ -93,6 +93,7 @@ export interface AccountRecord {
   region: string;
   owner: string;
   arrInrLakhs: number;
+  territory?: string;
   hierarchy: {
     commercialGroup: string;
     legalEntity: string;
@@ -190,4 +191,75 @@ export interface FlaggedIssue {
   reportedBy: string;
   reportedAt: string;
   status: "open" | "resolved";
+}
+
+export interface DataHealthGauge {
+  id: string;
+  label: string;
+  value: string;
+  target: string;
+  healthy: boolean;
+}
+
+export interface AuditEvent {
+  eventId: string;
+  tenantId: string;
+  actorSubjectId: string;
+  action: string;
+  resource: string;
+  outcome: "allowed" | "denied" | "error";
+  timestamp: string;
+  metadata: Record<string, string | number | boolean | null>;
+}
+
+export interface RecordValidationError {
+  lineNumber: number;
+  reason: string;
+  rawExcerpt: string;
+}
+
+export interface NormalizedCustomerPreview {
+  sourceRecordId: string;
+  name: string;
+  canonicalName: string;
+  pan?: string | null;
+  gstin?: string | null;
+  cin?: string | null;
+  stateCode?: string | null;
+  matchDecision: "NEW_CLUSTER" | "AUTO_MERGE" | "POSSIBLE_MATCH";
+  matchedAccountId?: string | null;
+  matchConfidence: number;
+  conflictsDetected: number;
+}
+
+export interface CustomerIngestionSummary {
+  zeroMutations: boolean;
+  recordsReceived: number;
+  recordsAccepted: number;
+  recordsRejected: number;
+  newAccountsCreated: number;
+  accountsMerged: number;
+  possibleMatchesQueued: number;
+  conflictsFlagged: number;
+  errors: RecordValidationError[];
+  previews: NormalizedCustomerPreview[];
+  createdAccountIds: string[];
+}
+
+export interface OnboardingPreviewResult extends Partial<CustomerIngestionSummary> {
+  zeroMutations: boolean;
+  sourcesAnalyzed: string[];
+  resolvedClusters: number;
+  panGstinLinkedPct: number;
+  contestedQueued: number;
+  flagshipAccountId: string | null;
+}
+
+export interface TerritoryQueryResult {
+  query: string;
+  compiledChips: TerritoryChip[];
+  hops: 1 | 2;
+  matchedCount: number;
+  totalArrInrLakhs: number;
+  accounts: AccountRecord[];
 }

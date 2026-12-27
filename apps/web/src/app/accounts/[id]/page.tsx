@@ -329,7 +329,7 @@ export default function AccountBriefPage({
                 {isDraftApproved ? (
                   <div className="p-3 rounded-2xl bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)] text-xs font-medium flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                    <span>Approved by Rohan Deshmukh for manual send.</span>
+                    <span>Approved by {account.owner} for manual send.</span>
                   </div>
                 ) : (
                   <button

@@ -11,7 +11,7 @@ import { LiquidSegmentedControl } from "@/components/LiquidSegmentedControl";
 type StatusFilter = "all" | "fire" | "contested";
 
 function AccountsHubContent() {
-  const { accounts } = useAppStore();
+  const { accounts, isLoading, apiError } = useAppStore();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -118,7 +118,31 @@ function AccountsHubContent() {
       </div>
 
       {/* Accounts List */}
-      {filtered.length === 0 ? (
+      {isLoading ? (
+        <div className="glass-card p-8 text-center text-sm text-[var(--color-text-secondary)]">
+          Loading accounts from Knowledge Graph API…
+        </div>
+      ) : apiError ? (
+        <div role="alert" className="glass-card p-8 text-center space-y-2 border border-[var(--color-status-danger)]">
+          <p className="text-sm font-medium text-[var(--color-status-danger)]">
+            Unable to load accounts from backend API
+          </p>
+          <p className="text-xs text-[var(--color-text-secondary)]">{apiError}</p>
+        </div>
+      ) : accounts.length === 0 ? (
+        <div className="glass-card p-8 text-center space-y-3">
+          <p className="text-sm font-medium">No customer accounts in the Knowledge Graph yet.</p>
+          <p className="text-xs text-[var(--color-text-secondary)]">
+            Ingest CSV, JSON, or NDJSON customer records to resolve entities and build your graph.
+          </p>
+          <Link
+            href="/onboarding"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+          >
+            Import Customer Data
+          </Link>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="glass-card p-8 text-center">
           <p className="text-sm font-medium">No accounts match your current filter.</p>
           <p className="text-xs text-[var(--color-text-secondary)] mt-1">

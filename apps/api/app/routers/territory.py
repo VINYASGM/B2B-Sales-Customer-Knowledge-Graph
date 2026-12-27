@@ -5,12 +5,12 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from typing import Literal
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
 from pydantic import Field
 
-from app.graph.contracts import CamelModel, TerritoryChip
-from app.routers import SSE_HEADERS, format_sse_event, get_request_auth
+from app.graph.contracts import AuthContext, CamelModel, TerritoryChip
+from app.routers import SSE_HEADERS, format_sse_event, require_rest_auth
 from app.workflows.territory_query import TerritoryQueryWorkflow
 
 router = APIRouter(prefix="/api/territory", tags=["territory"])
@@ -23,19 +23,27 @@ class TerritoryQueryRequest(CamelModel):
 
 
 @router.post("/query")
-async def query_territory(body: TerritoryQueryRequest, request: Request) -> dict[str, object]:
+async def query_territory(
+    body: TerritoryQueryRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> dict[str, object]:
     repo = request.app.state.repo
     workflow: TerritoryQueryWorkflow = request.app.state.territory_workflow
-    accounts = repo.list_accounts(get_request_auth(request))
+    accounts = repo.list_accounts(auth)
     result = await workflow.execute(accounts=accounts, query=body.query, chips=body.chips, hops=body.hops)
     return result.model_dump(by_alias=True)
 
 
 @router.post("/query/stream")
-async def stream_territory_query(body: TerritoryQueryRequest, request: Request) -> StreamingResponse:
+async def stream_territory_query(
+    body: TerritoryQueryRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> StreamingResponse:
     repo = request.app.state.repo
     workflow: TerritoryQueryWorkflow = request.app.state.territory_workflow
-    accounts = repo.list_accounts(get_request_auth(request))
+    accounts = repo.list_accounts(auth)
 
     async def event_gen() -> AsyncIterator[str]:
         async for event_name, payload in workflow.stream_events(

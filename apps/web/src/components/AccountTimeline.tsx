@@ -15,7 +15,12 @@ const CATEGORIES = ["All", "Commercial", "Support", "Statutory", "Stewardship"] 
 
 export function AccountTimeline({ events, onInspectProvenance }: AccountTimelineProps) {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
-  const [asOfDate, setAsOfDate] = useState("2026-12-26");
+  const maxDate = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const latestEvent = events.reduce((acc, ev) => (ev.date > acc ? ev.date : acc), today);
+    return latestEvent;
+  }, [events]);
+  const [asOfDate, setAsOfDate] = useState(maxDate);
 
   const visibleEvents = useMemo(() => {
     return events
@@ -43,8 +48,8 @@ export function AccountTimeline({ events, onInspectProvenance }: AccountTimeline
             id="as-of-date-input"
             type="date"
             value={asOfDate}
-            max="2026-12-26"
-            onChange={(e) => setAsOfDate(e.target.value || "2026-12-26")}
+            max={maxDate}
+            onChange={(e) => setAsOfDate(e.target.value || maxDate)}
             className="min-h-[40px] px-3 glass-input text-xs font-mono"
           />
         </div>

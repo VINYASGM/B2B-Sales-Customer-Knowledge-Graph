@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI
 
+from app.core.config import get_settings
 from app.graph.contracts import AuditLogger, GraphRepository, TokenVerifier
+from app.graph.postgres_repo import (
+    OIDCTokenVerifierAdapter,
+    PostgresAuditLogger,
+    PostgresGraphRepository,
+)
 from app.graph.seed import InMemoryGraphRepository
 from app.mcp import InMemoryAuditLogger, LocalDevTokenVerifier
 from app.mcp import router as mcp_router
@@ -22,23 +30,62 @@ def create_app(
     lead_discovery_workflow: LeadDiscoveryWorkflow | None = None,
     token_verifier: TokenVerifier | None = None,
     audit_logger: AuditLogger | None = None,
+    storage_backend: str | None = None,
+    require_auth: bool | None = None,
 ) -> FastAPI:
-    """Create and configure the FastAPI application with injectable P1/P2/P3 dependencies."""
+    """Create and configure the FastAPI application with injectable P1/P2/P3 dependencies.
+
+    When `storage_backend="postgres"` (or `CKG_STORAGE_BACKEND=postgres` / `ENVIRONMENT=production`),
+    uses PostgreSQL 17 (`PostgresGraphRepository`), hash-chained `PostgresAuditLogger`, and
+    `OIDCTokenVerifierAdapter` and fails loudly if Postgres is unreachable (no silent fallback).
+    """
+    settings = get_settings()
+    backend = (
+        storage_backend
+        or os.getenv("CKG_STORAGE_BACKEND")
+        or ("postgres" if settings.environment == "production" else "memory")
+    ).lower()
+
+    is_local_dev = settings.environment == "development" and backend == "memory"
+    if require_auth is False and not is_local_dev:
+        raise ValueError("require_auth=False is permitted only in development + memory mode.")
+
+    if repo is None:
+        if backend == "postgres":
+            repo = PostgresGraphRepository(settings=settings)
+        else:
+            repo = InMemoryGraphRepository()
+
+    if audit_logger is None:
+        audit_logger = PostgresAuditLogger(settings=settings) if backend == "postgres" else InMemoryAuditLogger()
+
+    auth_required = (not is_local_dev) or (token_verifier is not None) or bool(require_auth)
+
+    if token_verifier is None:
+        token_verifier = (
+            OIDCTokenVerifierAdapter(settings=settings)
+            if (backend == "postgres" or settings.environment == "production")
+            else LocalDevTokenVerifier()
+        )
+
     app = FastAPI(
         title="Customer Knowledge Graph API",
         version="0.1.0",
     )
 
-    app.state.repo = repo or InMemoryGraphRepository()
+    app.state.storage_backend = backend
+    app.state.auth_required = auth_required
+    app.state.oidc_audience = settings.oidc_audience
+    app.state.repo = repo
     app.state.brief_workflow = brief_workflow or AccountBriefWorkflow()
     app.state.territory_workflow = territory_workflow or TerritoryQueryWorkflow()
     app.state.lead_discovery_workflow = lead_discovery_workflow or LeadDiscoveryWorkflow()
-    app.state.token_verifier = token_verifier or LocalDevTokenVerifier()
-    app.state.audit_logger = audit_logger or InMemoryAuditLogger()
+    app.state.token_verifier = token_verifier
+    app.state.audit_logger = audit_logger
 
     @app.get("/health", tags=["health"])
     async def health() -> dict[str, str]:
-        return {"status": "ok"}
+        return {"status": "ok", "storageBackend": backend}
 
     app.include_router(accounts.router)
     app.include_router(territory.router)

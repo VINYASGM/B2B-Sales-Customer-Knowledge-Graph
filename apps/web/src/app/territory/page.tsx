@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 import { Compass, Plus, Sparkles, X } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
 import type { TerritoryChip } from "@/types/domain";
@@ -13,92 +14,41 @@ const PRESET_QUERIES = [
   "Academic & GeM tender active accounts",
 ];
 
-function compileNlToChips(input: string): TerritoryChip[] {
-  const q = input.toLowerCase();
-  const chips: TerritoryChip[] = [];
-  if (q.includes("tamil nadu") || q.includes("chennai") || q.includes("hosur") || q.includes("south")) {
-    chips.push({ id: "c-tn", field: "State", operator: "IN", value: "Tamil Nadu (33)" });
-  }
-  if (q.includes("maharashtra") || q.includes("pune")) {
-    chips.push({ id: "c-mh", field: "State", operator: "IN", value: "Maharashtra (27)" });
-  }
-  if (q.includes("robotics") || q.includes("ev") || q.includes("hardware")) {
-    chips.push({ id: "c-ind", field: "Segment", operator: "MATCH", value: "Robotics / EV" });
-  }
-  if (q.includes("academic") || q.includes("gem")) {
-    chips.push({ id: "c-gem", field: "Statutory", operator: "HAS", value: "GeM Bid" });
-  }
-  if (q.includes("no active fire") || q.includes("safe")) {
-    chips.push({ id: "c-fire", field: "Active Fire", operator: "=", value: "None" });
-  }
-  if (chips.length === 0 && input.trim()) {
-    chips.push({ id: "c-kw", field: "Keyword", operator: "CONTAINS", value: input.trim() });
-  }
-  return chips;
-}
-
 export default function TerritoryStudioPage() {
-  const { accounts } = useAppStore();
+  const { api } = useAppStore();
   const [nlInput, setNlInput] = useState("Tamil Nadu or Maharashtra accounts with no active fire");
+  const [activeQuery, setActiveQuery] = useState("Tamil Nadu or Maharashtra accounts with no active fire");
   const [hops, setHops] = useState<1 | 2>(2);
-  const [chips, setChips] = useState<TerritoryChip[]>(() =>
-    compileNlToChips("Tamil Nadu or Maharashtra accounts with no active fire")
-  );
+  const [customChips, setCustomChips] = useState<TerritoryChip[] | undefined>(undefined);
+
+  const territoryQuery = useQuery({
+    queryKey: ["territory", activeQuery, customChips, hops],
+    queryFn: ({ signal }) =>
+      api.queryTerritory(
+        { query: activeQuery, chips: customChips, hops },
+        signal
+      ),
+  });
+
+  const chips = customChips ?? territoryQuery.data?.compiledChips ?? [];
+  const results = territoryQuery.data?.accounts ?? [];
+  const totalArr = territoryQuery.data?.totalArrInrLakhs ?? 0;
 
   const handleCompile = (e: React.FormEvent) => {
     e.preventDefault();
-    setChips(compileNlToChips(nlInput));
+    setCustomChips(undefined);
+    setActiveQuery(nlInput);
   };
 
   const removeChip = (id: string) => {
-    setChips((prev) => prev.filter((c) => c.id !== id));
+    setCustomChips(chips.filter((c) => c.id !== id));
   };
 
   const addFilterChip = (chip: TerritoryChip) => {
-    setChips((prev) => (prev.some((c) => c.id === chip.id) ? prev : [...prev, chip]));
+    if (!chips.some((c) => c.id === chip.id)) {
+      setCustomChips([...chips, chip]);
+    }
   };
-
-  const results = useMemo(() => {
-    return accounts.filter((acc) => {
-      if (chips.length === 0) return true;
-      const stateChips = chips.filter((c) => c.field === "State");
-      if (stateChips.length > 0) {
-        const matchesAnyState = stateChips.some((c) =>
-          acc.region.toLowerCase().includes(c.value.split(" (")[0].toLowerCase())
-        );
-        if (!matchesAnyState) return false;
-      }
-      if (chips.some((c) => c.field === "Active Fire" && c.value === "None")) {
-        if (acc.activeFire.hasFire) return false;
-      }
-      if (chips.some((c) => c.field === "Statutory" && c.value === "GeM Bid")) {
-        if (!acc.claims.some((cl) => cl.label.toLowerCase().includes("gem"))) return false;
-      }
-      if (chips.some((c) => c.field === "Segment")) {
-        const ind = acc.industry.toLowerCase();
-        if (!ind.includes("robotics") && !ind.includes("ev") && !ind.includes("automation")) {
-          return false;
-        }
-      }
-      const kw = chips.find((c) => c.field === "Keyword");
-      if (kw) {
-        const needle = kw.value.toLowerCase();
-        if (
-          !acc.name.toLowerCase().includes(needle) &&
-          !acc.region.toLowerCase().includes(needle) &&
-          !acc.industry.toLowerCase().includes(needle)
-        ) {
-          return false;
-        }
-      }
-      return true;
-    });
-  }, [accounts, chips]);
-
-  const totalArr = useMemo(
-    () => results.reduce((sum, a) => sum + a.arrInrLakhs, 0),
-    [results]
-  );
 
   return (
     <div className="space-y-6">
@@ -142,7 +92,8 @@ export default function TerritoryStudioPage() {
               type="button"
               onClick={() => {
                 setNlInput(pq);
-                setChips(compileNlToChips(pq));
+                setCustomChips(undefined);
+                setActiveQuery(pq);
               }}
               className="px-3 py-1.5 glass-pill hover:bg-[var(--color-surface-raised)]"
             >

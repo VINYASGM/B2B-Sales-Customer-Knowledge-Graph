@@ -2,22 +2,79 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import AsyncIterator
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import StreamingResponse
 
-from app.routers import SSE_HEADERS, format_sse_event, get_request_auth
+from app.graph.contracts import AuthContext, CamelModel
+from app.ingestion.customer_service import ingest_customer_content
+from app.routers import SSE_HEADERS, format_sse_event, record_audit_event, require_rest_auth
 from app.workflows.account_brief import AccountBriefWorkflow
 
 router = APIRouter(prefix="/api/accounts", tags=["accounts"])
 
 
+class CreateAccountRequest(CamelModel):
+    name: str
+    pan: str | None = None
+    gstin: str | None = None
+    cin: str | None = None
+    industry: str = "B2B Manufacturing & Engineering"
+    city: str = "Pune"
+    region: str | None = None
+    owner: str = "Unassigned"
+    arr_inr_lakhs: float = 0.0
+    email: str | None = None
+    phone: str | None = None
+    contact_name: str = "Primary Contact"
+    contact_role: str = "Decision Maker"
+    payment_terms: str | None = None
+    source_system: str = "manual_entry"
+
+
 @router.get("")
-async def list_accounts(request: Request) -> list[dict[str, object]]:
+async def list_accounts(
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
     repo = request.app.state.repo
-    accounts = repo.list_accounts(get_request_auth(request))
+    accounts = repo.list_accounts(auth)
     return [a.model_dump(by_alias=True) for a in accounts]
+
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+async def create_account(
+    body: CreateAccountRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+) -> dict[str, object]:
+    repo = request.app.state.repo
+    summary = ingest_customer_content(
+        repo=repo,
+        auth=auth,
+        content=json.dumps(body.model_dump(by_alias=False)),
+        fmt="json",
+        source_system=body.source_system,
+        dry_run=False,
+    )
+    record_audit_event(
+        request,
+        action="account.create",
+        resource=f"account:{body.name}",
+        outcome="allowed" if summary.records_accepted > 0 else "error",
+        metadata={"accepted": summary.records_accepted, "rejected": summary.records_rejected},
+    )
+    if summary.records_accepted == 0:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail={
+                "message": "Customer record rejected.",
+                "errors": [e.model_dump(by_alias=True) for e in summary.errors],
+            },
+        )
+    return summary.model_dump(by_alias=True)
 
 
 @router.get("/{account_id}")
@@ -25,21 +82,30 @@ async def get_account(
     account_id: str,
     request: Request,
     as_of: str | None = Query(default=None),
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
-    account = repo.get_account(account_id, get_request_auth(request))
+    account = repo.get_account(account_id, auth)
     if account is None:
         raise HTTPException(status_code=404, detail=f"Account {account_id!r} not found")
     payload = account.model_dump(by_alias=True)
     if as_of is not None:
+        cutoff = as_of[:10]
         payload["asOf"] = as_of
+        payload["timeline"] = [ev for ev in payload.get("timeline", []) if str(ev.get("date", ""))[:10] <= cutoff]
+        payload["claims"] = [
+            cl for cl in payload.get("claims", []) if str(cl.get("lastVerifiedAt", ""))[:10] <= cutoff
+        ]
     return payload
 
 
 @router.get("/{account_id}/stream")
-async def stream_account_brief(account_id: str, request: Request) -> StreamingResponse:
+async def stream_account_brief(
+    account_id: str,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> StreamingResponse:
     repo = request.app.state.repo
-    auth = get_request_auth(request)
     account = repo.get_account(account_id, auth)
     if account is None:
         raise HTTPException(status_code=404, detail=f"Account {account_id!r} not found")

@@ -1,14 +1,21 @@
 import {
   ACCOUNTS,
+  DATA_HEALTH_GAUGES,
   INITIAL_FLAGS,
   POSSIBLE_MATCHES,
   SIGNALS,
 } from "../../data/fixtures";
 import type {
   AccountRecord,
+  AuditEvent,
+  CustomerIngestionSummary,
+  DataHealthGauge,
   FlaggedIssue,
+  OnboardingPreviewResult,
   PossibleMatchCase,
   SignalItem,
+  TerritoryChip,
+  TerritoryQueryResult,
 } from "../../types/domain";
 
 export class ApiAuthError extends Error {
@@ -35,49 +42,53 @@ export class CkgApiClient {
     this.baseUrl = options.baseUrl ?? "";
     this.useDemoFixtures =
       options.useDemoFixtures ??
-      process.env.NEXT_PUBLIC_DEMO_FIXTURES !== "false";
+      process.env.NEXT_PUBLIC_DEMO_FIXTURES === "true";
     this.onUnauthorized = options.onUnauthorized;
   }
 
   private async request<T>(
     path: string,
     init: RequestInit = {},
-    fallback?: () => T
+    demoFallback?: () => T
   ): Promise<T> {
-    if (this.useDemoFixtures && fallback) {
-      return fallback();
+    if (this.useDemoFixtures && demoFallback) {
+      return demoFallback();
     }
 
-    try {
-      const res = await fetch(`${this.baseUrl}${path}`, {
-        ...init,
-        headers: {
-          "Content-Type": "application/json",
-          ...(init.headers ?? {}),
-        },
-      });
+    const res = await fetch(`${this.baseUrl}${path}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init.headers ?? {}),
+      },
+    });
 
-      if (res.status === 401 || res.status === 403) {
-        if (this.onUnauthorized) {
-          await this.onUnauthorized(res.status);
+    if (res.status === 401 || res.status === 403) {
+      if (this.onUnauthorized) {
+        await this.onUnauthorized(res.status);
+      }
+      throw new ApiAuthError(res.status);
+    }
+
+    if (!res.ok) {
+      let detail = `API ${path} failed with HTTP ${res.status}`;
+      try {
+        const body = await res.json();
+        if (typeof body?.detail === "string") {
+          detail = body.detail;
+        } else if (body?.detail?.message) {
+          const errs = Array.isArray(body.detail.errors)
+            ? body.detail.errors.map((e: { reason?: string }) => e.reason).filter(Boolean).join("; ")
+            : "";
+          detail = errs ? `${body.detail.message}: ${errs}` : body.detail.message;
         }
-        throw new ApiAuthError(res.status);
+      } catch {
+        // Ignore non-JSON error body
       }
-
-      if (!res.ok) {
-        throw new Error(`API ${path} failed with HTTP ${res.status}`);
-      }
-
-      return (await res.json()) as T;
-    } catch (err) {
-      if (err instanceof ApiAuthError) {
-        throw err;
-      }
-      if (fallback) {
-        return fallback();
-      }
-      throw err;
+      throw new Error(detail);
     }
+
+    return (await res.json()) as T;
   }
 
   async listAccounts(signal?: AbortSignal): Promise<AccountRecord[]> {
@@ -86,6 +97,39 @@ export class CkgApiClient {
       { method: "GET", signal },
       () => ACCOUNTS
     );
+  }
+
+  async getAccount(id: string, asOf?: string, signal?: AbortSignal): Promise<AccountRecord> {
+    const qs = asOf ? `?as_of=${encodeURIComponent(asOf)}` : "";
+    return this.request<AccountRecord>(
+      `/api/accounts/${encodeURIComponent(id)}${qs}`,
+      { method: "GET", signal }
+    );
+  }
+
+  async createAccount(
+    payload: {
+      name: string;
+      pan?: string;
+      gstin?: string;
+      cin?: string;
+      industry?: string;
+      city?: string;
+      owner?: string;
+      arrInrLakhs?: number;
+      email?: string;
+      phone?: string;
+      contactName?: string;
+      contactRole?: string;
+      paymentTerms?: string;
+    },
+    signal?: AbortSignal
+  ): Promise<CustomerIngestionSummary> {
+    return this.request<CustomerIngestionSummary>("/api/accounts", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
   }
 
   async listSignals(signal?: AbortSignal): Promise<SignalItem[]> {
@@ -109,6 +153,22 @@ export class CkgApiClient {
       "/api/stewardship/flags",
       { method: "GET", signal },
       () => INITIAL_FLAGS
+    );
+  }
+
+  async getStewardshipHealth(signal?: AbortSignal): Promise<DataHealthGauge[]> {
+    return this.request<DataHealthGauge[]>(
+      "/api/stewardship/health",
+      { method: "GET", signal },
+      () => DATA_HEALTH_GAUGES
+    );
+  }
+
+  async listAuditEvents(signal?: AbortSignal): Promise<AuditEvent[]> {
+    return this.request<AuditEvent[]>(
+      "/api/stewardship/audit",
+      { method: "GET", signal },
+      () => []
     );
   }
 
@@ -156,11 +216,55 @@ export class CkgApiClient {
     );
   }
 
+  async rollbackMatch(
+    id: string,
+    signal?: AbortSignal
+  ): Promise<{ id: string; status: "pending" }> {
+    return this.request<{ id: string; status: "pending" }>(
+      `/api/stewardship/matches/${encodeURIComponent(id)}/rollback`,
+      { method: "POST", signal },
+      () => ({ id, status: "pending" })
+    );
+  }
+
   async approveDraft(id: string, signal?: AbortSignal): Promise<{ id: string; approved: true }> {
     return this.request<{ id: string; approved: true }>(
       `/api/drafts/${encodeURIComponent(id)}/approve`,
       { method: "POST", signal },
       () => ({ id, approved: true })
     );
+  }
+
+  async previewOnboarding(
+    req: { sources?: string[]; content?: string; format?: "csv" | "json" | "ndjson"; sourceSystem?: string },
+    signal?: AbortSignal
+  ): Promise<OnboardingPreviewResult> {
+    return this.request<OnboardingPreviewResult>("/api/onboarding/preview", {
+      method: "POST",
+      body: JSON.stringify(req),
+      signal,
+    });
+  }
+
+  async ingestOnboarding(
+    req: { content: string; format: "csv" | "json" | "ndjson"; sourceSystem: string },
+    signal?: AbortSignal
+  ): Promise<CustomerIngestionSummary> {
+    return this.request<CustomerIngestionSummary>("/api/onboarding/ingest", {
+      method: "POST",
+      body: JSON.stringify(req),
+      signal,
+    });
+  }
+
+  async queryTerritory(
+    req: { query: string; chips?: TerritoryChip[]; hops: 1 | 2 },
+    signal?: AbortSignal
+  ): Promise<TerritoryQueryResult> {
+    return this.request<TerritoryQueryResult>("/api/territory/query", {
+      method: "POST",
+      body: JSON.stringify(req),
+      signal,
+    });
   }
 }
