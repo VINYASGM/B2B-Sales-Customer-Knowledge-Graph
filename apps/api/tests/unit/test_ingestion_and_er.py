@@ -1009,7 +1009,7 @@ class TestWorkersAndTransactionalEnqueue(unittest.IsolatedAsyncioTestCase):
             )
             self.assertEqual(job_id, 42)
             sql_arg, params = mock_session.execute.call_args.args
-            self.assertIn("procrastinate.procrastinate_defer_job_v1", sql_arg)
+            self.assertIn("procrastinate.procrastinate_defer_job_v1", str(sql_arg))
             self.assertEqual(params["task_name"], TASK_INGEST_EPISODE_BATCH)
             self.assertEqual(params["queueing_lock"], "ingest:tenant-in-01:tally_prime:b-99")
             # Canonical sorted JSON

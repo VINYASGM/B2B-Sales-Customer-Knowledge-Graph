@@ -24,15 +24,15 @@ def resolve_airgapped_mode(explicit: bool | None = None) -> bool:
     """
     if explicit is not None:
         return bool(explicit)
+    env_val = os.getenv("AIRGAPPED_MODE")
+    if env_val is not None:
+        return env_val.strip().lower() not in {"0", "false", "no", "off"}
     try:
         from app.core.config import get_settings  # type: ignore[import-not-found]
 
         return bool(get_settings().airgapped_mode)
     except Exception:
-        env_val = os.getenv("AIRGAPPED_MODE")
-        if env_val is None:
-            return True
-        return env_val.strip().lower() not in {"0", "false", "no", "off"}
+        return True
 
 
 class BaseConnector(ABC):
