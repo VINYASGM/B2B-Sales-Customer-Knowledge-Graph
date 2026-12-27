@@ -25,6 +25,7 @@ from .contracts import (
     SignalItem,
     Stakeholder,
     TimelineEvent,
+    apply_match_decision_to_account,
 )
 
 
@@ -499,69 +500,9 @@ class InMemoryGraphRepository:
                 right_idx = self._find_account_for_side(match.right, auth.tenant_id)
                 if left_idx is not None:
                     left_acc = self._accounts[left_idx]
-                    next_ver = left_acc.contested_cluster.resolution_version + 1
-                    if decision == "split":
-                        self._accounts[left_idx] = left_acc.model_copy(
-                            update={
-                                "contested_cluster": ContestedClusterInfo(
-                                    is_contested=True,
-                                    reason=f"Split & rollup invalidated ({match_id})",
-                                    resolution_version=next_ver,
-                                )
-                            }
-                        )
-                    else:
-                        # Merge right GSTIN/claims into left if distinct account
-                        new_nodes = list(left_acc.graph_nodes)
-                        new_edges = list(left_acc.graph_edges)
-                        if (
-                            match.right.gstin
-                            and match.right.gstin != "UNKNOWN"
-                            and not any(n.statutory_id == match.right.gstin for n in new_nodes)
-                        ):
-                            tax_node_id = f"{left_acc.id}-gst-{match.right.gstin[:2]}"
-                            legal_node = next(
-                                (n for n in new_nodes if n.tier == HierarchyTier.LEGAL_ENTITY),
-                                None,
-                            )
-                            prov_id = left_acc.claims[0].provenance_id if left_acc.claims else "prov-merge"
-                            new_nodes.append(
-                                GraphNodeData(
-                                    id=tax_node_id,
-                                    label=f"{match.right.city} Tax Unit ({match.right.gstin[:2]})",
-                                    tier=HierarchyTier.TAX_UNIT,
-                                    statutory_id=match.right.gstin,
-                                    state_code=match.right.gstin[:2],
-                                    hop=1,
-                                    relationship="merged_tax_unit",
-                                    provenance_id=prov_id,
-                                    tenant_id=left_acc.tenant_id,
-                                    territory=left_acc.territory,
-                                )
-                            )
-                            if legal_node:
-                                new_edges.append(
-                                    GraphEdgeData(
-                                        id=f"e-merge-{match_id}",
-                                        source=legal_node.id,
-                                        target=tax_node_id,
-                                        label="has_tax_unit",
-                                        epistemic=EpistemicKind.OBSERVED_FACT,
-                                    )
-                                )
-                        self._accounts[left_idx] = left_acc.model_copy(
-                            update={
-                                "graph_nodes": new_nodes,
-                                "graph_edges": new_edges,
-                                "contested_cluster": ContestedClusterInfo(
-                                    is_contested=False,
-                                    reason=None,
-                                    resolution_version=next_ver,
-                                ),
-                            }
-                        )
-                        if right_idx is not None and right_idx != left_idx:
-                            self._accounts.pop(right_idx)
+                    self._accounts[left_idx] = apply_match_decision_to_account(left_acc, match, decision)
+                    if decision == "merged" and right_idx is not None and right_idx != left_idx:
+                        self._accounts.pop(right_idx)
                 return updated
         return None
 
@@ -570,28 +511,45 @@ class InMemoryGraphRepository:
             if match.id == match_id and self._is_match_allowed(match, auth):
                 if match.status == "pending":
                     return match
-                snapshot = self._merge_snapshots.pop(match_id, None)
-                if snapshot is not None:
-                    prev_accounts, prev_match = snapshot
-                    # Restore pre-merge accounts while bumping resolution_version to invalidate downstream caches
-                    restored: list[AccountRecord] = []
-                    for acc in prev_accounts:
-                        restored.append(
-                            acc.model_copy(
-                                update={
-                                    "contested_cluster": acc.contested_cluster.model_copy(
-                                        update={
-                                            "resolution_version": acc.contested_cluster.resolution_version + 2
-                                        }
-                                    )
-                                }
-                            )
+                snapshot = self._merge_snapshots.get(match_id)
+                if snapshot is None:
+                    raise ValueError(
+                        f"Rollback unavailable for match {match_id!r}: no recoverable pre-merge snapshot exists."
+                    )
+                prev_accounts, prev_match = snapshot
+                affected_ids = {
+                    aid
+                    for aid in (prev_match.left.account_id, prev_match.right.account_id)
+                    if aid and aid.strip()
+                }
+                affected_pans = {
+                    pan
+                    for pan in (prev_match.left.pan, prev_match.right.pan)
+                    if pan and pan != "UNKNOWN"
+                }
+                for acc in prev_accounts:
+                    if acc.tenant_id == auth.tenant_id and (
+                        acc.id in affected_ids or acc.hierarchy.pan in affected_pans
+                    ):
+                        if not self._allowed(acc, auth):
+                            raise PermissionError(f"Not authorized for territory of account {acc.id!r}")
+                self._merge_snapshots.pop(match_id, None)
+                # Restore pre-merge accounts while bumping resolution_version to invalidate downstream caches
+                restored: list[AccountRecord] = []
+                for acc in prev_accounts:
+                    restored.append(
+                        acc.model_copy(
+                            update={
+                                "contested_cluster": acc.contested_cluster.model_copy(
+                                    update={
+                                        "resolution_version": acc.contested_cluster.resolution_version + 2
+                                    }
+                                )
+                            }
                         )
-                    self._accounts = restored
-                    reverted = prev_match.model_copy(update={"status": "pending"})
-                    self._matches[idx] = reverted
-                    return reverted
-                reverted = match.model_copy(update={"status": "pending"})
+                    )
+                self._accounts = restored
+                reverted = prev_match.model_copy(update={"status": "pending"})
                 self._matches[idx] = reverted
                 return reverted
         return None

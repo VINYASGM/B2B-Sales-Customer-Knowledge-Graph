@@ -20,7 +20,9 @@ from app.graph.contracts import (
     AuthContext,
     FlaggedIssue,
     PossibleMatchCase,
+    PossibleMatchSide,
     SignalItem,
+    apply_match_decision_to_account,
 )
 
 _T = TypeVar("_T")
@@ -28,6 +30,7 @@ _T = TypeVar("_T")
 _RUNTIME_PROJECTION_TABLES: tuple[str, ...] = (
     "ckg_account_projections",
     "ckg_stewardship_matches",
+    "ckg_match_snapshots",
     "ckg_stewardship_flags",
     "ckg_signals",
     "ckg_approved_drafts",
@@ -125,6 +128,13 @@ class PostgresGraphRepository:
                     tenant_id TEXT NOT NULL,
                     payload JSONB NOT NULL,
                     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                    PRIMARY KEY (tenant_id, match_id)
+                );
+                CREATE TABLE IF NOT EXISTS ckg_match_snapshots (
+                    match_id TEXT NOT NULL,
+                    tenant_id TEXT NOT NULL,
+                    payload JSONB NOT NULL,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
                     PRIMARY KEY (tenant_id, match_id)
                 );
                 CREATE TABLE IF NOT EXISTS ckg_stewardship_flags (
@@ -238,6 +248,20 @@ class PostgresGraphRepository:
                     """
                 )
             )
+
+        conn.execute(
+            text(
+                """
+                DO $$
+                BEGIN
+                    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ckg_app') THEN
+                        GRANT SELECT, INSERT, UPDATE, DELETE ON ckg_match_snapshots TO ckg_app;
+                    END IF;
+                END
+                $$;
+                """
+            )
+        )
 
     @staticmethod
     def _bind_rls(conn: Any, auth: AuthContext) -> None:
@@ -372,6 +396,35 @@ class PostgresGraphRepository:
         matches = [PossibleMatchCase.model_validate(r[0]) for r in rows]
         return [m for m in matches if _is_match_allowed(m, allowed_ids, auth)]
 
+    @staticmethod
+    def _find_account_for_side_on_conn(
+        conn: Any,
+        side: PossibleMatchSide,
+        tenant_id: str,
+    ) -> AccountRecord | None:
+        if side.account_id:
+            row = conn.execute(
+                text(
+                    "SELECT payload FROM ckg_account_projections "
+                    "WHERE tenant_id = :tenant_id AND account_id = :account_id"
+                ),
+                {"tenant_id": tenant_id, "account_id": side.account_id},
+            ).fetchone()
+            if row:
+                return AccountRecord.model_validate(row[0])
+        if side.pan and side.pan != "UNKNOWN":
+            row = conn.execute(
+                text(
+                    "SELECT payload FROM ckg_account_projections "
+                    "WHERE tenant_id = :tenant_id AND payload->'hierarchy'->>'pan' = :pan "
+                    "LIMIT 1"
+                ),
+                {"tenant_id": tenant_id, "pan": side.pan},
+            ).fetchone()
+            if row:
+                return AccountRecord.model_validate(row[0])
+        return None
+
     def adjudicate_match(
         self,
         match_id: str,
@@ -391,6 +444,56 @@ class PostgresGraphRepository:
                 allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
                 if not _is_match_allowed(existing, allowed_ids, auth):
                     return None
+
+            left_acc = self._find_account_for_side_on_conn(conn, existing.left, auth.tenant_id)
+            right_acc = self._find_account_for_side_on_conn(conn, existing.right, auth.tenant_id)
+
+            snapshot_payload = {
+                "match": existing.model_dump(mode="json", by_alias=True),
+                "leftAccount": left_acc.model_dump(mode="json", by_alias=True) if left_acc else None,
+                "rightAccount": right_acc.model_dump(mode="json", by_alias=True) if right_acc else None,
+            }
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_match_snapshots (match_id, tenant_id, payload, created_at)
+                    VALUES (:match_id, :tenant_id, CAST(:payload AS jsonb), now())
+                    ON CONFLICT (tenant_id, match_id) DO NOTHING
+                    """
+                ),
+                {
+                    "match_id": match_id,
+                    "tenant_id": auth.tenant_id,
+                    "payload": json.dumps(snapshot_payload),
+                },
+            )
+
+            if left_acc is not None:
+                updated_left = apply_match_decision_to_account(left_acc, existing, decision)
+                conn.execute(
+                    text(
+                        """
+                        INSERT INTO ckg_account_projections (account_id, tenant_id, payload, updated_at)
+                        VALUES (:account_id, :tenant_id, CAST(:payload AS jsonb), now())
+                        ON CONFLICT (tenant_id, account_id)
+                        DO UPDATE SET payload = EXCLUDED.payload, updated_at = now()
+                        """
+                    ),
+                    {
+                        "account_id": updated_left.id,
+                        "tenant_id": auth.tenant_id,
+                        "payload": updated_left.model_dump_json(by_alias=True),
+                    },
+                )
+                if decision == "merged" and right_acc is not None and right_acc.id != left_acc.id:
+                    conn.execute(
+                        text(
+                            "DELETE FROM ckg_account_projections "
+                            "WHERE tenant_id = :tenant_id AND account_id = :account_id"
+                        ),
+                        {"tenant_id": auth.tenant_id, "account_id": right_acc.id},
+                    )
+
             match = existing.model_copy(update={"status": decision})
             conn.execute(
                 text(
@@ -419,7 +522,62 @@ class PostgresGraphRepository:
                 allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
                 if not _is_match_allowed(existing, allowed_ids, auth):
                     return None
-            reverted = existing.model_copy(update={"status": "pending"})
+            if existing.status == "pending":
+                return existing
+
+            snap_row = conn.execute(
+                text("SELECT payload FROM ckg_match_snapshots WHERE tenant_id = :tenant_id AND match_id = :match_id"),
+                {"tenant_id": auth.tenant_id, "match_id": match_id},
+            ).fetchone()
+
+            if not snap_row:
+                raise ValueError(
+                    f"Rollback unavailable for match {match_id!r}: no recoverable pre-merge snapshot exists."
+                )
+
+            snap = snap_row[0] if isinstance(snap_row[0], dict) else json.loads(snap_row[0])
+            accounts_to_restore: list[AccountRecord] = []
+            for key in ("leftAccount", "rightAccount"):
+                raw_acc = snap.get(key)
+                if raw_acc is None:
+                    continue
+                acc = AccountRecord.model_validate(raw_acc)
+                if not _is_account_allowed(acc, auth):
+                    raise PermissionError(f"Not authorized for territory of account {acc.id!r}")
+                accounts_to_restore.append(acc)
+
+            conn.execute(
+                text("DELETE FROM ckg_match_snapshots WHERE tenant_id = :tenant_id AND match_id = :match_id"),
+                {"tenant_id": auth.tenant_id, "match_id": match_id},
+            )
+            for acc in accounts_to_restore:
+                restored_acc = acc.model_copy(
+                    update={
+                        "contested_cluster": acc.contested_cluster.model_copy(
+                            update={
+                                "resolution_version": acc.contested_cluster.resolution_version + 2
+                            }
+                        )
+                    }
+                )
+                conn.execute(
+                    text(
+                        """
+                        INSERT INTO ckg_account_projections (account_id, tenant_id, payload, updated_at)
+                        VALUES (:account_id, :tenant_id, CAST(:payload AS jsonb), now())
+                        ON CONFLICT (tenant_id, account_id)
+                        DO UPDATE SET payload = EXCLUDED.payload, updated_at = now()
+                        """
+                    ),
+                    {
+                        "account_id": restored_acc.id,
+                        "tenant_id": auth.tenant_id,
+                        "payload": restored_acc.model_dump_json(by_alias=True),
+                    },
+                )
+            prev_match = PossibleMatchCase.model_validate(snap["match"])
+            reverted = prev_match.model_copy(update={"status": "pending"})
+
             conn.execute(
                 text(
                     "UPDATE ckg_stewardship_matches SET payload = CAST(:payload AS jsonb), updated_at = now() "
@@ -568,6 +726,59 @@ class PostgresAuditLogger:
                     )
 
         _run_sync(_write())
+
+    def list_events(self, tenant_id: str, *, limit: int = 100, offset: int = 0) -> list[AuditEvent]:
+        async def _read() -> list[AuditEvent]:
+            async with self._session_factory() as session:
+                async with session.begin():
+                    await apply_rls_context(
+                        session,
+                        RLSContext(
+                            tenant_id=tenant_id,
+                            user_id="audit-reader",
+                            bypass_territory_scope=True,
+                        ),
+                    )
+                    res = await session.execute(
+                        text(
+                            """
+                            SELECT audit_id, tenant_id, actor_pseudonym, action, resource_type,
+                                   outcome, metadata, created_at
+                            FROM security_audit_logs
+                            WHERE tenant_id = :tenant_id
+                            ORDER BY created_at DESC
+                            LIMIT :limit OFFSET :offset
+                            """
+                        ),
+                        {"tenant_id": tenant_id, "limit": limit, "offset": offset},
+                    )
+                    rows = res.mappings().all()
+                    events: list[AuditEvent] = []
+                    for row in rows:
+                        raw_meta = row["metadata"]
+                        if isinstance(raw_meta, dict):
+                            meta = raw_meta
+                        elif isinstance(raw_meta, str) and raw_meta:
+                            meta = json.loads(raw_meta)
+                        else:
+                            meta = {}
+                        created_at = row["created_at"]
+                        ts = created_at.isoformat() if hasattr(created_at, "isoformat") else str(created_at)
+                        events.append(
+                            AuditEvent(
+                                event_id=str(row["audit_id"]),
+                                tenant_id=str(row["tenant_id"]),
+                                actor_subject_id=str(row["actor_pseudonym"]),
+                                action=str(row["action"]),
+                                resource=str(row["resource_type"]),
+                                outcome=row["outcome"],
+                                timestamp=ts,
+                                metadata=meta,
+                            )
+                        )
+                    return events
+
+        return _run_sync(_read())
 
 
 class OIDCTokenVerifierAdapter:

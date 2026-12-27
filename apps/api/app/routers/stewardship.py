@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from app.er.normalizer import validate_gstin, validate_pan
 from app.graph.contracts import AuthContext, CamelModel, DataHealthGauge, FlaggedIssue
@@ -63,7 +63,12 @@ async def rollback_match(
     auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
-    reverted = repo.rollback_match(match_id, auth)
+    try:
+        reverted = repo.rollback_match(match_id, auth)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     if reverted is None:
         raise HTTPException(status_code=404, detail=f"Match {match_id!r} not found")
     record_audit_event(
@@ -155,13 +160,21 @@ async def get_stewardship_health(
 async def list_audit_events(
     request: Request,
     auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+    limit: int = Query(default=100, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
 ) -> list[dict[str, object]]:
     logger = getattr(request.app.state, "audit_logger", None)
+    if logger is None:
+        return []
+    list_fn = getattr(logger, "list_events", None)
+    if callable(list_fn):
+        events = list_fn(auth.tenant_id, limit=limit, offset=offset)
+        return [e.model_dump(by_alias=True) for e in events]
     events = getattr(logger, "events", None)
     if events is None:
         return []
-    tenant_events = [e for e in events if e.tenant_id == auth.tenant_id]
-    return [e.model_dump(by_alias=True) for e in reversed(tenant_events)]
+    tenant_events = [e for e in reversed(events) if e.tenant_id == auth.tenant_id]
+    return [e.model_dump(by_alias=True) for e in tenant_events[offset : offset + limit]]
 
 
 @router.get("/flags")

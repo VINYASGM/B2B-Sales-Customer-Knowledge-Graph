@@ -62,9 +62,11 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       new CkgApiClient({
         onUnauthorized: async () => {
           await purgeAllOfflineData();
+          qc.clear();
+          setApprovedDraftIds([]);
         },
       }),
-    []
+    [qc]
   );
 
   // Register DPDP-safe static-shell Service Worker

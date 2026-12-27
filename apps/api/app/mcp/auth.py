@@ -37,3 +37,7 @@ class InMemoryAuditLogger:
 
     def record(self, event: AuditEvent) -> None:
         self.events.append(event)
+
+    def list_events(self, tenant_id: str, *, limit: int = 100, offset: int = 0) -> list[AuditEvent]:
+        tenant_events = [e for e in reversed(self.events) if e.tenant_id == tenant_id]
+        return tenant_events[offset : offset + limit]

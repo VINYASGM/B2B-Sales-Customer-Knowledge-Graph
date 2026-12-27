@@ -64,7 +64,7 @@ def create_app(
     if token_verifier is None:
         token_verifier = (
             OIDCTokenVerifierAdapter(settings=settings)
-            if (backend == "postgres" or settings.environment == "production")
+            if not is_local_dev
             else LocalDevTokenVerifier()
         )
 

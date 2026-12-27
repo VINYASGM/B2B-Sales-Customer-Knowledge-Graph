@@ -282,6 +282,7 @@ class SuppressionChecker(Protocol):
 
 class AuditLogger(Protocol):
     def record(self, event: AuditEvent) -> None: ...
+    def list_events(self, tenant_id: str, *, limit: int = 100, offset: int = 0) -> list[AuditEvent]: ...
 
 
 class TokenVerifier(Protocol):
@@ -314,3 +315,71 @@ class GraphRepository(Protocol):
     def create_flag(self, flag: FlaggedIssue, auth: AuthContext) -> FlaggedIssue: ...
     def resolve_flag(self, flag_id: str, auth: AuthContext) -> FlaggedIssue | None: ...
     def approve_draft(self, draft_id: str, auth: AuthContext) -> bool: ...
+
+
+def apply_match_decision_to_account(
+    left_acc: AccountRecord,
+    match: PossibleMatchCase,
+    decision: Literal["merged", "split"],
+) -> AccountRecord:
+    """Apply a stewardship merge or split decision to the surviving left account projection."""
+    next_ver = left_acc.contested_cluster.resolution_version + 1
+    if decision == "split":
+        return left_acc.model_copy(
+            update={
+                "contested_cluster": ContestedClusterInfo(
+                    is_contested=True,
+                    reason=f"Split & rollup invalidated ({match.id})",
+                    resolution_version=next_ver,
+                )
+            }
+        )
+
+    new_nodes = list(left_acc.graph_nodes)
+    new_edges = list(left_acc.graph_edges)
+    if (
+        match.right.gstin
+        and match.right.gstin != "UNKNOWN"
+        and not any(n.statutory_id == match.right.gstin for n in new_nodes)
+    ):
+        tax_node_id = f"{left_acc.id}-gst-{match.right.gstin[:2]}"
+        legal_node = next(
+            (n for n in new_nodes if n.tier == HierarchyTier.LEGAL_ENTITY),
+            None,
+        )
+        prov_id = left_acc.claims[0].provenance_id if left_acc.claims else "prov-merge"
+        new_nodes.append(
+            GraphNodeData(
+                id=tax_node_id,
+                label=f"{match.right.city} Tax Unit ({match.right.gstin[:2]})",
+                tier=HierarchyTier.TAX_UNIT,
+                statutory_id=match.right.gstin,
+                state_code=match.right.gstin[:2],
+                hop=1,
+                relationship="merged_tax_unit",
+                provenance_id=prov_id,
+                tenant_id=left_acc.tenant_id,
+                territory=left_acc.territory,
+            )
+        )
+        if legal_node:
+            new_edges.append(
+                GraphEdgeData(
+                    id=f"e-merge-{match.id}",
+                    source=legal_node.id,
+                    target=tax_node_id,
+                    label="has_tax_unit",
+                    epistemic=EpistemicKind.OBSERVED_FACT,
+                )
+            )
+    return left_acc.model_copy(
+        update={
+            "graph_nodes": new_nodes,
+            "graph_edges": new_edges,
+            "contested_cluster": ContestedClusterInfo(
+                is_contested=False,
+                reason=None,
+                resolution_version=next_ver,
+            ),
+        }
+    )
