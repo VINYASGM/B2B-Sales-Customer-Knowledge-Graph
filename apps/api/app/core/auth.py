@@ -48,6 +48,7 @@ def build_protected_resource_metadata(settings: Settings | None = None) -> dict[
         "authorization_servers": [cfg.oidc_issuer],
         "scopes_supported": [
             "ckg:read",
+            "ckg:draft:approve",
             "ckg:steward",
             "ckg:erasure",
             "ckg:scim",

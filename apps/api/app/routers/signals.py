@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.graph.contracts import AuthContext
 from app.routers import record_audit_event, require_rest_auth
@@ -24,10 +24,13 @@ async def list_signals(
 async def approve_draft(
     draft_id: str,
     request: Request,
-    _auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+    auth: AuthContext = Depends(require_rest_auth("ckg:draft:approve")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
-    repo.approve_draft(draft_id)
+    try:
+        repo.approve_draft(draft_id, auth)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     record_audit_event(
         request,
         action="signal.draft.approve",

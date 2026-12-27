@@ -25,6 +25,7 @@ class LocalDevTokenVerifier:
             territories=[],
             scopes=[required_scope],
             is_admin=False,
+            allow_unrestricted_territories=True,
         )
 
 

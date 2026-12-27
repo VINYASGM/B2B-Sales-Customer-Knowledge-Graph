@@ -382,15 +382,42 @@ class InMemoryGraphRepository:
             if seed
             else []
         )
-        self._approved_drafts: set[str] = set()
+        self._approved_drafts: set[tuple[str, str]] = set()
+        self._match_tenants: dict[str, str] = {m.id: "tenant-demo" for m in self._matches}
+        self._flag_tenants: dict[str, str] = {f.id: "tenant-demo" for f in self._flags}
         self._merge_snapshots: dict[str, tuple[list[AccountRecord], PossibleMatchCase]] = {}
 
     def _allowed(self, acc: AccountRecord, auth: AuthContext) -> bool:
         if acc.tenant_id != auth.tenant_id:
             return False
-        if auth.is_admin or not auth.territories or acc.territory is None:
+        if auth.is_admin or auth.allow_unrestricted_territories:
             return True
-        return acc.territory in auth.territories
+        allowed = {t.strip() for t in auth.territories if t and t.strip()}
+        if not allowed:
+            return False
+        acc_territories = {
+            t.strip()
+            for t in [acc.territory, *(n.territory for n in acc.graph_nodes)]
+            if t and t.strip()
+        }
+        if not acc_territories:
+            return False
+        return bool(acc_territories & allowed)
+
+    def _is_match_allowed(self, match: PossibleMatchCase, auth: AuthContext) -> bool:
+        if self._match_tenants.get(match.id, "tenant-demo") != auth.tenant_id:
+            return False
+        if auth.is_admin or auth.allow_unrestricted_territories:
+            return True
+        allowed_ids = {a.id for a in self.list_accounts(auth)}
+        linked_ids = [
+            aid
+            for aid in (match.left.account_id, match.right.account_id)
+            if aid and aid.strip()
+        ]
+        if not linked_ids:
+            return False
+        return any(aid in allowed_ids for aid in linked_ids)
 
     def list_accounts(self, auth: AuthContext) -> list[AccountRecord]:
         return [a for a in self._accounts if self._allowed(a, auth)]
@@ -402,39 +429,63 @@ class InMemoryGraphRepository:
         return None
 
     def upsert_account(self, account: AccountRecord, auth: AuthContext) -> AccountRecord:
+        scoped = (
+            account
+            if account.tenant_id == auth.tenant_id
+            else account.model_copy(update={"tenant_id": auth.tenant_id})
+        )
+        if not self._allowed(scoped, auth):
+            raise PermissionError(f"Not authorized for territory of account {scoped.id!r}")
         for idx, existing in enumerate(self._accounts):
-            if existing.id == account.id and existing.tenant_id == auth.tenant_id:
-                self._accounts[idx] = account
-                return account
-        self._accounts.append(account)
-        return account
+            if existing.id == scoped.id and existing.tenant_id == auth.tenant_id:
+                self._accounts[idx] = scoped
+                return scoped
+        self._accounts.append(scoped)
+        return scoped
 
     def list_signals(self, auth: AuthContext) -> list[SignalItem]:
         allowed_ids = {a.id for a in self.list_accounts(auth)}
         return [s for s in self._signals if s.account_id in allowed_ids]
 
     def list_matches(self, auth: AuthContext) -> list[PossibleMatchCase]:
-        return list(self._matches)
+        return [m for m in self._matches if self._is_match_allowed(m, auth)]
 
     def upsert_match(self, match: PossibleMatchCase, auth: AuthContext) -> PossibleMatchCase:
+        if not auth.is_admin and not auth.allow_unrestricted_territories:
+            allowed_ids = {a.id for a in self.list_accounts(auth)}
+            linked_ids = [
+                aid
+                for aid in (match.left.account_id, match.right.account_id)
+                if aid and aid.strip()
+            ]
+            if not linked_ids or not any(aid in allowed_ids for aid in linked_ids):
+                raise PermissionError(f"Not authorized for territory of match {match.id!r}")
+        self._match_tenants[match.id] = auth.tenant_id
         for idx, existing in enumerate(self._matches):
-            if existing.id == match.id:
+            if existing.id == match.id and self._match_tenants.get(existing.id, "tenant-demo") == auth.tenant_id:
                 self._matches[idx] = match
                 return match
         self._matches.insert(0, match)
         return match
 
-    def _find_account_for_side(self, side: PossibleMatchSide) -> int | None:
+    def _find_account_for_side(self, side: PossibleMatchSide, tenant_id: str) -> int | None:
         for idx, acc in enumerate(self._accounts):
+            if acc.tenant_id != tenant_id:
+                continue
             if side.account_id and acc.id == side.account_id:
                 return idx
             if side.pan and side.pan != "UNKNOWN" and acc.hierarchy.pan == side.pan:
                 return idx
         return None
 
-    def adjudicate_match(self, match_id: str, decision: Literal["merged", "split"]) -> PossibleMatchCase | None:
+    def adjudicate_match(
+        self,
+        match_id: str,
+        decision: Literal["merged", "split"],
+        auth: AuthContext,
+    ) -> PossibleMatchCase | None:
         for idx, match in enumerate(self._matches):
-            if match.id == match_id:
+            if match.id == match_id and self._is_match_allowed(match, auth):
                 # Snapshot current account states and match for reversible rollback
                 if match_id not in self._merge_snapshots:
                     self._merge_snapshots[match_id] = (
@@ -444,8 +495,8 @@ class InMemoryGraphRepository:
                 updated = match.model_copy(update={"status": decision})
                 self._matches[idx] = updated
 
-                left_idx = self._find_account_for_side(match.left)
-                right_idx = self._find_account_for_side(match.right)
+                left_idx = self._find_account_for_side(match.left, auth.tenant_id)
+                right_idx = self._find_account_for_side(match.right, auth.tenant_id)
                 if left_idx is not None:
                     left_acc = self._accounts[left_idx]
                     next_ver = left_acc.contested_cluster.resolution_version + 1
@@ -514,9 +565,9 @@ class InMemoryGraphRepository:
                 return updated
         return None
 
-    def rollback_match(self, match_id: str) -> PossibleMatchCase | None:
+    def rollback_match(self, match_id: str, auth: AuthContext) -> PossibleMatchCase | None:
         for idx, match in enumerate(self._matches):
-            if match.id == match_id:
+            if match.id == match_id and self._is_match_allowed(match, auth):
                 if match.status == "pending":
                     return match
                 snapshot = self._merge_snapshots.pop(match_id, None)
@@ -547,20 +598,46 @@ class InMemoryGraphRepository:
 
     def list_flags(self, auth: AuthContext) -> list[FlaggedIssue]:
         allowed_ids = {a.id for a in self.list_accounts(auth)}
-        return [f for f in self._flags if f.account_id in allowed_ids]
+        return [
+            f
+            for f in self._flags
+            if self._flag_tenants.get(f.id, "tenant-demo") == auth.tenant_id
+            and f.account_id in allowed_ids
+        ]
 
-    def create_flag(self, flag: FlaggedIssue) -> FlaggedIssue:
+    def create_flag(self, flag: FlaggedIssue, auth: AuthContext) -> FlaggedIssue:
+        if not auth.is_admin and not auth.allow_unrestricted_territories:
+            allowed_ids = {a.id for a in self.list_accounts(auth)}
+            if flag.account_id not in allowed_ids:
+                raise PermissionError(f"Not authorized for territory of account {flag.account_id!r}")
+        self._flag_tenants[flag.id] = auth.tenant_id
         self._flags.insert(0, flag)
         return flag
 
-    def resolve_flag(self, flag_id: str) -> FlaggedIssue | None:
+    def resolve_flag(self, flag_id: str, auth: AuthContext) -> FlaggedIssue | None:
+        allowed_ids = (
+            {a.id for a in self.list_accounts(auth)}
+            if (not auth.is_admin and not auth.allow_unrestricted_territories)
+            else set()
+        )
         for idx, flag in enumerate(self._flags):
-            if flag.id == flag_id:
+            if flag.id == flag_id and self._flag_tenants.get(flag.id, "tenant-demo") == auth.tenant_id:
+                if not auth.is_admin and not auth.allow_unrestricted_territories and flag.account_id not in allowed_ids:
+                    return None
                 updated = flag.model_copy(update={"status": "resolved"})
                 self._flags[idx] = updated
                 return updated
         return None
 
-    def approve_draft(self, draft_id: str) -> bool:
-        self._approved_drafts.add(draft_id)
+    def approve_draft(self, draft_id: str, auth: AuthContext) -> bool:
+        if not auth.is_admin and not auth.allow_unrestricted_territories:
+            allowed_ids = {a.id for a in self.list_accounts(auth)}
+            is_allowed = draft_id in allowed_ids
+            if not is_allowed:
+                is_allowed = any(
+                    s.id == draft_id and s.account_id in allowed_ids for s in self._signals
+                )
+            if not is_allowed:
+                raise PermissionError(f"Not authorized for territory of draft {draft_id!r}")
+        self._approved_drafts.add((auth.tenant_id, draft_id))
         return True

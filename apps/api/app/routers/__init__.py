@@ -95,8 +95,9 @@ def require_rest_auth(required_scope: str = "ckg:read") -> Callable[[Request], A
         dev_auth = AuthContext(
             subject_id="demo-user",
             tenant_id="tenant-demo",
-            scopes=["ckg:read", "ckg:steward"],
+            scopes=["ckg:read", "ckg:steward", "ckg:draft:approve"],
             is_admin=True,
+            allow_unrestricted_territories=True,
         )
         request.state.auth = dev_auth
         return dev_auth
@@ -118,8 +119,9 @@ def get_request_auth(request: Request) -> AuthContext:
     return AuthContext(
         subject_id="demo-user",
         tenant_id="tenant-demo",
-        scopes=["ckg:read", "ckg:steward"],
+        scopes=["ckg:read", "ckg:steward", "ckg:draft:approve"],
         is_admin=True,
+        allow_unrestricted_territories=True,
     )
 
 

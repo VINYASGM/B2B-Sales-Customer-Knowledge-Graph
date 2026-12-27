@@ -41,10 +41,10 @@ async def adjudicate_match(
     match_id: str,
     body: AdjudicateRequest,
     request: Request,
-    _auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
-    updated = repo.adjudicate_match(match_id, body.decision)
+    updated = repo.adjudicate_match(match_id, body.decision, auth)
     if updated is None:
         raise HTTPException(status_code=404, detail=f"Match {match_id!r} not found")
     record_audit_event(
@@ -60,10 +60,10 @@ async def adjudicate_match(
 async def rollback_match(
     match_id: str,
     request: Request,
-    _auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
-    reverted = repo.rollback_match(match_id)
+    reverted = repo.rollback_match(match_id, auth)
     if reverted is None:
         raise HTTPException(status_code=404, detail=f"Match {match_id!r} not found")
     record_audit_event(
@@ -177,7 +177,7 @@ async def list_flags(
 async def create_flag(
     body: CreateFlagRequest,
     request: Request,
-    _auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
     flag = FlaggedIssue(
@@ -190,7 +190,10 @@ async def create_flag(
         reported_at=datetime.now(timezone.utc).date().isoformat(),
         status="open",
     )
-    created = repo.create_flag(flag)
+    try:
+        created = repo.create_flag(flag, auth)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     record_audit_event(
         request,
         action="stewardship.flag.create",
@@ -204,10 +207,10 @@ async def create_flag(
 async def resolve_flag(
     flag_id: str,
     request: Request,
-    _auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
 ) -> dict[str, object]:
     repo = request.app.state.repo
-    updated = repo.resolve_flag(flag_id)
+    updated = repo.resolve_flag(flag_id, auth)
     if updated is None:
         raise HTTPException(status_code=404, detail=f"Flag {flag_id!r} not found")
     record_audit_event(

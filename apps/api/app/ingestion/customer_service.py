@@ -601,7 +601,8 @@ def ingest_customer_content(
                                 reported_by="ER Conflict Detector",
                                 reported_at=now_iso[:10],
                                 status="open",
-                            )
+                            ),
+                            auth,
                         )
                 for fc in field_conflicts:
                     repo.create_flag(
@@ -614,7 +615,8 @@ def ingest_customer_content(
                             reported_by="ER Conflict Detector",
                             reported_at=now_iso[:10],
                             status="open",
-                        )
+                        ),
+                        auth,
                     )
                 updated_acc = best_acc.model_copy(
                     update={

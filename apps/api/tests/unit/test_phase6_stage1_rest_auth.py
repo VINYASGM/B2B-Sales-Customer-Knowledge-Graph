@@ -107,11 +107,12 @@ def test_bearer_token_scopes_and_tenant_propagation() -> None:
     )
     assert client.get("/api/accounts", headers={"Authorization": f"Bearer {wrong_aud}"}).status_code == 401
 
-    # Read-only token (ckg:read) succeeds on reads for tenant-demo
+    # Read-only token (ckg:read) with authorized territories succeeds on reads for tenant-demo
     read_token = stub.issue_token(
         user_id="rep-rohan",
         tenant_id="tenant-demo",
         roles=["rep"],
+        territories=["MH-27", "TN-33"],
         scopes=["ckg:read"],
     )
     acc_resp = client.get("/api/accounts", headers={"Authorization": f"Bearer {read_token}"})

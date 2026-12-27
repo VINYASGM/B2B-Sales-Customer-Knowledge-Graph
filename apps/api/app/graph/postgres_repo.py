@@ -25,6 +25,51 @@ from app.graph.contracts import (
 
 _T = TypeVar("_T")
 
+_RUNTIME_PROJECTION_TABLES: tuple[str, ...] = (
+    "ckg_account_projections",
+    "ckg_stewardship_matches",
+    "ckg_stewardship_flags",
+    "ckg_signals",
+    "ckg_approved_drafts",
+)
+
+
+def _account_territories(account: AccountRecord) -> set[str]:
+    territories: set[str] = set()
+    if account.territory and account.territory.strip():
+        territories.add(account.territory.strip())
+    for node in account.graph_nodes:
+        if node.territory and node.territory.strip():
+            territories.add(node.territory.strip())
+    return territories
+
+
+def _is_account_allowed(account: AccountRecord, auth: AuthContext) -> bool:
+    if account.tenant_id != auth.tenant_id:
+        return False
+    if auth.is_admin or auth.allow_unrestricted_territories:
+        return True
+    allowed = {t.strip() for t in auth.territories if t and t.strip()}
+    if not allowed:
+        return False
+    acc_territories = _account_territories(account)
+    if not acc_territories:
+        return False
+    return bool(acc_territories & allowed)
+
+
+def _is_match_allowed(match: PossibleMatchCase, allowed_account_ids: set[str], auth: AuthContext) -> bool:
+    if auth.is_admin or auth.allow_unrestricted_territories:
+        return True
+    linked_ids = [
+        aid
+        for aid in (match.left.account_id, match.right.account_id)
+        if aid and aid.strip()
+    ]
+    if not linked_ids:
+        return False
+    return any(aid in allowed_account_ids for aid in linked_ids)
+
 
 def _run_sync(coro: Coroutine[Any, Any, _T]) -> _T:
     """Execute async DB call from synchronous GraphRepository protocol methods."""
@@ -105,9 +150,103 @@ class PostgresGraphRepository:
                 """
             )
         )
+        for table in _RUNTIME_PROJECTION_TABLES:
+            policy_name = f"p_tenant_isolation_{table}"
+            rls_state = conn.execute(
+                text(
+                    """
+                    SELECT c.relrowsecurity, c.relforcerowsecurity
+                    FROM pg_class c
+                    JOIN pg_namespace n ON n.oid = c.relnamespace
+                    WHERE n.nspname = current_schema()
+                      AND c.relname = :table_name
+                    """
+                ),
+                {"table_name": table},
+            ).fetchone()
+            has_rls = bool(rls_state and rls_state[0])
+            has_force_rls = bool(rls_state and rls_state[1])
+            has_policy = (
+                conn.execute(
+                    text(
+                        """
+                        SELECT 1
+                        FROM pg_policies
+                        WHERE schemaname = current_schema()
+                          AND tablename = :table_name
+                          AND policyname = :policy_name
+                        """
+                    ),
+                    {"table_name": table, "policy_name": policy_name},
+                ).fetchone()
+                is not None
+            )
+            if not has_rls:
+                conn.execute(text(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY;"))
+            if not has_force_rls:
+                conn.execute(text(f"ALTER TABLE {table} FORCE ROW LEVEL SECURITY;"))
+            if not has_policy:
+                conn.execute(
+                    text(
+                        f"""
+                        CREATE POLICY {policy_name} ON {table}
+                            USING (tenant_id = nullif(current_setting('app.current_tenant_id', true), ''))
+                            WITH CHECK (tenant_id = nullif(current_setting('app.current_tenant_id', true), ''));
+                        """
+                    )
+                )
+
+        terr_policy = "p_territory_scope_ckg_account_projections"
+        has_terr_policy = (
+            conn.execute(
+                text(
+                    """
+                    SELECT 1
+                    FROM pg_policies
+                    WHERE schemaname = current_schema()
+                      AND tablename = 'ckg_account_projections'
+                      AND policyname = :policy_name
+                    """
+                ),
+                {"policy_name": terr_policy},
+            ).fetchone()
+            is not None
+        )
+        if not has_terr_policy:
+            conn.execute(
+                text(
+                    f"""
+                    CREATE POLICY {terr_policy} ON ckg_account_projections
+                        AS RESTRICTIVE
+                        USING (
+                            coalesce(nullif(current_setting('app.bypass_territory_scope', true), ''), 'false') = 'true'
+                            OR (
+                                coalesce(nullif(current_setting('app.territory_filter_active', true), ''), 'false') = 'false'
+                                AND nullif(btrim(current_setting('app.current_territories', true)), '') IS NULL
+                            )
+                            OR nullif(btrim(payload->>'territory'), '') = ANY (
+                                string_to_array(coalesce(current_setting('app.current_territories', true), ''), ',')
+                            )
+                            OR EXISTS (
+                                SELECT 1
+                                FROM jsonb_array_elements(coalesce(payload->'graphNodes', '[]'::jsonb)) AS n
+                                WHERE nullif(btrim(n->>'territory'), '') = ANY (
+                                    string_to_array(coalesce(current_setting('app.current_territories', true), ''), ',')
+                                )
+                            )
+                        );
+                    """
+                )
+            )
 
     @staticmethod
     def _bind_rls(conn: Any, auth: AuthContext) -> None:
+        if auth is None or not auth.tenant_id or not auth.tenant_id.strip():
+            raise ValueError("Authenticated tenant_id is required for repository operations.")
+        normalized_territories = [t.strip() for t in auth.territories if t and t.strip()]
+        territory_filter_active = (
+            "false" if (auth.is_admin or auth.allow_unrestricted_territories) else "true"
+        )
         conn.execute(
             text(
                 """
@@ -115,18 +254,36 @@ class PostgresGraphRepository:
                     set_config('app.current_tenant_id', :tenant_id, true),
                     set_config('app.current_user_id', :user_id, true),
                     set_config('app.current_territories', :territories, true),
-                    set_config('app.bypass_territory_scope', :bypass, true)
+                    set_config('app.bypass_territory_scope', :bypass, true),
+                    set_config('app.territory_filter_active', :territory_filter_active, true)
                 """
             ),
             {
-                "tenant_id": auth.tenant_id,
+                "tenant_id": auth.tenant_id.strip(),
                 "user_id": auth.subject_id,
-                "territories": ",".join(auth.territories),
+                "territories": ",".join(normalized_territories),
                 "bypass": "true" if auth.is_admin else "false",
+                "territory_filter_active": territory_filter_active,
             },
         )
 
+    @staticmethod
+    def _list_accounts_on_conn(conn: Any, auth: AuthContext) -> list[AccountRecord]:
+        rows = conn.execute(
+            text("SELECT payload FROM ckg_account_projections WHERE tenant_id = :tenant_id ORDER BY account_id"),
+            {"tenant_id": auth.tenant_id},
+        ).fetchall()
+        accounts = [AccountRecord.model_validate(r[0]) for r in rows]
+        return [a for a in accounts if _is_account_allowed(a, auth)]
+
     def upsert_account(self, account: AccountRecord, auth: AuthContext) -> AccountRecord:
+        scoped_account = (
+            account
+            if account.tenant_id == auth.tenant_id
+            else account.model_copy(update={"tenant_id": auth.tenant_id})
+        )
+        if not _is_account_allowed(scoped_account, auth):
+            raise PermissionError(f"Not authorized for territory of account {scoped_account.id!r}")
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
             conn.execute(
@@ -139,21 +296,17 @@ class PostgresGraphRepository:
                     """
                 ),
                 {
-                    "account_id": account.id,
+                    "account_id": scoped_account.id,
                     "tenant_id": auth.tenant_id,
-                    "payload": account.model_dump_json(by_alias=True),
+                    "payload": scoped_account.model_dump_json(by_alias=True),
                 },
             )
-        return account
+        return scoped_account
 
     def list_accounts(self, auth: AuthContext) -> list[AccountRecord]:
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
-            rows = conn.execute(
-                text("SELECT payload FROM ckg_account_projections WHERE tenant_id = :tenant_id ORDER BY account_id"),
-                {"tenant_id": auth.tenant_id},
-            ).fetchall()
-        return [AccountRecord.model_validate(r[0]) for r in rows]
+            return self._list_accounts_on_conn(conn, auth)
 
     def get_account(self, account_id: str, auth: AuthContext) -> AccountRecord | None:
         with self._sync_engine.begin() as conn:
@@ -164,20 +317,29 @@ class PostgresGraphRepository:
                 ),
                 {"tenant_id": auth.tenant_id, "account_id": account_id},
             ).fetchone()
-        return AccountRecord.model_validate(row[0]) if row else None
+        if not row:
+            return None
+        account = AccountRecord.model_validate(row[0])
+        return account if _is_account_allowed(account, auth) else None
 
     def list_signals(self, auth: AuthContext) -> list[SignalItem]:
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
+            allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
             rows = conn.execute(
                 text("SELECT payload FROM ckg_signals WHERE tenant_id = :tenant_id ORDER BY signal_id"),
                 {"tenant_id": auth.tenant_id},
             ).fetchall()
-        return [SignalItem.model_validate(r[0]) for r in rows]
+        signals = [SignalItem.model_validate(r[0]) for r in rows]
+        return [s for s in signals if s.account_id in allowed_ids]
 
     def upsert_match(self, match: PossibleMatchCase, auth: AuthContext) -> PossibleMatchCase:
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
+            if not auth.is_admin and not auth.allow_unrestricted_territories:
+                allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if not _is_match_allowed(match, allowed_ids, auth):
+                    raise PermissionError(f"Not authorized for territory of match {match.id!r}")
             conn.execute(
                 text(
                     """
@@ -198,55 +360,73 @@ class PostgresGraphRepository:
     def list_matches(self, auth: AuthContext) -> list[PossibleMatchCase]:
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
+            allowed_ids = (
+                {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if (not auth.is_admin and not auth.allow_unrestricted_territories)
+                else set()
+            )
             rows = conn.execute(
                 text("SELECT payload FROM ckg_stewardship_matches WHERE tenant_id = :tenant_id ORDER BY match_id"),
                 {"tenant_id": auth.tenant_id},
             ).fetchall()
-        return [PossibleMatchCase.model_validate(r[0]) for r in rows]
+        matches = [PossibleMatchCase.model_validate(r[0]) for r in rows]
+        return [m for m in matches if _is_match_allowed(m, allowed_ids, auth)]
 
     def adjudicate_match(
         self,
         match_id: str,
         decision: Literal["merged", "split"],
-        tenant_id: str = "tenant-demo",
+        auth: AuthContext,
     ) -> PossibleMatchCase | None:
         with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
             row = conn.execute(
                 text("SELECT payload FROM ckg_stewardship_matches WHERE tenant_id = :tenant_id AND match_id = :match_id"),
-                {"tenant_id": tenant_id, "match_id": match_id},
+                {"tenant_id": auth.tenant_id, "match_id": match_id},
             ).fetchone()
             if not row:
                 return None
-            match = PossibleMatchCase.model_validate(row[0]).model_copy(update={"status": decision})
+            existing = PossibleMatchCase.model_validate(row[0])
+            if not auth.is_admin and not auth.allow_unrestricted_territories:
+                allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if not _is_match_allowed(existing, allowed_ids, auth):
+                    return None
+            match = existing.model_copy(update={"status": decision})
             conn.execute(
                 text(
                     "UPDATE ckg_stewardship_matches SET payload = CAST(:payload AS jsonb), updated_at = now() "
                     "WHERE tenant_id = :tenant_id AND match_id = :match_id"
                 ),
                 {
-                    "tenant_id": tenant_id,
+                    "tenant_id": auth.tenant_id,
                     "match_id": match_id,
                     "payload": match.model_dump_json(by_alias=True),
                 },
             )
             return match
 
-    def rollback_match(self, match_id: str, tenant_id: str = "tenant-demo") -> PossibleMatchCase | None:
+    def rollback_match(self, match_id: str, auth: AuthContext) -> PossibleMatchCase | None:
         with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
             row = conn.execute(
                 text("SELECT payload FROM ckg_stewardship_matches WHERE tenant_id = :tenant_id AND match_id = :match_id"),
-                {"tenant_id": tenant_id, "match_id": match_id},
+                {"tenant_id": auth.tenant_id, "match_id": match_id},
             ).fetchone()
             if not row:
                 return None
-            reverted = PossibleMatchCase.model_validate(row[0]).model_copy(update={"status": "pending"})
+            existing = PossibleMatchCase.model_validate(row[0])
+            if not auth.is_admin and not auth.allow_unrestricted_territories:
+                allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if not _is_match_allowed(existing, allowed_ids, auth):
+                    return None
+            reverted = existing.model_copy(update={"status": "pending"})
             conn.execute(
                 text(
                     "UPDATE ckg_stewardship_matches SET payload = CAST(:payload AS jsonb), updated_at = now() "
                     "WHERE tenant_id = :tenant_id AND match_id = :match_id"
                 ),
                 {
-                    "tenant_id": tenant_id,
+                    "tenant_id": auth.tenant_id,
                     "match_id": match_id,
                     "payload": reverted.model_dump_json(by_alias=True),
                 },
@@ -256,14 +436,27 @@ class PostgresGraphRepository:
     def list_flags(self, auth: AuthContext) -> list[FlaggedIssue]:
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
+            allowed_ids = (
+                {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if (not auth.is_admin and not auth.allow_unrestricted_territories)
+                else set()
+            )
             rows = conn.execute(
                 text("SELECT payload FROM ckg_stewardship_flags WHERE tenant_id = :tenant_id ORDER BY updated_at DESC"),
                 {"tenant_id": auth.tenant_id},
             ).fetchall()
-        return [FlaggedIssue.model_validate(r[0]) for r in rows]
+        flags = [FlaggedIssue.model_validate(r[0]) for r in rows]
+        if auth.is_admin or auth.allow_unrestricted_territories:
+            return flags
+        return [f for f in flags if f.account_id in allowed_ids]
 
-    def create_flag(self, flag: FlaggedIssue, tenant_id: str = "tenant-demo") -> FlaggedIssue:
+    def create_flag(self, flag: FlaggedIssue, auth: AuthContext) -> FlaggedIssue:
         with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            if not auth.is_admin and not auth.allow_unrestricted_territories:
+                allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if flag.account_id not in allowed_ids:
+                    raise PermissionError(f"Not authorized for territory of account {flag.account_id!r}")
             conn.execute(
                 text(
                     """
@@ -275,36 +468,57 @@ class PostgresGraphRepository:
                 ),
                 {
                     "flag_id": flag.id,
-                    "tenant_id": tenant_id,
+                    "tenant_id": auth.tenant_id,
                     "payload": flag.model_dump_json(by_alias=True),
                 },
             )
         return flag
 
-    def resolve_flag(self, flag_id: str, tenant_id: str = "tenant-demo") -> FlaggedIssue | None:
+    def resolve_flag(self, flag_id: str, auth: AuthContext) -> FlaggedIssue | None:
         with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
             row = conn.execute(
                 text("SELECT payload FROM ckg_stewardship_flags WHERE tenant_id = :tenant_id AND flag_id = :flag_id"),
-                {"tenant_id": tenant_id, "flag_id": flag_id},
+                {"tenant_id": auth.tenant_id, "flag_id": flag_id},
             ).fetchone()
             if not row:
                 return None
-            updated = FlaggedIssue.model_validate(row[0]).model_copy(update={"status": "resolved"})
+            existing = FlaggedIssue.model_validate(row[0])
+            if not auth.is_admin and not auth.allow_unrestricted_territories:
+                allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                if existing.account_id not in allowed_ids:
+                    return None
+            updated = existing.model_copy(update={"status": "resolved"})
             conn.execute(
                 text(
                     "UPDATE ckg_stewardship_flags SET payload = CAST(:payload AS jsonb), updated_at = now() "
                     "WHERE tenant_id = :tenant_id AND flag_id = :flag_id"
                 ),
                 {
-                    "tenant_id": tenant_id,
+                    "tenant_id": auth.tenant_id,
                     "flag_id": flag_id,
                     "payload": updated.model_dump_json(by_alias=True),
                 },
             )
             return updated
 
-    def approve_draft(self, draft_id: str, tenant_id: str = "tenant-demo") -> bool:
+    def approve_draft(self, draft_id: str, auth: AuthContext) -> bool:
         with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            if not auth.is_admin and not auth.allow_unrestricted_territories:
+                allowed_ids = {a.id for a in self._list_accounts_on_conn(conn, auth)}
+                is_allowed = draft_id in allowed_ids
+                if not is_allowed:
+                    sig_row = conn.execute(
+                        text(
+                            "SELECT payload->>'accountId' FROM ckg_signals "
+                            "WHERE tenant_id = :tenant_id AND signal_id = :signal_id"
+                        ),
+                        {"tenant_id": auth.tenant_id, "signal_id": draft_id},
+                    ).fetchone()
+                    is_allowed = bool(sig_row and sig_row[0] in allowed_ids)
+                if not is_allowed:
+                    raise PermissionError(f"Not authorized for territory of draft {draft_id!r}")
             conn.execute(
                 text(
                     """
@@ -313,7 +527,7 @@ class PostgresGraphRepository:
                     ON CONFLICT DO NOTHING
                     """
                 ),
-                {"draft_id": draft_id, "tenant_id": tenant_id},
+                {"draft_id": draft_id, "tenant_id": auth.tenant_id},
             )
         return True
 
@@ -374,4 +588,5 @@ class OIDCTokenVerifierAdapter:
             territories=list(principal.territories),
             scopes=list(principal.scopes),
             is_admin=any(r in {"admin", "steward"} for r in principal.roles),
+            allow_unrestricted_territories=False,
         )
