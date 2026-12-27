@@ -1008,12 +1008,26 @@ class TestWorkersAndTransactionalEnqueue(unittest.IsolatedAsyncioTestCase):
                 records=[{"id": "1", "b": 2, "a": 1}],
             )
             self.assertEqual(job_id, 42)
-            sql_arg, params = mock_session.execute.call_args.args
-            self.assertIn("procrastinate.procrastinate_defer_job_v1", str(sql_arg))
+            set_path_call, defer_call = mock_session.execute.call_args_list[-2:]
+            self.assertIn(
+                "set_config('search_path', 'procrastinate, public', true)",
+                str(set_path_call.args[0]),
+            )
+            sql_arg, params = defer_call.args
+            sql_text = str(sql_arg)
+            self.assertIn("procrastinate.procrastinate_defer_jobs_v2", sql_text)
+            self.assertIn("procrastinate.procrastinate_job_to_defer_v2", sql_text)
+            self.assertIn("procrastinate.procrastinate_lock_mode", sql_text)
+            self.assertIn("unnest(", sql_text)
             self.assertEqual(params["task_name"], TASK_INGEST_EPISODE_BATCH)
+            self.assertEqual(params["queue_name"], "ingestion")
+            self.assertEqual(params["priority"], 0)
+            self.assertIsNone(params["lock"])
             self.assertEqual(params["queueing_lock"], "ingest:tenant-in-01:tally_prime:b-99")
             # Canonical sorted JSON
             self.assertIn('"a":1,"b":2', params["args"])
+            mock_session.commit.assert_not_called()
+            mock_session.close.assert_not_called()
 
             await enqueue_entity_resolution(
                 mock_session,

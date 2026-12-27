@@ -95,7 +95,13 @@ class PostgresGraphRepository:
     under transaction-scoped `SET LOCAL` RLS variables (`app.current_tenant_id`, etc.).
     """
 
-    def __init__(self, database_url: str | None = None, settings: Settings | None = None) -> None:
+    def __init__(
+        self,
+        database_url: str | None = None,
+        settings: Settings | None = None,
+        *,
+        ensure_schema: bool = False,
+    ) -> None:
         cfg = settings or get_settings()
         self._url = database_url or cfg.database_url
         self._sync_engine: Engine = create_engine(
@@ -107,8 +113,9 @@ class PostgresGraphRepository:
         # Verify connectivity immediately so startup fails loudly instead of falling back
         with self._sync_engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-            self._ensure_runtime_tables(conn)
-            conn.commit()
+            if ensure_schema:
+                self._ensure_runtime_tables(conn)
+                conn.commit()
 
     @staticmethod
     def _ensure_runtime_tables(conn: Any) -> None:

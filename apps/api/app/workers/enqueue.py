@@ -1,7 +1,7 @@
 """Transactional Procrastinate job enqueue helpers over an active SQLAlchemy AsyncSession.
 
 Per ADR-0010, jobs are ALWAYS deferred inside the caller's open SQLAlchemy transaction using
-Procrastinate's `procrastinate.procrastinate_defer_job_v1` SQL function (reusing P1's
+Procrastinate 3.x's `procrastinate.procrastinate_defer_jobs_v2` SQL function (reusing P1's
 `app.core.db.defer_procrastinate_job` when available). Never creates a pool-owning
 `PsycopgConnector`, and never calls `session.commit()` or `session.close()`.
 """
@@ -20,14 +20,21 @@ from app.workers.tasks import (
 )
 
 DEFER_JOB_SQL = """
-    SELECT procrastinate.procrastinate_defer_job_v1(
-        queue_name => :queue_name,
-        task_name => :task_name,
-        priority => :priority,
-        lock => :lock,
-        queueing_lock => :queueing_lock,
-        args => CAST(:args AS jsonb),
-        scheduled_at => NULL
+    SELECT unnest(
+        procrastinate.procrastinate_defer_jobs_v2(
+            ARRAY[
+                ROW(
+                    CAST(:queue_name AS character varying),
+                    CAST(:task_name AS character varying),
+                    CAST(:priority AS integer),
+                    CAST(:lock AS text),
+                    CAST(:queueing_lock AS text),
+                    CAST(:args AS jsonb),
+                    CAST(NULL AS timestamp with time zone),
+                    CAST('ordered' AS procrastinate.procrastinate_lock_mode)
+                )::procrastinate.procrastinate_job_to_defer_v2
+            ]
+        )
     )
 """
 
@@ -45,7 +52,7 @@ async def defer_job_in_session(
     """Defer a Procrastinate job strictly inside the active SQLAlchemy AsyncSession.
 
     1. Delegates to P1's `app.core.db.defer_procrastinate_job` when P1 is present.
-    2. Otherwise executes the exact `procrastinate.procrastinate_defer_job_v1` SQL via
+    2. Otherwise executes the exact `procrastinate.procrastinate_defer_jobs_v2` SQL via
        `sqlalchemy.text` directly on `session` without committing or closing it.
     """
     if session is None:
@@ -76,6 +83,9 @@ async def defer_job_in_session(
 
     from sqlalchemy import text  # type: ignore[import-not-found]
 
+    await session.execute(
+        text("SELECT set_config('search_path', 'procrastinate, public', true)")
+    )
     result = await session.execute(
         text(DEFER_JOB_SQL),
         {

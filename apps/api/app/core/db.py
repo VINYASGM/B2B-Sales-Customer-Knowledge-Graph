@@ -96,17 +96,27 @@ async def defer_procrastinate_job(
     Per ADR-0010, this invokes Procrastinate's SQL defer function directly on the open
     session rather than using PsycopgConnector's pool, preventing early commits or closes.
     """
+    await session.execute(
+        text("SELECT set_config('search_path', 'procrastinate, public', true)")
+    )
     result = await session.execute(
         text(
             """
-            SELECT procrastinate.procrastinate_defer_job_v1(
-                queue_name => :queue_name,
-                task_name => :task_name,
-                priority => :priority,
-                lock => :lock,
-                queueing_lock => :queueing_lock,
-                args => CAST(:args AS jsonb),
-                scheduled_at => NULL
+            SELECT unnest(
+                procrastinate.procrastinate_defer_jobs_v2(
+                    ARRAY[
+                        ROW(
+                            CAST(:queue_name AS character varying),
+                            CAST(:task_name AS character varying),
+                            CAST(:priority AS integer),
+                            CAST(:lock AS text),
+                            CAST(:queueing_lock AS text),
+                            CAST(:args AS jsonb),
+                            CAST(NULL AS timestamp with time zone),
+                            CAST('ordered' AS procrastinate.procrastinate_lock_mode)
+                        )::procrastinate.procrastinate_job_to_defer_v2
+                    ]
+                )
             )
             """
         ),
