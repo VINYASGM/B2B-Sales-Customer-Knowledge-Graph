@@ -263,3 +263,21 @@ export interface TerritoryQueryResult {
   totalArrInrLakhs: number;
   accounts: AccountRecord[];
 }
+
+export interface SemanticSearchHit {
+  assertionId: string;
+  subjectId: string;
+  predicate: string;
+  objectOrValue: string;
+  epistemicTier: string;
+  confidence: number;
+  territoryId: string;
+  validFrom: string;
+  validUntil: string;
+  similarity: number;
+}
+
+export interface SemanticSearchResponse {
+  query: string;
+  hits: SemanticSearchHit[];
+}

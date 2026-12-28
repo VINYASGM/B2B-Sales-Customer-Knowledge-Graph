@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   QueryClient,
   QueryClientProvider,
@@ -10,9 +10,25 @@ import {
 } from "@tanstack/react-query";
 import { CkgApiClient } from "@/lib/api/client";
 import {
+  buildAuthorizationUrl,
+  buildTenantUserKey,
+  completeAuthCallback,
+  createSingleFlightCallbackRunner,
+  createSingleFlightTokenGetter,
+  discoverOidcEndpoints,
+  getOidcConfig,
+  isSessionExpired,
+  refreshOidcSession,
+  sessionFromToken,
+  type OidcCallbackParams,
+  type OidcPrincipal,
+  type OidcSession,
+} from "@/lib/auth/oidc";
+import {
   cacheAccountBrief,
   enqueueOfflineFlag,
   purgeAllOfflineData,
+  purgeTenantUserCache,
 } from "@/lib/offline/db";
 import type {
   AccountRecord,
@@ -23,10 +39,21 @@ import type {
   SignalItem,
 } from "@/types/domain";
 
-const TENANT_USER_KEY = "demo-tenant:rohan.deshmukh";
-
 interface AppStoreContextValue {
   api: CkgApiClient;
+  authStatus: "loading" | "authenticated" | "unauthenticated";
+  principal: OidcPrincipal | null;
+  authError: string | null;
+  isDemoMode: boolean;
+  login: () => Promise<void>;
+  loginWithDevStub: () => Promise<void>;
+  loginWithToken: (token: string) => void;
+  handleOidcCallback: (params: {
+    code?: string | null;
+    state?: string | null;
+    error?: string | null;
+    errorDescription?: string | null;
+  }) => Promise<void>;
   accounts: AccountRecord[];
   signals: SignalItem[];
   matches: PossibleMatchCase[];
@@ -53,20 +80,161 @@ const AppStoreContext = createContext<AppStoreContextValue | null>(null);
 
 function AppStoreInner({ children }: { children: React.ReactNode }) {
   const qc = useQueryClient();
+  const isDemoMode = process.env.NEXT_PUBLIC_DEMO_FIXTURES === "true";
+  const [session, setSession] = useState<OidcSession | null>(null);
+  const sessionRef = useRef<OidcSession | null>(null);
+  sessionRef.current = session;
+  const sessionGenRef = useRef(0);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [approvedDraftIds, setApprovedDraftIds] = useState<string[]>([]);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [searchOpen, setSearchOpen] = useState(false);
 
+  const principal = session?.principal ?? null;
+  const authStatus: "loading" | "authenticated" | "unauthenticated" = isDemoMode
+    ? "authenticated"
+    : session && !isSessionExpired(session, 0)
+      ? "authenticated"
+      : "unauthenticated";
+
+  const tenantUserKey = useMemo(() => {
+    const verified = buildTenantUserKey(principal);
+    if (verified) return verified;
+    return isDemoMode ? "demo-tenant:demo" : null;
+  }, [principal, isDemoMode]);
+
+  const prevTenantKeyRef = useRef<string | null>(null);
+  useEffect(() => {
+    const prev = prevTenantKeyRef.current;
+    if (prev && prev !== tenantUserKey) {
+      void purgeTenantUserCache(prev);
+      qc.clear();
+      setApprovedDraftIds([]);
+    }
+    prevTenantKeyRef.current = tenantUserKey;
+  }, [tenantUserKey, qc]);
+
+  const clearSessionState = useCallback(() => {
+    sessionGenRef.current += 1;
+    sessionRef.current = null;
+    setSession(null);
+  }, []);
+
+  const getToken = useMemo(
+    () =>
+      createSingleFlightTokenGetter({
+        getSession: () => sessionRef.current,
+        getGeneration: () => sessionGenRef.current,
+        getConfig: getOidcConfig,
+        refresh: async (cur, cfg) => {
+          const endpoints = await discoverOidcEndpoints(cfg);
+          return refreshOidcSession(cur, cfg, endpoints);
+        },
+        onSessionRefreshed: (renewed) => {
+          sessionRef.current = renewed;
+          setSession(renewed);
+        },
+        onSessionInvalidated: clearSessionState,
+      }),
+    [clearSessionState]
+  );
+
   const api = useMemo(
     () =>
       new CkgApiClient({
-        onUnauthorized: async () => {
+        getToken,
+        onUnauthorized: async (status) => {
+          if (status !== 401) return;
+          if (sessionRef.current !== null) {
+            clearSessionState();
+          }
           await purgeAllOfflineData();
           qc.clear();
           setApprovedDraftIds([]);
         },
       }),
-    [qc]
+    [getToken, clearSessionState, qc]
+  );
+
+  const login = useCallback(async () => {
+    setAuthError(null);
+    const cfg = getOidcConfig();
+    if (!cfg) {
+      setAuthError(
+        "OIDC provider is not configured (set NEXT_PUBLIC_OIDC_ISSUER and NEXT_PUBLIC_OIDC_CLIENT_ID)."
+      );
+      return;
+    }
+    try {
+      const endpoints = await discoverOidcEndpoints(cfg);
+      const { url } = await buildAuthorizationUrl(cfg, endpoints);
+      window.location.assign(url);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Failed to initiate OIDC login.");
+    }
+  }, []);
+
+  const loginWithDevStub = useCallback(async () => {
+    setAuthError(null);
+    try {
+      const res = await fetch("/api/auth/dev-token", { method: "POST" });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => "");
+        throw new Error(msg || `Dev sign-in failed (${res.status}).`);
+      }
+      const data = (await res.json()) as { accessToken?: string };
+      if (!data.accessToken) {
+        throw new Error("Dev token response missing accessToken.");
+      }
+      const next = sessionFromToken(data.accessToken.trim());
+      sessionGenRef.current += 1;
+      sessionRef.current = next;
+      setSession(next);
+      setAuthError(null);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Local dev sign-in failed.");
+    }
+  }, []);
+
+  const loginWithToken = useCallback((token: string) => {
+    if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED !== "true") {
+      setAuthError("Manual token sign-in is disabled in production.");
+      return;
+    }
+    try {
+      const next = sessionFromToken(token.trim());
+      sessionGenRef.current += 1;
+      sessionRef.current = next;
+      setSession(next);
+      setAuthError(null);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Invalid bearer token.");
+    }
+  }, []);
+
+  const runOidcCallback = useMemo(
+    () =>
+      createSingleFlightCallbackRunner(async (params: OidcCallbackParams) => {
+        const cfg = getOidcConfig();
+        if (!cfg) {
+          throw new Error("OIDC provider is not configured.");
+        }
+        const endpoints = await discoverOidcEndpoints(cfg);
+        const nextSession = await completeAuthCallback(params, cfg, endpoints);
+        sessionGenRef.current += 1;
+        sessionRef.current = nextSession;
+        setSession(nextSession);
+        setAuthError(null);
+        return nextSession;
+      }),
+    []
+  );
+
+  const handleOidcCallback = useCallback(
+    async (params: OidcCallbackParams) => {
+      await runOidcCallback(params);
+    },
+    [runOidcCallback]
   );
 
   // Register DPDP-safe static-shell Service Worker
@@ -98,43 +266,52 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const queriesEnabled = isDemoMode || authStatus === "authenticated";
+
   const accountsQuery = useQuery({
-    queryKey: ["accounts"],
+    queryKey: ["accounts", tenantUserKey],
     queryFn: ({ signal }) => api.listAccounts(signal),
+    enabled: queriesEnabled,
   });
 
   const accounts = accountsQuery.data ?? [];
 
-  // Cache account briefs in Dexie with 15-min DPDP TTL
+  // Cache account briefs in Dexie with 15-min DPDP TTL scoped by verified tenant+user
   useEffect(() => {
+    if (!tenantUserKey) return;
     accounts.forEach((acc) => {
-      void cacheAccountBrief(TENANT_USER_KEY, acc);
+      void cacheAccountBrief(tenantUserKey, acc);
     });
-  }, [accounts]);
+  }, [accounts, tenantUserKey]);
 
   const signalsQuery = useQuery({
-    queryKey: ["signals"],
+    queryKey: ["signals", tenantUserKey],
     queryFn: ({ signal }) => api.listSignals(signal),
+    enabled: queriesEnabled,
   });
 
   const matchesQuery = useQuery({
-    queryKey: ["matches"],
+    queryKey: ["matches", tenantUserKey],
     queryFn: ({ signal }) => api.listMatches(signal),
+    enabled: queriesEnabled,
   });
 
   const flagsQuery = useQuery({
-    queryKey: ["flags"],
+    queryKey: ["flags", tenantUserKey],
     queryFn: ({ signal }) => api.listFlags(signal),
+    enabled: queriesEnabled,
   });
 
   const healthQuery = useQuery({
-    queryKey: ["stewardship-health"],
+    queryKey: ["stewardship-health", tenantUserKey],
     queryFn: ({ signal }) => api.getStewardshipHealth(signal),
+    enabled: queriesEnabled,
   });
 
   const auditQuery = useQuery({
-    queryKey: ["stewardship-audit"],
+    queryKey: ["stewardship-audit", tenantUserKey],
     queryFn: ({ signal }) => api.listAuditEvents(signal),
+    enabled: queriesEnabled,
   });
 
   const refreshAll = useCallback(async () => {
@@ -153,7 +330,9 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       try {
         return await api.createFlag(flag);
       } catch (err) {
-        await enqueueOfflineFlag(TENANT_USER_KEY, flag);
+        if (tenantUserKey) {
+          await enqueueOfflineFlag(tenantUserKey, flag);
+        }
         throw err;
       }
     },
@@ -197,9 +376,26 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
 
   const logoutAndPurge = async () => {
+    const idToken = sessionRef.current?.idToken;
+    clearSessionState();
     await purgeAllOfflineData();
     qc.clear();
     setApprovedDraftIds([]);
+    const cfg = getOidcConfig();
+    if (cfg && typeof window !== "undefined") {
+      try {
+        const endpoints = await discoverOidcEndpoints(cfg);
+        if (endpoints.endSessionEndpoint) {
+          const params = new URLSearchParams({
+            post_logout_redirect_uri: window.location.origin,
+          });
+          if (idToken) params.set("id_token_hint", idToken);
+          window.location.assign(`${endpoints.endSessionEndpoint}?${params.toString()}`);
+        }
+      } catch {
+        // Non-blocking if discovery unavailable during logout
+      }
+    }
   };
 
   const firstError =
@@ -212,6 +408,14 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     <AppStoreContext.Provider
       value={{
         api,
+        authStatus,
+        principal,
+        authError,
+        isDemoMode,
+        login,
+        loginWithDevStub,
+        loginWithToken,
+        handleOidcCallback,
         accounts,
         signals: signalsQuery.data ?? [],
         matches: matchesQuery.data ?? [],

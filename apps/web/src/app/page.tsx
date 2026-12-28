@@ -1,19 +1,41 @@
 "use client";
 
-import React, { Suspense, useMemo } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertOctagon, AlertTriangle, ArrowRight, Search } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
 import { MonochromeBarCard, MonochromeTrendCard } from "@/components/MinimalistCharts";
 import { LiquidSegmentedControl } from "@/components/LiquidSegmentedControl";
+import type { SemanticSearchHit } from "@/types/domain";
 
 type StatusFilter = "all" | "fire" | "contested";
 
 function AccountsHubContent() {
-  const { accounts, isLoading, apiError } = useAppStore();
+  const { api, accounts, isLoading, apiError } = useAppStore();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [semanticQuery, setSemanticQuery] = useState("");
+  const [semanticHits, setSemanticHits] = useState<SemanticSearchHit[] | null>(null);
+  const [semanticLoading, setSemanticLoading] = useState(false);
+  const [semanticError, setSemanticError] = useState<string | null>(null);
+
+  const runSemanticSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = semanticQuery.trim();
+    if (!trimmed) return;
+    setSemanticLoading(true);
+    setSemanticError(null);
+    try {
+      const res = await api.semanticSearch(trimmed, 8);
+      setSemanticHits(res.hits);
+    } catch (err) {
+      setSemanticError(err instanceof Error ? err.message : "Semantic search failed.");
+      setSemanticHits(null);
+    } finally {
+      setSemanticLoading(false);
+    }
+  };
 
   const query = searchParams.get("q") ?? "";
   const status = (searchParams.get("status") as StatusFilter) ?? "all";
@@ -116,6 +138,59 @@ function AccountsHubContent() {
           ]}
         />
       </div>
+
+      {/* Natural-Language Semantic Assertion Search */}
+      <section aria-label="Semantic assertion search" className="glass-card p-4 space-y-3">
+        <form onSubmit={runSemanticSearch} className="flex flex-col sm:flex-row gap-2">
+          <label htmlFor="semantic-search-input" className="sr-only">
+            Semantic search across customer assertions
+          </label>
+          <input
+            id="semantic-search-input"
+            type="search"
+            value={semanticQuery}
+            onChange={(e) => setSemanticQuery(e.target.value)}
+            placeholder="Ask across assertions (e.g. robotics expansion deal in Pune)…"
+            className="flex-1 min-h-[44px] px-4 glass-input text-sm placeholder:text-[var(--color-text-secondary)]"
+          />
+          <button
+            type="submit"
+            disabled={semanticLoading || !semanticQuery.trim()}
+            className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium disabled:opacity-50"
+          >
+            {semanticLoading ? "Searching…" : "Semantic Search"}
+          </button>
+        </form>
+
+        {semanticError ? (
+          <p role="alert" className="text-xs text-[var(--color-status-danger)]">
+            {semanticError}
+          </p>
+        ) : semanticHits !== null && semanticHits.length === 0 ? (
+          <p className="text-xs text-[var(--color-text-secondary)]">
+            No matching assertions found for this query.
+          </p>
+        ) : semanticHits && semanticHits.length > 0 ? (
+          <ul className="space-y-2">
+            {semanticHits.map((hit) => (
+              <li
+                key={hit.assertionId}
+                className="p-3 rounded-xl border border-[var(--color-border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+              >
+                <div className="min-w-0 space-y-0.5">
+                  <div className="font-medium text-white truncate">{hit.objectOrValue}</div>
+                  <div className="text-[var(--color-text-secondary)]">
+                    {hit.predicate} · {hit.epistemicTier} · Territory {hit.territoryId}
+                  </div>
+                </div>
+                <div className="font-mono shrink-0 text-[var(--color-text-secondary)]">
+                  {(hit.similarity * 100).toFixed(1)}% match
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
 
       {/* Accounts List */}
       {isLoading ? (

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
+from urllib.parse import urlparse
 
 import jwt
 from fastapi import Depends, HTTPException, Request, status
@@ -120,16 +121,43 @@ class LocalOIDCDevStub:
         return _claims_to_principal(claims, auth_method="oidc_dev_stub")
 
 
+_TRUSTED_AIRGAPPED_JWKS_HOSTS = frozenset({"keycloak", "localhost", "127.0.0.1", "::1"})
+_LOCALHOST_DEV_JWKS_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def validate_jwks_url(url: str, *, airgapped_mode: bool = True) -> str:
+    """Validate OIDC JWKS URL: strict local-only in airgapped mode; HTTPS or localhost in standard mode."""
+    cleaned = url.strip()
+    parsed = urlparse(cleaned)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise ValueError(f"Invalid OIDC JWKS URL: {url!r}")
+    if parsed.username or parsed.password:
+        raise ValueError("OIDC JWKS URL must not contain embedded credentials.")
+    host = parsed.hostname.lower()
+    if airgapped_mode:
+        if host not in _TRUSTED_AIRGAPPED_JWKS_HOSTS:
+            raise ValueError(
+                f"External OIDC JWKS host {host!r} rejected while AIRGAPPED_MODE=true."
+            )
+        return cleaned
+    if parsed.scheme == "http" and host not in _LOCALHOST_DEV_JWKS_HOSTS:
+        raise ValueError(f"Insecure HTTP OIDC JWKS host {host!r} rejected.")
+    return cleaned
+
+
 class OIDCResourceServer:
     """OIDC / OAuth 2.1 Resource Server with JWKS verification and RFC 8707 audience checks."""
 
     def __init__(self, settings: Settings | None = None) -> None:
         self._settings = settings or get_settings()
-        self._jwk_client: PyJWKClient | None = (
-            PyJWKClient(self._settings.oidc_jwks_url)
-            if self._settings.oidc_jwks_url and not self._settings.airgapped_mode
-            else None
-        )
+        if self._settings.oidc_jwks_url:
+            validated_url = validate_jwks_url(
+                self._settings.oidc_jwks_url,
+                airgapped_mode=self._settings.airgapped_mode,
+            )
+            self._jwk_client: PyJWKClient | None = PyJWKClient(validated_url)
+        else:
+            self._jwk_client = None
         self._dev_stub = LocalOIDCDevStub(self._settings)
 
     def verify_bearer(

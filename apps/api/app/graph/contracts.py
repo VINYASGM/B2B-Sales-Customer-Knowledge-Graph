@@ -297,6 +297,19 @@ class DataHealthGauge(CamelModel):
     healthy: bool
 
 
+class SemanticSearchHit(CamelModel):
+    assertion_id: str
+    subject_id: str
+    predicate: str
+    object_or_value: str
+    epistemic_tier: str
+    confidence: float = Field(ge=0.0, le=1.0)
+    territory_id: str
+    valid_from: str
+    valid_until: str
+    similarity: float = Field(ge=-1.0, le=1.0)
+
+
 class GraphRepository(Protocol):
     def list_accounts(self, auth: AuthContext) -> list[AccountRecord]: ...
     def get_account(self, account_id: str, auth: AuthContext) -> AccountRecord | None: ...
@@ -315,6 +328,7 @@ class GraphRepository(Protocol):
     def create_flag(self, flag: FlaggedIssue, auth: AuthContext) -> FlaggedIssue: ...
     def resolve_flag(self, flag_id: str, auth: AuthContext) -> FlaggedIssue | None: ...
     def approve_draft(self, draft_id: str, auth: AuthContext) -> bool: ...
+    def semantic_search(self, query: str, auth: AuthContext, *, limit: int = 10) -> list[SemanticSearchHit]: ...
 
 
 def apply_match_decision_to_account(

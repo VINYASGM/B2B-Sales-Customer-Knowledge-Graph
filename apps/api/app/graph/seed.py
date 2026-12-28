@@ -22,6 +22,7 @@ from .contracts import (
     PossibleMatchCase,
     PossibleMatchSide,
     ProvenanceRecord,
+    SemanticSearchHit,
     SignalItem,
     Stakeholder,
     TimelineEvent,
@@ -599,3 +600,37 @@ class InMemoryGraphRepository:
                 raise PermissionError(f"Not authorized for territory of draft {draft_id!r}")
         self._approved_drafts.add((auth.tenant_id, draft_id))
         return True
+
+    def semantic_search(self, query: str, auth: AuthContext, *, limit: int = 10) -> list[SemanticSearchHit]:
+        cleaned = query.strip().lower()
+        if not cleaned:
+            raise ValueError("Semantic search query must be non-empty.")
+        bounded_limit = max(1, min(int(limit), 50))
+        tokens = {t for t in cleaned.split() if t}
+        hits: list[SemanticSearchHit] = []
+        for acc in self.list_accounts(auth):
+            prov_map = acc.provenance if isinstance(acc.provenance, dict) else {}
+            for claim in acc.claims:
+                haystack = f"{acc.name} {claim.label} {claim.value}".lower()
+                overlap = sum(1 for t in tokens if t in haystack)
+                if overlap == 0:
+                    continue
+                sim = round(min(1.0, overlap / max(1, len(tokens))), 6)
+                prov_rec = prov_map.get(claim.provenance_id)
+                conf_val = float(prov_rec.confidence) if prov_rec is not None else 0.9
+                hits.append(
+                    SemanticSearchHit(
+                        assertion_id=f"{acc.id}:{claim.label}",
+                        subject_id=acc.id,
+                        predicate=claim.label,
+                        object_or_value=f"{acc.name} — {claim.value}",
+                        epistemic_tier=claim.epistemic.value,
+                        confidence=conf_val,
+                        territory_id=acc.territory or "unassigned",
+                        valid_from=claim.last_verified_at,
+                        valid_until="infinity",
+                        similarity=sim,
+                    )
+                )
+        hits.sort(key=lambda h: (-h.similarity, -h.confidence, h.assertion_id))
+        return hits[:bounded_limit]

@@ -54,8 +54,11 @@ class Settings(BaseSettings):
                     f"VPC LLM region '{self.llm_region}' violates India-only residency "
                     f"(allowed: {sorted(ALLOWED_INDIA_VPC_REGIONS)})."
                 )
-        if self.environment == "production" and self.oidc_dev_stub_enabled:
-            raise ValueError("OIDC dev stub must be disabled in production.")
+        if self.environment == "production":
+            if self.oidc_dev_stub_enabled:
+                raise ValueError("OIDC dev stub must be disabled in production.")
+            if not self.airgapped_mode and not self.oidc_jwks_url:
+                raise ValueError("OIDC_JWKS_URL is required in production when airgapped_mode is false.")
         return self
 
 

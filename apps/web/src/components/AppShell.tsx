@@ -28,8 +28,23 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { accounts, signals, matches, flags, theme, toggleTheme, searchOpen, setSearchOpen } =
-    useAppStore();
+  const {
+    accounts,
+    signals,
+    matches,
+    flags,
+    theme,
+    toggleTheme,
+    searchOpen,
+    setSearchOpen,
+    authStatus,
+    principal,
+    authError,
+    isDemoMode,
+    login,
+    loginWithDevStub,
+    logoutAndPurge,
+  } = useAppStore();
   const [quickQuery, setQuickQuery] = useState("");
 
   const pendingStewardship =
@@ -108,6 +123,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <p className="mt-1.5 text-xs text-[var(--color-text-secondary)]">
             Shadow Mode · Air-Gapped Ready
           </p>
+          {principal ? (
+            <div className="mt-2 pt-2 border-t border-[var(--color-border-subtle)] flex items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
+              <span className="truncate" title={`${principal.tenantId}:${principal.userId}`}>
+                {principal.userId} ({principal.tenantId})
+              </span>
+              <button
+                type="button"
+                onClick={() => void logoutAndPurge()}
+                className="underline hover:text-white shrink-0"
+              >
+                Sign out
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <div className="p-4">
@@ -231,7 +260,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         id="main-content"
         className="flex-1 min-w-0 pb-24 lg:pb-10 px-4 py-5 sm:px-6 lg:px-8 max-w-[1360px] w-full mx-auto"
       >
-        {children}
+        {!isDemoMode && authStatus === "unauthenticated" && !pathname.startsWith("/auth/") ? (
+          <div className="glass-card p-6 max-w-lg mx-auto mt-12 space-y-4">
+            <h1 className="text-lg font-medium text-white">Sign in to ThinkGraph</h1>
+            <p className="text-xs text-[var(--color-text-secondary)]">
+              Authenticate with your organization OIDC identity provider to access tenant-scoped customer knowledge graph data.
+            </p>
+            {authError ? (
+              <p role="alert" className="text-xs text-[var(--color-status-danger)]">
+                {authError}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void login()}
+                className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+              >
+                Sign in with SSO
+              </button>
+              {process.env.NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED === "true" ? (
+                <button
+                  type="button"
+                  onClick={() => void loginWithDevStub()}
+                  className="min-h-[44px] px-5 rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] text-sm font-medium hover:bg-[var(--color-surface-elevated)]"
+                >
+                  Sign in (Local Dev)
+                </button>
+              ) : null}
+            </div>
+          </div>
+        ) : (
+          children
+        )}
       </main>
 
       {/* Mobile Bottom Frosted Tab Bar */}

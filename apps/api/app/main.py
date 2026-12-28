@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
+from app.core.auth import LocalOIDCDevStub
 from app.core.config import get_settings
 from app.graph.contracts import AuditLogger, GraphRepository, TokenVerifier
 from app.graph.postgres_repo import (
@@ -68,15 +71,25 @@ def create_app(
             else LocalDevTokenVerifier()
         )
 
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        try:
+            yield
+        finally:
+            if hasattr(repo, "close"):
+                repo.close()
+
     app = FastAPI(
         title="Customer Knowledge Graph API",
         version="0.1.0",
+        lifespan=lifespan,
     )
 
     app.state.storage_backend = backend
     app.state.auth_required = auth_required
     app.state.oidc_audience = settings.oidc_audience
     app.state.repo = repo
+    app.state.embedding_client = getattr(repo, "_embedding_client", None)
     app.state.brief_workflow = brief_workflow or AccountBriefWorkflow()
     app.state.territory_workflow = territory_workflow or TerritoryQueryWorkflow()
     app.state.lead_discovery_workflow = lead_discovery_workflow or LeadDiscoveryWorkflow()
@@ -86,6 +99,21 @@ def create_app(
     @app.get("/health", tags=["health"])
     async def health() -> dict[str, str]:
         return {"status": "ok", "storageBackend": backend}
+
+    @app.post("/api/auth/dev-token", tags=["auth"])
+    async def issue_dev_token() -> dict[str, object]:
+        if settings.environment == "production" or not settings.oidc_dev_stub_enabled:
+            raise HTTPException(status_code=404, detail="Dev token endpoint is disabled.")
+        stub = LocalOIDCDevStub(settings)
+        token = stub.issue_token(
+            user_id="demo-exec@thinkgraph.local",
+            tenant_id="tenant-default",
+            roles=["admin", "steward", "rep"],
+            territories=["KA-BLR", "MH-27", "DL-NCR"],
+            scopes=["ckg:read", "ckg:write", "ckg:steward", "ckg:admin"],
+            expires_minutes=120,
+        )
+        return {"accessToken": token, "expiresIn": 7200, "tokenType": "Bearer"}
 
     app.include_router(accounts.router)
     app.include_router(territory.router)

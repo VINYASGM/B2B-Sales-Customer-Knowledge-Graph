@@ -26,23 +26,33 @@ services:
       - ckg_internal
 
   tei:
-    image: ${TEI_IMAGE:-ghcr.io/huggingface/text-embeddings-inference:cpu-1.6}
+    image: ${TEI_IMAGE:-ghcr.io/huggingface/text-embeddings-inference:cpu-1.10}
     container_name: ckg-tei
     restart: unless-stopped
     environment:
-      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      HF_HOME: /data
+      HF_HUB_OFFLINE: "1"
+      RAYON_NUM_THREADS: "2"
       MODEL_ID: ${TEI_MODEL_ID:-Qwen/Qwen3-Embedding-0.6B}
-      MAX_BATCH_TOKENS: ${TEI_MAX_BATCH_TOKENS:-16384}
+      MAX_BATCH_TOKENS: "2048"
     command:
       - --model-id
-      - ${TEI_MODEL_ID:-Qwen/Qwen3-Embedding-0.6B}
+      - Qwen/Qwen3-Embedding-0.6B
       - --port
       - "8080"
       - --pooling
       - last-token
       - --auto-truncate
       - --max-batch-tokens
-      - ${TEI_MAX_BATCH_TOKENS:-16384}
+      - "2048"
+      - --max-batch-requests
+      - "4"
+      - --max-concurrent-requests
+      - "16"
+      - --tokenization-workers
+      - "2"
+      - --dtype
+      - float32
     volumes:
       - tei_cache:/data:ro
     healthcheck:
@@ -107,6 +117,8 @@ services:
     build:
       context: ../apps/web
       dockerfile: ../../deploy/Dockerfile.web
+      args:
+        NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-true}
     container_name: ckg-web
     restart: unless-stopped
     environment:

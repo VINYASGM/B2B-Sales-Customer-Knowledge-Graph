@@ -5,10 +5,13 @@ from __future__ import annotations
 import json
 from collections.abc import AsyncIterator
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import StreamingResponse
+from pydantic import Field
 
-from app.graph.contracts import AuthContext, CamelModel
+from app.graph.contracts import AuthContext, CamelModel, SemanticSearchHit
+from app.graph.tei import EmbeddingDimensionError
 from app.ingestion.customer_service import ingest_customer_content
 from app.routers import SSE_HEADERS, format_sse_event, record_audit_event, require_rest_auth
 from app.workflows.account_brief import AccountBriefWorkflow
@@ -32,6 +35,60 @@ class CreateAccountRequest(CamelModel):
     contact_role: str = "Decision Maker"
     payment_terms: str | None = None
     source_system: str = "manual_entry"
+
+
+class SemanticSearchRequest(CamelModel):
+    query: str = Field(min_length=1, max_length=500)
+    limit: int = Field(default=10, ge=1, le=50)
+
+
+class SemanticSearchResponse(CamelModel):
+    query: str
+    hits: list[SemanticSearchHit]
+
+
+@router.post("/semantic-search")
+async def semantic_search_accounts(
+    body: SemanticSearchRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> dict[str, object]:
+    repo = request.app.state.repo
+    try:
+        hits = repo.semantic_search(body.query, auth, limit=body.limit)
+    except ValueError as exc:
+        record_audit_event(
+            request,
+            action="account.semantic_search",
+            resource="assertions:semantic",
+            outcome="error",
+            metadata={"reason": "invalid_input"},
+        )
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Invalid semantic search query or embedding payload.",
+        ) from exc
+    except (httpx.HTTPError, EmbeddingDimensionError, OSError) as exc:
+        record_audit_event(
+            request,
+            action="account.semantic_search",
+            resource="assertions:semantic",
+            outcome="error",
+            metadata={"reason": "tei_unavailable"},
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Embedding service is currently unavailable.",
+        ) from exc
+
+    record_audit_event(
+        request,
+        action="account.semantic_search",
+        resource="assertions:semantic",
+        outcome="allowed",
+        metadata={"hits": len(hits), "limit": body.limit},
+    )
+    return SemanticSearchResponse(query=body.query.strip(), hits=hits).model_dump(by_alias=True)
 
 
 @router.get("")

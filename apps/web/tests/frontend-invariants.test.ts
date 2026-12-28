@@ -14,7 +14,7 @@ test("SW policy caches static shell assets and strictly blocks /api/*, /mcp, /sc
   assert.equal(isCacheableStaticAsset("/.well-known/oauth-protected-resource", "GET"), false);
 });
 
-test("CkgApiClient triggers onUnauthorized purge on 401/403", async () => {
+test("CkgApiClient triggers onUnauthorized purge on 401 only, not 403", async () => {
   let purged = false;
   const origFetch = globalThis.fetch;
   globalThis.fetch = async () =>

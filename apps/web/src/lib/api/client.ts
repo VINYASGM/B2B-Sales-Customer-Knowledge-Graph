@@ -13,6 +13,7 @@ import type {
   FlaggedIssue,
   OnboardingPreviewResult,
   PossibleMatchCase,
+  SemanticSearchResponse,
   SignalItem,
   TerritoryChip,
   TerritoryQueryResult,
@@ -30,19 +31,23 @@ export class ApiAuthError extends Error {
 export interface ApiClientOptions {
   baseUrl?: string;
   useDemoFixtures?: boolean;
+  getToken?: () => string | null | Promise<string | null>;
   onUnauthorized?: (status: 401 | 403) => void | Promise<void>;
 }
 
 export class CkgApiClient {
   private readonly baseUrl: string;
   private readonly useDemoFixtures: boolean;
+  private readonly getToken?: () => string | null | Promise<string | null>;
   private readonly onUnauthorized?: (status: 401 | 403) => void | Promise<void>;
+  private unauthInFlight: Promise<void> | null = null;
 
   constructor(options: ApiClientOptions = {}) {
     this.baseUrl = options.baseUrl ?? "";
     this.useDemoFixtures =
       options.useDemoFixtures ??
       process.env.NEXT_PUBLIC_DEMO_FIXTURES === "true";
+    this.getToken = options.getToken;
     this.onUnauthorized = options.onUnauthorized;
   }
 
@@ -55,19 +60,43 @@ export class CkgApiClient {
       return demoFallback();
     }
 
+    const token = this.getToken ? await this.getToken() : null;
+    const authHeaders: Record<string, string> = token
+      ? { Authorization: `Bearer ${token}` }
+      : {};
+
     const res = await fetch(`${this.baseUrl}${path}`, {
       ...init,
       headers: {
         "Content-Type": "application/json",
+        ...authHeaders,
         ...(init.headers ?? {}),
       },
     });
 
-    if (res.status === 401 || res.status === 403) {
+    if (res.status === 401) {
       if (this.onUnauthorized) {
-        await this.onUnauthorized(res.status);
+        if (!this.unauthInFlight) {
+          this.unauthInFlight = Promise.resolve(this.onUnauthorized(401)).finally(() => {
+            this.unauthInFlight = null;
+          });
+        }
+        await this.unauthInFlight;
       }
-      throw new ApiAuthError(res.status);
+      throw new ApiAuthError(401, "Session expired or unauthorized");
+    }
+
+    if (res.status === 403) {
+      let detail = "Forbidden: insufficient permissions for this action.";
+      try {
+        const body = await res.json();
+        if (typeof body?.detail === "string" && body.detail.trim()) {
+          detail = body.detail;
+        }
+      } catch {
+        // Ignore non-JSON error body
+      }
+      throw new ApiAuthError(403, detail);
     }
 
     if (!res.ok) {
@@ -266,5 +295,21 @@ export class CkgApiClient {
       body: JSON.stringify(req),
       signal,
     });
+  }
+
+  async semanticSearch(
+    query: string,
+    limit = 10,
+    signal?: AbortSignal
+  ): Promise<SemanticSearchResponse> {
+    return this.request<SemanticSearchResponse>(
+      "/api/accounts/semantic-search",
+      {
+        method: "POST",
+        body: JSON.stringify({ query, limit }),
+        signal,
+      },
+      () => ({ query, hits: [] })
+    );
   }
 }

@@ -206,6 +206,7 @@ def test_create_app_auth_configuration_matrix(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("ENVIRONMENT", "staging")
     monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "true")
     monkeypatch.setenv("AIRGAPPED_MODE", "true")
+    monkeypatch.delenv("OIDC_JWKS_URL", raising=False)
     get_settings.cache_clear()
     try:
         staging_app = create_app(repo=InMemoryGraphRepository(seed=True), storage_backend="memory")

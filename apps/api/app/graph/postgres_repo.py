@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
+import uuid
 from collections.abc import Coroutine
+from datetime import datetime, timezone
 from typing import Any, Literal, TypeVar
 
 from sqlalchemy import create_engine, text
@@ -21,9 +24,13 @@ from app.graph.contracts import (
     FlaggedIssue,
     PossibleMatchCase,
     PossibleMatchSide,
+    SemanticSearchHit,
     SignalItem,
     apply_match_decision_to_account,
 )
+from app.graph.tei import EMBEDDING_DIM, TeiEmbeddingClient
+
+_logger = logging.getLogger(__name__)
 
 _T = TypeVar("_T")
 
@@ -101,9 +108,15 @@ class PostgresGraphRepository:
         settings: Settings | None = None,
         *,
         ensure_schema: bool = False,
+        embedding_client: TeiEmbeddingClient | None = None,
     ) -> None:
         cfg = settings or get_settings()
         self._url = database_url or cfg.database_url
+        self._embedding_client = embedding_client or TeiEmbeddingClient(
+            base_url=cfg.tei_base_url,
+            expected_dim=cfg.tei_embedding_dims,
+            airgapped_mode=cfg.airgapped_mode,
+        )
         self._sync_engine: Engine = create_engine(
             self._url,
             pool_pre_ping=True,
@@ -332,7 +345,129 @@ class PostgresGraphRepository:
                     "payload": scoped_account.model_dump_json(by_alias=True),
                 },
             )
+        self._embed_account_claims_best_effort(scoped_account, auth)
         return scoped_account
+
+    def _embed_account_claims_best_effort(self, account: AccountRecord, auth: AuthContext) -> None:
+        """Populate missing assertions.embedding rows for newly ingested claims without holding DB tx open."""
+        if not account.claims:
+            return
+        claims_to_embed = [c for c in account.claims if c.value and c.value.strip()]
+        if not claims_to_embed:
+            return
+        subject_uuid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"ckg:account:{account.tenant_id}:{account.id}"))
+        try:
+            with self._sync_engine.begin() as conn:
+                self._bind_rls(conn, auth)
+                existing = {
+                    row[0]
+                    for row in conn.execute(
+                        text(
+                            "SELECT predicate FROM assertions "
+                            "WHERE subject_id = CAST(:sid AS uuid) "
+                            "AND invalidated_at IS NULL AND embedding IS NOT NULL"
+                        ),
+                        {"sid": subject_uuid},
+                    ).fetchall()
+                }
+            pending = [c for c in claims_to_embed if c.label not in existing]
+            if not pending:
+                return
+            texts = [f"{account.name} | {c.label}: {c.value}" for c in pending]
+            vectors = _run_sync(self._embedding_client.embed_documents(texts))
+            now_utc = datetime.now(timezone.utc)
+            prov_map = account.provenance if isinstance(account.provenance, dict) else {}
+            with self._sync_engine.begin() as conn:
+                self._bind_rls(conn, auth)
+                for claim, vec in zip(pending, vectors, strict=True):
+                    if len(vec) != EMBEDDING_DIM:
+                        continue
+                    vec_lit = "[" + ",".join(f"{x:.8f}" for x in vec) + "]"
+                    ev_uuid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"ckg:ev:{claim.provenance_id}"))
+                    prov_rec = prov_map.get(claim.provenance_id)
+                    conf_val = float(prov_rec.confidence) if prov_rec is not None else 0.9
+                    conn.execute(
+                        text(
+                            """
+                            INSERT INTO assertions (
+                                assertion_id, tenant_id, subject_id, predicate, object_or_value,
+                                epistemic_tier, confidence, valid_from, evidence_ids,
+                                prov_agent, prov_activity, territory_id, embedding
+                            )
+                            VALUES (
+                                CAST(:aid AS uuid), :tid, CAST(:sid AS uuid), :pred, :obj,
+                                :tier, :conf, :vf, ARRAY[CAST(:ev AS uuid)],
+                                'ckg-ingestion', 'upsert_account_embed', :terr, CAST(:emb AS vector)
+                            )
+                            ON CONFLICT DO NOTHING
+                            """
+                        ),
+                        {
+                            "aid": str(uuid.uuid5(uuid.NAMESPACE_URL, f"ckg:claim:{account.id}:{claim.label}")),
+                            "tid": auth.tenant_id,
+                            "sid": subject_uuid,
+                            "pred": claim.label,
+                            "obj": f"{account.name} — {claim.value}",
+                            "tier": claim.epistemic.value,
+                            "conf": conf_val,
+                            "vf": now_utc,
+                            "ev": ev_uuid,
+                            "terr": account.territory or "unassigned",
+                            "emb": vec_lit,
+                        },
+                    )
+        except Exception as exc:  # noqa: BLE001
+            _logger.warning("Best-effort assertion embedding skipped for account %s: %s", account.id, exc.__class__.__name__)
+
+    def semantic_search(self, query: str, auth: AuthContext, *, limit: int = 10) -> list[SemanticSearchHit]:
+        cleaned = query.strip()
+        if not cleaned:
+            raise ValueError("Semantic search query must be non-empty.")
+        bounded_limit = max(1, min(int(limit), 50))
+        q_vec = _run_sync(self._embedding_client.embed_query(cleaned))
+        if len(q_vec) != EMBEDDING_DIM:
+            raise ValueError(f"Expected {EMBEDDING_DIM}-dim query vector, got {len(q_vec)}")
+        vec_lit = "[" + ",".join(f"{x:.8f}" for x in q_vec) + "]"
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT
+                        assertion_id::text,
+                        subject_id::text,
+                        predicate,
+                        object_or_value,
+                        epistemic_tier,
+                        confidence::float,
+                        territory_id,
+                        valid_from::text,
+                        valid_until::text,
+                        (1 - (embedding <=> CAST(:q AS vector)))::float AS similarity
+                    FROM assertions
+                    WHERE invalidated_at IS NULL
+                      AND embedding IS NOT NULL
+                    ORDER BY embedding <=> CAST(:q AS vector)
+                    LIMIT :lim
+                    """
+                ),
+                {"q": vec_lit, "lim": bounded_limit},
+            ).fetchall()
+        return [
+            SemanticSearchHit(
+                assertion_id=r[0],
+                subject_id=r[1],
+                predicate=r[2],
+                object_or_value=r[3],
+                epistemic_tier=r[4],
+                confidence=float(r[5]),
+                territory_id=r[6],
+                valid_from=r[7],
+                valid_until=r[8],
+                similarity=max(-1.0, min(1.0, round(float(r[9]), 6))),
+            )
+            for r in rows
+        ]
 
     def list_accounts(self, auth: AuthContext) -> list[AccountRecord]:
         with self._sync_engine.begin() as conn:
