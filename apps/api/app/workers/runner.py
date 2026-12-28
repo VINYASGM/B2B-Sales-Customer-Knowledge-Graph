@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import asyncio
 
-from procrastinate import PsycopgConnector
-
 from app.core.config import get_settings
+from app.ingestion.connectors import PostgresCursorStore
 from app.workers.tasks import PROCRASTINATE_SCHEMA, build_procrastinate_app
+from procrastinate import PsycopgConnector
+from sqlalchemy import create_engine
 
 
 def _to_psycopg_conninfo(database_url: str) -> str:
@@ -23,7 +24,21 @@ def create_worker_app():
         conninfo=conninfo,
         kwargs={"options": f"-c search_path={PROCRASTINATE_SCHEMA},public"},
     )
-    return build_procrastinate_app(connector, schema=PROCRASTINATE_SCHEMA)
+    app_engine = create_engine(settings.database_url, pool_pre_ping=True)
+    audit_engine = (
+        create_engine(settings.migration_database_url, pool_pre_ping=True)
+        if settings.migration_database_url
+        else app_engine
+    )
+    archive_dir = settings.audit_archive_dir or "/var/lib/ckg/audit-archive"
+    cursor_store = PostgresCursorStore(engine=app_engine)
+    return build_procrastinate_app(
+        connector,
+        schema=PROCRASTINATE_SCHEMA,
+        audit_engine=audit_engine,
+        audit_archive_dir=archive_dir,
+        cursor_store=cursor_store,
+    )
 
 
 async def main() -> None:

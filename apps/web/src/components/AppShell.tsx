@@ -9,6 +9,7 @@ import {
   Building2,
   Compass,
   Moon,
+  Scale,
   Search,
   ShieldCheck,
   Sun,
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { href: "/signals", label: "Signals", icon: Activity },
   { href: "/stewardship", label: "Stewardship", icon: ShieldCheck },
   { href: "/onboarding", label: "Import", icon: UploadCloud },
+  { href: "/compliance", label: "Compliance", icon: Scale },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -226,6 +228,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="truncate">Knowledge Graph</span>
         </Link>
         <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/compliance"
+            aria-label="Compliance and connectors"
+            className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
+          >
+            <Scale className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
           <Link
             href="/onboarding"
             aria-label="Import data"

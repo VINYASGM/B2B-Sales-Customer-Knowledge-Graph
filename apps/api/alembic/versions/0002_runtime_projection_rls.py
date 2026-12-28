@@ -6,14 +6,14 @@ Create Date: 2026-12-27 00:00:00+00:00
 """
 from __future__ import annotations
 
-from typing import Sequence, Union
+from collections.abc import Sequence
 
 from alembic import op
 
 revision: str = "0002_runtime_projection_rls"
-down_revision: Union[str, Sequence[str], None] = "0001_initial_schema_and_rls"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = "0001_initial_schema_and_rls"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 RUNTIME_PROJECTION_TABLES: tuple[str, ...] = (
     "ckg_account_projections",

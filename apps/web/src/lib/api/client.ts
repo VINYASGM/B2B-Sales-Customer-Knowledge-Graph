@@ -8,13 +8,20 @@ import {
 import type {
   AccountRecord,
   AuditEvent,
+  ComplianceIdentifierType,
+  ComplianceNotice,
+  ConnectorStatus,
   CustomerIngestionSummary,
   DataHealthGauge,
+  ErasureJob,
   FlaggedIssue,
+  GrievanceTicket,
   OnboardingPreviewResult,
   PossibleMatchCase,
   SemanticSearchResponse,
   SignalItem,
+  SuppressionChannel,
+  SuppressionEntry,
   TerritoryChip,
   TerritoryQueryResult,
 } from "../../types/domain";
@@ -310,6 +317,130 @@ export class CkgApiClient {
         signal,
       },
       () => ({ query, hits: [] })
+    );
+  }
+
+  async listComplianceNotices(signal?: AbortSignal): Promise<ComplianceNotice[]> {
+    return this.request<ComplianceNotice[]>(
+      "/api/compliance/notices",
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async registerComplianceNotice(
+    payload: {
+      version: string;
+      languageCode: string;
+      noticeText: string;
+      section3cIiExempt: boolean;
+    },
+    signal?: AbortSignal
+  ): Promise<ComplianceNotice> {
+    return this.request<ComplianceNotice>("/api/compliance/notices", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async listGrievances(overdueOnly = false, signal?: AbortSignal): Promise<GrievanceTicket[]> {
+    const qs = overdueOnly ? "?overdueOnly=true" : "";
+    return this.request<GrievanceTicket[]>(
+      `/api/compliance/grievances${qs}`,
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async submitGrievance(
+    payload: {
+      principalIdentifier: string;
+      identifierType: ComplianceIdentifierType;
+      requestType: GrievanceTicket["requestType"];
+    },
+    signal?: AbortSignal
+  ): Promise<GrievanceTicket> {
+    return this.request<GrievanceTicket>("/api/compliance/grievances", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async resolveGrievance(grievanceId: string, signal?: AbortSignal): Promise<GrievanceTicket> {
+    return this.request<GrievanceTicket>(
+      `/api/compliance/grievances/${encodeURIComponent(grievanceId)}/resolve`,
+      { method: "POST", signal }
+    );
+  }
+
+  async listErasureJobs(signal?: AbortSignal): Promise<ErasureJob[]> {
+    return this.request<ErasureJob[]>(
+      "/api/compliance/erasure",
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async scheduleErasure(
+    payload: {
+      principalIdentifier: string;
+      identifierType: ComplianceIdentifierType;
+    },
+    signal?: AbortSignal
+  ): Promise<ErasureJob> {
+    return this.request<ErasureJob>("/api/compliance/erasure", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async executeErasure(
+    jobId: string,
+    principalIdentifier: string,
+    signal?: AbortSignal
+  ): Promise<ErasureJob> {
+    return this.request<ErasureJob>(
+      `/api/compliance/erasure/${encodeURIComponent(jobId)}/execute`,
+      {
+        method: "POST",
+        body: JSON.stringify({ principalIdentifier }),
+        signal,
+      }
+    );
+  }
+
+  async listSuppressions(signal?: AbortSignal): Promise<SuppressionEntry[]> {
+    return this.request<SuppressionEntry[]>(
+      "/api/compliance/suppressions",
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async createSuppression(
+    payload: {
+      identifier: string;
+      identifierType: ComplianceIdentifierType;
+      channel: SuppressionChannel;
+      source: string;
+    },
+    signal?: AbortSignal
+  ): Promise<SuppressionEntry> {
+    return this.request<SuppressionEntry>("/api/compliance/suppressions", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async listConnectors(signal?: AbortSignal): Promise<ConnectorStatus[]> {
+    return this.request<ConnectorStatus[]>(
+      "/api/compliance/connectors",
+      { method: "GET", signal },
+      () => []
     );
   }
 }

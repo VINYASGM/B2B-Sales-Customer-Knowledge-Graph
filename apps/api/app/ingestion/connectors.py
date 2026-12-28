@@ -1,18 +1,116 @@
-"""Air-gap-safe replay-mode connector adapters for Indian B2B internal & public sources."""
+"""Air-gap-safe replay and live HTTP connector adapters for Indian B2B sources."""
 from __future__ import annotations
 
+import os
+import time
 from collections.abc import Sequence
-from typing import Any
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Protocol
 
+import httpx
 from app.ingestion.base import BaseConnector
+from app.ingestion.models import ConnectorMode
+
+_RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 
 
-class TallyPrimeConnector(BaseConnector):
-    """Tally Prime ERP / GST invoice replay connector (includes legacy state code export sample)."""
+class _LiveHttpMixin:
+    """Shared cursor pagination + Retry-After backoff helper for live connector sync."""
+
+    def _init_live_http(
+        self,
+        *,
+        api_token: str | None = None,
+        endpoint_url: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+        max_retries: int = 2,
+        timeout_seconds: float = 15.0,
+    ) -> None:
+        self.api_token = api_token
+        self.endpoint_url = endpoint_url
+        self._transport = transport
+        self.max_retries = max_retries
+        self.timeout_seconds = timeout_seconds
+        self.last_cursor: str | None = None
+
+    def _get_json_with_backoff(
+        self,
+        url: str,
+        *,
+        headers: dict[str, str] | None = None,
+        params: dict[str, str] | None = None,
+    ) -> dict[str, Any]:
+        with httpx.Client(timeout=self.timeout_seconds, transport=self._transport) as client:
+            for attempt in range(self.max_retries + 1):
+                resp = client.get(url, headers=headers, params=params)
+                if resp.status_code in _RETRYABLE_STATUS and attempt < self.max_retries:
+                    retry_after_raw = resp.headers.get("Retry-After", "0")
+                    try:
+                        delay = min(float(retry_after_raw), 2.0)
+                    except ValueError:
+                        delay = 0.0
+                    if delay > 0:
+                        time.sleep(delay)
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                if not isinstance(data, dict):
+                    raise TypeError(f"Expected JSON object from {url}")
+                return data
+        raise RuntimeError(f"Exhausted retries for {url}")
+
+
+class TallyPrimeConnector(_LiveHttpMixin, BaseConnector):
+    """Tally Prime ERP / GST invoice connector (replay + live HTTP export adapter)."""
 
     source_system = "tally_prime"
     default_stale_after_hours = 24.0
     id_field_candidates = ("voucher_number", "invoice_no", "id")
+
+    def __init__(
+        self,
+        *,
+        mode: ConnectorMode = "replay",
+        airgapped_mode: bool | None = None,
+        allow_live_http: bool = False,
+        stale_after_hours: float | None = None,
+        fixture_path: str | Path | None = None,
+        api_token: str | None = None,
+        endpoint_url: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+        max_retries: int = 2,
+    ) -> None:
+        super().__init__(
+            mode=mode,
+            airgapped_mode=airgapped_mode,
+            allow_live_http=allow_live_http,
+            stale_after_hours=stale_after_hours,
+            fixture_path=fixture_path,
+        )
+        self._init_live_http(
+            api_token=api_token or os.getenv("TALLY_API_TOKEN"),
+            endpoint_url=endpoint_url or os.getenv("TALLY_ENDPOINT_URL"),
+            transport=transport,
+            max_retries=max_retries,
+        )
+
+    def live_endpoint_hint(self) -> str:
+        return self.endpoint_url or "https://tally.internal.invalid/api/vouchers"
+
+    def _fetch_live(self, *, since: datetime | None = None) -> list[dict[str, Any]]:
+        if not self.endpoint_url and self._transport is None:
+            raise NotImplementedError(
+                f"Live HTTP transport for connector '{self.source_system}' is not configured. "
+                "Set TALLY_ENDPOINT_URL or pass endpoint_url before disabling replay mode."
+            )
+        url = self.live_endpoint_hint()
+        headers = {"Authorization": f"Bearer {self.api_token}"} if self.api_token else None
+        params = {"since": since.isoformat()} if since is not None else None
+        data = self._get_json_with_backoff(url, headers=headers, params=params)
+        vouchers = data.get("vouchers") or data.get("results") or []
+        self.last_cursor = data.get("next_cursor")
+        return [dict(v) for v in vouchers if isinstance(v, dict)]
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -54,12 +152,72 @@ class TallyPrimeConnector(BaseConnector):
         )
 
 
-class HubSpotConnector(BaseConnector):
-    """HubSpot CRM replay connector."""
+class HubSpotConnector(_LiveHttpMixin, BaseConnector):
+    """HubSpot CRM connector (replay + live v3 companies cursor pagination)."""
 
     source_system = "hubspot"
     default_stale_after_hours = 6.0
     id_field_candidates = ("hs_object_id", "deal_id", "id")
+
+    def __init__(
+        self,
+        *,
+        mode: ConnectorMode = "replay",
+        airgapped_mode: bool | None = None,
+        allow_live_http: bool = False,
+        stale_after_hours: float | None = None,
+        fixture_path: str | Path | None = None,
+        api_token: str | None = None,
+        endpoint_url: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+        max_retries: int = 2,
+    ) -> None:
+        super().__init__(
+            mode=mode,
+            airgapped_mode=airgapped_mode,
+            allow_live_http=allow_live_http,
+            stale_after_hours=stale_after_hours,
+            fixture_path=fixture_path,
+        )
+        self._init_live_http(
+            api_token=api_token or os.getenv("HUBSPOT_API_TOKEN"),
+            endpoint_url=endpoint_url or "https://api.hubapi.com/crm/v3/objects/companies",
+            transport=transport,
+            max_retries=max_retries,
+        )
+
+    def live_endpoint_hint(self) -> str:
+        return self.endpoint_url or "https://api.hubapi.com/crm/v3/objects/companies"
+
+    def _fetch_live(self, *, since: datetime | None = None) -> list[dict[str, Any]]:
+        if not self.api_token and self._transport is None:
+            raise NotImplementedError(
+                f"Live HTTP transport for connector '{self.source_system}' is not configured. "
+                "Set HUBSPOT_API_TOKEN before disabling replay mode."
+            )
+        url = self.live_endpoint_hint()
+        headers = {"Authorization": f"Bearer {self.api_token}"} if self.api_token else None
+        records: list[dict[str, Any]] = []
+        cursor: str | None = None
+        for _ in range(100):
+            params: dict[str, str] = {"limit": "100"}
+            if cursor:
+                params["after"] = cursor
+            if since is not None:
+                params["updatedAfter"] = since.isoformat()
+            data = self._get_json_with_backoff(url, headers=headers, params=params)
+            for item in data.get("results") or []:
+                if not isinstance(item, dict):
+                    continue
+                raw_props = item.get("properties")
+                props: dict[str, Any] = dict(raw_props) if isinstance(raw_props, dict) else {}
+                records.append({"hs_object_id": str(item.get("id", "")), **props})
+            next_cursor = ((data.get("paging") or {}).get("next") or {}).get("after")
+            if not next_cursor:
+                break
+            cursor = str(next_cursor)
+            self.last_cursor = cursor
+        return records
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -86,12 +244,69 @@ class HubSpotConnector(BaseConnector):
         )
 
 
-class ZohoCrmConnector(BaseConnector):
-    """Zoho CRM replay connector."""
+class ZohoCrmConnector(_LiveHttpMixin, BaseConnector):
+    """Zoho CRM connector (replay + live Accounts API adapter)."""
 
     source_system = "zoho_crm"
     default_stale_after_hours = 6.0
     id_field_candidates = ("zoho_id", "account_id", "id")
+
+    def __init__(
+        self,
+        *,
+        mode: ConnectorMode = "replay",
+        airgapped_mode: bool | None = None,
+        allow_live_http: bool = False,
+        stale_after_hours: float | None = None,
+        fixture_path: str | Path | None = None,
+        api_token: str | None = None,
+        endpoint_url: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+        max_retries: int = 2,
+    ) -> None:
+        super().__init__(
+            mode=mode,
+            airgapped_mode=airgapped_mode,
+            allow_live_http=allow_live_http,
+            stale_after_hours=stale_after_hours,
+            fixture_path=fixture_path,
+        )
+        self._init_live_http(
+            api_token=api_token or os.getenv("ZOHO_API_TOKEN"),
+            endpoint_url=endpoint_url or "https://www.zohoapis.in/crm/v6/Accounts",
+            transport=transport,
+            max_retries=max_retries,
+        )
+
+    def live_endpoint_hint(self) -> str:
+        return self.endpoint_url or "https://www.zohoapis.in/crm/v6/Accounts"
+
+    def _fetch_live(self, *, since: datetime | None = None) -> list[dict[str, Any]]:
+        if not self.api_token and self._transport is None:
+            raise NotImplementedError(
+                f"Live HTTP transport for connector '{self.source_system}' is not configured. "
+                "Set ZOHO_API_TOKEN before disabling replay mode."
+            )
+        url = self.live_endpoint_hint()
+        headers = {"Authorization": f"Zoho-oauthtoken {self.api_token}"} if self.api_token else None
+        records: list[dict[str, Any]] = []
+        page = 1
+        for _ in range(100):
+            params: dict[str, str] = {"page": str(page)}
+            if since is not None:
+                params["If-Modified-Since"] = since.isoformat()
+            data = self._get_json_with_backoff(url, headers=headers, params=params)
+            for item in data.get("data") or []:
+                if not isinstance(item, dict):
+                    continue
+                records.append({"zoho_id": str(item.get("id", "")), **item})
+            info = data.get("info") or {}
+            if not info.get("more_records"):
+                self.last_cursor = str(page)
+                break
+            page += 1
+            self.last_cursor = str(page)
+        return records
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -217,6 +432,132 @@ class GemConnector(BaseConnector):
                 "updated_at": "2026-12-22T04:00:00Z",
             },
         )
+
+
+class CursorStore(Protocol):
+    """Protocol for tenant-scoped incremental connector sync cursors."""
+
+    def get_cursor(self, tenant_id: str, source_system: str) -> str | None: ...
+
+    def save_cursor(
+        self,
+        tenant_id: str,
+        source_system: str,
+        cursor_value: str | None,
+        *,
+        record_count: int = 0,
+        error: str | None = None,
+    ) -> None: ...
+
+
+class PostgresCursorStore:
+    """PostgreSQL 17 RLS-scoped cursor store backed by connector_sync_cursors (migration 0006)."""
+
+    def __init__(self, *, engine: Any | None = None, database_url: str | None = None) -> None:
+        if engine is not None:
+            self._engine = engine
+        else:
+            from app.core.config import get_settings
+            from sqlalchemy import create_engine
+
+            self._engine = create_engine(
+                database_url or get_settings().database_url,
+                pool_pre_ping=True,
+            )
+
+    @staticmethod
+    def _bind_tenant(conn: Any, tenant_id: str) -> None:
+        from sqlalchemy import text
+
+        conn.execute(
+            text("SELECT set_config('app.current_tenant_id', :tenant_id, true)"),
+            {"tenant_id": tenant_id},
+        )
+
+    def get_cursor(self, tenant_id: str, source_system: str) -> str | None:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:
+            self._bind_tenant(conn, tenant_id)
+            row = conn.execute(
+                text(
+                    """
+                    SELECT cursor_value FROM connector_sync_cursors
+                    WHERE tenant_id = :tenant_id AND source_system = :source_system
+                    """
+                ),
+                {"tenant_id": tenant_id, "source_system": source_system},
+            ).fetchone()
+        if row is None or row[0] is None:
+            return None
+        return str(row[0])
+
+    def save_cursor(
+        self,
+        tenant_id: str,
+        source_system: str,
+        cursor_value: str | None,
+        *,
+        record_count: int = 0,
+        error: str | None = None,
+    ) -> None:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:
+            self._bind_tenant(conn, tenant_id)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO connector_sync_cursors (
+                        tenant_id, source_system, cursor_value, last_synced_at,
+                        last_record_count, last_error, updated_at
+                    )
+                    VALUES (
+                        :tenant_id, :source_system, :cursor_value, :synced_at,
+                        :record_count, :error, :synced_at
+                    )
+                    ON CONFLICT (tenant_id, source_system) DO UPDATE SET
+                        cursor_value = EXCLUDED.cursor_value,
+                        last_synced_at = EXCLUDED.last_synced_at,
+                        last_record_count = EXCLUDED.last_record_count,
+                        last_error = EXCLUDED.last_error,
+                        updated_at = EXCLUDED.updated_at
+                    """
+                ),
+                {
+                    "tenant_id": tenant_id,
+                    "source_system": source_system,
+                    "cursor_value": cursor_value,
+                    "synced_at": datetime.now(UTC),
+                    "record_count": record_count,
+                    "error": error,
+                },
+            )
+
+    def list_cursors(self, tenant_id: str) -> dict[str, dict[str, Any]]:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:
+            self._bind_tenant(conn, tenant_id)
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT source_system, cursor_value, last_synced_at, last_record_count, last_error
+                    FROM connector_sync_cursors
+                    WHERE tenant_id = :tenant_id
+                    """
+                ),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+        return {
+            str(r[0]): {
+                "cursor_value": str(r[1]) if r[1] is not None else None,
+                "last_synced_at": r[2],
+                "last_record_count": int(r[3] or 0),
+                "last_error": str(r[4]) if r[4] is not None else None,
+            }
+            for r in rows
+        }
 
 
 def build_default_replay_connectors() -> dict[str, BaseConnector]:

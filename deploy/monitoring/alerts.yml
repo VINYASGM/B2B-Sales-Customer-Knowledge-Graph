@@ -1,0 +1,80 @@
+# Starter Prometheus alert rules for B2B Sales CKG API & DPDP compliance SLAs.
+# Note: ckg_connector_stale / ckg_grievance_sla_days_remaining are optional future gauges;
+# HTTP, readiness (via blackbox), spend, and bounce-gate rules match live emitted metrics.
+
+groups:
+  - name: ckg-api-availability
+    rules:
+      - alert: CkgApiHigh5xxRate
+        expr: |
+          (
+            sum(rate(ckg_http_requests_total{status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(ckg_http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CKG API 5xx error rate above 5%"
+          description: "5xx share exceeded 5% over 5m on ckg-api."
+
+      - alert: CkgApiReadinessDown
+        expr: up{job="ckg-api"} == 0 or probe_success{job="ckg-api-readiness"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CKG API /ready or scrape target down >2m"
+          description: "Verify ckg-api, Postgres 17, and TEI container health."
+
+      - alert: CkgApiHighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(ckg_http_request_duration_seconds_bucket{path!="/ready"}[5m]))
+          ) > 1.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CKG API p95 latency above 1.5s"
+          description: "Check Postgres RLS query plans, TEI saturation, or LLM timeouts."
+
+  - name: ckg-llm-and-compliance
+    rules:
+      - alert: CkgLlmSpendNearCap
+        expr: sum by (tenant_id) (ckg_llm_spend_inr_total) > 400
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tenant LLM spend approaching INR 500 cap"
+          description: "Review tenant {{ $labels.tenant_id }} LLM usage or adjust LLM_TENANT_SPEND_CAP_INR."
+
+      - alert: CkgBounceGateSpike
+        expr: sum by (tenant_id) (increase(ckg_bounce_gate_blocks_total[1h])) > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Hard-bounce gate block spike (>10/h)"
+          description: "Tenant {{ $labels.tenant_id }} triggered frequent <2% bounce-gate blocks."
+
+      - alert: CkgConnectorStale
+        expr: ckg_connector_stale == 1
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Connector {{ $labels.source_system }} exceeded stale_after_hours"
+          description: "Inspect worker logs for ckg.sync_connector and connector_sync_cursors."
+
+      - alert: CkgDpdpGrievanceNearSla
+        expr: ckg_grievance_sla_days_remaining < 10
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DPDP grievance nearing 90-day statutory SLA"
+          description: "Resolve open grievances for tenant {{ $labels.tenant_id }} immediately."

@@ -1,9 +1,9 @@
 """End-to-end customer ingestion, normalization, ER matching, conflict detection, and graph generation."""
 from __future__ import annotations
 
-import hashlib
 import re
-from datetime import datetime, timezone
+from collections.abc import Mapping
+from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import uuid4
 
@@ -46,6 +46,7 @@ from app.graph.contracts import (
 )
 from app.ingestion.models import EpisodeFormat
 from app.ingestion.shadow_parser import parse_shadow_content
+from pydantic import Field
 
 
 class RecordValidationError(CamelModel):
@@ -80,7 +81,7 @@ class CustomerIngestionSummary(CamelModel):
     errors: list[RecordValidationError]
     previews: list[NormalizedCustomerPreview]
     created_account_ids: list[str]
-    merged_account_ids: list[str] = []
+    merged_account_ids: list[str] = Field(default_factory=list)
 
 
 def _slugify(value: str) -> str:
@@ -112,7 +113,7 @@ def _account_to_entity_record(acc: AccountRecord) -> EntityRecord:
 
 
 def _validate_and_normalize_row(
-    row: dict[str, Any],
+    row: Mapping[str, Any],
     *,
     line_number: int,
     source_system: str,
@@ -456,7 +457,7 @@ def ingest_customer_content(
     dry_run: bool = False,
 ) -> CustomerIngestionSummary:
     """Parse, validate, normalize, resolve entities, detect conflicts, and persist customer records."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     now_iso = now.isoformat()
     parsed = parse_shadow_content(
         content,
@@ -528,7 +529,7 @@ def ingest_customer_content(
                 best_acc = acc
                 best_er = acc_er
 
-        payload_hash = hashlib.sha256(episode.raw_payload_json().encode("utf-8")).hexdigest() if hasattr(episode, "raw_payload_json") else episode.payload_hash
+        payload_hash = episode.payload_hash
 
         if best_score is not None and best_acc is not None and best_er is not None and best_score.decision == "AUTO_MERGE":
             merged_count += 1
@@ -599,7 +600,7 @@ def ingest_customer_content(
                         name=norm["contact_name"],
                         role=norm["contact_role"],
                         department="Commercial",
-                        email=norm["email"] or (updated_stakeholders[existing_stk_idx].email if existing_stk_idx is not None else None),
+                        email=norm["email"] or (updated_stakeholders[existing_stk_idx].email if existing_stk_idx is not None else ""),
                         phone=norm["phone"] or (updated_stakeholders[existing_stk_idx].phone if existing_stk_idx is not None else None),
                         last_verified_at=now_iso[:10],
                         stale_over_90d=False,
@@ -713,7 +714,7 @@ def ingest_customer_content(
                     }
                 )
                 repo.upsert_account(updated_acc, auth)
-                for idx_acc, (ea, _) in enumerate(existing_accounts and existing_er):
+                for idx_acc, (ea, _) in enumerate(existing_er):
                     if ea.id == updated_acc.id:
                         existing_accounts[idx_acc] = updated_acc
                         existing_er[idx_acc] = (updated_acc, _account_to_entity_record(updated_acc))

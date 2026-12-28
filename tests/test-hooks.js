@@ -1421,6 +1421,45 @@ console.log('\n--- 11. Testing Cybersecurity Skill Ecosystem & security-guard-ho
   );
 }
 
+console.log('\n--- graphify-cli.js Python resolution ---');
+{
+  const graphifyCliSrc = fs.readFileSync(
+    path.join(WORKSPACE_DIR, 'scripts', 'graphify-cli.js'),
+    'utf8'
+  );
+  assert(
+    graphifyCliSrc.includes('resolvePythonCommand'),
+    'graphify-cli.js defines resolvePythonCommand for win32 py/python fallback'
+  );
+  if (graphifyCliSrc.includes('resolvePythonCommand')) {
+    const { resolvePythonCommand } = require(path.join(WORKSPACE_DIR, 'scripts', 'graphify-cli.js'));
+    assert(
+      resolvePythonCommand({
+        env: { PYTHON: 'custom-py' },
+        platform: 'win32',
+        spawn: () => ({ status: 1 })
+      }) === 'custom-py',
+      'resolvePythonCommand prefers explicit PYTHON env var'
+    );
+    assert(
+      resolvePythonCommand({
+        env: {},
+        platform: 'win32',
+        spawn: (cmd) => (cmd === 'py' ? { error: { code: 'ENOENT' }, status: null } : { status: 0 })
+      }) === 'python',
+      'resolvePythonCommand falls back to python on win32 when py is missing'
+    );
+    assert(
+      resolvePythonCommand({
+        env: {},
+        platform: 'win32',
+        spawn: (cmd) => (cmd === 'py' ? { status: 0 } : { status: 1 })
+      }) === 'py',
+      'resolvePythonCommand selects py on win32 when available'
+    );
+  }
+}
+
 console.log(`\n========================================`);
 console.log(`Test Results: ${passedTests} / ${totalTests} passed.`);
 console.log(`========================================`);

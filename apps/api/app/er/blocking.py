@@ -139,9 +139,9 @@ class SharedEmailBlacklist:
         role_local_parts: frozenset[str] = ROLE_LOCAL_PARTS,
         initial_emails: Sequence[str] = (),
     ) -> None:
-        self.webmail_domains = set(d.lower() for d in webmail_domains)
-        self.distributor_domains = set(d.lower() for d in distributor_domains)
-        self.role_local_parts = set(p.lower() for p in role_local_parts)
+        self.webmail_domains = {d.lower() for d in webmail_domains}
+        self.distributor_domains = {d.lower() for d in distributor_domains}
+        self.role_local_parts = {p.lower() for p in role_local_parts}
         self._explicit_emails: set[str] = set()
         for email in initial_emails:
             self.add_email(email)

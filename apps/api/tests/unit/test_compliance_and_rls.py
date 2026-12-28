@@ -1,12 +1,10 @@
 """Unit tests for RLS context, Alembic isolation, OIDC/SCIM auth, audit chain, and DPDP compliance."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
-from fastapi import HTTPException
-
 from app.compliance.dpdp import (
     DPDP_SCHEDULED_LANGUAGES,
     ComplianceViolationError,
@@ -28,6 +26,7 @@ from app.core.auth import (
 from app.core.config import Settings
 from app.core.db import RLSContext, build_rls_set_local_statements
 from app.core.scim import SCIMGroupPayload, SCIMSyncService, SCIMUserPayload
+from fastapi import HTTPException
 
 
 def test_rls_context_set_local_and_steward_bypass() -> None:
@@ -63,9 +62,7 @@ def test_alembic_excludes_procrastinate_schema() -> None:
         schema = getattr(obj, "schema", None)
         if schema in excluded:
             return False
-        if type_ == "schema" and name in excluded:
-            return False
-        return True
+        return not (type_ == "schema" and name in excluded)
 
     assert include_object(SimpleNamespace(schema="procrastinate"), "procrastinate_jobs", "table") is False
     assert include_object(SimpleNamespace(schema=None), "procrastinate", "schema") is False
@@ -240,7 +237,7 @@ def test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition() -> No
 
     # 90-day grievance SLA
     grievances = GrievanceWorkflow()
-    t0 = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+    t0 = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
     ticket = grievances.submit(
         tenant_id="tenant-1",
         principal_identifier="citizen@example.in",

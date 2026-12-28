@@ -22,6 +22,38 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    networks:
+      - ckg_internal
+
+  migrate:
+    build:
+      context: ../apps/api
+      dockerfile: ../../deploy/Dockerfile.api
+    container_name: ckg-migrate
+    restart: "no"
+    command: ["bash", "/app/scripts/migrate.sh"]
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_OWNER_USER:-ckg_owner}:${POSTGRES_OWNER_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_OWNER_USER:-ckg_owner}:${POSTGRES_OWNER_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs}
+      OIDC_DEV_STUB_ENABLED: "false"
+      AUDIT_HMAC_SECRET: ${AUDIT_HMAC_SECRET:?AUDIT_HMAC_SECRET is required}
+    volumes:
+      - ./scripts/migrate.sh:/app/scripts/migrate.sh:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
     networks:
       - ckg_internal
 
@@ -40,6 +72,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
     networks:
       - ckg_internal
 
@@ -80,6 +117,11 @@ services:
       timeout: 5s
       retries: 12
       start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
     networks:
       - ckg_internal
 
@@ -118,6 +160,11 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 3G
     networks:
       - ckg_internal
 
@@ -146,6 +193,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
       tei:
         condition: service_started
       keycloak:
@@ -155,6 +204,11 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
     networks:
       - ckg_internal
 
@@ -180,8 +234,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
       tei:
         condition: service_started
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
     networks:
       - ckg_internal
 
@@ -208,6 +269,11 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
     networks:
       - ckg_internal
 
@@ -232,6 +298,11 @@ services:
         condition: service_started
       keycloak:
         condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
     networks:
       - ckg_internal
 

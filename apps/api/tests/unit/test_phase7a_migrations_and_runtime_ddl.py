@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Self
 from unittest.mock import MagicMock
 
+import pytest
 from alembic.config import Config
 from alembic.script import ScriptDirectory
-import pytest
-
 from app.core.config import Settings
 from app.graph import postgres_repo as pg_mod
 from app.graph.postgres_repo import PostgresGraphRepository
@@ -24,13 +24,14 @@ def _script_dir() -> ScriptDirectory:
 def test_alembic_has_single_head_and_merges_both_branches() -> None:
     script = _script_dir()
     heads = script.get_heads()
-    assert heads == ["0005_match_snapshots"]
+    assert heads == ["0006_compliance_and_scim_tables"]
 
     ancestors = {rev.revision for rev in script.walk_revisions("base", "heads")}
     assert "0002_audit_partition_helper" in ancestors
     assert "0003_runtime_territory_rls" in ancestors
     assert "0004_merge_heads" in ancestors
     assert "0005_match_snapshots" in ancestors
+    assert "0006_compliance_and_scim_tables" in ancestors
 
 
 def test_snapshot_migration_defines_schema_rls_and_grants() -> None:
@@ -54,7 +55,7 @@ def test_postgres_repo_default_init_skips_privileged_ddl(monkeypatch: pytest.Mon
     executed_sql: list[str] = []
 
     class _FakeConn:
-        def __enter__(self) -> _FakeConn:
+        def __enter__(self) -> Self:
             return self
 
         def __exit__(self, *args: object) -> None:
@@ -86,7 +87,7 @@ def test_postgres_repo_explicit_ensure_schema_runs_ddl(monkeypatch: pytest.Monke
     called = {"count": 0}
 
     class _FakeConn:
-        def __enter__(self) -> _FakeConn:
+        def __enter__(self) -> Self:
             return self
 
         def __exit__(self, *args: object) -> None:

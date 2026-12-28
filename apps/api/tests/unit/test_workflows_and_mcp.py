@@ -247,6 +247,7 @@ def test_step1_contracts_camel_case_serialization_and_validation() -> None:
 @pytest.mark.asyncio
 async def test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard() -> None:
     import json
+
     import httpx
     from app.graph.tei import (
         AirgapViolationError,
@@ -456,7 +457,13 @@ def test_step4_epistemic_partition_contradictions_and_90d_staleness() -> None:
 
 
 def test_step5_hipporag2_ppr_rls_prefilter_hop_cap_and_25_node_limit() -> None:
-    from app.graph.contracts import AuthContext, EpistemicKind, GraphEdgeData, GraphNodeData, HierarchyTier
+    from app.graph.contracts import (
+        AuthContext,
+        EpistemicKind,
+        GraphEdgeData,
+        GraphNodeData,
+        HierarchyTier,
+    )
     from app.graph.ppr import run_personalized_pagerank
 
     nodes = [
@@ -576,7 +583,6 @@ def test_step5_hipporag2_ppr_rls_prefilter_hop_cap_and_25_node_limit() -> None:
 
 @pytest.mark.asyncio
 async def test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap() -> None:
-    from pydantic import ValidationError
     from app.workflows.llm_router import (
         LlmRouter,
         LlmRouterConfig,
@@ -584,6 +590,7 @@ async def test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap() 
         SpendCapExceededError,
         StubLlmProvider,
     )
+    from pydantic import ValidationError
 
     # Cross-region / non-India endpoints MUST be rejected
     with pytest.raises(ValidationError):
@@ -655,6 +662,7 @@ async def test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap() 
 @pytest.mark.asyncio
 async def test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures() -> None:
     import time
+
     from app.graph.contracts import (
         AccountRecord,
         ActiveFireInfo,
@@ -1132,8 +1140,8 @@ def test_step10_next_need_signals_dedupe_burn_budget_and_suppression() -> None:
 
 
 def test_step11_fastapi_rest_and_sse_endpoints_match_frontend_contract() -> None:
-    from fastapi.testclient import TestClient
     from app.main import create_app
+    from fastapi.testclient import TestClient
 
     app = create_app()
     client = TestClient(app)
@@ -1234,16 +1242,19 @@ def test_step11_fastapi_rest_and_sse_endpoints_match_frontend_contract() -> None
 
 
 def test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit() -> None:
-    from fastapi.testclient import TestClient
     from app.graph.contracts import AuditEvent, AuthContext
     from app.main import create_app
-    from app.mcp.auth import InvalidTokenError, InsufficientScopeError
+    from app.mcp.auth import InsufficientScopeError, InvalidTokenError
+    from fastapi.testclient import TestClient
 
     audit_events: list[AuditEvent] = []
 
     class TestAuditSink:
         def record(self, event: AuditEvent) -> None:
             audit_events.append(event)
+
+        def list_events(self, tenant_id: str, *, limit: int = 100, offset: int = 0) -> list[AuditEvent]:
+            return [e for e in reversed(audit_events) if e.tenant_id == tenant_id][offset : offset + limit]
 
     class TestTokenVerifier:
         def verify_bearer(self, token: str, required_audience: str, required_scope: str) -> AuthContext:

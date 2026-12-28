@@ -2,16 +2,15 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.graph.contracts import AuthContext, TokenVerifier
 from app.graph.postgres_repo import PostgresGraphRepository
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 from app.mcp.auth import InMemoryAuditLogger
+from fastapi.testclient import TestClient
 from tests.unit.test_stage3b_reversible_rollback import (
     _FakePgStore,
     _make_account,
@@ -82,8 +81,9 @@ def test_cross_territory_merge_authorized_and_unauthorized_rollback_mocked() -> 
     assert ("tenant-alpha", "match-cross") in store.snapshots
     assert repo.list_matches(admin)[0].status == "merged"
     assert repo.get_account("acc-right", admin) is None
-    assert repo.get_account("acc-left", admin) is not None
-    assert len(repo.get_account("acc-left", admin).graph_nodes) == 2
+    left_after = repo.get_account("acc-left", admin)
+    assert left_after is not None
+    assert len(left_after.graph_nodes) == 2
 
     # Steward authorized for both West and South can roll back
     reverted = repo.rollback_match("match-cross", west_and_south)

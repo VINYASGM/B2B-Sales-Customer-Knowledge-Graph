@@ -6,10 +6,6 @@ import json
 from collections.abc import AsyncIterator
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from fastapi.responses import StreamingResponse
-from pydantic import Field
-
 from app.graph.contracts import AuthContext, CamelModel, SemanticSearchHit
 from app.graph.tei import EmbeddingDimensionError
 from app.ingestion.customer_service import ingest_customer_content
@@ -21,6 +17,9 @@ from app.routers import (
     require_rest_auth,
 )
 from app.workflows.account_brief import AccountBriefWorkflow
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi.responses import StreamingResponse
+from pydantic import Field
 
 router = APIRouter(prefix="/api/accounts", tags=["accounts"])
 

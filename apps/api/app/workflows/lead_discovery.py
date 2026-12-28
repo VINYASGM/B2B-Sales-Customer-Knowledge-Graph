@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import cast
+
+from app.compliance.suppression import BounceGateResult
 from app.graph.contracts import (
     AccountRecord,
     CamelModel,
@@ -26,6 +30,9 @@ class LeadDiscoveryResult(CamelModel):
     candidates: list[DiscoveryCandidate]
     suppressed_count: int
     minor_excluded_count: int
+    bounce_gate_blocked: bool = False
+    bounce_gate_reason: str | None = None
+    predicted_bounce_rate: float = 0.0
 
 
 def is_contact_eligible(
@@ -47,8 +54,16 @@ def is_contact_eligible(
 class LeadDiscoveryWorkflow:
     """Finds authorized B2B buying-committee candidates while enforcing DPDP suppression."""
 
-    def __init__(self, *, suppression_checker: SuppressionChecker | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        suppression_checker: SuppressionChecker | None = None,
+        suppression_store: object | None = None,
+        on_bounce_gate_block: Callable[[str], None] | None = None,
+    ) -> None:
         self._suppression_checker = suppression_checker
+        self._suppression_store = suppression_store
+        self._on_bounce_gate_block = on_bounce_gate_block
 
     def discover(
         self,
@@ -56,11 +71,14 @@ class LeadDiscoveryWorkflow:
         accounts: list[AccountRecord],
         icp_keywords: list[str] | None = None,
         technographic_keywords: list[str] | None = None,
+        tenant_id: str | None = None,
+        bounce_probability_by_email: dict[str, float] | None = None,
     ) -> LeadDiscoveryResult:
         icp = [k.lower() for k in (icp_keywords or []) if k.strip()]
         tech = [k.lower() for k in (technographic_keywords or []) if k.strip()]
 
         candidates: list[DiscoveryCandidate] = []
+        candidate_emails: list[str] = []
         suppressed_count = 0
         minor_excluded_count = 0
 
@@ -100,6 +118,45 @@ class LeadDiscoveryWorkflow:
                         epistemic=EpistemicKind.AI_INFERENCE,
                         provenance_id=person.provenance_id,
                     )
+                )
+                candidate_emails.append(person.email)
+
+        if self._suppression_store is not None and candidate_emails:
+            resolved_tenant = tenant_id or (accounts[0].tenant_id if accounts else "tenant-default")
+            gate_fn = getattr(self._suppression_store, "evaluate_pre_send_bounce_gate", None)
+            if callable(gate_fn):
+                gate = cast(
+                    BounceGateResult,
+                    gate_fn(
+                        tenant_id=resolved_tenant,
+                        recipient_emails=candidate_emails,
+                        bounce_probability_by_email=bounce_probability_by_email or {},
+                        channel="lead_discovery",
+                    ),
+                )
+                suppressed_count += len(gate.suppressed_recipients)
+                if not gate.allowed:
+                    if self._on_bounce_gate_block is not None:
+                        self._on_bounce_gate_block(resolved_tenant)
+                    return LeadDiscoveryResult(
+                        candidates=[],
+                        suppressed_count=suppressed_count,
+                        minor_excluded_count=minor_excluded_count,
+                        bounce_gate_blocked=True,
+                        bounce_gate_reason=gate.reason,
+                        predicted_bounce_rate=gate.predicted_bounce_rate,
+                    )
+                allowed_emails = set(gate.eligible_recipients)
+                candidates = [
+                    c for c, email in zip(candidates, candidate_emails, strict=True) if email in allowed_emails
+                ]
+                return LeadDiscoveryResult(
+                    candidates=candidates,
+                    suppressed_count=suppressed_count,
+                    minor_excluded_count=minor_excluded_count,
+                    bounce_gate_blocked=False,
+                    bounce_gate_reason=gate.reason,
+                    predicted_bounce_rate=gate.predicted_bounce_rate,
                 )
 
         return LeadDiscoveryResult(

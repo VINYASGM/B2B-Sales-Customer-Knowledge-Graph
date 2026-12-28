@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from .contracts import BiTemporalAssertion, CamelModel, EpistemicKind, Stakeholder
 
@@ -57,7 +57,7 @@ def tag_contact_staleness(
     stale_after_days: int = 90,
 ) -> list[Stakeholder]:
     """Tag contacts unverified for strictly more than stale_after_days (>90d) as stale."""
-    ref = parse_iso_date(reference_date) if reference_date else datetime.now(timezone.utc).date()
+    ref = parse_iso_date(reference_date) if reference_date else datetime.now(UTC).date()
     result: list[Stakeholder] = []
     for person in stakeholders:
         age_days = (ref - parse_iso_date(person.last_verified_at)).days
@@ -68,9 +68,9 @@ def tag_contact_staleness(
 def parse_iso_date(value: str) -> date:
     """Parse an ISO-8601 date or timestamp prefix (YYYY-MM-DD...) to a UTC date."""
     if "T" in value:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        dt = datetime.fromisoformat(value)
         if dt.tzinfo is not None:
-            dt = dt.astimezone(timezone.utc)
+            dt = dt.astimezone(UTC)
         return dt.date()
     return date.fromisoformat(value[:10])
 
@@ -97,9 +97,7 @@ def is_active_at(
     target = parse_iso_date(as_of)
     if parse_iso_date(assertion.valid_from) > target:
         return False
-    if assertion.valid_until is not None and parse_iso_date(assertion.valid_until) < target:
-        return False
-    return True
+    return not (assertion.valid_until is not None and parse_iso_date(assertion.valid_until) < target)
 
 
 class BiTemporalGraphStore:

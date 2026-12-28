@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import uuid4
 
@@ -66,7 +66,7 @@ class PossibleMatchItem:
     right_cluster_id: str
     score: MatchScore
     status: Literal["pending", "merged", "rejected"] = "pending"
-    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     adjudicated_by: str | None = None
     adjudicated_at: datetime | None = None
 
@@ -103,7 +103,7 @@ class InvalidationEvent:
     reason: str
     blacklisted_shared_emails: tuple[str, ...] = ()
     artifact_types: tuple[str, ...] = ("account_brief", "rollup", "signal")
-    emitted_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    emitted_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
 @dataclass
@@ -336,7 +336,7 @@ class ResolutionRegistry:
             merged_version=new_version,
             trigger_email=trigger_email,
             merged_by=actor_id,
-            merged_at=datetime.now(timezone.utc),
+            merged_at=datetime.now(UTC),
         )
 
         left.member_xrefs = combined_xrefs
@@ -452,7 +452,7 @@ class ResolutionRegistry:
         if item.status != "pending":
             raise ValueError(f"Match '{match_id}' is already adjudicated ({item.status}).")
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         live_left_cid, live_right_cid = self._resolve_live_cluster_pair(item)
         event: InvalidationEvent | None = None
 

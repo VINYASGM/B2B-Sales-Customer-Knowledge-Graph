@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import uuid4
 
-from fastapi import HTTPException, Request, status
-
 from app.graph.contracts import AuditEvent, AuthContext, TokenVerifier
 from app.mcp.auth import InsufficientScopeError, InvalidTokenError
+from fastapi import HTTPException, Request, status
 
 SSE_HEADERS = {
     "Cache-Control": "no-cache",
@@ -169,7 +168,7 @@ def record_audit_event(
             action=action,
             resource=resource,
             outcome=outcome,
-            timestamp=datetime.now(timezone.utc).isoformat(),
+            timestamp=datetime.now(UTC).isoformat(),
             metadata=metadata or {},
         )
     )

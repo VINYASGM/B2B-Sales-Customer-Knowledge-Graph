@@ -5,11 +5,10 @@ from logging.config import fileConfig
 from typing import Any
 
 from alembic import context
+from app.core.config import get_settings
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-
-from app.core.config import get_settings
 
 config = context.config
 
@@ -32,9 +31,7 @@ def include_object(
     schema = getattr(obj, "schema", None)
     if schema in EXCLUDED_SCHEMAS:
         return False
-    if type_ == "schema" and name in EXCLUDED_SCHEMAS:
-        return False
-    return True
+    return not (type_ == "schema" and name in EXCLUDED_SCHEMAS)
 
 
 def _get_migration_url() -> str:

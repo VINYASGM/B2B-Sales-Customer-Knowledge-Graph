@@ -6,6 +6,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Literal
 
 from app.graph.contracts import AccountRecord, CamelModel, TerritoryChip
+from app.workflows.llm_router import LlmRouter, ModelTier
 
 _UNMODELED_METRICS = (
     "employee happiness",
@@ -77,8 +78,10 @@ class TerritoryQueryWorkflow:
         self,
         *,
         summarizer: Callable[[str], Awaitable[str]] | None = None,
+        llm_router: LlmRouter | None = None,
     ) -> None:
         self._summarizer = summarizer
+        self._llm_router = llm_router
 
     def compile_chips(self, query: str) -> list[TerritoryChip]:
         q = query.lower()
@@ -104,6 +107,7 @@ class TerritoryQueryWorkflow:
         query: str,
         chips: list[TerritoryChip] | None = None,
         hops: Literal[1, 2] = 2,
+        tenant_id: str | None = None,
     ) -> TerritoryQueryResult:
         if hops not in (1, 2):
             raise ValueError(f"hops must be 1 or 2, got {hops}")
@@ -132,8 +136,20 @@ class TerritoryQueryWorkflow:
         if self._summarizer is not None:
             try:
                 summary = await self._summarizer(f"{query} -> {default_summary}")
-            except Exception:
+            except Exception:  # noqa: BLE001 — degrade gracefully when summarizer fails
                 summary = "Summary unavailable — inspect matched records below"
+        elif self._llm_router is not None:
+            resolved_tenant = tenant_id or (accounts[0].tenant_id if accounts else "tenant-default")
+            try:
+                llm_resp = await self._llm_router.generate(
+                    tenant_id=resolved_tenant,
+                    tier=ModelTier.SYNTHESIS,
+                    prompt=f"{query} -> {default_summary}",
+                    cache_key=f"territory:{query}:{hops}:{len(matched)}:{total_arr}",
+                )
+                summary = llm_resp.text
+            except Exception:  # noqa: BLE001 — fall back to deterministic summary on LLM failure
+                summary = default_summary
 
         return TerritoryQueryResult(
             query=query,

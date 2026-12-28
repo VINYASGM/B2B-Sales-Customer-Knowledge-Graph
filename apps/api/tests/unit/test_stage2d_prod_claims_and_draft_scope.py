@@ -1,11 +1,9 @@
 """Stage 2D tests: fail-closed production territory claims and ckg:draft:approve scope."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
-from fastapi.testclient import TestClient
-
 from app.core.auth import LocalOIDCDevStub, build_protected_resource_metadata
 from app.core.config import Settings
 from app.graph.contracts import (
@@ -20,6 +18,7 @@ from app.graph.postgres_repo import OIDCTokenVerifierAdapter
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 from app.mcp.auth import LocalDevTokenVerifier
+from fastapi.testclient import TestClient
 
 
 def _make_account(account_id: str, *, tenant_id: str = "tenant-a", territory: str = "KA-BLR") -> AccountRecord:
@@ -88,7 +87,7 @@ def test_production_oidc_missing_empty_and_whitespace_territories_fail_closed() 
     client, stub, settings, _ = _setup_app()
 
     # Raw JWT with no 'territories' claim at all
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     no_terr_jwt = jwt.encode(
         {
             "iss": settings.oidc_issuer,

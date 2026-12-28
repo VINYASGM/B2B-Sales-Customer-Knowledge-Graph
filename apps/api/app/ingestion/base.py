@@ -31,7 +31,7 @@ def resolve_airgapped_mode(explicit: bool | None = None) -> bool:
         from app.core.config import get_settings  # type: ignore[import-not-found]
 
         return bool(get_settings().airgapped_mode)
-    except Exception:
+    except Exception:  # noqa: BLE001 — fail closed to air-gapped mode if settings cannot load
         return True
 
 
@@ -176,7 +176,7 @@ class BaseConnector(ABC):
                 filtered.append(rec)
                 continue
             try:
-                rec_ts = ensure_utc(datetime.fromisoformat(raw_ts.replace("Z", "+00:00")))
+                rec_ts = ensure_utc(datetime.fromisoformat(raw_ts))
             except ValueError:
                 filtered.append(rec)
                 continue

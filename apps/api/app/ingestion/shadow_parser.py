@@ -12,8 +12,8 @@ from typing import Any
 from app.ingestion.models import (
     EpisodeFormat,
     IngestionValidationError,
-    ParseError,
     ParsedBatch,
+    ParseError,
     RawEpisode,
     canonical_payload_hash,
     ensure_utc,
@@ -175,10 +175,9 @@ def _decode_csv_records(content: str) -> tuple[list[tuple[int, dict[str, Any]]],
         return records, errors
     for line_no, row in enumerate(reader, start=2):
         # Skip completely blank rows
-        if all((v is None or str(v).strip() == "") for k, v in row.items() if k is not None):
-            if not row.get(None):
-                continue
-        if None in row and row[None]:
+        if all((v is None or str(v).strip() == "") for k, v in row.items() if k is not None) and not row.get(None):
+            continue
+        if row.get(None):
             errors.append(
                 ParseError(
                     line_number=line_no,

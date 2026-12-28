@@ -284,3 +284,58 @@ export interface SemanticSearchResponse {
   query: string;
   hits: SemanticSearchHit[];
 }
+
+export type ComplianceIdentifierType = "email" | "phone" | "pan" | "external_id";
+export type SuppressionChannel = "all" | "email" | "whatsapp" | "phone" | "linkedin" | "lead_discovery";
+
+export interface ComplianceNotice {
+  noticeId: string;
+  tenantId: string;
+  version: string;
+  languageCode: string;
+  section3cIiExempt: boolean;
+  noticeTextSha256: string;
+  publishedAt: string;
+}
+
+export interface GrievanceTicket {
+  grievanceId: string;
+  tenantId: string;
+  principalHash: string;
+  requestType: "access" | "correction" | "erasure" | "withdrawal" | "grievance";
+  status: "open" | "in_review" | "resolved" | "rejected";
+  submittedAt: string;
+  dueAt: string;
+  resolvedAt: string | null;
+}
+
+export interface ErasureJob {
+  erasureJobId: string;
+  tenantId: string;
+  principalHash: string;
+  identifierType: ComplianceIdentifierType;
+  status: "scheduled_notice" | "completed" | "cancelled";
+  noticeSentAt: string;
+  executeAfter: string;
+  completedAt: string | null;
+}
+
+export interface SuppressionEntry {
+  suppressionId: string;
+  tenantId: string;
+  identifierHash: string;
+  channel: SuppressionChannel;
+  source: string;
+  suppressedAt: string;
+}
+
+export interface ConnectorStatus {
+  sourceSystem: string;
+  mode: string;
+  staleAfterHours: number;
+  lastSyncedAt: string | null;
+  lastRecordCount: number;
+  lastError: string | null;
+  cursorValue: string | null;
+  isStale: boolean;
+}

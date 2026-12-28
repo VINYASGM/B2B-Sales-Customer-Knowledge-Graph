@@ -1,17 +1,16 @@
 """Stage 3D OIDC Identity and Security Audit regression tests."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
-from fastapi.testclient import TestClient
-
 from app.core.auth import LocalOIDCDevStub, OIDCResourceServer
 from app.core.config import Settings, get_settings
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
+from fastapi.testclient import TestClient
 
 
 def test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens(
@@ -78,7 +77,7 @@ def test_jwt_rejects_expired_wrong_aud_wrong_iss_and_alg_none() -> None:
     assert client.get("/api/accounts", headers={"Authorization": f"Bearer {wrong_aud}"}).status_code == 401
 
     # Wrong issuer -> 401
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     wrong_iss = jwt.encode(
         {
             "iss": "https://evil.example.com",
@@ -147,7 +146,7 @@ def test_jwks_mode_rejects_hs256_algorithm_confusion(monkeypatch: pytest.MonkeyP
 
     monkeypatch.setattr(server._jwk_client, "get_signing_key_from_jwt", lambda _tok: _FakeKey())
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     hs256_token = jwt.encode(
         {
             "iss": "https://idp.example.com",

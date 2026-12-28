@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
-
 from app.graph.contracts import AuthContext
 from app.routers import DRAFT_APPROVER_ROLES, record_audit_event, require_rest_auth
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 router = APIRouter(prefix="/api", tags=["signals"])
 

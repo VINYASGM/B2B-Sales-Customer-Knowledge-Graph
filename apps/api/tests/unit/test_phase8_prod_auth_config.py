@@ -1,10 +1,11 @@
 """Unit tests for Phase 8 Stage 2A production authentication fail-closed configuration."""
 from __future__ import annotations
 
-import pytest
-from pydantic import ValidationError
+from typing import Literal
 
+import pytest
 from app.core.config import Settings
+from pydantic import ValidationError
 
 
 def test_production_rejects_dev_stub_and_missing_jwks() -> None:
@@ -65,7 +66,9 @@ def test_production_requires_jwks_even_when_airgapped() -> None:
 
 
 @pytest.mark.parametrize("environment", ["staging", "production"])
-def test_non_development_environments_reject_dev_stub(environment: str) -> None:
+def test_non_development_environments_reject_dev_stub(
+    environment: Literal["development", "staging", "production"],
+) -> None:
     with pytest.raises(ValidationError, match="OIDC dev stub must be disabled"):
         Settings(
             environment=environment,
