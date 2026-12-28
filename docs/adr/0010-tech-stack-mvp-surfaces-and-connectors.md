@@ -25,7 +25,7 @@ Phase 1 product and domain invariants ([[0007-domain-architecture-invariants|ADR
 - **Monorepo Layout**:
   - `apps/api/`: Python 3.13 FastAPI core API, Procrastinate async workers, ER/graph engines, and MCP server (`uv`).
   - `apps/web/`: Next.js App Router (TypeScript) standalone web application.
-  - `deploy/`: Docker Compose, Caddyfile, Postgres init/role scripts, and K8s manifests.
+  - `deploy/`: Docker Compose, Caddyfile, Postgres init/role scripts, bundled Keycloak realm import (`deploy/keycloak/realm-thinkgraph.json`), and K8s manifests.
   - `evals/`: Seeded Synthetic Indian B2B Gold Eval Fixtures for automated precision/recall benchmarking.
 
 ### 2. Primary Backend, Database, Queue & Auth
@@ -34,7 +34,7 @@ Phase 1 product and domain invariants ([[0007-domain-architecture-invariants|ADR
 - **ORM & Migrations**: **SQLAlchemy 2.0 Async + `psycopg 3`** (shared driver with Procrastinate) + **Alembic** executed under a dedicated schema-owner role with explicit SQL steps for RLS policies, `FORCE ROW LEVEL SECURITY`, `btree_gist` constraints, and `pgvector` HNSW indexes.
 - **Transactional Async Queue (`Procrastinate`, No Redis)**: Installed into a dedicated `procrastinate` Postgres schema (excluded via Alembic `include_object` hook). Because `PsycopgConnector` expects to own an `AsyncConnectionPool`, transactional job deferrals inside an open SQLAlchemy `AsyncSession` (ingestion, entity merges, PPR refreshes, DPDP erasures) invoke Procrastinate's underlying SQL defer function directly on the active session—or pass through a thin non-committing connection adapter—so neither side commits or closes the transaction early.
 - **Identity, SCIM & Pre-Retrieval Auth**:
-  - FastAPI acts purely as an **OIDC / OAuth 2.1 Resource Server** (JWKS verification, **RFC 9728** Protected Resource Metadata, **RFC 8707** `aud`/scope enforcement for delegated per-user MCP tool calls), integrating with enterprise Okta/Entra ID/Keycloak in production and a lightweight local OIDC dev stub (optional Keycloak via Compose profile).
+  - FastAPI acts purely as an **OIDC / OAuth 2.1 Resource Server** (JWKS verification, **RFC 9728** Protected Resource Metadata, **RFC 8707** `aud`/scope enforcement for delegated per-user MCP tool calls), integrating with the self-hosted **Keycloak 26** service bundled in Compose (or an enterprise Okta/Entra ID/Keycloak IdP). The bundled realm import provisions a public PKCE-S256 browser client with only `openid profile email ckg:read` scopes, realm roles for privileged stewardship/draft actions, and admin-managed `tenant_id`/`territories` user-profile claims. Production fails closed without a JWKS URL and rejects the local OIDC dev stub; privileged stops and UI writes enforce server-side roles rather than browser-requestable scopes.
   - Minimal **SCIM 2.0** receiver endpoints sync users, groups, and territory assignments into Postgres.
   - Strict pre-retrieval enforcement in Postgres RLS prior to `pgvector` queries and prior to loading tenant/user-authorized subgraphs into Python/DuckDB; deterministic Python policy layer handles field-level masking (PII/pricing) and high-impact action authorization (merge/unmerge/DPDP erasure).
 - **1-Year DPDP Security & Access Audit Logs**: Monthly-partitioned `security_audit_logs` table in Postgres 17 (`REVOKE UPDATE, DELETE, TRUNCATE` from the app role + blocking trigger + per-tenant hash chain) storing pseudonymous IDs/metadata only (no raw PII) so GDPR/DPDP erasure never conflicts with 1-year log retention, paired with a scheduled Procrastinate maintenance job that pre-creates upcoming monthly partitions and detaches/archives partitions past 12 months.
@@ -66,7 +66,7 @@ Phase 1 product and domain invariants ([[0007-domain-architecture-invariants|ADR
 - Single-origin Caddy routing cleanly supports SSE streaming, MCP Streamable HTTP, and OAuth 2.1 `/.well-known/*` discovery.
 
 ## Negative Consequences / Tradeoffs
-- Running HuggingFace TEI + Postgres 17 + FastAPI + Procrastinate + Next.js + Caddy requires careful Docker Compose memory budgeting on modest dev machines (CPU TEI and optional Keycloak Compose profile mitigate baseline RAM footprint).
+- Running HuggingFace TEI + Postgres 17 + FastAPI + Procrastinate + Next.js + Caddy + bundled Keycloak 26 and its dedicated Postgres database requires careful Docker Compose memory budgeting on modest dev machines (CPU TEI mitigates most of the baseline RAM footprint).
 - Keeping `pgvector` + adjacency CTEs + Python/DuckDB PPR instead of Neo4j places the burden of deep multi-hop query optimization on well-indexed Postgres recursive queries and bounded subgraph extraction.
 
 ## Invariants & Compliance Rules

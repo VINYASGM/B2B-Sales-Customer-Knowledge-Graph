@@ -18,7 +18,7 @@ from app.main import create_app
 
 def _make_client(repo: InMemoryGraphRepository | None = None) -> tuple[TestClient, LocalOIDCDevStub, InMemoryGraphRepository]:
     settings = Settings(
-        environment="staging",
+        environment="development",
         airgapped_mode=True,
         oidc_issuer="https://localhost/.well-known/oidc-dev",
         oidc_audience="ckg-api",

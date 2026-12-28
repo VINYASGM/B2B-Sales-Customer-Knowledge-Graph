@@ -63,27 +63,83 @@ export function validateOidcEndpointUrl(rawUrl: string, label: string): string {
   throw new OidcAuthError(`Insecure or unsupported protocol for OIDC ${label}: ${parsed.protocol}`);
 }
 
-export function getOidcConfig(): OidcConfig | null {
-  const issuer = process.env.NEXT_PUBLIC_OIDC_ISSUER?.trim() ?? "";
-  const clientId = process.env.NEXT_PUBLIC_OIDC_CLIENT_ID?.trim() ?? "";
+export const DEFAULT_OIDC_BROWSER_SCOPE = "openid profile email ckg:read";
+const FORBIDDEN_BROWSER_SCOPES = new Set([
+  "ckg:write",
+  "ckg:admin",
+  "ckg:steward",
+  "ckg:draft:approve",
+  "ckg:erasure",
+  "ckg:scim",
+]);
+
+export interface OidcEnvironmentInput {
+  nodeEnv?: string;
+  issuer?: string;
+  clientId?: string;
+  redirectUri?: string;
+  audience?: string;
+  scope?: string;
+  authorizationEndpoint?: string;
+  tokenEndpoint?: string;
+  endSessionEndpoint?: string;
+  devStubEnabled?: string;
+}
+
+function readOidcEnvironment(): OidcEnvironmentInput {
+  return {
+    nodeEnv: process.env.NODE_ENV,
+    issuer: process.env.NEXT_PUBLIC_OIDC_ISSUER,
+    clientId: process.env.NEXT_PUBLIC_OIDC_CLIENT_ID,
+    redirectUri: process.env.NEXT_PUBLIC_OIDC_REDIRECT_URI,
+    audience: process.env.NEXT_PUBLIC_OIDC_AUDIENCE,
+    scope: process.env.NEXT_PUBLIC_OIDC_SCOPE,
+    authorizationEndpoint: process.env.NEXT_PUBLIC_OIDC_AUTH_ENDPOINT,
+    tokenEndpoint: process.env.NEXT_PUBLIC_OIDC_TOKEN_ENDPOINT,
+    endSessionEndpoint: process.env.NEXT_PUBLIC_OIDC_LOGOUT_ENDPOINT,
+    devStubEnabled: process.env.NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED,
+  };
+}
+
+export function isDevStubAuthEnabled(input?: { nodeEnv?: string; flag?: string }): boolean {
+  const nodeEnv = input?.nodeEnv ?? process.env.NODE_ENV;
+  const flag = input?.flag ?? process.env.NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED;
+  return nodeEnv !== "production" && flag === "true";
+}
+
+export function getOidcConfig(
+  env: OidcEnvironmentInput = readOidcEnvironment(),
+  originOverride?: string
+): OidcConfig | null {
+  if (env.nodeEnv === "production" && env.devStubEnabled === "true") {
+    return null;
+  }
+  const issuer = env.issuer?.trim() ?? "";
+  const clientId = env.clientId?.trim() ?? "";
   if (!issuer || !clientId) {
     return null;
   }
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const scope = env.scope?.trim() || DEFAULT_OIDC_BROWSER_SCOPE;
+  const requestedScopes = scope.split(/\s+/);
+  if (
+    !requestedScopes.includes("openid") ||
+    requestedScopes.some((requested) => FORBIDDEN_BROWSER_SCOPES.has(requested))
+  ) {
+    return null;
+  }
+  const origin =
+    originOverride ?? (typeof window !== "undefined" ? window.location.origin : "");
   const redirectUri =
-    process.env.NEXT_PUBLIC_OIDC_REDIRECT_URI?.trim() ||
-    (origin ? `${origin}/auth/callback` : "/auth/callback");
+    env.redirectUri?.trim() || (origin ? `${origin}/auth/callback` : "/auth/callback");
   return {
     issuer: issuer.replace(/\/+$/, ""),
     clientId,
     redirectUri,
-    audience: process.env.NEXT_PUBLIC_OIDC_AUDIENCE?.trim() || "ckg-api",
-    scope:
-      process.env.NEXT_PUBLIC_OIDC_SCOPE?.trim() ||
-      "openid profile email ckg:read ckg:steward ckg:draft:approve",
-    authorizationEndpoint: process.env.NEXT_PUBLIC_OIDC_AUTH_ENDPOINT?.trim() || undefined,
-    tokenEndpoint: process.env.NEXT_PUBLIC_OIDC_TOKEN_ENDPOINT?.trim() || undefined,
-    endSessionEndpoint: process.env.NEXT_PUBLIC_OIDC_LOGOUT_ENDPOINT?.trim() || undefined,
+    audience: env.audience?.trim() || "ckg-api",
+    scope,
+    authorizationEndpoint: env.authorizationEndpoint?.trim() || undefined,
+    tokenEndpoint: env.tokenEndpoint?.trim() || undefined,
+    endSessionEndpoint: env.endSessionEndpoint?.trim() || undefined,
   };
 }
 

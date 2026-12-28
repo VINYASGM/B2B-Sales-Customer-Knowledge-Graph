@@ -260,6 +260,7 @@ class AuthContext(CamelModel):
     subject_id: str
     tenant_id: str
     territories: list[str] = Field(default_factory=list)
+    roles: list[str] = Field(default_factory=list)
     scopes: list[str] = Field(default_factory=list)
     is_admin: bool = False
     allow_unrestricted_territories: bool = False

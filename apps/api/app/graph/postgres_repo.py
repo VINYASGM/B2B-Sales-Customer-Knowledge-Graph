@@ -939,6 +939,7 @@ class OIDCTokenVerifierAdapter:
             subject_id=principal.user_id,
             tenant_id=principal.tenant_id,
             territories=list(principal.territories),
+            roles=list(principal.roles),
             scopes=list(principal.scopes),
             is_admin=any(r in {"admin", "steward"} for r in principal.roles),
             allow_unrestricted_territories=False,

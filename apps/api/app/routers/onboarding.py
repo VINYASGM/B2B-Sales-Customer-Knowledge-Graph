@@ -8,7 +8,7 @@ from pydantic import Field
 from app.graph.contracts import AuthContext, CamelModel
 from app.ingestion.customer_service import ingest_customer_content
 from app.ingestion.models import EpisodeFormat
-from app.routers import record_audit_event, require_rest_auth
+from app.routers import STEWARD_ROLES, record_audit_event, require_rest_auth
 
 router = APIRouter(prefix="/api/onboarding", tags=["onboarding"])
 
@@ -72,7 +72,7 @@ async def preview_onboarding(
 async def ingest_onboarding(
     body: OnboardingIngestRequest,
     request: Request,
-    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
 ) -> dict[str, object]:
     if not body.content.strip():
         raise HTTPException(

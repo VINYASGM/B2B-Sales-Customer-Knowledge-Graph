@@ -92,7 +92,7 @@ def _make_signal(signal_id: str, account_id: str) -> SignalItem:
 
 def _make_auth_client(repo: InMemoryGraphRepository) -> tuple[TestClient, LocalOIDCDevStub]:
     settings = Settings(
-        environment="staging",
+        environment="development",
         airgapped_mode=True,
         oidc_issuer="https://localhost/.well-known/oidc-dev",
         oidc_audience="ckg-api",

@@ -370,14 +370,16 @@ def test_postgres_rollback_transaction_atomicity_on_failure_mocked() -> None:
 def test_unauthorized_rollback_and_audit_preservation_in_memory() -> None:
     class _ScopeTokenVerifier(TokenVerifier):
         def verify_bearer(self, token: str, required_audience: str, required_scope: str) -> AuthContext:
-            scopes = ["ckg:read"] if token == "read-only" else ["ckg:read", "ckg:steward"]
+            is_steward = token != "read-only"
+            scopes = ["ckg:read", "ckg:steward"] if is_steward else ["ckg:read"]
             if required_scope and required_scope not in scopes:
                 raise InsufficientScopeError(f"Missing required scope: {required_scope}")
             return AuthContext(
                 subject_id="user-1",
                 tenant_id="tenant-demo",
+                roles=["steward"] if is_steward else ["viewer"],
                 scopes=scopes,
-                is_admin=True,
+                is_admin=is_steward,
                 allow_unrestricted_territories=True,
             )
 
@@ -393,7 +395,7 @@ def test_unauthorized_rollback_and_audit_preservation_in_memory() -> None:
     client = TestClient(app)
     match_id = client.get("/api/stewardship/matches", headers={"Authorization": "Bearer steward"}).json()[0]["id"]
 
-    # Unauthorized user without ckg:steward cannot roll back
+    # Unauthorized viewer cannot roll back even with a read token
     unauth_resp = client.post(
         f"/api/stewardship/matches/{match_id}/rollback",
         headers={"Authorization": "Bearer read-only"},

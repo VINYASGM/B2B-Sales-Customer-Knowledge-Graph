@@ -7,9 +7,12 @@ import {
   buildAuthorizationUrl,
   buildTenantUserKey,
   completeAuthCallback,
+  DEFAULT_OIDC_BROWSER_SCOPE,
   createSingleFlightCallbackRunner,
   createSingleFlightTokenGetter,
   discoverOidcEndpoints,
+  getOidcConfig,
+  isDevStubAuthEnabled,
   isSessionExpired,
   refreshOidcSession,
   sessionFromToken,
@@ -42,6 +45,62 @@ function memoryStorage() {
     removeItem: (k: string) => void map.delete(k),
   };
 }
+
+test("getOidcConfig defaults the browser to read-only scopes and derives the callback URL", () => {
+  const cfg = getOidcConfig(
+    {
+      issuer: "https://localhost/realms/thinkgraph/",
+      clientId: "ckg-web",
+    },
+    "https://sales.example.com"
+  );
+  assert.ok(cfg);
+  assert.equal(cfg.scope, DEFAULT_OIDC_BROWSER_SCOPE);
+  assert.equal(cfg.scope, "openid profile email ckg:read");
+  assert.equal(cfg.issuer, "https://localhost/realms/thinkgraph");
+  assert.equal(cfg.redirectUri, "https://sales.example.com/auth/callback");
+  assert.equal(cfg.audience, "ckg-api");
+
+  const production = getOidcConfig(
+    {
+      nodeEnv: "production",
+      issuer: "https://id.example.com/realms/thinkgraph",
+      clientId: "ckg-web",
+    },
+    "https://sales.example.com"
+  );
+  assert.ok(production);
+});
+
+test("getOidcConfig fails closed for privileged browser scopes, partial config, or production dev stub", () => {
+  const base = {
+    issuer: "https://id.example.com/realms/thinkgraph",
+    clientId: "ckg-web",
+  };
+  for (const scope of [
+    "openid profile email ckg:read ckg:steward",
+    "openid profile email ckg:read ckg:draft:approve",
+    "openid profile email ckg:read ckg:erasure",
+    "openid profile email ckg:read ckg:scim",
+    "profile email ckg:read",
+  ]) {
+    assert.equal(getOidcConfig({ ...base, scope }, "https://sales.example.com"), null, scope);
+  }
+  assert.equal(getOidcConfig({ clientId: "ckg-web" }, "https://sales.example.com"), null);
+  assert.equal(getOidcConfig({ issuer: base.issuer }, "https://sales.example.com"), null);
+  assert.equal(
+    getOidcConfig({ ...base, nodeEnv: "production", devStubEnabled: "true" }, "https://sales.example.com"),
+    null
+  );
+});
+
+test("isDevStubAuthEnabled requires an explicit flag and is always false in production", () => {
+  assert.equal(isDevStubAuthEnabled({ nodeEnv: "development", flag: "true" }), true);
+  assert.equal(isDevStubAuthEnabled({ nodeEnv: "test", flag: "true" }), true);
+  assert.equal(isDevStubAuthEnabled({ nodeEnv: "development", flag: "false" }), false);
+  assert.equal(isDevStubAuthEnabled({ nodeEnv: "development" }), false);
+  assert.equal(isDevStubAuthEnabled({ nodeEnv: "production", flag: "true" }), false);
+});
 
 test("PKCE login initiation and callback validation (state + nonce + token exchange)", async () => {
   const storage = memoryStorage();

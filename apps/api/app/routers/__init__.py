@@ -19,6 +19,22 @@ SSE_HEADERS = {
 }
 
 _BEARER_CHALLENGE = 'Bearer resource_metadata="/.well-known/oauth-protected-resource"'
+STEWARD_ROLES: tuple[str, ...] = ("admin", "steward")
+DRAFT_APPROVER_ROLES: tuple[str, ...] = ("admin", "steward", "manager", "rep")
+
+
+def _enforce_roles(auth: AuthContext, required_roles: tuple[str, ...]) -> None:
+    if not required_roles:
+        return
+    if auth.roles:
+        allowed = any(role in required_roles for role in auth.roles)
+    else:
+        allowed = auth.is_admin
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"Insufficient role; requires one of: {', '.join(required_roles)}.",
+        )
 
 
 def _extract_bearer_token(request: Request) -> str | None:
@@ -66,7 +82,11 @@ def _verify_request_token(request: Request, token: str, required_scope: str) -> 
         ) from exc
 
 
-def require_rest_auth(required_scope: str = "ckg:read") -> Callable[[Request], AuthContext]:
+def require_rest_auth(
+    required_scope: str = "ckg:read",
+    *,
+    required_roles: tuple[str, ...] = (),
+) -> Callable[[Request], AuthContext]:
     """FastAPI dependency enforcing bearer-token auth in production/Postgres/verifier modes.
 
     In explicit local development (`auth_required=False`), allows unauthenticated standalone
@@ -78,6 +98,7 @@ def require_rest_auth(required_scope: str = "ckg:read") -> Callable[[Request], A
         token = _extract_bearer_token(request)
         if token is not None:
             auth = _verify_request_token(request, token, required_scope)
+            _enforce_roles(auth, required_roles)
             request.state.auth = auth
             return auth
 
@@ -95,6 +116,7 @@ def require_rest_auth(required_scope: str = "ckg:read") -> Callable[[Request], A
         dev_auth = AuthContext(
             subject_id="demo-user",
             tenant_id="tenant-demo",
+            roles=["admin"],
             scopes=["ckg:read", "ckg:steward", "ckg:draft:approve"],
             is_admin=True,
             allow_unrestricted_territories=True,
@@ -119,6 +141,7 @@ def get_request_auth(request: Request) -> AuthContext:
     return AuthContext(
         subject_id="demo-user",
         tenant_id="tenant-demo",
+        roles=["admin"],
         scopes=["ckg:read", "ckg:steward", "ckg:draft:approve"],
         is_admin=True,
         allow_unrestricted_territories=True,

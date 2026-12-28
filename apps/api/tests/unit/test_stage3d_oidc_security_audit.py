@@ -14,11 +14,17 @@ from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 
 
-def test_staging_memory_rejects_local_dev_static_token(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Staging with memory backend must not fall back to LocalDevTokenVerifier('dev-local-token')."""
+def test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Staging with memory backend must use OIDC and expose no dev token endpoint."""
     monkeypatch.setenv("ENVIRONMENT", "staging")
-    monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "true")
-    monkeypatch.setenv("OIDC_DEV_STUB_SECRET", "staging-test-secret-at-least-16-chars")
+    monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "false")
+    monkeypatch.setenv("AIRGAPPED_MODE", "true")
+    monkeypatch.setenv(
+        "OIDC_JWKS_URL",
+        "http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs",
+    )
     get_settings.cache_clear()
     try:
         app = create_app(repo=InMemoryGraphRepository(seed=True), storage_backend="memory")
@@ -26,8 +32,8 @@ def test_staging_memory_rejects_local_dev_static_token(monkeypatch: pytest.Monke
         assert isinstance(app.state.token_verifier, OIDCTokenVerifierAdapter)
 
         client = TestClient(app)
-        resp = client.get("/api/accounts", headers={"Authorization": "Bearer dev-local-token"})
-        assert resp.status_code == 401
+        assert client.get("/api/accounts").status_code == 401
+        assert client.post("/api/auth/dev-token").status_code == 404
     finally:
         get_settings.cache_clear()
 
@@ -35,7 +41,7 @@ def test_staging_memory_rejects_local_dev_static_token(monkeypatch: pytest.Monke
 def test_jwt_rejects_expired_wrong_aud_wrong_iss_and_alg_none() -> None:
     """Verify exp, aud, iss, and alg=none rejection on LocalOIDCDevStub."""
     settings = Settings(
-        environment="staging",
+        environment="development",
         airgapped_mode=True,
         oidc_issuer="https://idp.example.com",
         oidc_audience="ckg-api",
@@ -130,6 +136,7 @@ def test_jwks_mode_rejects_hs256_algorithm_confusion(monkeypatch: pytest.MonkeyP
         oidc_jwks_url="https://idp.example.com/.well-known/jwks.json",
         oidc_dev_stub_enabled=False,
         oidc_dev_stub_secret="unused-prod-secret-min-16-chars",
+        audit_hmac_secret="prod-strong-audit-hmac-secret-32chars!",
     )
     server = OIDCResourceServer(settings)
     assert server._jwk_client is not None

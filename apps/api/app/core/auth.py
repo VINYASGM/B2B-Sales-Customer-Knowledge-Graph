@@ -9,12 +9,13 @@ import jwt
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.core.config import Settings, get_settings
 from app.core.db import RLSContext
 
 RoleType = Literal["admin", "steward", "manager", "rep", "viewer"]
+_KNOWN_ROLES = frozenset({"admin", "steward", "manager", "rep", "viewer"})
 
 _bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -122,11 +123,12 @@ class LocalOIDCDevStub:
 
 
 _TRUSTED_AIRGAPPED_JWKS_HOSTS = frozenset({"keycloak", "localhost", "127.0.0.1", "::1"})
+_TRUSTED_INTERNAL_JWKS_HOSTS = frozenset({"keycloak"})
 _LOCALHOST_DEV_JWKS_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 
 def validate_jwks_url(url: str, *, airgapped_mode: bool = True) -> str:
-    """Validate OIDC JWKS URL: strict local-only in airgapped mode; HTTPS or localhost in standard mode."""
+    """Validate OIDC JWKS URL: local-only in airgapped mode; HTTPS, localhost, or bundled keycloak otherwise."""
     cleaned = url.strip()
     parsed = urlparse(cleaned)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
@@ -140,7 +142,11 @@ def validate_jwks_url(url: str, *, airgapped_mode: bool = True) -> str:
                 f"External OIDC JWKS host {host!r} rejected while AIRGAPPED_MODE=true."
             )
         return cleaned
-    if parsed.scheme == "http" and host not in _LOCALHOST_DEV_JWKS_HOSTS:
+    if (
+        parsed.scheme == "http"
+        and host not in _LOCALHOST_DEV_JWKS_HOSTS
+        and host not in _TRUSTED_INTERNAL_JWKS_HOSTS
+    ):
         raise ValueError(f"Insecure HTTP OIDC JWKS host {host!r} rejected.")
     return cleaned
 
@@ -158,7 +164,13 @@ class OIDCResourceServer:
             self._jwk_client: PyJWKClient | None = PyJWKClient(validated_url)
         else:
             self._jwk_client = None
-        self._dev_stub = LocalOIDCDevStub(self._settings)
+        if self._jwk_client is None and not self._settings.oidc_dev_stub_enabled:
+            raise ValueError(
+                "OIDC_JWKS_URL is required unless the development OIDC dev stub is explicitly enabled."
+            )
+        self._dev_stub: LocalOIDCDevStub | None = (
+            LocalOIDCDevStub(self._settings) if self._settings.oidc_dev_stub_enabled else None
+        )
 
     def verify_bearer(
         self,
@@ -185,8 +197,13 @@ class OIDCResourceServer:
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail=f"JWKS token verification failed: {exc}",
                 ) from exc
-        else:
+        elif self._dev_stub is not None:
             principal = self._dev_stub.verify_token(token, expected_audience=aud)
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="OIDC verifier is not configured.",
+            )
 
         missing = [s for s in required_scopes if s not in principal.scopes]
         if missing:
@@ -212,13 +229,32 @@ def _claims_to_principal(
 
     raw_scope = claims.get("scope", "")
     scopes = tuple(s for s in str(raw_scope).split() if s)
-    raw_roles = claims.get("roles") or ["rep"]
+    raw_roles = claims.get("roles")
+    if raw_roles is None:
+        roles: tuple[RoleType, ...] = ("viewer",)
+    else:
+        if isinstance(raw_roles, str):
+            role_values: list[Any] = [raw_roles]
+        elif isinstance(raw_roles, list):
+            role_values = raw_roles
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Token 'roles' claim must be a string or array.",
+            )
+        if not all(isinstance(role, str) for role in role_values):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Token 'roles' claim must contain only strings.",
+            )
+        valid_roles = tuple(role for role in role_values if role in _KNOWN_ROLES)
+        roles = valid_roles or ("viewer",)  # type: ignore[assignment]
     raw_territories = claims.get("territories") or []
 
     return AuthenticatedPrincipal(
         user_id=user_id,
         tenant_id=tenant_id,
-        roles=tuple(raw_roles),
+        roles=roles,
         territories=tuple(str(t) for t in raw_territories),
         scopes=scopes,
         delegated_client_id=claims.get("azp"),
