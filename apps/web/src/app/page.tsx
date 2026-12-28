@@ -34,7 +34,7 @@ function AccountsHubContent() {
       const res = await api.semanticSearch(trimmed, 8);
       setSemanticHits(res.hits);
     } catch (err) {
-      setSemanticError(err instanceof Error ? err.message : "Semantic search failed.");
+      setSemanticError(err instanceof Error ? err.message : "Search did not work. Try again.");
       setSemanticHits(null);
     } finally {
       setSemanticLoading(false);
@@ -99,16 +99,16 @@ function AccountsHubContent() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-white">Account Intelligence Hub</h1>
-          <p className="mt-1 text-sm text-white/80 max-w-[68ch]">
-            Pre-resolved 4-tier Indian B2B customer hierarchy with bi-temporal provenance, active support circuit breakers, and human-verified rollups.
+          <h1 className="text-[var(--color-text-primary)]">Accounts</h1>
+          <p className="mt-1 text-sm text-[var(--color-text-secondary)] max-w-[68ch]">
+            See your customers, their group links, and any urgent issues in one place. Every fact shows where it came from.
           </p>
         </div>
         <Link
           href="/onboarding"
           className="min-h-[44px] px-5 glass-pill inline-flex items-center justify-center text-sm font-medium hover:bg-[var(--color-surface-raised)] shrink-0"
         >
-          Import Shadow Data
+          Import data
         </Link>
       </div>
 
@@ -117,15 +117,15 @@ function AccountsHubContent() {
         <div className="glass-card p-5 flex flex-col justify-between">
           <div>
             <div className="text-xs font-medium text-[var(--color-text-secondary)]">
-              Monitored FY26 Portfolio ARR
+              Yearly sales (FY26)
             </div>
             <div className="text-3xl kpi-number mt-1">
               INR {totalArr.toFixed(1)}L
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-[var(--color-border-subtle)] flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
-            <span>{accounts.length} Active Legal Entities</span>
-            <span className="font-mono">100% Provenance Cited</span>
+            <span>{accounts.length} Companies</span>
+            <span className="font-mono">All facts have a source</span>
           </div>
         </div>
 
@@ -148,19 +148,19 @@ function AccountsHubContent() {
             type="search"
             value={query}
             onChange={(e) => updateParams(e.target.value, status)}
-            placeholder="Filter by account, PAN, GSTIN, or region…"
+            placeholder="Find by name, PAN, GSTIN, or city…"
             className="w-full min-h-[44px] pl-10 pr-4 glass-input text-sm placeholder:text-[var(--color-text-secondary)]"
           />
         </div>
 
         <LiquidSegmentedControl
-          ariaLabel="Account status filter"
+          ariaLabel="Filter by status"
           value={status}
           onChange={(nextStatus) => updateParams(query, nextStatus)}
           options={[
-            { id: "all", label: "All Accounts" },
-            { id: "fire", label: "Active Fire" },
-            { id: "contested", label: "Contested Rollup" },
+            { id: "all", label: "All" },
+            { id: "fire", label: "Urgent issue" },
+            { id: "contested", label: "Needs review" },
           ]}
         />
       </div>
@@ -168,14 +168,14 @@ function AccountsHubContent() {
       {/* Dynamic Territory, Industry & Sort Controls */}
       <div className="flex flex-wrap items-center gap-3 text-xs">
         <label className="inline-flex items-center gap-2">
-          <span className="font-medium text-white/90">Territory:</span>
+          <span className="font-medium text-[var(--color-text-primary)]">Region:</span>
           <select
-            aria-label="Filter by territory"
+            aria-label="Filter by region"
             value={territoryFilter}
             onChange={(e) => setTerritoryFilter(e.target.value)}
             className="min-h-[38px] px-3 glass-input text-xs"
           >
-            <option value="all">All Territories</option>
+            <option value="all">All regions</option>
             {territories.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -185,14 +185,14 @@ function AccountsHubContent() {
         </label>
 
         <label className="inline-flex items-center gap-2">
-          <span className="font-medium text-white/90">Industry:</span>
+          <span className="font-medium text-[var(--color-text-primary)]">Industry:</span>
           <select
             aria-label="Filter by industry"
             value={industryFilter}
             onChange={(e) => setIndustryFilter(e.target.value)}
             className="min-h-[38px] px-3 glass-input text-xs"
           >
-            <option value="all">All Industries</option>
+            <option value="all">All industries</option>
             {industries.map((ind) => (
               <option key={ind} value={ind}>
                 {ind}
@@ -202,14 +202,14 @@ function AccountsHubContent() {
         </label>
 
         <label className="inline-flex items-center gap-2">
-          <span className="font-medium text-white/90">Sort:</span>
+          <span className="font-medium text-[var(--color-text-primary)]">Sort:</span>
           <select
             aria-label="Sort accounts"
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value as SortMode)}
             className="min-h-[38px] px-3 glass-input text-xs"
           >
-            <option value="arr_desc">ARR (High → Low)</option>
+            <option value="arr_desc">Sales (High → Low)</option>
             <option value="name_asc">Name (A → Z)</option>
           </select>
         </label>
@@ -224,23 +224,23 @@ function AccountsHubContent() {
             }}
             className="min-h-[38px] px-3.5 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
           >
-            Clear All Filters
+            Clear filters
           </button>
         )}
       </div>
 
       {/* Natural-Language Semantic Assertion Search */}
-      <section aria-label="Semantic assertion search" className="glass-card p-4 space-y-3">
+      <section aria-label="Search customer notes" className="glass-card p-4 space-y-3">
         <form onSubmit={runSemanticSearch} className="flex flex-col sm:flex-row gap-2">
           <label htmlFor="semantic-search-input" className="sr-only">
-            Semantic search across customer assertions
+            Search across customer notes and facts
           </label>
           <input
             id="semantic-search-input"
             type="search"
             value={semanticQuery}
             onChange={(e) => setSemanticQuery(e.target.value)}
-            placeholder="Ask across assertions (e.g. robotics expansion deal in Pune)…"
+            placeholder="Ask a question (example: robot deal in Pune)…"
             className="flex-1 min-h-[44px] px-4 glass-input text-sm placeholder:text-[var(--color-text-secondary)]"
           />
           <button
@@ -248,7 +248,7 @@ function AccountsHubContent() {
             disabled={semanticLoading || !semanticQuery.trim()}
             className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium disabled:opacity-50"
           >
-            {semanticLoading ? "Searching…" : "Semantic Search"}
+            {semanticLoading ? "Searching…" : "Search"}
           </button>
         </form>
 
@@ -258,7 +258,7 @@ function AccountsHubContent() {
           </p>
         ) : semanticHits !== null && semanticHits.length === 0 ? (
           <p className="text-xs text-[var(--color-text-secondary)]">
-            No matching assertions found for this query.
+            No matching notes found. Try other words.
           </p>
         ) : semanticHits && semanticHits.length > 0 ? (
           <ul className="space-y-2">
@@ -272,7 +272,7 @@ function AccountsHubContent() {
                     {hit.objectOrValue}
                   </div>
                   <div className="text-[var(--color-text-secondary)]">
-                    {hit.predicate} · {hit.epistemicTier} · Territory {hit.territoryId}
+                    {hit.predicate} · {hit.epistemicTier} · Region {hit.territoryId}
                   </div>
                 </div>
                 <div className="font-mono shrink-0 text-[var(--color-text-secondary)]">
@@ -287,40 +287,40 @@ function AccountsHubContent() {
       {/* Accounts List */}
       {isLoading ? (
         <div className="glass-card p-8 text-center text-sm text-[var(--color-text-secondary)]">
-          Loading accounts from Knowledge Graph API…
+          Loading accounts…
         </div>
       ) : apiError ? (
         <div role="alert" className="glass-card p-8 text-center space-y-2 border border-[var(--color-status-danger)]">
           <p className="text-sm font-medium text-[var(--color-status-danger)]">
-            Unable to load accounts from backend API
+            Could not load accounts.
           </p>
           <p className="text-xs text-[var(--color-text-secondary)]">{apiError}</p>
         </div>
       ) : accounts.length === 0 ? (
         <div className="glass-card p-8 text-center space-y-3">
-          <p className="text-sm font-medium">No customer accounts in the Knowledge Graph yet.</p>
+          <p className="text-sm font-medium">No accounts yet.</p>
           <p className="text-xs text-[var(--color-text-secondary)]">
-            Ingest CSV, JSON, or NDJSON customer records to resolve entities and build your graph.
+            Upload a CSV, JSON, or NDJSON file to add your first customers.
           </p>
           <Link
             href="/onboarding"
             className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
           >
-            Import Customer Data
+            Import data
           </Link>
         </div>
       ) : filtered.length === 0 ? (
         <div className="glass-card p-8 text-center">
-          <p className="text-sm font-medium">No accounts match your current filter.</p>
+          <p className="text-sm font-medium">No accounts match your search.</p>
           <p className="text-xs text-[var(--color-text-secondary)] mt-1">
-            Try clearing the search text or switching back to All Accounts.
+            Clear your search or choose All.
           </p>
           <button
             type="button"
             onClick={() => updateParams("", "all")}
             className="mt-4 min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
           >
-            Reset Filters
+            Clear filters
           </button>
         </div>
       ) : (
@@ -341,13 +341,13 @@ function AccountsHubContent() {
                   {acc.activeFire.hasFire && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
                       <AlertOctagon className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      <span>Active Fire ({acc.activeFire.ticketId})</span>
+                      <span>Urgent issue ({acc.activeFire.ticketId})</span>
                     </span>
                   )}
                   {acc.contestedCluster.isContested && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
                       <AlertTriangle className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      <span>Under Resolution Review</span>
+                      <span>Needs review</span>
                     </span>
                   )}
                 </div>
@@ -377,7 +377,7 @@ function AccountsHubContent() {
                 href={`/accounts/${acc.id}`}
                 className="min-h-[44px] px-5 inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium shrink-0 hover:opacity-90"
               >
-                <span>Open Brief</span>
+                <span>Open account</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </article>

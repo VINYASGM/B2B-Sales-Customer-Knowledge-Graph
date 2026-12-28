@@ -2,31 +2,50 @@
   "color": {
     "$type": "color",
     "surface": {
-      "canvas": { "$value": "{color.neutral.50}", "$description": "Primary page background" },
+      "canvas": { "$value": "{color.neutral.50}", "$description": "Primary icy slate-white page background" },
       "raised": { "$value": "{color.neutral.0}", "$description": "Card and drawer background" },
       "subtle": { "$value": "{color.neutral.100}", "$description": "Muted chip and table header surface" }
     },
     "text": {
       "primary": { "$value": "{color.neutral.900}", "$description": "Primary readable body and heading ink" },
       "secondary": { "$value": "{color.neutral.600}", "$description": "Metadata and secondary labels" },
-      "onAction": { "$value": "{color.neutral.0}", "$description": "Text on primary action fills" }
+      "muted": { "$value": "{color.neutral.400}", "$description": "Muted metadata ink (WCAG AA)" },
+      "onAction": { "$value": "{color.neutral.0}", "$description": "White ink on primary violet CTA" }
     },
     "border": {
-      "subtle": { "$value": "{color.neutral.200}", "$description": "1px hairline dividers" },
-      "strong": { "$value": "{color.neutral.400}", "$description": "Interactive input and button borders" }
+      "subtle": { "$value": "{color.neutral.200}", "$description": "1px hairline divider" }
     },
     "action": {
-      "primary": { "$value": "{color.cobalt.600}", "$description": "Primary interactive button and active state" }
+      "primary": { "$value": "{color.violet.600}", "$description": "Primary interactive violet button in light mode" }
     },
     "status": {
-      "observed": { "$value": "{color.emerald.700}", "$description": "Observed Fact epistemic badge ink" },
-      "observedBg": { "$value": "{color.emerald.100}", "$description": "Observed Fact badge fill" },
-      "inference": { "$value": "{color.indigo.700}", "$description": "AI Inference epistemic badge ink" },
-      "inferenceBg": { "$value": "{color.indigo.100}", "$description": "AI Inference badge fill" },
-      "warning": { "$value": "{color.amber.800}", "$description": "Contested/stale warning ink" },
-      "warningBg": { "$value": "{color.amber.100}", "$description": "Contested/stale warning fill" },
-      "danger": { "$value": "{color.crimson.700}", "$description": "Active Fire and suppression ink" },
-      "dangerBg": { "$value": "{color.crimson.100}", "$description": "Active Fire and suppression fill" }
+      "observed": { "$value": "{color.mint.700}", "$description": "Observed Fact light ink" },
+      "inference": { "$value": "{color.cyan.700}", "$description": "AI Inference light ink" },
+      "warning": { "$value": "{color.amber.700}", "$description": "Contested/stale warning light ink" },
+      "danger": { "$value": "{color.rose.700}", "$description": "Active Fire and suppression light ink" }
+    },
+    "heatmap": {
+      "veryLowInk": { "$value": "{color.heatLight.0Ink}" },
+      "veryLowBg": { "$value": "{color.heatLight.0Bg}" },
+      "veryLowBorder": { "$value": "{color.heatLight.0Bd}" },
+      "lowInk": { "$value": "{color.heatLight.1Ink}" },
+      "lowBg": { "$value": "{color.heatLight.1Bg}" },
+      "lowBorder": { "$value": "{color.heatLight.1Bd}" },
+      "moderateInk": { "$value": "{color.heatLight.2Ink}" },
+      "moderateBg": { "$value": "{color.heatLight.2Bg}" },
+      "moderateBorder": { "$value": "{color.heatLight.2Bd}" },
+      "highInk": { "$value": "{color.heatLight.3Ink}" },
+      "highBg": { "$value": "{color.heatLight.3Bg}" },
+      "highBorder": { "$value": "{color.heatLight.3Bd}" },
+      "verifiedInk": { "$value": "{color.neutral.0}" },
+      "verifiedBg": { "$value": "{color.heatLight.4Bg}" },
+      "verifiedBorder": { "$value": "{color.heatLight.4Bd}" },
+      "conflictInk": { "$value": "{color.heatLight.conflictInk}" },
+      "conflictBg": { "$value": "{color.heatLight.conflictBg}" },
+      "conflictBorder": { "$value": "{color.heatLight.conflictBd}" },
+      "fireInk": { "$value": "{color.heatLight.fireInk}" },
+      "fireBg": { "$value": "{color.heatLight.fireBg}" },
+      "fireBorder": { "$value": "{color.heatLight.fireBd}" }
     }
   }
 }

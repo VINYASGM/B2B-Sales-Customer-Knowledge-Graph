@@ -13,15 +13,26 @@ from app.core.audit import AuditLogger as CoreAuditLogger
 from app.core.auth import OIDCResourceServer
 from app.core.config import Settings, get_settings
 from app.core.db import RLSContext, apply_rls_context, build_async_engine, build_session_factory
+from app.graph.bitemporal_query import (
+    assemble_global_graph,
+    build_evidence_bundle,
+    filter_account_bitemporal,
+)
 from app.graph.contracts import (
     AccountRecord,
     AuditEvent,
     AuthContext,
+    EpistemicKind,
+    EvidenceInspectorBundle,
+    EvidenceReviewAction,
+    EvidenceReviewRecord,
     FlaggedIssue,
+    GlobalGraphResponse,
     PossibleMatchCase,
     PossibleMatchSide,
     SemanticSearchHit,
     SignalItem,
+    SourceDocumentRecord,
     apply_match_decision_to_account,
 )
 from app.graph.tei import EMBEDDING_DIM, TeiEmbeddingClient
@@ -827,6 +838,220 @@ class PostgresGraphRepository:
                 {"draft_id": draft_id, "tenant_id": auth.tenant_id},
             )
         return True
+
+    def query_global_graph(
+        self,
+        auth: AuthContext,
+        *,
+        as_of: str | None = None,
+        system_as_of: str | None = None,
+        compare_as_of: str | None = None,
+        conglomerate: str | None = None,
+        territory: str | None = None,
+        entity_kind: Literal["all", "company", "person"] = "all",
+        epistemic: EpistemicKind | None = None,
+        only_conflicts: bool = False,
+        only_fires: bool = False,
+    ) -> GlobalGraphResponse:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            accounts = self._list_accounts_on_conn(conn, auth)
+        return assemble_global_graph(
+            accounts,
+            as_of=as_of,
+            system_as_of=system_as_of,
+            compare_as_of=compare_as_of,
+            conglomerate=conglomerate,
+            territory=territory,
+            entity_kind=entity_kind,
+            epistemic=epistemic,
+            only_conflicts=only_conflicts,
+            only_fires=only_fires,
+        )
+
+    def get_account_at_time(
+        self,
+        account_id: str,
+        auth: AuthContext,
+        *,
+        as_of: str | None = None,
+        system_as_of: str | None = None,
+    ) -> AccountRecord | None:
+        account = self.get_account(account_id, auth)
+        if account is None:
+            return None
+        return filter_account_bitemporal(account, as_of=as_of, system_as_of=system_as_of)
+
+    def get_evidence_bundle(
+        self,
+        account_id: str,
+        auth: AuthContext,
+        *,
+        node_id: str | None = None,
+        edge_id: str | None = None,
+        provenance_id: str | None = None,
+    ) -> EvidenceInspectorBundle | None:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            row = conn.execute(
+                text(
+                    "SELECT payload FROM ckg_account_projections "
+                    "WHERE tenant_id = :tenant_id AND account_id = :account_id"
+                ),
+                {"tenant_id": auth.tenant_id, "account_id": account_id},
+            ).fetchone()
+            if not row:
+                return None
+            account = AccountRecord.model_validate(row[0])
+            if not _is_account_allowed(account, auth):
+                return None
+            rev_rows = conn.execute(
+                text(
+                    """
+                    SELECT review_id, account_id, provenance_id, action, winning_source, note, actor_id, created_at
+                    FROM ckg_evidence_reviews
+                    WHERE tenant_id = :tenant_id AND account_id = :account_id
+                    ORDER BY created_at DESC
+                    """
+                ),
+                {"tenant_id": auth.tenant_id, "account_id": account_id},
+            ).fetchall()
+            reviews = [
+                EvidenceReviewRecord(
+                    review_id=str(r[0]),
+                    account_id=str(r[1]),
+                    provenance_id=str(r[2]),
+                    action=r[3],
+                    winning_source=r[4],
+                    note=r[5],
+                    actor_id=str(r[6]),
+                    created_at=r[7].isoformat() if hasattr(r[7], "isoformat") else str(r[7]),
+                )
+                for r in rev_rows
+            ]
+            doc_ids = {
+                p.source_doc_id for p in account.provenance.values() if p.source_doc_id
+            }
+            source_docs: dict[str, SourceDocumentRecord] = {}
+            if doc_ids:
+                drows = conn.execute(
+                    text(
+                        """
+                        SELECT doc_id, episode_id, source_system, title, mime_type,
+                               body_text, payload_hash, valid_from, ingested_at
+                        FROM ckg_source_documents
+                        WHERE tenant_id = :tenant_id AND doc_id = ANY(:doc_ids)
+                        """
+                    ),
+                    {"tenant_id": auth.tenant_id, "doc_ids": list(doc_ids)},
+                ).fetchall()
+                for d in drows:
+                    source_docs[str(d[0])] = SourceDocumentRecord(
+                        doc_id=str(d[0]),
+                        episode_id=str(d[1]) if d[1] is not None else None,
+                        source_system=str(d[2]),
+                        title=str(d[3]),
+                        mime_type=str(d[4]),
+                        body_text=str(d[5]),
+                        payload_hash=str(d[6]),
+                        valid_from=str(d[7]),
+                        ingested_at=d[8].isoformat() if hasattr(d[8], "isoformat") else str(d[8]),
+                    )
+        return build_evidence_bundle(
+            account,
+            node_id=node_id,
+            edge_id=edge_id,
+            provenance_id=provenance_id,
+            reviews=reviews,
+            source_docs=source_docs,
+        )
+
+    def review_evidence(
+        self,
+        account_id: str,
+        provenance_id: str,
+        action: EvidenceReviewAction,
+        auth: AuthContext,
+        *,
+        winning_source: str | None = None,
+        note: str | None = None,
+    ) -> EvidenceReviewRecord:
+        account = self.get_account(account_id, auth)
+        if account is None:
+            raise LookupError(f"Account {account_id!r} not found or unauthorized.")
+        review_id = f"rev-{uuid.uuid4().hex[:12]}"
+        created_at = datetime.now(UTC)
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_evidence_reviews (
+                        tenant_id, review_id, account_id, provenance_id,
+                        action, winning_source, note, actor_id, created_at
+                    )
+                    VALUES (
+                        :tenant_id, :review_id, :account_id, :provenance_id,
+                        :action, :winning_source, :note, :actor_id, :created_at
+                    )
+                    """
+                ),
+                {
+                    "tenant_id": auth.tenant_id,
+                    "review_id": review_id,
+                    "account_id": account_id,
+                    "provenance_id": provenance_id,
+                    "action": action,
+                    "winning_source": winning_source,
+                    "note": note,
+                    "actor_id": auth.subject_id,
+                    "created_at": created_at,
+                },
+            )
+        return EvidenceReviewRecord(
+            review_id=review_id,
+            account_id=account_id,
+            provenance_id=provenance_id,
+            action=action,
+            winning_source=winning_source,
+            note=note,
+            actor_id=auth.subject_id,
+            created_at=created_at.isoformat(),
+        )
+
+    def save_source_document(self, doc: SourceDocumentRecord, auth: AuthContext) -> SourceDocumentRecord:
+        ingested = datetime.fromisoformat(doc.ingested_at.replace("Z", "+00:00")) if doc.ingested_at else datetime.now(UTC)
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_source_documents (
+                        tenant_id, doc_id, episode_id, source_system, title,
+                        mime_type, body_text, payload_hash, valid_from, ingested_at
+                    )
+                    VALUES (
+                        :tenant_id, :doc_id, :episode_id, :source_system, :title,
+                        :mime_type, :body_text, :payload_hash, :valid_from, :ingested_at
+                    )
+                    ON CONFLICT (tenant_id, doc_id)
+                    DO UPDATE SET body_text = EXCLUDED.body_text, title = EXCLUDED.title, payload_hash = EXCLUDED.payload_hash
+                    """
+                ),
+                {
+                    "tenant_id": auth.tenant_id,
+                    "doc_id": doc.doc_id,
+                    "episode_id": doc.episode_id,
+                    "source_system": doc.source_system,
+                    "title": doc.title,
+                    "mime_type": doc.mime_type,
+                    "body_text": doc.body_text,
+                    "payload_hash": doc.payload_hash,
+                    "valid_from": doc.valid_from,
+                    "ingested_at": ingested,
+                },
+            )
+        return doc
 
     def close(self) -> None:
         self._sync_engine.dispose()

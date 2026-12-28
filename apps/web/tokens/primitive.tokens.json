@@ -2,40 +2,82 @@
   "color": {
     "$type": "color",
     "neutral": {
-      "0": { "$value": { "colorSpace": "oklch", "components": [1.0, 0.0, 0] }, "$description": "Pure white surface" },
-      "50": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.003, 85] }, "$description": "Warm paper canvas" },
-      "100": { "$value": { "colorSpace": "oklch", "components": [0.955, 0.005, 250] }, "$description": "Subtle neutral surface" },
-      "200": { "$value": { "colorSpace": "oklch", "components": [0.88, 0.008, 250] }, "$description": "Subtle hairline border" },
-      "400": { "$value": { "colorSpace": "oklch", "components": [0.62, 0.015, 255] }, "$description": "UI control border light" },
-      "600": { "$value": { "colorSpace": "oklch", "components": [0.42, 0.018, 255] }, "$description": "Secondary ink light" },
-      "800": { "$value": { "colorSpace": "oklch", "components": [0.235, 0.015, 255] }, "$description": "Subtle surface dark" },
-      "850": { "$value": { "colorSpace": "oklch", "components": [0.19, 0.014, 255] }, "$description": "Raised surface dark" },
-      "900": { "$value": { "colorSpace": "oklch", "components": [0.19, 0.018, 255] }, "$description": "Primary ink light" },
-      "950": { "$value": { "colorSpace": "oklch", "components": [0.145, 0.012, 255] }, "$description": "Canvas dark" }
+      "0": { "$value": { "colorSpace": "oklch", "components": [1.0, 0.0, 89.9] }, "$description": "Pure white surface" },
+      "50": { "$value": { "colorSpace": "oklch", "components": [0.973, 0.006, 264.5] }, "$description": "Light slate canvas (#f4f6fa)" },
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.945, 0.012, 259.8] }, "$description": "Light subtle pill surface (#e8edf5)" },
+      "200": { "$value": { "colorSpace": "oklch", "components": [0.886, 0.02, 260.2] }, "$description": "Light hairline border (#d2dae7)" },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.495, 0.038, 271.7] }, "$description": "Light muted ink (#5a6178)" },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.436, 0.04, 273.7] }, "$description": "Light secondary ink (#4a5068)" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.329, 0.053, 290.9] }, "$description": "Dark frosted border (#35304e)" },
+      "800": { "$value": { "colorSpace": "oklch", "components": [0.25, 0.05, 289.0] }, "$description": "Dark elevated surface (#211d38)" },
+      "850": { "$value": { "colorSpace": "oklch", "components": [0.199, 0.038, 284.8] }, "$description": "Dark raised card surface (#141326)" },
+      "900": { "$value": { "colorSpace": "oklch", "components": [0.206, 0.032, 275.1] }, "$description": "Light primary ink (#131626)" },
+      "950": { "$value": { "colorSpace": "oklch", "components": [0.153, 0.025, 286.8] }, "$description": "Dark deep-indigo canvas (#0b0a16)" },
+      "lightInk": { "$value": { "colorSpace": "oklch", "components": [0.961, 0.02, 292.1] }, "$description": "Dark primary ink (#f2f0ff)" },
+      "lightInkSec": { "$value": { "colorSpace": "oklch", "components": [0.735, 0.04, 293.6] }, "$description": "Dark secondary ink (#aaa5c1)" },
+      "lightInkMuted": { "$value": { "colorSpace": "oklch", "components": [0.648, 0.045, 292.8] }, "$description": "Dark muted ink (#8f8aa8)" }
     },
-    "cobalt": {
-      "400": { "$value": { "colorSpace": "oklch", "components": [0.62, 0.15, 252] }, "$description": "Primary accent dark" },
-      "600": { "$value": { "colorSpace": "oklch", "components": [0.45, 0.16, 255] }, "$description": "Primary accent light" }
+    "violet": {
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.642, 0.204, 287.9] }, "$description": "Primary action dark (#8b70ff)" },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.513, 0.238, 281.5] }, "$description": "Primary action light (#5b3fe8)" }
     },
-    "emerald": {
-      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.03, 155] }, "$description": "Observed badge bg light" },
-      "700": { "$value": { "colorSpace": "oklch", "components": [0.43, 0.12, 155] }, "$description": "Observed text light" },
-      "300": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.13, 155] }, "$description": "Observed text dark" }
+    "mint": {
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.836, 0.138, 180.3] }, "$description": "Heat verified fill dark (#3ee6cd)" },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.797, 0.138, 180.0] }, "$description": "Observed dark ink (#29d9c0)" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.521, 0.092, 180.9] }, "$description": "Observed light ink (#0b7a6c)" },
+      "800": { "$value": { "colorSpace": "oklch", "components": [0.484, 0.085, 180.7] }, "$description": "Heat verified fill light (#096e61)" }
     },
-    "indigo": {
-      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.025, 265] }, "$description": "Inference badge bg light" },
-      "700": { "$value": { "colorSpace": "oklch", "components": [0.44, 0.13, 265] }, "$description": "Inference text light" },
-      "300": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.12, 265] }, "$description": "Inference text dark" }
+    "cyan": {
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.836, 0.111, 210.6] }, "$description": "Inference dark ink (#64ddf2)" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.488, 0.088, 219.7] }, "$description": "Inference light ink (#036b82)" }
     },
     "amber": {
-      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.05, 80] }, "$description": "Warning tint bg light" },
-      "800": { "$value": { "colorSpace": "oklch", "components": [0.42, 0.11, 70] }, "$description": "Warning dark ink light" },
-      "300": { "$value": { "colorSpace": "oklch", "components": [0.80, 0.12, 80] }, "$description": "Warning text dark" }
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.87, 0.092, 82.7] }, "$description": "Warning dark ink (#f2cf8d)" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.537, 0.118, 67.5] }, "$description": "Warning light ink (#9a5e00)" }
     },
-    "crimson": {
-      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.04, 25] }, "$description": "Danger tint bg light" },
-      "700": { "$value": { "colorSpace": "oklch", "components": [0.46, 0.19, 25] }, "$description": "Danger text light" },
-      "300": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.17, 25] }, "$description": "Danger text dark" }
+    "rose": {
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.755, 0.152, 9.2] }, "$description": "Danger dark ink (#ff839b)" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.182, 29.5] }, "$description": "Danger light ink (#b42318)" }
+    },
+    "heatDark": {
+      "0Bg": { "$value": { "colorSpace": "oklch", "components": [0.279, 0.056, 338.2] } },
+      "0Bd": { "$value": { "colorSpace": "oklch", "components": [0.619, 0.131, 356.2] } },
+      "1Bg": { "$value": { "colorSpace": "oklch", "components": [0.314, 0.09, 292.9] } },
+      "1Bd": { "$value": { "colorSpace": "oklch", "components": [0.642, 0.204, 287.9] } },
+      "2Bg": { "$value": { "colorSpace": "oklch", "components": [0.389, 0.085, 249.6] } },
+      "2Bd": { "$value": { "colorSpace": "oklch", "components": [0.721, 0.116, 240.2] } },
+      "3Bg": { "$value": { "colorSpace": "oklch", "components": [0.452, 0.073, 213.3] } },
+      "3Bd": { "$value": { "colorSpace": "oklch", "components": [0.755, 0.117, 189.4] } },
+      "4Bg": { "$value": { "colorSpace": "oklch", "components": [0.836, 0.138, 180.3] } },
+      "4Bd": { "$value": { "colorSpace": "oklch", "components": [0.893, 0.116, 182.4] } },
+      "conflictInk": { "$value": { "colorSpace": "oklch", "components": [0.91, 0.075, 87.1] } },
+      "conflictBg": { "$value": { "colorSpace": "oklch", "components": [0.269, 0.027, 81.1] } },
+      "conflictBd": { "$value": { "colorSpace": "oklch", "components": [0.771, 0.113, 81.3] } },
+      "fireInk": { "$value": { "colorSpace": "oklch", "components": [0.876, 0.069, 5.0] } },
+      "fireBg": { "$value": { "colorSpace": "oklch", "components": [0.256, 0.057, 357.7] } },
+      "fireBd": { "$value": { "colorSpace": "oklch", "components": [0.725, 0.175, 10.4] } }
+    },
+    "heatLight": {
+      "0Ink": { "$value": { "colorSpace": "oklch", "components": [0.353, 0.122, 5.5] } },
+      "0Bg": { "$value": { "colorSpace": "oklch", "components": [0.943, 0.024, 354.3] } },
+      "0Bd": { "$value": { "colorSpace": "oklch", "components": [0.494, 0.161, 3.4] } },
+      "1Ink": { "$value": { "colorSpace": "oklch", "components": [0.318, 0.13, 290.2] } },
+      "1Bg": { "$value": { "colorSpace": "oklch", "components": [0.934, 0.032, 299.7] } },
+      "1Bd": { "$value": { "colorSpace": "oklch", "components": [0.513, 0.238, 281.5] } },
+      "2Ink": { "$value": { "colorSpace": "oklch", "components": [0.328, 0.073, 243.5] } },
+      "2Bg": { "$value": { "colorSpace": "oklch", "components": [0.924, 0.034, 237.0] } },
+      "2Bd": { "$value": { "colorSpace": "oklch", "components": [0.51, 0.117, 242.5] } },
+      "3Ink": { "$value": { "colorSpace": "oklch", "components": [0.307, 0.053, 183.1] } },
+      "3Bg": { "$value": { "colorSpace": "oklch", "components": [0.867, 0.071, 182.6] } },
+      "3Bd": { "$value": { "colorSpace": "oklch", "components": [0.521, 0.092, 180.9] } },
+      "4Bg": { "$value": { "colorSpace": "oklch", "components": [0.484, 0.085, 180.7] } },
+      "4Bd": { "$value": { "colorSpace": "oklch", "components": [0.388, 0.067, 181.8] } },
+      "conflictInk": { "$value": { "colorSpace": "oklch", "components": [0.406, 0.09, 67.0] } },
+      "conflictBg": { "$value": { "colorSpace": "oklch", "components": [0.958, 0.038, 85.3] } },
+      "conflictBd": { "$value": { "colorSpace": "oklch", "components": [0.537, 0.118, 67.5] } },
+      "fireInk": { "$value": { "colorSpace": "oklch", "components": [0.4, 0.147, 29.2] } },
+      "fireBg": { "$value": { "colorSpace": "oklch", "components": [0.936, 0.029, 23.0] } },
+      "fireBd": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.182, 29.5] } }
     }
   },
   "space": {
@@ -51,7 +93,8 @@
   "radius": {
     "$type": "dimension",
     "sm": { "$value": { "value": 4, "unit": "px" } },
-    "md": { "$value": { "value": 8, "unit": "px" } },
-    "lg": { "$value": { "value": 12, "unit": "px" } }
+    "md": { "$value": { "value": 14, "unit": "px" } },
+    "lg": { "$value": { "value": 20, "unit": "px" } },
+    "pill": { "$value": { "value": 9999, "unit": "px" } }
   }
 }

@@ -34,13 +34,23 @@ test("CkgApiClient triggers onUnauthorized purge on 401 only, not 403", async ()
   }
 });
 
-test("Account fixtures enforce <= 25 graph nodes, Active Fire, and Contested Cluster invariants", () => {
+test("Account fixtures enforce <= 25 graph nodes, unique per-node provenance, edge provenance, Active Fire, and Contested Cluster invariants", () => {
   assert.ok(ACCOUNTS.length >= 3);
   for (const acc of ACCOUNTS) {
     assert.ok(
       acc.graphNodes.length <= 25,
       `${acc.id} exceeds 25-node ADR-0008/0010 cap`
     );
+    const nodeProvs = acc.graphNodes.map((n) => n.provenanceId);
+    assert.equal(
+      nodeProvs.length,
+      new Set(nodeProvs).size,
+      `${acc.id} reuses provenanceId across distinct graphNodes`
+    );
+    for (const edge of acc.graphEdges) {
+      assert.ok(edge.provenanceId, `${acc.id} edge ${edge.id} missing provenanceId`);
+      assert.ok(acc.provenance[edge.provenanceId!], `Missing edge provenance ${edge.provenanceId}`);
+    }
     for (const claim of acc.claims) {
       assert.ok(acc.provenance[claim.provenanceId], `Missing provenance ${claim.provenanceId}`);
     }

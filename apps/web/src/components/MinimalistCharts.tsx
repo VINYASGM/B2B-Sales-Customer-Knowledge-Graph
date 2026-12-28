@@ -66,14 +66,14 @@ export function MonochromeTrendCard() {
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="text-xs font-medium text-[var(--color-text-secondary)]">
-            Verified Entity Resolution Coverage
+            Checked accounts
           </div>
           <div className="text-3xl kpi-number mt-0.5">
             {accounts.length === 0 ? "—" : `${coveragePct.toFixed(1)}%`}
           </div>
         </div>
         <span className="glass-pill px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]">
-          {accounts.length} {accounts.length === 1 ? "Cluster" : "Clusters"}
+          {accounts.length} {accounts.length === 1 ? "Account" : "Accounts"}
         </span>
       </div>
 
@@ -81,13 +81,13 @@ export function MonochromeTrendCard() {
         <div className="glass-panel rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
           <span className="text-[var(--color-text-primary)]">
             {pendingCount > 0
-              ? `${pendingCount} possible match${pendingCount === 1 ? "" : "es"} queued for stewardship review.`
-              : "All active clusters verified with zero pending match conflicts."}
+              ? `${pendingCount} possible duplicate${pendingCount === 1 ? "" : "s"} waiting for review.`
+              : "All accounts look clean. No duplicates waiting."}
           </span>
           <button
             type="button"
             onClick={() => setShowCallout(false)}
-            aria-label="Dismiss callout"
+            aria-label="Hide note"
             className="w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-[var(--color-surface-recessed)] shrink-0"
           >
             <X className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -97,14 +97,14 @@ export function MonochromeTrendCard() {
 
       {coords.length === 0 ? (
         <div className="h-28 flex items-center justify-center text-xs text-[var(--color-text-secondary)]">
-          No entity clusters ingested yet.
+          No accounts added yet.
         </div>
       ) : (
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-28 overflow-visible"
           role="img"
-          aria-label={`Verified entity resolution coverage at ${coveragePct.toFixed(1)}%`}
+          aria-label={`Checked accounts at ${coveragePct.toFixed(1)}%`}
         >
           <defs>
             <pattern
@@ -203,7 +203,7 @@ export function MonochromeBarCard() {
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="text-xs font-medium text-[var(--color-text-secondary)]">
-            Active GSTIN Tax Units
+            GSTIN branches
           </div>
           <div className="text-3xl kpi-number mt-0.5">{totalUnits}</div>
         </div>
@@ -214,7 +214,7 @@ export function MonochromeBarCard() {
 
       {stateBars.length === 0 ? (
         <div className="h-28 flex items-center justify-center text-xs text-[var(--color-text-secondary)]">
-          No GSTIN units registered yet.
+          No GSTIN branches added yet.
         </div>
       ) : (
         <div className="pt-2 grid grid-cols-4 gap-4 items-end h-28">

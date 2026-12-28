@@ -34,7 +34,7 @@ from app.graph.postgres_repo import (
 from app.graph.seed import InMemoryGraphRepository
 from app.mcp import InMemoryAuditLogger, LocalDevTokenVerifier
 from app.mcp import router as mcp_router
-from app.routers import accounts, compliance, onboarding, scim, signals, stewardship, territory
+from app.routers import accounts, compliance, graph, onboarding, scim, signals, stewardship, territory
 from app.workflows.account_brief import AccountBriefWorkflow
 from app.workflows.lead_discovery import LeadDiscoveryWorkflow
 from app.workflows.llm_router import (
@@ -441,6 +441,7 @@ def create_app(
         return {"accessToken": token, "expiresIn": 7200, "tokenType": "Bearer"}
 
     app.include_router(accounts.router)
+    app.include_router(graph.router)
     app.include_router(territory.router)
     app.include_router(signals.router)
     app.include_router(stewardship.router)

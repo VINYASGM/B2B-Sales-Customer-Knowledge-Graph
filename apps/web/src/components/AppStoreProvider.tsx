@@ -162,7 +162,7 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     const cfg = getOidcConfig();
     if (!cfg) {
       setAuthError(
-        "OIDC provider is not configured (set NEXT_PUBLIC_OIDC_ISSUER and NEXT_PUBLIC_OIDC_CLIENT_ID)."
+        "Sign-in is not set up yet. Ask your admin to turn on work sign-in."
       );
       return;
     }
@@ -171,25 +171,25 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       const { url } = await buildAuthorizationUrl(cfg, endpoints);
       window.location.assign(url);
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : "Failed to initiate OIDC login.");
+      setAuthError(err instanceof Error ? err.message : "Could not start sign-in. Please try again.");
     }
   }, []);
 
   const loginWithDevStub = useCallback(async () => {
     setAuthError(null);
     if (!isDevStubAuthEnabled()) {
-      setAuthError("Local dev sign-in is disabled.");
+      setAuthError("Test sign-in is turned off.");
       return;
     }
     try {
       const res = await fetch("/api/auth/dev-token", { method: "POST" });
       if (!res.ok) {
         const msg = await res.text().catch(() => "");
-        throw new Error(msg || `Dev sign-in failed (${res.status}).`);
+        throw new Error(msg || `Test sign-in failed (${res.status}).`);
       }
       const data = (await res.json()) as { accessToken?: string };
       if (!data.accessToken) {
-        throw new Error("Dev token response missing accessToken.");
+        throw new Error("Test sign-in did not send back a pass key.");
       }
       const next = sessionFromToken(data.accessToken.trim());
       sessionGenRef.current += 1;
@@ -197,13 +197,13 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       setSession(next);
       setAuthError(null);
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : "Local dev sign-in failed.");
+      setAuthError(err instanceof Error ? err.message : "Test sign-in failed.");
     }
   }, []);
 
   const loginWithToken = useCallback((token: string) => {
     if (!isDevStubAuthEnabled()) {
-      setAuthError("Manual token sign-in is disabled.");
+      setAuthError("Manual key sign-in is turned off.");
       return;
     }
     try {
@@ -213,7 +213,7 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       setSession(next);
       setAuthError(null);
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : "Invalid bearer token.");
+      setAuthError(err instanceof Error ? err.message : "That sign-in key is not valid.");
     }
   }, []);
 
@@ -222,7 +222,7 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       createSingleFlightCallbackRunner(async (params: OidcCallbackParams) => {
         const cfg = getOidcConfig();
         if (!cfg) {
-          throw new Error("OIDC provider is not configured.");
+          throw new Error("Sign-in is not set up yet.");
         }
         const endpoints = await discoverOidcEndpoints(cfg);
         const nextSession = await completeAuthCallback(params, cfg, endpoints);
@@ -255,8 +255,10 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     const root = document.documentElement;
     if (theme === "dark") {
       root.classList.add("dark");
+      root.classList.remove("light");
     } else {
       root.classList.remove("dark");
+      root.classList.add("light");
     }
   }, [theme]);
 

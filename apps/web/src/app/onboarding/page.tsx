@@ -2,7 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CheckCircle2, ShieldCheck, UploadCloud } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  ShieldCheck,
+  UploadCloud,
+} from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
 import { LiquidSegmentedControl } from "@/components/LiquidSegmentedControl";
 import type { CustomerIngestionSummary, OnboardingPreviewResult } from "@/types/domain";
@@ -26,6 +33,16 @@ const SAMPLE_JSON = JSON.stringify(
   null,
   2
 );
+
+function triggerBrowserDownload(filename: string, body: string, mime: string) {
+  const blob = new Blob([body], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function ShadowOnboardingPage() {
   const { api, accounts, refreshAll } = useAppStore();
@@ -58,9 +75,23 @@ export default function ShadowOnboardingPage() {
     updateContent(text, false);
   };
 
+  const handleDownloadSample = async (kind: "bundle-json" | "flat-csv") => {
+    setError(null);
+    try {
+      const body = await api.downloadOnboardingSample(kind);
+      if (kind === "bundle-json") {
+        triggerBrowserDownload("showcase_bundle.json", body, "application/json");
+      } else {
+        triggerBrowserDownload("showcase_import.csv", body, "text/csv");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not download sample file.");
+    }
+  };
+
   const handlePreview = async () => {
     if (!content.trim()) {
-      setError("Please enter or upload customer records before running preview.");
+      setError("Add or upload customer records before you run a test.");
       return;
     }
     setBusy(true);
@@ -75,7 +106,7 @@ export default function ShadowOnboardingPage() {
       setPreview(res);
       setStep(2);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Preview failed");
+      setError(err instanceof Error ? err.message : "Test run failed.");
     } finally {
       setBusy(false);
     }
@@ -83,7 +114,7 @@ export default function ShadowOnboardingPage() {
 
   const handleCommit = async () => {
     if (!content.trim()) {
-      setError("Payload is empty. Enter customer records before committing.");
+      setError("The box is empty. Add customer records before you save.");
       return;
     }
     setBusy(true);
@@ -98,7 +129,7 @@ export default function ShadowOnboardingPage() {
       await refreshAll();
       setStep(3);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Ingestion failed");
+      setError(err instanceof Error ? err.message : "Could not save records.");
     } finally {
       setBusy(false);
     }
@@ -110,17 +141,51 @@ export default function ShadowOnboardingPage() {
     ingestResult?.previews[0]?.matchedAccountId ??
     accounts[0]?.id;
 
+  const breakdownChips: Array<{ label: string; value: number }> = [
+    { label: "Hierarchy nodes", value: preview?.hierarchyNodesCount ?? 0 },
+    { label: "People", value: preview?.contactsCount ?? 0 },
+    { label: "Invoices", value: preview?.invoicesCount ?? 0 },
+    { label: "Contracts", value: preview?.contractsCount ?? 0 },
+    { label: "Deals", value: preview?.dealsCount ?? 0 },
+    { label: "Tickets", value: preview?.ticketsCount ?? 0 },
+    { label: "BOM parts", value: preview?.bomItemsCount ?? 0 },
+    { label: "Tenders", value: preview?.tendersCount ?? 0 },
+    { label: "Emails / Calls", value: preview?.communicationsCount ?? 0 },
+    { label: "Links", value: preview?.edgesCount ?? 0 },
+    { label: "Unique proof records", value: preview?.provenanceCount ?? 0 },
+    { label: "Conflicts", value: preview?.conflictsFlagged ?? 0 },
+  ].filter((chip) => chip.value > 0);
+
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-white">Shadow-Mode & Customer Ingestion</h1>
-        <p className="mt-1 text-sm text-white/80">
-          Run a zero-mutation dry-run preview with PAN/GSTIN normalization and entity matching, then commit verified records to the Knowledge Graph.
+        <h1 className="text-[var(--color-text-primary)]">Import customer data</h1>
+        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+          Upload a multi-entity <code className="font-mono text-xs">ckg.bundle.v1</code> JSON bundle or a flat CSV. Run a safe test first — nothing is saved until you click Save.
         </p>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => void handleDownloadSample("bundle-json")}
+          className="min-h-[38px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+        >
+          <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>Download rich bundle (.json)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => void handleDownloadSample("flat-csv")}
+          className="min-h-[38px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+        >
+          <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span>Download sample CSV (.csv)</span>
+        </button>
+      </div>
+
       <LiquidSegmentedControl
-        ariaLabel="Onboarding steps"
+        ariaLabel="Import steps"
         size="sm"
         value={String(step) as "1" | "2" | "3"}
         onChange={(v) => {
@@ -130,9 +195,9 @@ export default function ShadowOnboardingPage() {
           setStep(next);
         }}
         options={[
-          { id: "1", label: "1. Input & Format" },
-          { id: "2", label: "2. Dry-Run Preview" },
-          { id: "3", label: "3. Graph Committed" },
+          { id: "1", label: "1. Add data" },
+          { id: "2", label: "2. Check preview" },
+          { id: "3", label: "3. Saved" },
         ]}
       />
 
@@ -150,13 +215,13 @@ export default function ShadowOnboardingPage() {
         <section className="glass-card p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-medium">Upload or Paste Customer Records</h2>
+              <h2 className="text-base font-medium">Upload or paste records</h2>
               <span className="glass-pill px-2.5 py-0.5 text-[11px] font-mono">
                 {!content.trim()
                   ? "Empty"
                   : isSampleLoaded
-                    ? "Sample Data"
-                    : "User-Edited Payload"}
+                    ? "Example data"
+                    : "Your data"}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -166,22 +231,22 @@ export default function ShadowOnboardingPage() {
                   setFormat("json");
                   updateContent(SAMPLE_JSON, true);
                 }}
-                className="min-h-[40px] px-3.5 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
+                className="min-h-[40px] px-3.5 glass-pill text-xs font-medium"
               >
-                Load Sample
+                Try example
               </button>
               {content.trim() && (
                 <button
                   type="button"
                   onClick={() => updateContent("", false)}
-                  className="min-h-[40px] px-3.5 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
+                  className="min-h-[40px] px-3.5 glass-pill text-xs font-medium"
                 >
                   Clear
                 </button>
               )}
-              <label className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-2 text-xs font-medium cursor-pointer hover:bg-[var(--color-surface-raised)]">
+              <label className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
                 <UploadCloud className="w-4 h-4" strokeWidth={1.5} />
-                <span>Upload CSV / JSON / NDJSON</span>
+                <span>Upload file</span>
                 <input
                   type="file"
                   accept=".csv,.json,.ndjson,.jsonl"
@@ -194,7 +259,7 @@ export default function ShadowOnboardingPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <label className="space-y-1">
-              <span className="font-medium text-[var(--color-text-secondary)]">Format</span>
+              <span className="font-medium text-[var(--color-text-secondary)]">File type</span>
               <select
                 value={format}
                 onChange={(e) => {
@@ -203,13 +268,13 @@ export default function ShadowOnboardingPage() {
                 }}
                 className="w-full min-h-[42px] px-3 glass-input text-sm"
               >
-                <option value="json">JSON</option>
+                <option value="json">JSON (Bundle or Flat Array)</option>
                 <option value="csv">CSV</option>
                 <option value="ndjson">NDJSON</option>
               </select>
             </label>
             <label className="space-y-1">
-              <span className="font-medium text-[var(--color-text-secondary)]">Source System</span>
+              <span className="font-medium text-[var(--color-text-secondary)]">From app</span>
               <input
                 type="text"
                 value={sourceSystem}
@@ -224,12 +289,12 @@ export default function ShadowOnboardingPage() {
 
           <label className="block space-y-1 text-xs">
             <span className="font-medium text-[var(--color-text-secondary)]">
-              Payload (Validated against PAN/GSTIN checksums — edits are submitted directly)
+              Your records (we check PAN, GSTIN, CIN, and date ranges)
             </span>
             <textarea
               rows={9}
               value={content}
-              placeholder='Paste JSON array, CSV, or NDJSON customer records, or click "Load Sample"...'
+              placeholder='Paste ckg.bundle.v1 JSON, flat JSON, CSV, or NDJSON here…'
               onChange={(e) => updateContent(e.target.value, false)}
               className="w-full p-3 glass-input font-mono text-xs"
             />
@@ -241,7 +306,7 @@ export default function ShadowOnboardingPage() {
             onClick={handlePreview}
             className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium hover:opacity-90 disabled:opacity-50"
           >
-            <span>{busy ? "Analyzing…" : "Run Read-Only Resolution Preview"}</span>
+            <span>{busy ? "Checking…" : "Run safe test"}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </section>
@@ -252,29 +317,42 @@ export default function ShadowOnboardingPage() {
           <div className="flex items-center gap-2 text-[var(--color-status-observed)] font-medium text-sm">
             <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
             <span>
-              Dry-Run Preview Complete (Zero Mutations · {preview?.recordsAccepted ?? 0} accepted,{" "}
-              {preview?.recordsRejected ?? 0} rejected)
+              Test run done. Nothing was saved yet. ({preview?.recordsAccepted ?? 0} OK,{" "}
+              {preview?.recordsRejected ?? 0} skipped)
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
             <div className="p-4 rounded-2xl bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)]">
-              <div className="text-xs text-[var(--color-text-secondary)]">Clusters Resolved</div>
+              <div className="text-xs text-[var(--color-text-secondary)]">Companies matched</div>
               <div className="text-2xl kpi-number mt-0.5">{preview?.resolvedClusters ?? 0}</div>
             </div>
             <div className="p-4 rounded-2xl bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)]">
-              <div className="text-xs text-[var(--color-text-secondary)]">PAN / GSTIN Linked</div>
+              <div className="text-xs text-[var(--color-text-secondary)]">PAN / GSTIN linked</div>
               <div className="text-2xl kpi-number mt-0.5">{preview?.panGstinLinkedPct ?? 0}%</div>
             </div>
             <div className="p-4 rounded-2xl bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)]">
-              <div className="text-xs text-[var(--color-text-secondary)]">Possible Matches Queued</div>
+              <div className="text-xs text-[var(--color-text-secondary)]">Possible duplicates</div>
               <div className="text-2xl kpi-number mt-0.5">{preview?.contestedQueued ?? 0}</div>
             </div>
           </div>
 
+          {breakdownChips.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {breakdownChips.map((chip) => (
+                <span
+                  key={chip.label}
+                  className="glass-pill px-3 py-1 text-xs font-mono tabular-nums"
+                >
+                  {chip.label}: <strong>{chip.value}</strong>
+                </span>
+              ))}
+            </div>
+          )}
+
           {preview?.errors && preview.errors.length > 0 && (
             <div className="p-3 rounded-2xl bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)] text-xs space-y-1">
-              <div className="font-medium">Validation Rejections:</div>
+              <div className="font-medium">Rows skipped:</div>
               {preview.errors.map((err, i) => (
                 <div key={i} className="font-mono">
                   Line {err.lineNumber}: {err.reason}
@@ -291,7 +369,7 @@ export default function ShadowOnboardingPage() {
                     <th className="px-3 py-2 font-medium">Name</th>
                     <th className="px-3 py-2 font-medium">PAN</th>
                     <th className="px-3 py-2 font-medium">GSTIN</th>
-                    <th className="px-3 py-2 font-medium">ER Decision</th>
+                    <th className="px-3 py-2 font-medium">Match result</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-subtle)]">
@@ -315,7 +393,7 @@ export default function ShadowOnboardingPage() {
               onClick={handleCommit}
               className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium hover:opacity-90 disabled:opacity-50"
             >
-              <span>{busy ? "Ingesting…" : "Commit to Knowledge Graph"}</span>
+              <span>{busy ? "Saving…" : "Save to accounts"}</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </button>
             <button
@@ -323,7 +401,7 @@ export default function ShadowOnboardingPage() {
               onClick={() => setStep(1)}
               className="min-h-[44px] px-5 glass-pill text-sm font-medium"
             >
-              Edit Payload
+              Edit data
             </button>
           </div>
         </section>
@@ -334,10 +412,10 @@ export default function ShadowOnboardingPage() {
           <div className="flex items-center gap-2 text-[var(--color-status-observed)] font-medium text-sm">
             <CheckCircle2 className="w-5 h-5" strokeWidth={1.5} />
             <span>
-              Ingestion Complete: {ingestResult?.newAccountsCreated ?? 0} created,{" "}
-              {ingestResult?.accountsMerged ?? 0} merged,{" "}
-              {ingestResult?.possibleMatchesQueued ?? 0} matches queued,{" "}
-              {ingestResult?.conflictsFlagged ?? 0} conflicts flagged.
+              Saved: {ingestResult?.newAccountsCreated ?? 0} new,{" "}
+              {ingestResult?.accountsMerged ?? 0} combined,{" "}
+              {ingestResult?.provenanceCount ?? 0} unique proof records,{" "}
+              {ingestResult?.conflictsFlagged ?? 0} conflicts.
             </span>
           </div>
           {targetAccountId ? (
@@ -345,18 +423,10 @@ export default function ShadowOnboardingPage() {
               href={`/accounts/${targetAccountId}`}
               className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium hover:opacity-90"
             >
-              <span>Open Account Brief</span>
+              <span>Open account</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </Link>
-          ) : (
-            <Link
-              href="/"
-              className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium hover:opacity-90"
-            >
-              <span>Back to Accounts Hub</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-            </Link>
-          )}
+          ) : null}
         </section>
       )}
     </div>

@@ -1,0 +1,182 @@
+{
+  "schema_version": "ckg.bundle.v1",
+  "source_system": "bundle_sample",
+  "source_documents": [
+    {
+      "doc_id": "doc-apex-fy26-ledger",
+      "source_system": "tally_prime",
+      "title": "Apex Robotics FY24-FY26 Ledger Export",
+      "body_text": "Apex Robotics Pvt. Ltd. | PAN AABCA1234K | GSTIN 27AABCA1234K1ZY (MH), 29AABCA1234K1ZU (KA)\nFY24 Baseline: INR 36.0L (Net 45)\nFY26 Active: INR 52.0L (Net 60 — conflicts with HubSpot Net 45)",
+      "valid_from": "2024-04-01",
+      "ingested_at": "2026-12-20T08:00:00Z"
+    },
+    {
+      "doc_id": "doc-marina-gem-pack",
+      "source_system": "gem",
+      "title": "Marina Marine Propulsion Tender Extract",
+      "body_text": "Marina Electric Propulsion Pvt. Ltd. | PAN AADCM8812R | GSTIN 33AADCM8812R1ZZ\nGeM Bid GEM/2026/B/994120: 48V marine traction drives, INR 92.0L.",
+      "valid_from": "2026-11-15",
+      "ingested_at": "2026-12-22T09:30:00Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "apex-robotics-pune",
+      "name": "Apex Robotics Pvt. Ltd.",
+      "commercial_group": "Apex Automation Group",
+      "industry": "Industrial Cobots & Servos",
+      "region": "Pune, Maharashtra (MH-27)",
+      "territory": "MH-27",
+      "owner": "Rohan Deshmukh",
+      "arr_inr_lakhs": 52.0,
+      "pan": "AABCA1234K",
+      "gstin": "27AABCA1234K1ZY",
+      "cin": "U29100PN2019PTC182001",
+      "site_name": "Bhosari MIDC Plant",
+      "payment_terms": "Net 60",
+      "conflicting_payment_terms": {
+        "source_label": "HubSpot CRM",
+        "value": "Net 45"
+      },
+      "hierarchy_nodes": [
+        { "id": "apx-grp", "label": "Apex Automation Group", "tier": "COMMERCIAL_GROUP", "hop": 1, "relationship": "parent_group", "excerpt": "Apex group parent ownership filing." },
+        { "id": "apx-leg", "label": "Apex Robotics Pvt. Ltd.", "tier": "LEGAL_ENTITY", "hop": 0, "relationship": "focal", "statutory_id": "AABCA1234K", "state_code": "27", "excerpt": "MCA CIN U29100PN2019PTC182001 verified active." },
+        { "id": "apx-tax-mh", "label": "Pune MH-27 Tax Unit", "tier": "TAX_UNIT", "hop": 1, "relationship": "tax_unit", "statutory_id": "27AABCA1234K1ZY", "state_code": "27", "excerpt": "Primary Maharashtra plant GSTIN." },
+        { "id": "apx-tax-ka", "label": "Bengaluru KA-29 Tax Unit", "tier": "TAX_UNIT", "hop": 1, "relationship": "tax_unit", "statutory_id": "29AABCA1234K1ZU", "state_code": "29", "valid_from": "2025-07-01", "excerpt": "R&D branch GSTIN sharing PAN AABCA1234K." },
+        { "id": "apx-site-pun", "label": "Bhosari MIDC Plant", "tier": "SITE_OR_LAB", "hop": 2, "relationship": "site", "state_code": "27", "excerpt": "Main cobot assembly & testing plant." }
+      ],
+      "edges": [
+        { "source": "apx-grp", "target": "apx-leg", "label": "owns", "epistemic": "OBSERVED_FACT", "valid_from": "2024-04-01" },
+        { "source": "apx-leg", "target": "apx-tax-mh", "label": "has_tax_unit", "epistemic": "OBSERVED_FACT", "valid_from": "2024-04-01" },
+        { "source": "apx-leg", "target": "apx-tax-ka", "label": "has_tax_unit", "epistemic": "OBSERVED_FACT", "valid_from": "2025-07-01" },
+        { "source": "apx-tax-mh", "target": "apx-site-pun", "label": "operates", "epistemic": "OBSERVED_FACT", "valid_from": "2024-04-01" }
+      ],
+      "contacts": [
+        { "id": "apx-c1", "name": "Ritu Sharma", "role": "VP Manufacturing", "department": "Operations", "email": "r.sharma@apexrobotics.in", "is_champion": true, "last_verified_at": "2026-12-12" },
+        { "id": "apx-c2", "name": "Dev Mehta", "role": "Procurement Head", "department": "Procurement", "email": "d.mehta@apexrobotics.in", "last_verified_at": "2026-12-15" },
+        { "id": "apx-c3", "name": "Nikhil Joshi", "role": "Embedded Architect", "department": "Engineering", "email": "n.joshi@apexrobotics.in", "last_verified_at": "2026-11-28" },
+        { "id": "apx-c4", "name": "Asha Nair", "role": "Finance Controller", "department": "Finance", "email": "a.nair@apexrobotics.in", "is_blocker": true, "last_verified_at": "2026-07-10" }
+      ],
+      "invoices": [
+        { "number": "INV-APX-24", "amount_inr_lakhs": 36.0, "status": "paid", "issued_at": "2024-06-15", "due_at": "2024-07-30" },
+        { "number": "INV-APX-26", "amount_inr_lakhs": 52.0, "status": "open", "issued_at": "2026-04-12", "due_at": "2026-06-11" }
+      ],
+      "contracts": [
+        { "title": "FY26 Supply MSA", "value_inr_lakhs": 52.0, "status": "active", "start_date": "2026-04-01", "end_date": "2027-03-31", "payment_terms": "Net 60" }
+      ],
+      "deals": [
+        { "title": "Q2 Cobot Drive Ramp", "stage": "proposal", "amount_inr_lakhs": 28.0, "expected_close": "2027-02-28" }
+      ],
+      "tickets": [
+        { "ticket_ref": "ZD-9910", "severity": "P2", "status": "open", "summary": "Drive calibration drift on cell 2", "opened_at": "2026-12-20" }
+      ],
+      "bom_items": [
+        { "part_number": "TI-LM2596", "description": "Buck regulator", "quantity": 400, "lifecycle_status": "NRND", "replacement_part": "TI-TPS54331" }
+      ],
+      "tenders": [],
+      "communications": [
+        { "channel": "email", "direction": "inbound", "subject": "BOM Pinout Request", "excerpt": "Need TI-TPS54331 pin-compatible datasheet.", "occurred_at": "2026-12-18T10:00:00Z" }
+      ],
+      "timeline": [
+        { "date": "2024-05-01", "category": "Commercial", "title": "FY24 Contract", "summary": "Baseline INR 36L contract.", "valid_until": "2026-03-31" },
+        { "date": "2025-07-01", "category": "Statutory", "title": "Bengaluru GSTIN Linked", "summary": "Added KA-29 R&D registration." },
+        { "date": "2026-04-12", "category": "Commercial", "title": "FY26 Renewal", "summary": "Renewed at INR 52L (Net 60)." },
+        { "date": "2026-12-20", "category": "Support", "title": "ZD-9910 Opened", "summary": "Calibration drift reported." }
+      ]
+    },
+    {
+      "id": "apex-vision-labs",
+      "name": "Apex Vision Systems Pvt. Ltd.",
+      "commercial_group": "Apex Automation Group",
+      "industry": "Machine Vision & Optics",
+      "region": "Bengaluru, Karnataka (KA-BLR)",
+      "territory": "KA-BLR",
+      "owner": "Ananya Iyer",
+      "arr_inr_lakhs": 24.0,
+      "pan": "AABCK7741P",
+      "gstin": "24AABCK7741P1Z4",
+      "site_name": "Whitefield Vision Lab",
+      "payment_terms": "Net 30",
+      "hierarchy_nodes": [
+        { "id": "apv-leg", "label": "Apex Vision Systems Pvt. Ltd.", "tier": "LEGAL_ENTITY", "hop": 0, "relationship": "focal", "statutory_id": "AABCK7741P", "state_code": "24", "excerpt": "Sister optical inspection subsidiary." },
+        { "id": "apv-site", "label": "Whitefield Vision Lab", "tier": "SITE_OR_LAB", "hop": 1, "relationship": "site", "state_code": "29", "excerpt": "Camera calibration & optics bench." }
+      ],
+      "edges": [
+        { "source": "apv-leg", "target": "apv-site", "label": "operates", "epistemic": "OBSERVED_FACT", "valid_from": "2025-01-10" }
+      ],
+      "contacts": [
+        { "id": "apv-c1", "name": "Karan Verma", "role": "Head of Optics", "department": "Engineering", "email": "k.verma@apexvision.in", "is_champion": true, "last_verified_at": "2026-12-10" },
+        { "id": "apv-c2", "name": "Meera Iyer", "role": "Procurement Lead", "department": "Procurement", "email": "m.iyer@apexvision.in", "last_verified_at": "2026-11-15" }
+      ],
+      "invoices": [
+        { "number": "INV-APV-26", "amount_inr_lakhs": 24.0, "status": "paid", "issued_at": "2026-05-05", "due_at": "2026-06-04" }
+      ],
+      "contracts": [
+        { "title": "Vision Sensor Pack MSA", "value_inr_lakhs": 24.0, "status": "active", "start_date": "2026-04-01", "end_date": "2027-03-31", "payment_terms": "Net 30" }
+      ],
+      "deals": [],
+      "tickets": [],
+      "bom_items": [
+        { "part_number": "SONY-IMX477", "description": "Vision Sensor Module", "quantity": 120, "lifecycle_status": "ACTIVE" }
+      ],
+      "tenders": [],
+      "communications": [
+        { "channel": "call", "direction": "outbound", "subject": "Lens Calibration Follow-up", "excerpt": "Aligned camera timing sync requirements.", "occurred_at": "2026-12-11T15:00:00Z" }
+      ],
+      "timeline": [
+        { "date": "2025-01-10", "category": "Commercial", "title": "Vision lab onboarded", "summary": "Initial sensor kit order." },
+        { "date": "2026-05-05", "category": "Commercial", "title": "FY26 MSA invoiced", "summary": "INR 24L cleared." }
+      ]
+    },
+    {
+      "id": "marina-electric-propulsion",
+      "name": "Marina Electric Propulsion Pvt. Ltd.",
+      "commercial_group": "Marina Marine Group",
+      "industry": "Electric Marine Propulsion",
+      "region": "Chennai, Tamil Nadu (TN-33)",
+      "territory": "TN-33",
+      "owner": "Ananya Iyer",
+      "arr_inr_lakhs": 41.0,
+      "pan": "AADCM8812R",
+      "gstin": "33AADCM8812R1ZZ",
+      "site_name": "Ennore Marine Drive Yard",
+      "payment_terms": "Net 45",
+      "hierarchy_nodes": [
+        { "id": "mar-grp", "label": "Marina Marine Group", "tier": "COMMERCIAL_GROUP", "hop": 1, "relationship": "parent_group", "excerpt": "Marine holding parent group." },
+        { "id": "mar-leg", "label": "Marina Electric Propulsion Pvt. Ltd.", "tier": "LEGAL_ENTITY", "hop": 0, "relationship": "focal", "statutory_id": "AADCM8812R", "state_code": "33", "excerpt": "Chennai electric propulsion legal entity." },
+        { "id": "mar-tax", "label": "Chennai TN-33 Tax Unit", "tier": "TAX_UNIT", "hop": 1, "relationship": "tax_unit", "statutory_id": "33AADCM8812R1ZZ", "state_code": "33", "excerpt": "Tamil Nadu GSTIN active." }
+      ],
+      "edges": [
+        { "source": "mar-grp", "target": "mar-leg", "label": "owns", "epistemic": "OBSERVED_FACT", "valid_from": "2024-04-01" },
+        { "source": "mar-leg", "target": "mar-tax", "label": "has_tax_unit", "epistemic": "OBSERVED_FACT", "valid_from": "2024-04-01" }
+      ],
+      "contacts": [
+        { "id": "mar-c1", "name": "Senthil Natarajan", "role": "VP Propulsion", "department": "Engineering", "email": "s.natarajan@marinapropulsion.in", "is_champion": true, "last_verified_at": "2026-12-19" },
+        { "id": "mar-c2", "name": "Lakshmi Priya", "role": "Sourcing Lead", "department": "Procurement", "email": "l.priya@marinapropulsion.in", "last_verified_at": "2026-12-10" }
+      ],
+      "invoices": [
+        { "number": "INV-MAR-26", "amount_inr_lakhs": 41.0, "status": "paid", "issued_at": "2026-04-20", "due_at": "2026-06-04" }
+      ],
+      "contracts": [
+        { "title": "FY26 Marine Inverter Supply", "value_inr_lakhs": 41.0, "status": "active", "start_date": "2026-04-01", "end_date": "2027-03-31", "payment_terms": "Net 45" }
+      ],
+      "deals": [
+        { "title": "GeM #994120 Coastal Ferries", "stage": "negotiation", "amount_inr_lakhs": 92.0, "expected_close": "2027-01-31" }
+      ],
+      "tickets": [],
+      "bom_items": [
+        { "part_number": "INF-IM48-100", "description": "Marine 48V Drive Core", "quantity": 220, "lifecycle_status": "ACTIVE" }
+      ],
+      "tenders": [
+        { "reference_id": "GEM/2026/B/994120", "portal": "GeM", "title": "48V Marine Traction Drives", "value_inr_lakhs": 92.0, "status": "active", "published_at": "2026-11-15" }
+      ],
+      "communications": [
+        { "channel": "meeting", "direction": "outbound", "subject": "Coastal Ferry Bid Alignment", "excerpt": "Confirmed delivery slots for Ennore yard.", "occurred_at": "2026-12-19T11:00:00Z" }
+      ],
+      "timeline": [
+        { "date": "2024-06-10", "category": "Commercial", "title": "Initial Propulsion Trial", "summary": "First 20-unit bench trial.", "valid_until": "2026-03-31" },
+        { "date": "2026-11-15", "category": "Statutory", "title": "GeM #994120 Published", "summary": "Public coastal ferry tender open." }
+      ]
+    }
+  ]
+}
