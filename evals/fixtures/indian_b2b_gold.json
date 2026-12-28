@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "description": "Synthetic Indian B2B Gold Eval Fixtures for entity resolution, statutory normalization, supernode protection, and bi-temporal contradiction benchmarks.",
+  "statutory_cases": [
+    {
+      "id": "gstin-mh-ka-same-pan",
+      "left_gstin": "27AABCB4821K1Z4",
+      "right_gstin": "29AABCB4821K1Z0",
+      "expected_pan": "AABCB4821K",
+      "expected_link": true,
+      "expected_legacy_warning": false
+    },
+    {
+      "id": "gstin-legacy-28-ap-bifurcation",
+      "left_gstin": "28AADCA7192M1Z5",
+      "right_gstin": "37AADCA7192M1Z8",
+      "expected_pan": "AADCA7192M",
+      "expected_link": true,
+      "expected_legacy_warning": true
+    },
+    {
+      "id": "gstin-ut-26-38",
+      "left_gstin": "26AABCV9912P1Z2",
+      "right_gstin": "38AABCV9912P1Z7",
+      "expected_pan": "AABCV9912P",
+      "expected_link": true,
+      "expected_legacy_warning": false
+    }
+  ],
+  "supernode_webmail_traps": [
+    {
+      "id": "trap-gmail-shared",
+      "left_name": "Vardhman Industrial Drives",
+      "right_name": "Vardhman Drives & Controls",
+      "shared_email": "sales.india@gmail.com",
+      "expected_auto_merge": false
+    }
+  ],
+  "bitemporal_contradictions": [
+    {
+      "id": "contradiction-payment-terms",
+      "account_id": "bajaj-precision-robotics",
+      "claim_a": { "source": "HubSpot", "value": "Net 45", "valid_from": "2026-08-14" },
+      "claim_b": { "source": "Tally", "value": "Net 60", "valid_from": "2026-12-10" },
+      "expected_conflict_flagged": true
+    }
+  ]
+}

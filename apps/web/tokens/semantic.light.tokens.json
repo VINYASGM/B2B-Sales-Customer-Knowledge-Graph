@@ -1,0 +1,32 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": { "$value": "{color.neutral.50}", "$description": "Primary page background" },
+      "raised": { "$value": "{color.neutral.0}", "$description": "Card and drawer background" },
+      "subtle": { "$value": "{color.neutral.100}", "$description": "Muted chip and table header surface" }
+    },
+    "text": {
+      "primary": { "$value": "{color.neutral.900}", "$description": "Primary readable body and heading ink" },
+      "secondary": { "$value": "{color.neutral.600}", "$description": "Metadata and secondary labels" },
+      "onAction": { "$value": "{color.neutral.0}", "$description": "Text on primary action fills" }
+    },
+    "border": {
+      "subtle": { "$value": "{color.neutral.200}", "$description": "1px hairline dividers" },
+      "strong": { "$value": "{color.neutral.400}", "$description": "Interactive input and button borders" }
+    },
+    "action": {
+      "primary": { "$value": "{color.cobalt.600}", "$description": "Primary interactive button and active state" }
+    },
+    "status": {
+      "observed": { "$value": "{color.emerald.700}", "$description": "Observed Fact epistemic badge ink" },
+      "observedBg": { "$value": "{color.emerald.100}", "$description": "Observed Fact badge fill" },
+      "inference": { "$value": "{color.indigo.700}", "$description": "AI Inference epistemic badge ink" },
+      "inferenceBg": { "$value": "{color.indigo.100}", "$description": "AI Inference badge fill" },
+      "warning": { "$value": "{color.amber.800}", "$description": "Contested/stale warning ink" },
+      "warningBg": { "$value": "{color.amber.100}", "$description": "Contested/stale warning fill" },
+      "danger": { "$value": "{color.crimson.700}", "$description": "Active Fire and suppression ink" },
+      "dangerBg": { "$value": "{color.crimson.100}", "$description": "Active Fire and suppression fill" }
+    }
+  }
+}

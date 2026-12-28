@@ -1,0 +1,168 @@
+# Self-Hosted B2B Sales Customer Knowledge Graph Stack (ADR-0010)
+# Supports Private India VPC and Air-Gapped On-Prem (AIRGAPPED_MODE=true)
+
+name: b2b-ckg
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: ckg-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ckg}
+      POSTGRES_USER: ${POSTGRES_OWNER_USER:-ckg_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?POSTGRES_OWNER_PASSWORD is required}
+      CKG_APP_USER: ${CKG_APP_USER:-ckg_app}
+      CKG_APP_PASSWORD: ${CKG_APP_PASSWORD:?CKG_APP_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/01-init-roles.sh:/docker-entrypoint-initdb.d/01-init-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_OWNER_USER:-ckg_owner} -d ${POSTGRES_DB:-ckg}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ckg_internal
+
+  tei:
+    image: ${TEI_IMAGE:-ghcr.io/huggingface/text-embeddings-inference:cpu-1.10}
+    container_name: ckg-tei
+    restart: unless-stopped
+    environment:
+      HF_HOME: /data
+      HF_HUB_OFFLINE: "1"
+      RAYON_NUM_THREADS: "2"
+      MODEL_ID: ${TEI_MODEL_ID:-Qwen/Qwen3-Embedding-0.6B}
+      MAX_BATCH_TOKENS: "2048"
+    command:
+      - --model-id
+      - Qwen/Qwen3-Embedding-0.6B
+      - --port
+      - "8080"
+      - --pooling
+      - last-token
+      - --auto-truncate
+      - --max-batch-tokens
+      - "2048"
+      - --max-batch-requests
+      - "4"
+      - --max-concurrent-requests
+      - "16"
+      - --tokenization-workers
+      - "2"
+      - --dtype
+      - float32
+    volumes:
+      - tei_cache:/data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - ckg_internal
+
+  api:
+    build:
+      context: ../apps/api
+      dockerfile: ../../deploy/Dockerfile.api
+    container_name: ckg-api
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-.env.example}
+    environment:
+      DATABASE_URL: postgresql+psycopg://${CKG_APP_USER:-ckg_app}:${CKG_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
+      MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_OWNER_USER:-ckg_owner}:${POSTGRES_OWNER_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
+      CKG_STORAGE_BACKEND: ${CKG_STORAGE_BACKEND:-postgres}
+      TEI_BASE_URL: http://tei:8080
+      AIRGAPPED_MODE: ${AIRGAPPED_MODE:-true}
+      OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      tei:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks:
+      - ckg_internal
+
+  worker:
+    build:
+      context: ../apps/api
+      dockerfile: ../../deploy/Dockerfile.api
+    container_name: ckg-worker
+    restart: unless-stopped
+    command: ["uv", "run", "python", "-m", "app.workers.runner"]
+    env_file:
+      - ${ENV_FILE:-.env.example}
+    environment:
+      DATABASE_URL: postgresql+psycopg://${CKG_APP_USER:-ckg_app}:${CKG_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
+      TEI_BASE_URL: http://tei:8080
+      AIRGAPPED_MODE: ${AIRGAPPED_MODE:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      tei:
+        condition: service_started
+    networks:
+      - ckg_internal
+
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: ../../deploy/Dockerfile.web
+      args:
+        NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-true}
+    container_name: ckg-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      API_INTERNAL_URL: http://api:8000
+      NEXT_PUBLIC_DEMO_FIXTURES: ${NEXT_PUBLIC_DEMO_FIXTURES:-false}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks:
+      - ckg_internal
+
+  caddy:
+    image: caddy:2.9-alpine
+    container_name: ckg-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      CADDY_SITE_ADDRESS: ${CADDY_SITE_ADDRESS:-localhost}
+      CADDY_TLS_DIRECTIVE: ${CADDY_TLS_DIRECTIVE:-tls internal}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_started
+      web:
+        condition: service_started
+    networks:
+      - ckg_internal
+
+volumes:
+  postgres_data:
+  tei_cache:
+  caddy_data:
+  caddy_config:
+
+networks:
+  ckg_internal:
+    driver: bridge

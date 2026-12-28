@@ -1,0 +1,57 @@
+{
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "0": { "$value": { "colorSpace": "oklch", "components": [1.0, 0.0, 0] }, "$description": "Pure white surface" },
+      "50": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.003, 85] }, "$description": "Warm paper canvas" },
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.955, 0.005, 250] }, "$description": "Subtle neutral surface" },
+      "200": { "$value": { "colorSpace": "oklch", "components": [0.88, 0.008, 250] }, "$description": "Subtle hairline border" },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.62, 0.015, 255] }, "$description": "UI control border light" },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.42, 0.018, 255] }, "$description": "Secondary ink light" },
+      "800": { "$value": { "colorSpace": "oklch", "components": [0.235, 0.015, 255] }, "$description": "Subtle surface dark" },
+      "850": { "$value": { "colorSpace": "oklch", "components": [0.19, 0.014, 255] }, "$description": "Raised surface dark" },
+      "900": { "$value": { "colorSpace": "oklch", "components": [0.19, 0.018, 255] }, "$description": "Primary ink light" },
+      "950": { "$value": { "colorSpace": "oklch", "components": [0.145, 0.012, 255] }, "$description": "Canvas dark" }
+    },
+    "cobalt": {
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.62, 0.15, 252] }, "$description": "Primary accent dark" },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.45, 0.16, 255] }, "$description": "Primary accent light" }
+    },
+    "emerald": {
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.03, 155] }, "$description": "Observed badge bg light" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.43, 0.12, 155] }, "$description": "Observed text light" },
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.13, 155] }, "$description": "Observed text dark" }
+    },
+    "indigo": {
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.025, 265] }, "$description": "Inference badge bg light" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.44, 0.13, 265] }, "$description": "Inference text light" },
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.12, 265] }, "$description": "Inference text dark" }
+    },
+    "amber": {
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.05, 80] }, "$description": "Warning tint bg light" },
+      "800": { "$value": { "colorSpace": "oklch", "components": [0.42, 0.11, 70] }, "$description": "Warning dark ink light" },
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.80, 0.12, 80] }, "$description": "Warning text dark" }
+    },
+    "crimson": {
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.04, 25] }, "$description": "Danger tint bg light" },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.46, 0.19, 25] }, "$description": "Danger text light" },
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.17, 25] }, "$description": "Danger text dark" }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 12, "unit": "px" } },
+    "4": { "$value": { "value": 16, "unit": "px" } },
+    "6": { "$value": { "value": 24, "unit": "px" } },
+    "8": { "$value": { "value": 32, "unit": "px" } },
+    "12": { "$value": { "value": 48, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": { "value": 4, "unit": "px" } },
+    "md": { "$value": { "value": 8, "unit": "px" } },
+    "lg": { "$value": { "value": 12, "unit": "px" } }
+  }
+}
