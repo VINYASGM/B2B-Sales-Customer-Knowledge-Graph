@@ -11,6 +11,7 @@ from app.core.config import Settings
     ("url", "airgapped"),
     [
         ("http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs", True),
+        ("http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs", False),
         ("https://keycloak/realms/thinkgraph/protocol/openid-connect/certs", True),
         ("https://idp.example.com/.well-known/jwks.json", False),
         ("http://localhost:8080/realms/thinkgraph/protocol/openid-connect/certs", True),
@@ -63,3 +64,27 @@ def test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycl
     )
     with pytest.raises(ValueError):
         OIDCResourceServer(bad_cfg)
+
+
+def test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled() -> None:
+    cfg = Settings(
+        environment="development",
+        airgapped_mode=True,
+        oidc_jwks_url="",
+        oidc_dev_stub_enabled=False,
+    )
+    with pytest.raises(ValueError, match="OIDC_JWKS_URL"):
+        OIDCResourceServer(cfg)
+
+
+def test_oidc_resource_server_allows_explicit_development_stub() -> None:
+    cfg = Settings(
+        environment="development",
+        airgapped_mode=True,
+        oidc_jwks_url="",
+        oidc_dev_stub_enabled=True,
+        oidc_dev_stub_secret="phase8-explicit-dev-stub-secret",
+    )
+    server = OIDCResourceServer(cfg)
+    assert server._jwk_client is None
+    assert server._dev_stub is not None

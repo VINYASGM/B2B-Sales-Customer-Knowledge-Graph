@@ -9,7 +9,7 @@ import jwt
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from app.core.config import get_settings
+from app.core.config import Settings
 from app.graph.contracts import AuthContext, SemanticSearchHit
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter
 from app.graph.seed import InMemoryGraphRepository
@@ -17,8 +17,18 @@ from app.graph.tei import EmbeddingDimensionError, TeiEmbeddingClient
 from app.main import create_app
 
 
+def _auth_test_settings() -> Settings:
+    return Settings(
+        environment="development",
+        airgapped_mode=True,
+        oidc_dev_stub_enabled=True,
+        oidc_dev_stub_secret="phase7c-semantic-search-test-secret",
+        audit_hmac_secret="phase7c-semantic-search-audit-secret",
+    )
+
+
 def _make_dev_token(scopes: list[str], *, tenant_id: str = "tenant-demo", territories: list[str] | None = None) -> str:
-    s = get_settings()
+    s = _auth_test_settings()
     return jwt.encode(
         {
             "sub": "tester-7c4b",
@@ -109,7 +119,7 @@ async def test_tei_client_validates_1024_dim_and_rejects_bad_dim() -> None:
 @pytest.mark.asyncio
 async def test_semantic_search_endpoint_auth_validation_audit_and_tei_errors() -> None:
     repo = InMemoryGraphRepository(seed=True)
-    verifier = OIDCTokenVerifierAdapter(settings=get_settings())
+    verifier = OIDCTokenVerifierAdapter(settings=_auth_test_settings())
     app = create_app(repo=repo, token_verifier=verifier, require_auth=True)
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         # 401 missing token

@@ -13,7 +13,13 @@ from pydantic import Field
 from app.graph.contracts import AuthContext, CamelModel, SemanticSearchHit
 from app.graph.tei import EmbeddingDimensionError
 from app.ingestion.customer_service import ingest_customer_content
-from app.routers import SSE_HEADERS, format_sse_event, record_audit_event, require_rest_auth
+from app.routers import (
+    SSE_HEADERS,
+    STEWARD_ROLES,
+    format_sse_event,
+    record_audit_event,
+    require_rest_auth,
+)
 from app.workflows.account_brief import AccountBriefWorkflow
 
 router = APIRouter(prefix="/api/accounts", tags=["accounts"])
@@ -105,7 +111,7 @@ async def list_accounts(
 async def create_account(
     body: CreateAccountRequest,
     request: Request,
-    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
 ) -> dict[str, object]:
     repo = request.app.state.repo
     summary = ingest_customer_content(

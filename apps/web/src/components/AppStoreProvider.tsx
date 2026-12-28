@@ -17,6 +17,7 @@ import {
   createSingleFlightTokenGetter,
   discoverOidcEndpoints,
   getOidcConfig,
+  isDevStubAuthEnabled,
   isSessionExpired,
   refreshOidcSession,
   sessionFromToken,
@@ -176,6 +177,10 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
 
   const loginWithDevStub = useCallback(async () => {
     setAuthError(null);
+    if (!isDevStubAuthEnabled()) {
+      setAuthError("Local dev sign-in is disabled.");
+      return;
+    }
     try {
       const res = await fetch("/api/auth/dev-token", { method: "POST" });
       if (!res.ok) {
@@ -197,8 +202,8 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
   }, []);
 
   const loginWithToken = useCallback((token: string) => {
-    if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED !== "true") {
-      setAuthError("Manual token sign-in is disabled in production.");
+    if (!isDevStubAuthEnabled()) {
+      setAuthError("Manual token sign-in is disabled.");
       return;
     }
     try {

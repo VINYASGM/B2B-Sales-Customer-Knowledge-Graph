@@ -25,6 +25,64 @@ services:
     networks:
       - ckg_internal
 
+  keycloak-db:
+    image: ${KEYCLOAK_DB_IMAGE:-postgres:17-alpine}
+    container_name: ckg-keycloak-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${KEYCLOAK_DB:-keycloak}
+      POSTGRES_USER: ${KEYCLOAK_DB_USER:-keycloak}
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD is required}
+    volumes:
+      - keycloak_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KEYCLOAK_DB_USER:-keycloak} -d ${KEYCLOAK_DB:-keycloak}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ckg_internal
+
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:-quay.io/keycloak/keycloak:26.4}
+    container_name: ckg-keycloak
+    restart: unless-stopped
+    command: ["start", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL_HOST: keycloak-db
+      KC_DB_URL_PORT: "5432"
+      KC_DB_URL_DATABASE: ${KEYCLOAK_DB:-keycloak}
+      KC_DB_USERNAME: ${KEYCLOAK_DB_USER:-keycloak}
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD is required}
+      KC_HOSTNAME: ${PUBLIC_ORIGIN:-https://localhost}
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "false"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?KEYCLOAK_ADMIN_PASSWORD is required}
+      KC_LOG_LEVEL: ${KEYCLOAK_LOG_LEVEL:-info}
+    volumes:
+      - ./keycloak/realm-thinkgraph.json:/opt/keycloak/data/import/realm-thinkgraph.json:ro
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bash",
+          "-c",
+          "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - ckg_internal
+
   tei:
     image: ${TEI_IMAGE:-ghcr.io/huggingface/text-embeddings-inference:cpu-1.10}
     container_name: ckg-tei
@@ -69,21 +127,29 @@ services:
       dockerfile: ../../deploy/Dockerfile.api
     container_name: ckg-api
     restart: unless-stopped
-    env_file:
-      - ${ENV_FILE:-.env.example}
     environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      AIRGAPPED_MODE: ${AIRGAPPED_MODE:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost}
+      CKG_STORAGE_BACKEND: ${CKG_STORAGE_BACKEND:-postgres}
       DATABASE_URL: postgresql+psycopg://${CKG_APP_USER:-ckg_app}:${CKG_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
       MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_OWNER_USER:-ckg_owner}:${POSTGRES_OWNER_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
-      CKG_STORAGE_BACKEND: ${CKG_STORAGE_BACKEND:-postgres}
       TEI_BASE_URL: http://tei:8080
-      AIRGAPPED_MODE: ${AIRGAPPED_MODE:-true}
-      OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-true}
-      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost}
+      TEI_EMBEDDING_DIMS: ${TEI_EMBEDDING_DIMS:-1024}
+      LLM_PROVIDER: ${LLM_PROVIDER:-local_vllm}
+      LLM_REGION: ${LLM_REGION:-local}
+      OIDC_ISSUER: ${OIDC_ISSUER:-https://localhost/realms/thinkgraph}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-ckg-api}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs}
+      OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-false}
+      AUDIT_HMAC_SECRET: ${AUDIT_HMAC_SECRET:?AUDIT_HMAC_SECRET is required}
     depends_on:
       postgres:
         condition: service_healthy
       tei:
         condition: service_started
+      keycloak:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
       interval: 10s
@@ -99,12 +165,18 @@ services:
     container_name: ckg-worker
     restart: unless-stopped
     command: ["uv", "run", "python", "-m", "app.workers.runner"]
-    env_file:
-      - ${ENV_FILE:-.env.example}
     environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      AIRGAPPED_MODE: ${AIRGAPPED_MODE:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost}
       DATABASE_URL: postgresql+psycopg://${CKG_APP_USER:-ckg_app}:${CKG_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-ckg}
       TEI_BASE_URL: http://tei:8080
-      AIRGAPPED_MODE: ${AIRGAPPED_MODE:-true}
+      TEI_EMBEDDING_DIMS: ${TEI_EMBEDDING_DIMS:-1024}
+      LLM_PROVIDER: ${LLM_PROVIDER:-local_vllm}
+      LLM_REGION: ${LLM_REGION:-local}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs}
+      OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-false}
+      AUDIT_HMAC_SECRET: ${AUDIT_HMAC_SECRET:?AUDIT_HMAC_SECRET is required}
     depends_on:
       postgres:
         condition: service_healthy
@@ -118,7 +190,11 @@ services:
       context: ../apps/web
       dockerfile: ../../deploy/Dockerfile.web
       args:
-        NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-true}
+        NEXT_PUBLIC_OIDC_ISSUER: ${OIDC_ISSUER:-https://localhost/realms/thinkgraph}
+        NEXT_PUBLIC_OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-ckg-web}
+        NEXT_PUBLIC_OIDC_REDIRECT_URI: ${PUBLIC_ORIGIN:-https://localhost}/auth/callback
+        NEXT_PUBLIC_OIDC_AUDIENCE: ${OIDC_AUDIENCE:-ckg-api}
+        NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED: ${OIDC_DEV_STUB_ENABLED:-false}
     container_name: ckg-web
     restart: unless-stopped
     environment:
@@ -154,11 +230,14 @@ services:
         condition: service_started
       web:
         condition: service_started
+      keycloak:
+        condition: service_healthy
     networks:
       - ckg_internal
 
 volumes:
   postgres_data:
+  keycloak_db_data:
   tei_cache:
   caddy_data:
   caddy_config:

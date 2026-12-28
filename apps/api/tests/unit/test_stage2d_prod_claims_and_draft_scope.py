@@ -51,7 +51,7 @@ def _make_account(account_id: str, *, tenant_id: str = "tenant-a", territory: st
 
 def _setup_app() -> tuple[TestClient, LocalOIDCDevStub, Settings, InMemoryGraphRepository]:
     settings = Settings(
-        environment="staging",
+        environment="development",
         airgapped_mode=True,
         oidc_issuer="https://localhost/.well-known/oidc-dev",
         oidc_audience="ckg-api",
@@ -155,31 +155,30 @@ def test_local_dev_verifier_preserves_unrestricted_behavior() -> None:
     assert len(repo.list_accounts(ctx)) >= 2
 
 
-def test_draft_approval_requires_ckg_draft_approve_scope_and_territory() -> None:
+def test_draft_approval_requires_draft_role_and_territory() -> None:
     client, stub, _, repo = _setup_app()
     assert "ckg:draft:approve" in build_protected_resource_metadata()["scopes_supported"]
 
-    # ckg:read alone cannot approve a draft -> 403
-    read_only_blr = stub.issue_token(
-        user_id="rep-blr",
+    # A viewer with the privileged scope still cannot approve a draft because roles are authoritative.
+    viewer_blr = stub.issue_token(
+        user_id="viewer-blr",
         tenant_id="tenant-a",
-        roles=["rep"],
+        roles=["viewer"],
         territories=["KA-BLR"],
-        scopes=["ckg:read"],
+        scopes=["ckg:read", "ckg:draft:approve"],
     )
-    assert (
-        client.post("/api/drafts/acc-blr/approve", headers={"Authorization": f"Bearer {read_only_blr}"}).status_code
-        == 403
-    )
+    viewer_resp = client.post("/api/drafts/acc-blr/approve", headers={"Authorization": f"Bearer {viewer_blr}"})
+    assert viewer_resp.status_code == 403
+    assert "role" in viewer_resp.text.lower()
     assert ("tenant-a", "acc-blr") not in repo._approved_drafts
 
-    # ckg:draft:approve can approve in-territory draft, cannot approve out-of-territory or cross-tenant
+    # A rep with only ckg:read can approve an in-territory draft, but not out-of-territory or cross-tenant.
     approver_blr = stub.issue_token(
         user_id="rep-blr",
         tenant_id="tenant-a",
         roles=["rep"],
         territories=["KA-BLR"],
-        scopes=["ckg:read", "ckg:draft:approve"],
+        scopes=["ckg:read"],
     )
     assert (
         client.post("/api/drafts/acc-blr/approve", headers={"Authorization": f"Bearer {approver_blr}"}).status_code

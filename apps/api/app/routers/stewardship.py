@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from app.er.normalizer import validate_gstin, validate_pan
 from app.graph.contracts import AuthContext, CamelModel, DataHealthGauge, FlaggedIssue
-from app.routers import record_audit_event, require_rest_auth
+from app.routers import STEWARD_ROLES, record_audit_event, require_rest_auth
 
 router = APIRouter(prefix="/api/stewardship", tags=["stewardship"])
 
@@ -41,7 +41,7 @@ async def adjudicate_match(
     match_id: str,
     body: AdjudicateRequest,
     request: Request,
-    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
 ) -> dict[str, object]:
     repo = request.app.state.repo
     updated = repo.adjudicate_match(match_id, body.decision, auth)
@@ -60,7 +60,7 @@ async def adjudicate_match(
 async def rollback_match(
     match_id: str,
     request: Request,
-    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
 ) -> dict[str, object]:
     repo = request.app.state.repo
     try:
@@ -220,7 +220,7 @@ async def create_flag(
 async def resolve_flag(
     flag_id: str,
     request: Request,
-    auth: AuthContext = Depends(require_rest_auth("ckg:steward")),
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
 ) -> dict[str, object]:
     repo = request.app.state.repo
     updated = repo.resolve_flag(flag_id, auth)

@@ -74,7 +74,7 @@ def _make_account(
 
 def _make_auth_client(repo: InMemoryGraphRepository) -> tuple[TestClient, LocalOIDCDevStub]:
     settings = Settings(
-        environment="staging",
+        environment="development",
         airgapped_mode=True,
         oidc_issuer="https://localhost/.well-known/oidc-dev",
         oidc_audience="ckg-api",
@@ -254,7 +254,7 @@ def test_unauthorized_stewardship_and_rest_territory_rejection() -> None:
             "/api/stewardship/flags/flag-bom/resolve",
             headers={"Authorization": f"Bearer {blr_token}"},
         ).status_code
-        == 404
+        == 403
     )
     assert (
         client.post(
@@ -262,12 +262,12 @@ def test_unauthorized_stewardship_and_rest_territory_rejection() -> None:
             json={"decision": "split"},
             headers={"Authorization": f"Bearer {blr_token}"},
         ).status_code
-        == 404
+        == 403
     )
     assert (
         client.post(
             "/api/stewardship/matches/pm-bom/rollback",
             headers={"Authorization": f"Bearer {blr_token}"},
         ).status_code
-        == 404
+        == 403
     )

@@ -23,6 +23,7 @@ class LocalDevTokenVerifier:
             subject_id="sub-dev-local",
             tenant_id="tenant-demo",
             territories=[],
+            roles=["rep"],
             scopes=[required_scope],
             is_admin=False,
             allow_unrestricted_territories=True,

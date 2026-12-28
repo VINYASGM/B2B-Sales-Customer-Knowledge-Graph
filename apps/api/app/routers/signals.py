@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.graph.contracts import AuthContext
-from app.routers import record_audit_event, require_rest_auth
+from app.routers import DRAFT_APPROVER_ROLES, record_audit_event, require_rest_auth
 
 router = APIRouter(prefix="/api", tags=["signals"])
 
@@ -24,7 +24,7 @@ async def list_signals(
 async def approve_draft(
     draft_id: str,
     request: Request,
-    auth: AuthContext = Depends(require_rest_auth("ckg:draft:approve")),
+    auth: AuthContext = Depends(require_rest_auth(required_roles=DRAFT_APPROVER_ROLES)),
 ) -> dict[str, object]:
     repo = request.app.state.repo
     try:

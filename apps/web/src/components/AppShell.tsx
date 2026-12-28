@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
+import { isDevStubAuthEnabled } from "@/lib/auth/oidc";
 
 const NAV_ITEMS = [
   { href: "/", label: "Accounts", icon: Building2 },
@@ -279,7 +280,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 Sign in with SSO
               </button>
-              {process.env.NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED === "true" ? (
+              {isDevStubAuthEnabled() ? (
                 <button
                   type="button"
                   onClick={() => void loginWithDevStub()}

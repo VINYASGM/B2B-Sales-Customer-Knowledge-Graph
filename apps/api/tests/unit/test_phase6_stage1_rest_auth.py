@@ -17,7 +17,7 @@ def _make_auth_enforced_client(
     repo: InMemoryGraphRepository | None = None,
 ) -> tuple[TestClient, LocalOIDCDevStub]:
     settings = Settings(
-        environment="staging",
+        environment="development",
         airgapped_mode=True,
         oidc_issuer="https://localhost/.well-known/oidc-dev",
         oidc_audience="ckg-api",
@@ -42,6 +42,7 @@ def test_production_environment_rejects_missing_or_invalid_tokens_and_allows_hea
     monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "false")
     monkeypatch.setenv("OIDC_JWKS_URL", "https://idp.example.com/.well-known/jwks.json")
     monkeypatch.setenv("AIRGAPPED_MODE", "false")
+    monkeypatch.setenv("AUDIT_HMAC_SECRET", "prod-strong-audit-hmac-secret-32chars!")
     get_settings.cache_clear()
     try:
         app = create_app(
@@ -184,6 +185,7 @@ def test_create_app_auth_configuration_matrix(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "false")
     monkeypatch.setenv("OIDC_JWKS_URL", "https://idp.example.com/.well-known/jwks.json")
     monkeypatch.setenv("AIRGAPPED_MODE", "false")
+    monkeypatch.setenv("AUDIT_HMAC_SECRET", "prod-strong-audit-hmac-secret-32chars!")
     get_settings.cache_clear()
     try:
         with pytest.raises(ValueError, match="development \\+ memory"):
@@ -202,15 +204,19 @@ def test_create_app_auth_configuration_matrix(monkeypatch: pytest.MonkeyPatch) -
     finally:
         get_settings.cache_clear()
 
-    # 3. Staging + memory + unset require_auth -> authentication required
+    # 3. Staging + memory + unset require_auth -> authentication required with OIDC verifier
     monkeypatch.setenv("ENVIRONMENT", "staging")
-    monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "true")
+    monkeypatch.setenv("OIDC_DEV_STUB_ENABLED", "false")
     monkeypatch.setenv("AIRGAPPED_MODE", "true")
-    monkeypatch.delenv("OIDC_JWKS_URL", raising=False)
+    monkeypatch.setenv(
+        "OIDC_JWKS_URL",
+        "http://keycloak:8080/realms/thinkgraph/protocol/openid-connect/certs",
+    )
     get_settings.cache_clear()
     try:
         staging_app = create_app(repo=InMemoryGraphRepository(seed=True), storage_backend="memory")
         assert staging_app.state.auth_required is True
+        assert isinstance(staging_app.state.token_verifier, OIDCTokenVerifierAdapter)
         assert TestClient(staging_app).get("/api/accounts").status_code == 401
     finally:
         get_settings.cache_clear()

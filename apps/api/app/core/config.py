@@ -8,6 +8,21 @@ from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ALLOWED_INDIA_VPC_REGIONS = frozenset({"ap-south-1", "ap-south-2", "asia-south1"})
+_PLACEHOLDER_SECRET_MARKERS = (
+    "change_me",
+    "change-me",
+    "changeme",
+    "replace-with",
+    "replace_with",
+    "dev-only",
+    "placeholder",
+    "not-a-secret",
+)
+
+
+def _looks_like_placeholder_secret(value: str) -> bool:
+    lowered = value.strip().lower()
+    return any(marker in lowered for marker in _PLACEHOLDER_SECRET_MARKERS)
 
 
 class Settings(BaseSettings):
@@ -40,7 +55,7 @@ class Settings(BaseSettings):
     oidc_issuer: str = "https://localhost/.well-known/oidc-dev"
     oidc_audience: str = "ckg-api"
     oidc_jwks_url: str = ""
-    oidc_dev_stub_enabled: bool = True
+    oidc_dev_stub_enabled: bool = False
     oidc_dev_stub_secret: str = Field(default="dev-only-change-in-production", min_length=16)
 
     # Pseudonymous Audit Log HMAC Secret
@@ -54,11 +69,19 @@ class Settings(BaseSettings):
                     f"VPC LLM region '{self.llm_region}' violates India-only residency "
                     f"(allowed: {sorted(ALLOWED_INDIA_VPC_REGIONS)})."
                 )
-        if self.environment == "production":
+        if self.environment in {"staging", "production"}:
             if self.oidc_dev_stub_enabled:
-                raise ValueError("OIDC dev stub must be disabled in production.")
-            if not self.airgapped_mode and not self.oidc_jwks_url:
-                raise ValueError("OIDC_JWKS_URL is required in production when airgapped_mode is false.")
+                raise ValueError(
+                    f"OIDC dev stub must be disabled in {self.environment}."
+                )
+            if not self.oidc_jwks_url.strip():
+                raise ValueError(
+                    f"OIDC_JWKS_URL is required in {self.environment}."
+                )
+        if self.environment == "production" and _looks_like_placeholder_secret(
+            self.audit_hmac_secret
+        ):
+            raise ValueError("AUDIT_HMAC_SECRET must not be a placeholder in production.")
         return self
 
 
