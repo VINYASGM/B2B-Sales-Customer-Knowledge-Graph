@@ -96,7 +96,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </a>
 
       {/* Desktop Left Frosted Glass Rail */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 lg:m-4 lg:mr-0 glass-card overflow-hidden">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 lg:m-4 lg:mr-0 glass-card bg-[var(--color-surface-sidebar)] overflow-hidden">
         <div className="p-5 border-b border-[var(--color-border-subtle)]">
           <div className="flex items-center justify-between gap-2">
             <Link href="/" className="flex items-center gap-2.5 font-medium text-sm tracking-tight min-w-0">
@@ -189,7 +189,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className={`relative z-10 min-h-[44px] px-4 rounded-full flex items-center justify-between text-sm transition-colors ${
                   active
                     ? "font-medium text-[var(--color-text-primary)]"
-                    : "text-[var(--color-text-secondary)] hover:bg-white/30 dark:hover:bg-white/10 hover:text-[var(--color-text-primary)]"
+                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-interactive)] hover:text-[var(--color-text-primary)]"
                 }`}
               >
                 <span className="inline-flex items-center gap-2.5 pl-2">
@@ -325,7 +325,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Global Quick Search Dialog */}
       <Dialog.Root open={searchOpen} onOpenChange={setSearchOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-[#13222E]/30 backdrop-blur-sm" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0B0A16]/70 backdrop-blur-sm" />
           <Dialog.Content className="fixed z-50 top-[12%] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-lg glass-card p-5">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--color-border-subtle)]">
               <Dialog.Title className="text-sm font-medium">

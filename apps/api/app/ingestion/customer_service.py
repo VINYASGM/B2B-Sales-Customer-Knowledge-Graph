@@ -80,6 +80,7 @@ class CustomerIngestionSummary(CamelModel):
     errors: list[RecordValidationError]
     previews: list[NormalizedCustomerPreview]
     created_account_ids: list[str]
+    merged_account_ids: list[str] = []
 
 
 def _slugify(value: str) -> str:
@@ -480,6 +481,7 @@ def ingest_customer_content(
 
     previews: list[NormalizedCustomerPreview] = []
     created_ids: list[str] = []
+    merged_ids: list[str] = []
     new_count = 0
     merged_count = 0
     pm_count = 0
@@ -530,14 +532,17 @@ def ingest_customer_content(
 
         if best_score is not None and best_acc is not None and best_er is not None and best_score.decision == "AUTO_MERGE":
             merged_count += 1
+            merged_ids.append(best_acc.id)
             _, _, field_conflicts = resolve_survivorship([best_er, cand_xref])
             conflicts_here = len(field_conflicts)
             if not dry_run:
-                # Attach new GSTIN tax unit & provenance if distinct
+                # Apply explicit incoming field updates and attach new GSTIN/provenance
+                raw_payload = episode.raw_payload
                 updated_nodes = list(best_acc.graph_nodes)
                 updated_edges = list(best_acc.graph_edges)
                 updated_claims = list(best_acc.claims)
                 updated_prov = dict(best_acc.provenance)
+                updated_stakeholders = list(best_acc.stakeholders)
                 prov_id = f"prov-{uuid4().hex[:8]}"
                 updated_prov[prov_id] = ProvenanceRecord(
                     id=prov_id,
@@ -549,6 +554,76 @@ def ingest_customer_content(
                     ingested_at=now_iso,
                     excerpt=f"Merged record {norm['name']} (GSTIN={norm['gstin'] or 'N/A'})",
                     confidence=best_score.probability,
+                )
+
+                next_name = norm["name"] if raw_payload.get("name") or raw_payload.get("company_name") or raw_payload.get("legal_name") else best_acc.name
+                next_industry = norm["industry"] if raw_payload.get("industry") else best_acc.industry
+                next_owner = norm["owner"] if raw_payload.get("owner") else best_acc.owner
+                has_location = bool(raw_payload.get("city") or raw_payload.get("region") or raw_payload.get("territory"))
+                next_region = norm["region"] if has_location else best_acc.region
+                next_territory = norm["territory"] if (raw_payload.get("territory") or norm["state_code"]) else best_acc.territory
+                has_arr = any(k in raw_payload and raw_payload[k] is not None and raw_payload[k] != "" for k in ("arr_inr_lakhs", "arrInrLakhs", "arr"))
+                next_arr = norm["arr_inr_lakhs"] if has_arr else best_acc.arr_inr_lakhs
+
+                if has_arr:
+                    arr_claim_idx = next(
+                        (i for i, c in enumerate(updated_claims) if "annual recurring revenue" in c.label.lower() or "arr" in c.label.lower()),
+                        None,
+                    )
+                    arr_claim = ClaimItem(
+                        id=updated_claims[arr_claim_idx].id if arr_claim_idx is not None else f"claim-{uuid4().hex[:8]}",
+                        label="Annual Recurring Revenue",
+                        value=f"INR {next_arr:.1f} Lakhs",
+                        category="commercial",
+                        epistemic=EpistemicKind.OBSERVED_FACT,
+                        stale_over_90d=False,
+                        last_verified_at=now_iso[:10],
+                        provenance_id=prov_id,
+                    )
+                    if arr_claim_idx is not None:
+                        updated_claims[arr_claim_idx] = arr_claim
+                    else:
+                        updated_claims.append(arr_claim)
+
+                if raw_payload.get("contact_name") or raw_payload.get("stakeholder_name") or norm["email"]:
+                    existing_stk_idx = next(
+                        (
+                            i
+                            for i, s in enumerate(updated_stakeholders)
+                            if norm["email"] and s.email and s.email.lower() == norm["email"].lower()
+                        ),
+                        None,
+                    )
+                    new_stk = Stakeholder(
+                        id=updated_stakeholders[existing_stk_idx].id if existing_stk_idx is not None else f"stk-{uuid4().hex[:8]}",
+                        name=norm["contact_name"],
+                        role=norm["contact_role"],
+                        department="Commercial",
+                        email=norm["email"] or (updated_stakeholders[existing_stk_idx].email if existing_stk_idx is not None else None),
+                        phone=norm["phone"] or (updated_stakeholders[existing_stk_idx].phone if existing_stk_idx is not None else None),
+                        last_verified_at=now_iso[:10],
+                        stale_over_90d=False,
+                        suppressed=False,
+                        consent_tag="DPDP Sec 3(c)(ii) B2B Legitimate",
+                        provenance_id=prov_id,
+                    )
+                    if existing_stk_idx is not None:
+                        updated_stakeholders[existing_stk_idx] = new_stk
+                    else:
+                        updated_stakeholders.append(new_stk)
+
+                updated_nodes = [
+                    n.model_copy(update={"label": next_name})
+                    if n.tier == HierarchyTier.LEGAL_ENTITY and next_name != best_acc.name
+                    else n
+                    for n in updated_nodes
+                ]
+                next_hierarchy = best_acc.hierarchy.model_copy(
+                    update={
+                        "legal_entity": next_name,
+                        "gstin": norm["gstin"] or best_acc.hierarchy.gstin,
+                        "cin": norm["cin"] or best_acc.hierarchy.cin,
+                    }
                 )
                 if norm["gstin"] and not any(n.statutory_id == norm["gstin"] for n in updated_nodes):
                     tax_id = f"{best_acc.id}-tax-{norm['gstin'][:2]}"
@@ -620,6 +695,14 @@ def ingest_customer_content(
                     )
                 updated_acc = best_acc.model_copy(
                     update={
+                        "name": next_name,
+                        "industry": next_industry,
+                        "region": next_region,
+                        "territory": next_territory,
+                        "owner": next_owner,
+                        "arr_inr_lakhs": next_arr,
+                        "hierarchy": next_hierarchy,
+                        "stakeholders": updated_stakeholders,
                         "graph_nodes": updated_nodes,
                         "graph_edges": updated_edges,
                         "claims": updated_claims,
@@ -630,6 +713,11 @@ def ingest_customer_content(
                     }
                 )
                 repo.upsert_account(updated_acc, auth)
+                for idx_acc, (ea, _) in enumerate(existing_accounts and existing_er):
+                    if ea.id == updated_acc.id:
+                        existing_accounts[idx_acc] = updated_acc
+                        existing_er[idx_acc] = (updated_acc, _account_to_entity_record(updated_acc))
+                        break
             conflict_count += conflicts_here
             previews.append(
                 NormalizedCustomerPreview(
@@ -757,4 +845,5 @@ def ingest_customer_content(
         errors=errors,
         previews=previews,
         created_account_ids=created_ids,
+        merged_account_ids=merged_ids,
     )

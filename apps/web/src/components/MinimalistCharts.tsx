@@ -131,8 +131,8 @@ export function MonochromeTrendCard() {
             <path
               d={linePath}
               fill="none"
-              stroke="var(--color-action-primary)"
-              strokeWidth="1.5"
+              stroke="var(--color-accent-mint)"
+              strokeWidth="2"
             />
           )}
 
@@ -141,10 +141,10 @@ export function MonochromeTrendCard() {
               <circle
                 cx={c.x}
                 cy={c.y}
-                r="3"
+                r="3.5"
                 fill="var(--color-surface-raised)"
-                stroke="var(--color-action-primary)"
-                strokeWidth="1.5"
+                stroke="var(--color-accent-mint)"
+                strokeWidth="2"
               />
               <text
                 x={c.x}
@@ -222,7 +222,7 @@ export function MonochromeBarCard() {
             <div key={item.label} className="flex flex-col items-center gap-2 h-full justify-end">
               <div className="w-2.5 h-20 rounded-full bg-[var(--color-surface-recessed)] flex items-end overflow-hidden">
                 <div
-                  className="w-full rounded-full bg-[var(--color-action-primary)]"
+                  className="w-full rounded-full bg-gradient-to-t from-[var(--color-action-primary)] to-[var(--color-accent-cyan)]"
                   style={{ height: `${item.pct}%` }}
                 />
               </div>

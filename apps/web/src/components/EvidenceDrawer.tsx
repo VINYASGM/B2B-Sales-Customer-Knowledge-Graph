@@ -51,7 +51,7 @@ export function EvidenceDrawer({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-[#13222E]/25 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-[#0B0A16]/70 backdrop-blur-xs" />
         <Dialog.Content className="fixed z-50 inset-y-3 right-3 w-[calc(100%-1.5rem)] sm:w-[440px] glass-card flex flex-col overflow-hidden">
           <div className="p-5 border-b border-[var(--color-border-subtle)] flex items-start justify-between gap-3">
             <div className="min-w-0">

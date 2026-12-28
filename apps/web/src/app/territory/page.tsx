@@ -30,8 +30,8 @@ export default function TerritoryStudioPage() {
       ),
   });
 
-  const chips = customChips ?? territoryQuery.data?.compiledChips ?? [];
-  const results = territoryQuery.data?.accounts ?? [];
+  const chips = customChips ?? territoryQuery.data?.chips ?? [];
+  const results = territoryQuery.data?.results ?? [];
   const totalArr = territoryQuery.data?.totalArrInrLakhs ?? 0;
 
   const handleCompile = (e: React.FormEvent) => {

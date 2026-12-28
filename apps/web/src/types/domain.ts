@@ -244,6 +244,7 @@ export interface CustomerIngestionSummary {
   errors: RecordValidationError[];
   previews: NormalizedCustomerPreview[];
   createdAccountIds: string[];
+  mergedAccountIds?: string[];
 }
 
 export interface OnboardingPreviewResult extends Partial<CustomerIngestionSummary> {
@@ -257,11 +258,13 @@ export interface OnboardingPreviewResult extends Partial<CustomerIngestionSummar
 
 export interface TerritoryQueryResult {
   query: string;
-  compiledChips: TerritoryChip[];
+  chips: TerritoryChip[];
   hops: 1 | 2;
-  matchedCount: number;
+  totalCount: number;
   totalArrInrLakhs: number;
-  accounts: AccountRecord[];
+  results: AccountRecord[];
+  summary?: string;
+  unsupportedMetric?: string | null;
 }
 
 export interface SemanticSearchHit {

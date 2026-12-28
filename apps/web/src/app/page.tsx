@@ -10,6 +10,7 @@ import { LiquidSegmentedControl } from "@/components/LiquidSegmentedControl";
 import type { SemanticSearchHit } from "@/types/domain";
 
 type StatusFilter = "all" | "fire" | "contested";
+type SortMode = "arr_desc" | "name_asc";
 
 function AccountsHubContent() {
   const { api, accounts, isLoading, apiError } = useAppStore();
@@ -19,6 +20,9 @@ function AccountsHubContent() {
   const [semanticHits, setSemanticHits] = useState<SemanticSearchHit[] | null>(null);
   const [semanticLoading, setSemanticLoading] = useState(false);
   const [semanticError, setSemanticError] = useState<string | null>(null);
+  const [territoryFilter, setTerritoryFilter] = useState<string>("all");
+  const [industryFilter, setIndustryFilter] = useState<string>("all");
+  const [sortMode, setSortMode] = useState<SortMode>("arr_desc");
 
   const runSemanticSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,21 +52,43 @@ function AccountsHubContent() {
     router.replace(qs ? `/?${qs}` : "/", { scroll: false });
   };
 
+  const territories = useMemo(
+    () =>
+      Array.from(
+        new Set(accounts.map((a) => a.territory).filter((t): t is string => Boolean(t)))
+      ).sort(),
+    [accounts]
+  );
+
+  const industries = useMemo(
+    () => Array.from(new Set(accounts.map((a) => a.industry).filter(Boolean))).sort(),
+    [accounts]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return accounts.filter((a) => {
+    const list = accounts.filter((a) => {
       if (status === "fire" && !a.activeFire.hasFire) return false;
       if (status === "contested" && !a.contestedCluster.isContested) return false;
+      if (territoryFilter !== "all" && a.territory !== territoryFilter) return false;
+      if (industryFilter !== "all" && a.industry !== industryFilter) return false;
       if (!q) return true;
       return (
         a.name.toLowerCase().includes(q) ||
+        a.hierarchy.legalEntity.toLowerCase().includes(q) ||
         a.hierarchy.pan.toLowerCase().includes(q) ||
         a.hierarchy.gstin.toLowerCase().includes(q) ||
+        (a.hierarchy.cin ?? "").toLowerCase().includes(q) ||
         a.region.toLowerCase().includes(q) ||
         a.industry.toLowerCase().includes(q)
       );
     });
-  }, [accounts, query, status]);
+    return [...list].sort((a, b) =>
+      sortMode === "arr_desc"
+        ? b.arrInrLakhs - a.arrInrLakhs
+        : a.name.localeCompare(b.name)
+    );
+  }, [accounts, query, status, territoryFilter, industryFilter, sortMode]);
 
   const totalArr = useMemo(
     () => accounts.reduce((sum, a) => sum + a.arrInrLakhs, 0),
@@ -139,6 +165,70 @@ function AccountsHubContent() {
         />
       </div>
 
+      {/* Dynamic Territory, Industry & Sort Controls */}
+      <div className="flex flex-wrap items-center gap-3 text-xs">
+        <label className="inline-flex items-center gap-2">
+          <span className="font-medium text-white/90">Territory:</span>
+          <select
+            aria-label="Filter by territory"
+            value={territoryFilter}
+            onChange={(e) => setTerritoryFilter(e.target.value)}
+            className="min-h-[38px] px-3 glass-input text-xs"
+          >
+            <option value="all">All Territories</option>
+            {territories.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="inline-flex items-center gap-2">
+          <span className="font-medium text-white/90">Industry:</span>
+          <select
+            aria-label="Filter by industry"
+            value={industryFilter}
+            onChange={(e) => setIndustryFilter(e.target.value)}
+            className="min-h-[38px] px-3 glass-input text-xs"
+          >
+            <option value="all">All Industries</option>
+            {industries.map((ind) => (
+              <option key={ind} value={ind}>
+                {ind}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="inline-flex items-center gap-2">
+          <span className="font-medium text-white/90">Sort:</span>
+          <select
+            aria-label="Sort accounts"
+            value={sortMode}
+            onChange={(e) => setSortMode(e.target.value as SortMode)}
+            className="min-h-[38px] px-3 glass-input text-xs"
+          >
+            <option value="arr_desc">ARR (High → Low)</option>
+            <option value="name_asc">Name (A → Z)</option>
+          </select>
+        </label>
+
+        {(territoryFilter !== "all" || industryFilter !== "all" || query.trim() || status !== "all") && (
+          <button
+            type="button"
+            onClick={() => {
+              setTerritoryFilter("all");
+              setIndustryFilter("all");
+              updateParams("", "all");
+            }}
+            className="min-h-[38px] px-3.5 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
+          >
+            Clear All Filters
+          </button>
+        )}
+      </div>
+
       {/* Natural-Language Semantic Assertion Search */}
       <section aria-label="Semantic assertion search" className="glass-card p-4 space-y-3">
         <form onSubmit={runSemanticSearch} className="flex flex-col sm:flex-row gap-2">
@@ -178,7 +268,9 @@ function AccountsHubContent() {
                 className="p-3 rounded-xl border border-[var(--color-border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="font-medium text-white truncate">{hit.objectOrValue}</div>
+                  <div className="font-medium text-[var(--color-text-primary)] truncate">
+                    {hit.objectOrValue}
+                  </div>
                   <div className="text-[var(--color-text-secondary)]">
                     {hit.predicate} · {hit.epistemicTier} · Territory {hit.territoryId}
                   </div>

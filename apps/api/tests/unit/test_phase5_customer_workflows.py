@@ -217,3 +217,128 @@ def test_bitemporal_as_of_filtering() -> None:
     assert past["asOf"] == "2020-01-01"
     assert past["timeline"] == []
     assert past["claims"] == []
+
+
+def test_bug1_aether_and_demo_accounts_ingested_and_accessible() -> None:
+    import json
+
+    client = _make_disposable_client()
+    payload = [
+        {
+            "name": "Aether EV Powertrain Systems Ltd",
+            "pan": "AABCA5678K",
+            "gstin": "29AABCA5678K1Z6",
+            "industry": "Electric Mobility & Battery Pack OEM",
+            "city": "Bengaluru",
+            "territory": "KA-BLR",
+            "owner": "Ananya Iyer",
+            "arr_inr_lakhs": 62.0,
+        },
+        {
+            "name": "Bajaj Precision Robotics Pvt Ltd",
+            "pan": "AAACB1234F",
+            "gstin": "27AAACB1234F1Z9",
+            "city": "Pune",
+            "territory": "MH-27",
+            "arr_inr_lakhs": 48.5,
+        },
+    ]
+    res = client.post(
+        "/api/onboarding/ingest",
+        json={"content": json.dumps(payload), "format": "json", "sourceSystem": "demo_seed"},
+    )
+    assert res.status_code == 200
+    assert res.json()["newAccountsCreated"] == 2
+    accounts = client.get("/api/accounts").json()
+    ids = {a["id"] for a in accounts}
+    assert "aether-ev-powertrain-systems-ltd" in ids
+    assert client.get("/api/accounts/aether-ev-powertrain-systems-ltd").status_code == 200
+
+
+def test_bug2_onboarding_edited_payload_updates_record_and_rejects_empty() -> None:
+    import json
+
+    client = _make_disposable_client()
+    empty_res = client.post(
+        "/api/onboarding/ingest",
+        json={"content": "   ", "format": "json", "sourceSystem": "tally_prime"},
+    )
+    assert empty_res.status_code == 422
+
+    initial = [
+        {
+            "name": "Bharat Forge Robotics Pvt. Ltd.",
+            "pan": "AAACB4123D",
+            "gstin": "27AAACB4123D1ZB",
+            "city": "Pune",
+            "owner": "Rohan Deshmukh",
+            "arr_inr_lakhs": 34.0,
+            "contact_name": "Deepak Kulkarni",
+            "email": "procurement@bharatforgerobotics.in",
+        }
+    ]
+    r1 = client.post(
+        "/api/onboarding/ingest",
+        json={"content": json.dumps(initial), "format": "json", "sourceSystem": "tally_prime"},
+    )
+    assert r1.status_code == 200
+    assert r1.json()["newAccountsCreated"] == 1
+
+    edited = [
+        {
+            "name": "Bharat Forge Robotics Pvt. Ltd.",
+            "pan": "AAACB4123D",
+            "gstin": "27AAACB4123D1ZB",
+            "city": "Mumbai",
+            "owner": "Ananya Iyer",
+            "arr_inr_lakhs": 75.5,
+            "contact_name": "Siddharth Rao",
+            "email": "procurement@bharatforgerobotics.in",
+        }
+    ]
+    r2 = client.post(
+        "/api/onboarding/ingest",
+        json={"content": json.dumps(edited), "format": "json", "sourceSystem": "tally_prime"},
+    )
+    assert r2.status_code == 200
+    body = r2.json()
+    assert body["accountsMerged"] == 1
+    assert "bharat-forge-robotics-pvt-ltd" in body["mergedAccountIds"]
+
+    updated = client.get("/api/accounts/bharat-forge-robotics-pvt-ltd").json()
+    assert updated["arrInrLakhs"] == 75.5
+    assert updated["owner"] == "Ananya Iyer"
+    assert "Mumbai" in updated["region"]
+    assert any(s["name"] == "Siddharth Rao" for s in updated["stakeholders"])
+
+
+def test_territory_query_contract_returns_chips_and_results() -> None:
+    import json
+
+    client = _make_disposable_client()
+    client.post(
+        "/api/onboarding/ingest",
+        json={
+            "content": json.dumps([
+                {
+                    "name": "Bajaj Precision Robotics Pvt Ltd",
+                    "pan": "AAACB1234F",
+                    "gstin": "27AAACB1234F1Z9",
+                    "city": "Pune",
+                    "region": "Maharashtra (27)",
+                    "arr_inr_lakhs": 48.5,
+                }
+            ]),
+            "format": "json",
+            "sourceSystem": "tally_prime",
+        },
+    )
+    tq = client.post(
+        "/api/territory/query",
+        json={"query": "Maharashtra accounts with no active fire", "hops": 2},
+    )
+    assert tq.status_code == 200
+    data = tq.json()
+    assert "chips" in data and len(data["chips"]) >= 1
+    assert "results" in data and len(data["results"]) == 1
+    assert data["totalCount"] == 1

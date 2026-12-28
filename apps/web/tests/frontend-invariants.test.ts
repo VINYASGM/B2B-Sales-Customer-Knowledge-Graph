@@ -58,3 +58,70 @@ test("Account fixtures enforce <= 25 graph nodes, Active Fire, and Contested Clu
   const webmailTrap = POSSIBLE_MATCHES.find((m) => m.sharedEmailWarning);
   assert.ok(webmailTrap?.sharedEmailWarning?.includes("blacklist"));
 });
+
+test("CkgApiClient.ingestOnboarding submits exact user-edited payload without dummy fallback", async () => {
+  let capturedBody = "";
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    capturedBody = String(init?.body ?? "");
+    return new Response(
+      JSON.stringify({
+        zeroMutations: false,
+        recordsReceived: 1,
+        recordsAccepted: 1,
+        recordsRejected: 0,
+        newAccountsCreated: 0,
+        accountsMerged: 1,
+        possibleMatchesQueued: 0,
+        conflictsFlagged: 0,
+        errors: [],
+        previews: [],
+        createdAccountIds: [],
+        mergedAccountIds: ["custom-edited-account"],
+      }),
+      { status: 200 }
+    );
+  };
+
+  try {
+    const client = new CkgApiClient({ useDemoFixtures: false });
+    const editedContent = JSON.stringify([{ name: "Custom Edited Robotics Ltd", pan: "AABCC1234D" }]);
+    const res = await client.ingestOnboarding({
+      content: editedContent,
+      format: "json",
+      sourceSystem: "custom_erp",
+    });
+    const parsed = JSON.parse(capturedBody) as { content: string; sourceSystem: string };
+    assert.equal(parsed.content, editedContent);
+    assert.equal(parsed.sourceSystem, "custom_erp");
+    assert.deepEqual(res.mergedAccountIds, ["custom-edited-account"]);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("CkgApiClient.queryTerritory preserves chips and results contract", async () => {
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(
+      JSON.stringify({
+        query: "Maharashtra",
+        chips: [{ id: "c-mh", field: "State", operator: "IN", value: "Maharashtra (27)" }],
+        hops: 2,
+        totalCount: 1,
+        totalArrInrLakhs: 48.5,
+        results: [ACCOUNTS[0]],
+      }),
+      { status: 200 }
+    );
+
+  try {
+    const client = new CkgApiClient({ useDemoFixtures: false });
+    const res = await client.queryTerritory({ query: "Maharashtra", hops: 2 });
+    assert.equal(res.chips.length, 1);
+    assert.equal(res.results.length, 1);
+    assert.equal(res.totalCount, 1);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

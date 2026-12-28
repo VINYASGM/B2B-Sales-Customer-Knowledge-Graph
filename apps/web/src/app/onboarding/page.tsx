@@ -32,11 +32,20 @@ export default function ShadowOnboardingPage() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [format, setFormat] = useState<"json" | "csv" | "ndjson">("json");
   const [sourceSystem, setSourceSystem] = useState("tally_prime");
-  const [content, setContent] = useState(SAMPLE_JSON);
+  const [content, setContent] = useState("");
+  const [isSampleLoaded, setIsSampleLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<OnboardingPreviewResult | null>(null);
   const [ingestResult, setIngestResult] = useState<CustomerIngestionSummary | null>(null);
+
+  const updateContent = (next: string, sampleFlag = false) => {
+    setContent(next);
+    setIsSampleLoaded(sampleFlag);
+    setPreview(null);
+    setIngestResult(null);
+    setError(null);
+  };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -46,11 +55,14 @@ export default function ShadowOnboardingPage() {
       setFormat(ext);
     }
     const text = await file.text();
-    setContent(text);
-    setError(null);
+    updateContent(text, false);
   };
 
   const handlePreview = async () => {
+    if (!content.trim()) {
+      setError("Please enter or upload customer records before running preview.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -70,6 +82,10 @@ export default function ShadowOnboardingPage() {
   };
 
   const handleCommit = async () => {
+    if (!content.trim()) {
+      setError("Payload is empty. Enter customer records before committing.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -90,7 +106,8 @@ export default function ShadowOnboardingPage() {
 
   const targetAccountId =
     ingestResult?.createdAccountIds[0] ??
-    preview?.flagshipAccountId ??
+    ingestResult?.mergedAccountIds?.[0] ??
+    ingestResult?.previews[0]?.matchedAccountId ??
     accounts[0]?.id;
 
   return (
@@ -106,7 +123,12 @@ export default function ShadowOnboardingPage() {
         ariaLabel="Onboarding steps"
         size="sm"
         value={String(step) as "1" | "2" | "3"}
-        onChange={(v) => setStep(Number(v) as 1 | 2 | 3)}
+        onChange={(v) => {
+          const next = Number(v) as 1 | 2 | 3;
+          if (next === 2 && !preview) return;
+          if (next === 3 && !ingestResult) return;
+          setStep(next);
+        }}
         options={[
           { id: "1", label: "1. Input & Format" },
           { id: "2", label: "2. Dry-Run Preview" },
@@ -127,17 +149,47 @@ export default function ShadowOnboardingPage() {
       {step === 1 && (
         <section className="glass-card p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-base font-medium">Upload or Paste Customer Records</h2>
-            <label className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-2 text-xs font-medium cursor-pointer hover:bg-[var(--color-surface-raised)]">
-              <UploadCloud className="w-4 h-4" strokeWidth={1.5} />
-              <span>Upload CSV / JSON / NDJSON</span>
-              <input
-                type="file"
-                accept=".csv,.json,.ndjson,.jsonl"
-                onChange={handleFileUpload}
-                className="sr-only"
-              />
-            </label>
+            <div className="flex items-center gap-2">
+              <h2 className="text-base font-medium">Upload or Paste Customer Records</h2>
+              <span className="glass-pill px-2.5 py-0.5 text-[11px] font-mono">
+                {!content.trim()
+                  ? "Empty"
+                  : isSampleLoaded
+                    ? "Sample Data"
+                    : "User-Edited Payload"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setFormat("json");
+                  updateContent(SAMPLE_JSON, true);
+                }}
+                className="min-h-[40px] px-3.5 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
+              >
+                Load Sample
+              </button>
+              {content.trim() && (
+                <button
+                  type="button"
+                  onClick={() => updateContent("", false)}
+                  className="min-h-[40px] px-3.5 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
+                >
+                  Clear
+                </button>
+              )}
+              <label className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-2 text-xs font-medium cursor-pointer hover:bg-[var(--color-surface-raised)]">
+                <UploadCloud className="w-4 h-4" strokeWidth={1.5} />
+                <span>Upload CSV / JSON / NDJSON</span>
+                <input
+                  type="file"
+                  accept=".csv,.json,.ndjson,.jsonl"
+                  onChange={handleFileUpload}
+                  className="sr-only"
+                />
+              </label>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -145,7 +197,10 @@ export default function ShadowOnboardingPage() {
               <span className="font-medium text-[var(--color-text-secondary)]">Format</span>
               <select
                 value={format}
-                onChange={(e) => setFormat(e.target.value as "json" | "csv" | "ndjson")}
+                onChange={(e) => {
+                  setFormat(e.target.value as "json" | "csv" | "ndjson");
+                  setPreview(null);
+                }}
                 className="w-full min-h-[42px] px-3 glass-input text-sm"
               >
                 <option value="json">JSON</option>
@@ -158,7 +213,10 @@ export default function ShadowOnboardingPage() {
               <input
                 type="text"
                 value={sourceSystem}
-                onChange={(e) => setSourceSystem(e.target.value)}
+                onChange={(e) => {
+                  setSourceSystem(e.target.value);
+                  setPreview(null);
+                }}
                 className="w-full min-h-[42px] px-3 glass-input text-sm"
               />
             </label>
@@ -166,12 +224,13 @@ export default function ShadowOnboardingPage() {
 
           <label className="block space-y-1 text-xs">
             <span className="font-medium text-[var(--color-text-secondary)]">
-              Payload (Validated against PAN/GSTIN checksums)
+              Payload (Validated against PAN/GSTIN checksums — edits are submitted directly)
             </span>
             <textarea
               rows={9}
               value={content}
-              onChange={(e) => setContent(e.target.value)}
+              placeholder='Paste JSON array, CSV, or NDJSON customer records, or click "Load Sample"...'
+              onChange={(e) => updateContent(e.target.value, false)}
               className="w-full p-3 glass-input font-mono text-xs"
             />
           </label>

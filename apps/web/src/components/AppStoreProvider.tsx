@@ -87,7 +87,7 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
   const sessionGenRef = useRef(0);
   const [authError, setAuthError] = useState<string | null>(null);
   const [approvedDraftIds, setApprovedDraftIds] = useState<string[]>([]);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [searchOpen, setSearchOpen] = useState(false);
 
   const principal = session?.principal ?? null;
