@@ -6,14 +6,14 @@ Create Date: 2026-12-27 21:26:00+00:00
 """
 from __future__ import annotations
 
-from typing import Sequence, Union
+from collections.abc import Sequence
 
 from alembic import op
 
 revision: str = "0005_match_snapshots"
-down_revision: Union[str, Sequence[str], None] = "0004_merge_heads"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = "0004_merge_heads"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 TABLE_NAME = "ckg_match_snapshots"
 POLICY_NAME = "p_tenant_isolation_ckg_match_snapshots"

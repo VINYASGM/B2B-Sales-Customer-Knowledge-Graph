@@ -6,15 +6,14 @@ import hmac
 import json
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
 import structlog
+from app.core.config import get_settings
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.core.config import get_settings
 
 GENESIS_HASH = "0" * 64
 
@@ -110,7 +109,7 @@ class InMemoryAuditChain:
         metadata: dict[str, Any] | None = None,
         hmac_secret: str | None = None,
     ) -> AuditEvent:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         prev_hash = self._last_hash_by_tenant.get(tenant_id, GENESIS_HASH)
         actor_pseudo = pseudonymize_identifier(actor_id, hmac_secret)
         res_pseudo = pseudonymize_identifier(resource_id, hmac_secret)
@@ -200,7 +199,7 @@ class AuditLogger:
         outcome: str = "success",
         metadata: dict[str, Any] | None = None,
     ) -> AuditEvent:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         actor_pseudo = pseudonymize_identifier(actor_id, self._hmac_secret)
         res_pseudo = pseudonymize_identifier(resource_id, self._hmac_secret)
         safe_meta = _strip_pii_keys(metadata or {})

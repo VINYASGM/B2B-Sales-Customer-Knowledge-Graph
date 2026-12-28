@@ -529,11 +529,12 @@ class InMemoryGraphRepository:
                     if pan and pan != "UNKNOWN"
                 }
                 for acc in prev_accounts:
-                    if acc.tenant_id == auth.tenant_id and (
-                        acc.id in affected_ids or acc.hierarchy.pan in affected_pans
+                    if (
+                        acc.tenant_id == auth.tenant_id
+                        and (acc.id in affected_ids or acc.hierarchy.pan in affected_pans)
+                        and not self._allowed(acc, auth)
                     ):
-                        if not self._allowed(acc, auth):
-                            raise PermissionError(f"Not authorized for territory of account {acc.id!r}")
+                        raise PermissionError(f"Not authorized for territory of account {acc.id!r}")
                 self._merge_snapshots.pop(match_id, None)
                 # Restore pre-merge accounts while bumping resolution_version to invalidate downstream caches
                 restored: list[AccountRecord] = []

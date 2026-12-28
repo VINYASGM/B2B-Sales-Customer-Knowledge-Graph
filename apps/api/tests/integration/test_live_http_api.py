@@ -2,9 +2,8 @@
 from __future__ import annotations
 
 import pytest
-from httpx import ASGITransport, AsyncClient
-
 from app.main import create_app
+from httpx import ASGITransport, AsyncClient
 
 
 @pytest.mark.asyncio
@@ -79,7 +78,7 @@ def test_postgres_backend_fails_loudly_without_silent_memory_fallback(monkeypatc
 
     get_settings.cache_clear()
     try:
-        with pytest.raises(Exception):
+        with pytest.raises(Exception):  # noqa: B017 — DB driver raises OperationalError/RuntimeError
             create_app(storage_backend="postgres")
     finally:
         get_settings.cache_clear()

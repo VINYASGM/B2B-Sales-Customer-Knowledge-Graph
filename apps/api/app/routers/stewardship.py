@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import uuid4
-
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from app.er.normalizer import validate_gstin, validate_pan
 from app.graph.contracts import AuthContext, CamelModel, DataHealthGauge, FlaggedIssue
 from app.routers import STEWARD_ROLES, record_audit_event, require_rest_auth
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 router = APIRouter(prefix="/api/stewardship", tags=["stewardship"])
 
@@ -169,6 +168,8 @@ async def list_audit_events(
     list_fn = getattr(logger, "list_events", None)
     if callable(list_fn):
         events = list_fn(auth.tenant_id, limit=limit, offset=offset)
+        if not isinstance(events, list):
+            return []
         return [e.model_dump(by_alias=True) for e in events]
     events = getattr(logger, "events", None)
     if events is None:
@@ -200,7 +201,7 @@ async def create_flag(
         claim_label=body.claim_label,
         note=body.note,
         reported_by=body.reported_by,
-        reported_at=datetime.now(timezone.utc).date().isoformat(),
+        reported_at=datetime.now(UTC).date().isoformat(),
         status="open",
     )
     try:

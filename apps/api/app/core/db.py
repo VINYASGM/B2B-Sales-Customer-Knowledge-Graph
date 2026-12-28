@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
+from app.core.config import Settings, get_settings
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -14,8 +15,6 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
 )
-
-from app.core.config import Settings, get_settings
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,10 +74,9 @@ async def get_rls_session(
     ctx: RLSContext,
 ) -> AsyncIterator[AsyncSession]:
     """Yield an AsyncSession inside a transaction with RLS variables applied."""
-    async with session_factory() as session:
-        async with session.begin():
-            await apply_rls_context(session, ctx)
-            yield session
+    async with session_factory() as session, session.begin():
+        await apply_rls_context(session, ctx)
+        yield session
 
 
 async def defer_procrastinate_job(

@@ -6,12 +6,8 @@ import json
 import logging
 import uuid
 from collections.abc import Coroutine
-from datetime import datetime, timezone
-from typing import Any, Literal, TypeVar
-
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
+from datetime import UTC, datetime
+from typing import Any, Literal
 
 from app.core.audit import AuditLogger as CoreAuditLogger
 from app.core.auth import OIDCResourceServer
@@ -29,10 +25,11 @@ from app.graph.contracts import (
     apply_match_decision_to_account,
 )
 from app.graph.tei import EMBEDDING_DIM, TeiEmbeddingClient
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 _logger = logging.getLogger(__name__)
-
-_T = TypeVar("_T")
 
 _RUNTIME_PROJECTION_TABLES: tuple[str, ...] = (
     "ckg_account_projections",
@@ -81,7 +78,7 @@ def _is_match_allowed(match: PossibleMatchCase, allowed_account_ids: set[str], a
     return any(aid in allowed_account_ids for aid in linked_ids)
 
 
-def _run_sync(coro: Coroutine[Any, Any, _T]) -> _T:
+def _run_sync[T](coro: Coroutine[Any, Any, T]) -> T:
     """Execute async DB call from synchronous GraphRepository protocol methods."""
     try:
         asyncio.get_running_loop()
@@ -375,7 +372,7 @@ class PostgresGraphRepository:
                 return
             texts = [f"{account.name} | {c.label}: {c.value}" for c in pending]
             vectors = _run_sync(self._embedding_client.embed_documents(texts))
-            now_utc = datetime.now(timezone.utc)
+            now_utc = datetime.now(UTC)
             prov_map = account.provenance if isinstance(account.provenance, dict) else {}
             with self._sync_engine.begin() as conn:
                 self._bind_rls(conn, auth)
@@ -846,79 +843,77 @@ class PostgresAuditLogger:
 
     def record(self, event: AuditEvent) -> None:
         async def _write() -> None:
-            async with self._session_factory() as session:
-                async with session.begin():
-                    await apply_rls_context(
-                        session,
-                        RLSContext(
-                            tenant_id=event.tenant_id,
-                            user_id=event.actor_subject_id,
-                            bypass_territory_scope=True,
-                        ),
-                    )
-                    await self._core_audit.write_event(
-                        session,
+            async with self._session_factory() as session, session.begin():
+                await apply_rls_context(
+                    session,
+                    RLSContext(
                         tenant_id=event.tenant_id,
-                        actor_id=event.actor_subject_id,
-                        action=event.action,
-                        resource_type=event.resource,
-                        resource_id=event.resource,
-                        outcome=event.outcome,
-                        metadata=dict(event.metadata),
-                    )
+                        user_id=event.actor_subject_id,
+                        bypass_territory_scope=True,
+                    ),
+                )
+                await self._core_audit.write_event(
+                    session,
+                    tenant_id=event.tenant_id,
+                    actor_id=event.actor_subject_id,
+                    action=event.action,
+                    resource_type=event.resource,
+                    resource_id=event.resource,
+                    outcome=event.outcome,
+                    metadata=dict(event.metadata),
+                )
 
         _run_sync(_write())
 
     def list_events(self, tenant_id: str, *, limit: int = 100, offset: int = 0) -> list[AuditEvent]:
         async def _read() -> list[AuditEvent]:
-            async with self._session_factory() as session:
-                async with session.begin():
-                    await apply_rls_context(
-                        session,
-                        RLSContext(
-                            tenant_id=tenant_id,
-                            user_id="audit-reader",
-                            bypass_territory_scope=True,
-                        ),
-                    )
-                    res = await session.execute(
-                        text(
-                            """
-                            SELECT audit_id, tenant_id, actor_pseudonym, action, resource_type,
-                                   outcome, metadata, created_at
-                            FROM security_audit_logs
-                            WHERE tenant_id = :tenant_id
-                            ORDER BY created_at DESC
-                            LIMIT :limit OFFSET :offset
-                            """
-                        ),
-                        {"tenant_id": tenant_id, "limit": limit, "offset": offset},
-                    )
-                    rows = res.mappings().all()
-                    events: list[AuditEvent] = []
-                    for row in rows:
-                        raw_meta = row["metadata"]
-                        if isinstance(raw_meta, dict):
-                            meta = raw_meta
-                        elif isinstance(raw_meta, str) and raw_meta:
-                            meta = json.loads(raw_meta)
-                        else:
-                            meta = {}
-                        created_at = row["created_at"]
-                        ts = created_at.isoformat() if hasattr(created_at, "isoformat") else str(created_at)
-                        events.append(
-                            AuditEvent(
-                                event_id=str(row["audit_id"]),
-                                tenant_id=str(row["tenant_id"]),
-                                actor_subject_id=str(row["actor_pseudonym"]),
-                                action=str(row["action"]),
-                                resource=str(row["resource_type"]),
-                                outcome=row["outcome"],
-                                timestamp=ts,
-                                metadata=meta,
-                            )
+            async with self._session_factory() as session, session.begin():
+                await apply_rls_context(
+                    session,
+                    RLSContext(
+                        tenant_id=tenant_id,
+                        user_id="audit-reader",
+                        bypass_territory_scope=True,
+                    ),
+                )
+                res = await session.execute(
+                    text(
+                        """
+                        SELECT audit_id, tenant_id, actor_pseudonym, action, resource_type,
+                               outcome, metadata, created_at
+                        FROM security_audit_logs
+                        WHERE tenant_id = :tenant_id
+                        ORDER BY created_at DESC
+                        LIMIT :limit OFFSET :offset
+                        """
+                    ),
+                    {"tenant_id": tenant_id, "limit": limit, "offset": offset},
+                )
+                rows = res.mappings().all()
+                events: list[AuditEvent] = []
+                for row in rows:
+                    raw_meta = row["metadata"]
+                    if isinstance(raw_meta, dict):
+                        meta = raw_meta
+                    elif isinstance(raw_meta, str) and raw_meta:
+                        meta = json.loads(raw_meta)
+                    else:
+                        meta = {}
+                    created_at = row["created_at"]
+                    ts = created_at.isoformat() if hasattr(created_at, "isoformat") else str(created_at)
+                    events.append(
+                        AuditEvent(
+                            event_id=str(row["audit_id"]),
+                            tenant_id=str(row["tenant_id"]),
+                            actor_subject_id=str(row["actor_pseudonym"]),
+                            action=str(row["action"]),
+                            resource=str(row["resource_type"]),
+                            outcome=row["outcome"],
+                            timestamp=ts,
+                            metadata=meta,
                         )
-                    return events
+                    )
+                return events
 
         return _run_sync(_read())
 

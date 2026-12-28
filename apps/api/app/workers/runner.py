@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import asyncio
 
-from procrastinate import PsycopgConnector
-
 from app.core.config import get_settings
 from app.workers.tasks import PROCRASTINATE_SCHEMA, build_procrastinate_app
+from procrastinate import PsycopgConnector
 
 
 def _to_psycopg_conninfo(database_url: str) -> str:

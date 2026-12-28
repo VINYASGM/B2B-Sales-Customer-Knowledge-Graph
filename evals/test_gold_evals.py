@@ -32,8 +32,56 @@ def test_supernode_webmail_never_auto_merges() -> None:
         assert auto_merge is trap["expected_auto_merge"]
 
 
+def _precision_recall(tp: int, fp: int, fn: int) -> tuple[float, float]:
+    precision = tp / (tp + fp) if (tp + fp) > 0 else 1.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 1.0
+    return precision, recall
+
+
 def test_bitemporal_contradiction_detected() -> None:
     data = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
     for item in data["bitemporal_contradictions"]:
         conflict = item["claim_a"]["value"] != item["claim_b"]["value"]
         assert conflict is item["expected_conflict_flagged"]
+
+
+def test_gold_eval_precision_recall_thresholds() -> None:
+    data = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+    tp = fp = fn = 0
+
+    for case in data["statutory_cases"]:
+        pan_l, _ = extract_pan_from_gstin(case["left_gstin"])
+        pan_r, _ = extract_pan_from_gstin(case["right_gstin"])
+        predicted = pan_l == pan_r
+        expected = bool(case["expected_link"])
+        if predicted and expected:
+            tp += 1
+        elif predicted and not expected:
+            fp += 1
+        elif not predicted and expected:
+            fn += 1
+
+    for trap in data["supernode_webmail_traps"]:
+        domain = trap["shared_email"].split("@")[1].lower()
+        predicted = domain not in GENERIC_WEBMAIL_DOMAINS
+        expected = bool(trap["expected_auto_merge"])
+        if predicted and expected:
+            tp += 1
+        elif predicted and not expected:
+            fp += 1
+        elif not predicted and expected:
+            fn += 1
+
+    for item in data["bitemporal_contradictions"]:
+        predicted = item["claim_a"]["value"] != item["claim_b"]["value"]
+        expected = bool(item["expected_conflict_flagged"])
+        if predicted and expected:
+            tp += 1
+        elif predicted and not expected:
+            fp += 1
+        elif not predicted and expected:
+            fn += 1
+
+    precision, recall = _precision_recall(tp, fp, fn)
+    assert precision >= 0.95, f"Gold Eval precision {precision:.3f} below threshold 0.95"
+    assert recall >= 0.95, f"Gold Eval recall {recall:.3f} below threshold 0.95"

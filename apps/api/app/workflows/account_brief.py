@@ -14,6 +14,7 @@ from app.graph.contracts import (
     GraphNodeData,
 )
 from app.graph.ppr import run_personalized_pagerank
+from app.workflows.llm_router import LlmRouter, ModelTier
 
 _COVERAGE_LABELS: dict[CheckCoverageState, str] = {
     CheckCoverageState.VERIFIED: "Verified",
@@ -61,8 +62,10 @@ class AccountBriefWorkflow:
         self,
         *,
         public_enricher: Callable[[str], Awaitable[str]] | None = None,
+        llm_router: LlmRouter | None = None,
     ) -> None:
         self._public_enricher = public_enricher
+        self._llm_router = llm_router
 
     async def build_brief(
         self,
@@ -108,7 +111,23 @@ class AccountBriefWorkflow:
         if self._public_enricher is not None:
             try:
                 public_summary = await self._public_enricher(account.id)
-            except Exception:
+            except Exception:  # noqa: BLE001 — degrade gracefully to cached snapshot on failure
+                public_degraded = True
+                public_summary = cached_public_snapshot
+        elif self._llm_router is not None:
+            prompt = (
+                f"Summarize verified account signals for {account.name} "
+                f"({len(cited_claims)} cited claims; fire={bool(fire_banner)})."
+            )
+            try:
+                llm_resp = await self._llm_router.generate(
+                    tenant_id=auth.tenant_id,
+                    tier=ModelTier.SYNTHESIS,
+                    prompt=prompt,
+                    cache_key=f"brief:{account.id}:{account.contested_cluster.resolution_version}",
+                )
+                public_summary = llm_resp.text
+            except Exception:  # noqa: BLE001 — degrade gracefully to cached snapshot on failure
                 public_degraded = True
                 public_summary = cached_public_snapshot
 

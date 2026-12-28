@@ -6,7 +6,9 @@ the real `procrastinate` package. The underlying async task handlers remain dire
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Awaitable, Callable, Sequence
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from app.er.blocking import EntityRecord, SharedEmailBlacklist
@@ -20,17 +22,25 @@ PROCRASTINATE_SCHEMA = "procrastinate"
 TASK_INGEST_EPISODE_BATCH = "ckg.ingest_episode_batch"
 TASK_RUN_ENTITY_RESOLUTION = "ckg.run_entity_resolution"
 TASK_CASCADE_UNMERGE_INVALIDATION = "ckg.cascade_unmerge_invalidation"
+TASK_MAINTAIN_AUDIT_PARTITIONS = "ckg.maintain_audit_partitions"
+TASK_SYNC_CONNECTOR = "ckg.sync_connector"
+
+_AUDIT_PARTITION_RE = re.compile(r"^security_audit_logs_(\d{4})_(\d{2})$")
 
 TASK_NAMES: dict[str, str] = {
     "ingest_episode_batch": TASK_INGEST_EPISODE_BATCH,
     "run_entity_resolution": TASK_RUN_ENTITY_RESOLUTION,
     "cascade_unmerge_invalidation": TASK_CASCADE_UNMERGE_INVALIDATION,
+    "maintain_audit_partitions": TASK_MAINTAIN_AUDIT_PARTITIONS,
+    "sync_connector": TASK_SYNC_CONNECTOR,
 }
 
 DEFAULT_QUEUES: dict[str, str] = {
     TASK_INGEST_EPISODE_BATCH: "ingestion",
     TASK_RUN_ENTITY_RESOLUTION: "entity_resolution",
     TASK_CASCADE_UNMERGE_INVALIDATION: "invalidation",
+    TASK_MAINTAIN_AUDIT_PARTITIONS: "maintenance",
+    TASK_SYNC_CONNECTOR: "ingestion",
 }
 
 
@@ -223,10 +233,116 @@ async def cascade_unmerge_invalidation(
     }
 
 
+async def maintain_audit_partitions(
+    *,
+    reference_date: datetime | None = None,
+    retention_days: int = 365,
+    ensure_partition: Callable[[str], Awaitable[str]] | None = None,
+    list_partitions: Callable[[], Awaitable[list[str]]] | None = None,
+    archive_partition: Callable[[str], Awaitable[None]] | None = None,
+    drop_partition: Callable[[str], Awaitable[None]] | None = None,
+) -> dict[str, Any]:
+    """Ensure current + next month security_audit_logs partitions and archive/drop expired ones."""
+    now = reference_date or datetime.now(UTC)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=UTC)
+    current_month = datetime(now.year, now.month, 1, tzinfo=UTC)
+    if now.month == 12:
+        next_month = datetime(now.year + 1, 1, 1, tzinfo=UTC)
+    else:
+        next_month = datetime(now.year, now.month + 1, 1, tzinfo=UTC)
+
+    target_months = [current_month.date().isoformat(), next_month.date().isoformat()]
+    created_partitions: list[str] = []
+    if ensure_partition is not None:
+        for month_iso in target_months:
+            created_partitions.append(await ensure_partition(month_iso))
+
+    cutoff = now - timedelta(days=retention_days)
+    archived_partitions: list[str] = []
+    dropped_partitions: list[str] = []
+
+    if list_partitions is not None:
+        for name in await list_partitions():
+            match = _AUDIT_PARTITION_RE.match(name)
+            if not match:
+                continue
+            year = int(match.group(1))
+            month = int(match.group(2))
+            if not (1 <= month <= 12):
+                continue
+            # Partition end boundary is the first instant of the following month.
+            end_year, end_month = (year + 1, 1) if month == 12 else (year, month + 1)
+            part_end = datetime(end_year, end_month, 1, tzinfo=UTC)
+            if part_end < cutoff:
+                if archive_partition is not None:
+                    await archive_partition(name)
+                    archived_partitions.append(name)
+                if drop_partition is not None:
+                    await drop_partition(name)
+                    dropped_partitions.append(name)
+
+    return {
+        "target_months": target_months,
+        "created_partitions": created_partitions,
+        "archived_partitions": archived_partitions,
+        "dropped_partitions": dropped_partitions,
+        "retention_days": retention_days,
+    }
+
+
+async def sync_connector(
+    *,
+    tenant_id: str,
+    source_system: str,
+    airgapped_mode: bool = True,
+    allow_live_http: bool = False,
+    cursor_store: dict[tuple[str, str], str | None] | None = None,
+    pipeline: IngestionPipeline | None = None,
+) -> dict[str, Any]:
+    """Run incremental connector sync with replay fallback in air-gapped mode and staleness output."""
+    from app.ingestion.connectors import build_default_replay_connectors
+
+    connectors = build_default_replay_connectors()
+    connector = connectors.get(source_system)
+    if connector is None:
+        raise ValueError(f"Unknown connector source_system: {source_system!r}")
+
+    mode = "replay" if (airgapped_mode or not allow_live_http) else "live"
+    connector.mode = mode  # type: ignore[assignment]
+    connector.airgapped_mode = airgapped_mode
+    connector.allow_live_http = allow_live_http
+
+    records = connector.fetch_raw_records()
+    batch = await ingest_episode_batch(
+        tenant_id=tenant_id,
+        source_system=source_system,
+        batch_id=f"sync-{source_system}-{datetime.now(UTC).strftime('%Y%m%d%H%M%S')}",
+        records=records,
+        pipeline=pipeline,
+        stale_after_hours=connector.stale_after_hours,
+    )
+    cursor_value = getattr(connector, "last_cursor", None)
+    if cursor_store is not None:
+        cursor_store[(tenant_id, source_system)] = cursor_value
+    health = connector.record_sync_result(
+        record_count=len(records),
+        quarantined_count=batch["quarantined_count"],
+    )
+    return {
+        **batch,
+        "mode": mode,
+        "cursor": cursor_value,
+        "is_stale": health.is_stale(),
+    }
+
+
 TASK_HANDLERS: dict[str, Callable[..., Awaitable[dict[str, Any]]]] = {
     TASK_INGEST_EPISODE_BATCH: ingest_episode_batch,
     TASK_RUN_ENTITY_RESOLUTION: run_entity_resolution,
     TASK_CASCADE_UNMERGE_INVALIDATION: cascade_unmerge_invalidation,
+    TASK_MAINTAIN_AUDIT_PARTITIONS: maintain_audit_partitions,
+    TASK_SYNC_CONNECTOR: sync_connector,
 }
 
 
@@ -307,6 +423,35 @@ def build_procrastinate_app(connector: Any, *, schema: str = PROCRASTINATE_SCHEM
             new_resolution_version=new_resolution_version,
             reason=reason,
             artifact_types=artifact_types or ("account_brief", "rollup", "signal"),
+        )
+
+    @app.periodic(cron="0 2 1 * *")
+    @app.task(
+        name=TASK_MAINTAIN_AUDIT_PARTITIONS,
+        queue=DEFAULT_QUEUES[TASK_MAINTAIN_AUDIT_PARTITIONS],
+    )
+    async def _maintain_partitions_task(
+        timestamp: int,
+        retention_days: int = 365,
+    ) -> dict[str, Any]:
+        del timestamp
+        return await maintain_audit_partitions(retention_days=retention_days)
+
+    @app.task(
+        name=TASK_SYNC_CONNECTOR,
+        queue=DEFAULT_QUEUES[TASK_SYNC_CONNECTOR],
+    )
+    async def _sync_connector_task(
+        tenant_id: str,
+        source_system: str,
+        airgapped_mode: bool = True,
+        allow_live_http: bool = False,
+    ) -> dict[str, Any]:
+        return await sync_connector(
+            tenant_id=tenant_id,
+            source_system=source_system,
+            airgapped_mode=airgapped_mode,
+            allow_live_http=allow_live_http,
         )
 
     return app

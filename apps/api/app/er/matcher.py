@@ -353,9 +353,9 @@ def link_records_with_splink(
     Raises OptionalDependencyError when `splink` or `duckdb` is unavailable — never mocks Splink.
     """
     try:
-        import pandas as pd
-        from splink import DuckDBAPI, Linker, SettingsCreator, block_on  # type: ignore[import-not-found]
+        import pandas as pd  # type: ignore[import-not-found]
         import splink.comparison_library as cl  # type: ignore[import-not-found]
+        from splink import DuckDBAPI, Linker, SettingsCreator, block_on  # type: ignore[import-not-found]
     except ImportError as exc:
         raise OptionalDependencyError(
             "splink is not installed; install `splink` + `duckdb` to execute Splink Fellegi-Sunter linkage."

@@ -4,21 +4,16 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Self
 from unittest.mock import MagicMock, patch
 
 import pytest
-from fastapi.testclient import TestClient
-
-from app.mcp.auth import InMemoryAuditLogger, InsufficientScopeError
 from app.graph.contracts import (
     AccountRecord,
     ActiveFireInfo,
     AuthContext,
     ContestedClusterInfo,
     DraftOutreach,
-    EpistemicKind,
-    GraphEdgeData,
     GraphNodeData,
     HierarchyInfo,
     HierarchyTier,
@@ -29,6 +24,8 @@ from app.graph.contracts import (
 from app.graph.postgres_repo import PostgresGraphRepository
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
+from app.mcp.auth import InMemoryAuditLogger, InsufficientScopeError
+from fastapi.testclient import TestClient
 
 
 def _make_account(account_id: str, tenant_id: str, pan: str, gstin: str, territory: str = "West") -> AccountRecord:
@@ -112,7 +109,7 @@ class _FakePgStore:
             def __init__(self) -> None:
                 self._backup: tuple[dict, dict, dict] | None = None
 
-            def __enter__(self) -> _TxConn:
+            def __enter__(self) -> Self:
                 self._backup = (
                     dict(store.accounts),
                     dict(store.matches),

@@ -2,16 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import AsyncMock, MagicMock, patch
-
-from fastapi.testclient import TestClient
 
 from app.graph.contracts import AuditEvent, AuthContext, TokenVerifier
 from app.graph.postgres_repo import PostgresAuditLogger
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 from app.mcp.auth import InMemoryAuditLogger
+from fastapi.testclient import TestClient
 
 
 class _TenantTokenVerifier(TokenVerifier):
@@ -37,6 +36,7 @@ def _make_fake_session_factory(rows: list[dict[str, object]]):
             res.scalar_one_or_none.return_value = None
             return res
         if "INSERT INTO security_audit_logs" in sql:
+            assert params is not None
             rows.append(
                 {
                     "audit_id": params["audit_id"],
@@ -51,7 +51,8 @@ def _make_fake_session_factory(rows: list[dict[str, object]]):
             )
             return res
         if "FROM security_audit_logs" in sql:
-            captured_params.append(dict(params or {}))
+            assert params is not None
+            captured_params.append(dict(params))
             tenant_id = params["tenant_id"]
             offset = int(params["offset"])
             limit = int(params["limit"])
@@ -88,7 +89,7 @@ def test_postgres_audit_logger_write_then_read_mocked() -> None:
                 action="stewardship.flag.create",
                 resource="flag:1",
                 outcome="allowed",
-                timestamp=datetime.now(timezone.utc).isoformat(),
+                timestamp=datetime.now(UTC).isoformat(),
                 metadata={"accountId": "acc-1"},
             )
         )
@@ -123,7 +124,7 @@ def test_postgres_audit_logger_tenant_isolation_and_empty_history_mocked() -> No
                 action="account.read",
                 resource="account:1",
                 outcome="allowed",
-                timestamp=datetime.now(timezone.utc).isoformat(),
+                timestamp=datetime.now(UTC).isoformat(),
             )
         )
         logger.record(
@@ -134,7 +135,7 @@ def test_postgres_audit_logger_tenant_isolation_and_empty_history_mocked() -> No
                 action="account.read",
                 resource="account:2",
                 outcome="allowed",
-                timestamp=datetime.now(timezone.utc).isoformat(),
+                timestamp=datetime.now(UTC).isoformat(),
             )
         )
 

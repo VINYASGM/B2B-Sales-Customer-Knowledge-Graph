@@ -3,17 +3,16 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
-
-from fastapi import APIRouter, Request, Response
-from fastapi.responses import JSONResponse
 
 from app.graph.contracts import AuditEvent, AuditLogger, AuthContext, TokenVerifier
 from app.workflows.account_brief import AccountBriefWorkflow
 from app.workflows.lead_discovery import LeadDiscoveryWorkflow
 from app.workflows.territory_query import TerritoryQueryWorkflow
+from fastapi import APIRouter, Request, Response
+from fastapi.responses import JSONResponse
 
 from .auth import InsufficientScopeError, InvalidTokenError
 
@@ -91,7 +90,7 @@ def _emit_audit(
             action=action,
             resource=resource,
             outcome=outcome,  # type: ignore[arg-type]
-            timestamp=datetime.now(timezone.utc).isoformat(),
+            timestamp=datetime.now(UTC).isoformat(),
             metadata=metadata or {},
         )
     )

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 from uuid import uuid4
 
@@ -100,13 +100,16 @@ class DPDPNoticeRegistry:
             language_code=lang,
             section_3c_ii_exempt=section_3c_ii_exempt,
             notice_text_sha256=digest,
-            published_at=datetime.now(timezone.utc),
+            published_at=datetime.now(UTC),
         )
         self.notices[(tenant_id, version, lang)] = meta
         return meta
 
     def get_notice(self, tenant_id: str, version: str, language_code: str) -> DPDPNoticeMetadata | None:
         return self.notices.get((tenant_id, version, language_code.strip().lower()))
+
+    def list_notices(self, tenant_id: str) -> list[DPDPNoticeMetadata]:
+        return [n for n in self.notices.values() if n.tenant_id == tenant_id]
 
 
 @dataclass
@@ -136,7 +139,7 @@ class GrievanceWorkflow:
         request_type: Literal["access", "correction", "erasure", "withdrawal", "grievance"],
         submitted_at: datetime | None = None,
     ) -> GrievanceTicket:
-        now = submitted_at or datetime.now(timezone.utc)
+        now = submitted_at or datetime.now(UTC)
         ticket = GrievanceTicket(
             grievance_id=str(uuid4()),
             tenant_id=tenant_id,
@@ -152,15 +155,24 @@ class GrievanceWorkflow:
     def resolve(self, grievance_id: str, *, resolved_at: datetime | None = None) -> GrievanceTicket:
         ticket = self.tickets[grievance_id]
         ticket.status = "resolved"
-        ticket.resolved_at = resolved_at or datetime.now(timezone.utc)
+        ticket.resolved_at = resolved_at or datetime.now(UTC)
         return ticket
 
     def list_overdue(self, *, as_of: datetime | None = None) -> list[GrievanceTicket]:
-        now = as_of or datetime.now(timezone.utc)
+        now = as_of or datetime.now(UTC)
         return [
             t
             for t in self.tickets.values()
             if t.status in {"open", "in_review"} and now > t.due_at
+        ]
+
+    def list_for_tenant(self, tenant_id: str, *, overdue_only: bool = False) -> list[GrievanceTicket]:
+        now = datetime.now(UTC)
+        return [
+            t
+            for t in self.tickets.values()
+            if t.tenant_id == tenant_id
+            and (not overdue_only or (t.status in {"open", "in_review"} and now > t.due_at))
         ]
 
 
@@ -190,7 +202,7 @@ class ErasureWorkflow:
         identifier_type: IdentifierType,
         notice_sent_at: datetime | None = None,
     ) -> ErasureJob:
-        sent = notice_sent_at or datetime.now(timezone.utc)
+        sent = notice_sent_at or datetime.now(UTC)
         job = ErasureJob(
             erasure_job_id=str(uuid4()),
             tenant_id=tenant_id,
@@ -213,7 +225,7 @@ class ErasureWorkflow:
         now: datetime | None = None,
     ) -> ErasureJob:
         job = self.jobs[job_id]
-        current_time = now or datetime.now(timezone.utc)
+        current_time = now or datetime.now(UTC)
         if current_time < job.execute_after:
             raise ComplianceViolationError(
                 f"Cannot execute erasure before 48-hour pre-erasure notice window "
@@ -223,12 +235,15 @@ class ErasureWorkflow:
         # Purge / pseudonymize active PII records matching principal_hash
         for contact_id, record in active_contacts.items():
             raw_val = record.get("primary_email") or record.get("primary_phone") or ""
-            if isinstance(raw_val, str) and raw_val:
-                if hash_identifier(raw_val, job.identifier_type) == job.principal_hash:
-                    record["canonical_name"] = f"[ERASED:{contact_id[:8]}]"
-                    record["primary_email"] = None
-                    record["primary_phone"] = None
-                    record["erased_at"] = current_time.isoformat()
+            if (
+                isinstance(raw_val, str)
+                and raw_val
+                and hash_identifier(raw_val, job.identifier_type) == job.principal_hash
+            ):
+                record["canonical_name"] = f"[ERASED:{contact_id[:8]}]"
+                record["primary_email"] = None
+                record["primary_phone"] = None
+                record["erased_at"] = current_time.isoformat()
 
         # Persist hashed suppression tombstone so future re-ingestion is blocked
         suppression_store.add_tombstone(
@@ -286,3 +301,303 @@ class MinorStudentPartitionGuard:
         )
         self._isolated_records.append(rec)
         return rec
+
+
+class PostgresDPDPStore:
+    """PostgreSQL 17 RLS-scoped store for DPDP notices, grievances, and erasure jobs."""
+
+    def __init__(self, *, engine: object | None = None, database_url: str | None = None) -> None:
+        if engine is not None:
+            self._engine = engine
+        else:
+            from app.core.config import get_settings
+            from sqlalchemy import create_engine
+
+            self._engine = create_engine(database_url or get_settings().database_url, pool_pre_ping=True)
+
+    @staticmethod
+    def _bind_tenant(conn: object, tenant_id: str) -> None:
+        from sqlalchemy import text
+
+        conn.execute(  # type: ignore[attr-defined]
+            text("SELECT set_config('app.current_tenant_id', :tenant_id, true)"),
+            {"tenant_id": tenant_id},
+        )
+
+    def register_notice(
+        self,
+        *,
+        tenant_id: str,
+        version: str,
+        language_code: str,
+        notice_text: str,
+        section_3c_ii_exempt: bool = False,
+    ) -> DPDPNoticeMetadata:
+        from sqlalchemy import text
+
+        lang = language_code.strip().lower()
+        if lang not in SUPPORTED_NOTICE_LANGUAGES:
+            raise ComplianceViolationError(
+                f"Unsupported DPDP notice language '{language_code}'. "
+                f"Must be 'en' or one of the 22 Eighth Schedule languages."
+            )
+        now = datetime.now(UTC)
+        digest = hashlib.sha256(notice_text.encode("utf-8")).hexdigest()
+        meta = DPDPNoticeMetadata(
+            notice_id=str(uuid4()),
+            tenant_id=tenant_id,
+            version=version,
+            language_code=lang,
+            section_3c_ii_exempt=section_3c_ii_exempt,
+            notice_text_sha256=digest,
+            published_at=now,
+        )
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO dpdp_notices
+                        (notice_id, tenant_id, version, language_code, section_3c_ii_exempt, notice_text_sha256, published_at)
+                    VALUES
+                        (CAST(:notice_id AS uuid), :tenant_id, :version, :language_code, :exempt, :digest, :published_at)
+                    ON CONFLICT (tenant_id, version, language_code) DO UPDATE SET
+                        section_3c_ii_exempt = EXCLUDED.section_3c_ii_exempt,
+                        notice_text_sha256 = EXCLUDED.notice_text_sha256,
+                        published_at = EXCLUDED.published_at
+                    """
+                ),
+                {
+                    "notice_id": meta.notice_id,
+                    "tenant_id": tenant_id,
+                    "version": version,
+                    "language_code": lang,
+                    "exempt": section_3c_ii_exempt,
+                    "digest": digest,
+                    "published_at": now,
+                },
+            )
+        return meta
+
+    def list_notices(self, tenant_id: str) -> list[DPDPNoticeMetadata]:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            rows = conn.execute(
+                text(
+                    "SELECT notice_id, tenant_id, version, language_code, section_3c_ii_exempt, "
+                    "notice_text_sha256, published_at FROM dpdp_notices WHERE tenant_id = :tenant_id "
+                    "ORDER BY published_at DESC"
+                ),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+        return [
+            DPDPNoticeMetadata(
+                notice_id=str(r[0]),
+                tenant_id=str(r[1]),
+                version=str(r[2]),
+                language_code=str(r[3]),
+                section_3c_ii_exempt=bool(r[4]),
+                notice_text_sha256=str(r[5]),
+                published_at=r[6],
+            )
+            for r in rows
+        ]
+
+    def submit_grievance(
+        self,
+        *,
+        tenant_id: str,
+        principal_identifier: str,
+        identifier_type: IdentifierType,
+        request_type: Literal["access", "correction", "erasure", "withdrawal", "grievance"],
+        submitted_at: datetime | None = None,
+    ) -> GrievanceTicket:
+        from sqlalchemy import text
+
+        now = submitted_at or datetime.now(UTC)
+        due = now + timedelta(days=GRIEVANCE_SLA_DAYS)
+        ticket = GrievanceTicket(
+            grievance_id=str(uuid4()),
+            tenant_id=tenant_id,
+            principal_hash=hash_identifier(principal_identifier, identifier_type),
+            request_type=request_type,
+            status="open",
+            submitted_at=now,
+            due_at=due,
+        )
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO grievance_requests
+                        (grievance_id, tenant_id, principal_hash, request_type, status, submitted_at, due_at)
+                    VALUES
+                        (CAST(:gid AS uuid), :tenant_id, :principal_hash, :request_type, 'open', :submitted_at, :due_at)
+                    """
+                ),
+                {
+                    "gid": ticket.grievance_id,
+                    "tenant_id": tenant_id,
+                    "principal_hash": ticket.principal_hash,
+                    "request_type": request_type,
+                    "submitted_at": now,
+                    "due_at": due,
+                },
+            )
+        return ticket
+
+    def list_grievances(self, tenant_id: str, *, overdue_only: bool = False) -> list[GrievanceTicket]:
+        from sqlalchemy import text
+
+        query = (
+            "SELECT grievance_id, tenant_id, principal_hash, request_type, status, submitted_at, due_at, resolved_at "
+            "FROM grievance_requests WHERE tenant_id = :tenant_id"
+        )
+        if overdue_only:
+            query += " AND status IN ('open', 'in_review') AND due_at < now()"
+        query += " ORDER BY submitted_at DESC"
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            rows = conn.execute(text(query), {"tenant_id": tenant_id}).fetchall()
+        return [
+            GrievanceTicket(
+                grievance_id=str(r[0]),
+                tenant_id=str(r[1]),
+                principal_hash=str(r[2]),
+                request_type=r[3],
+                status=r[4],
+                submitted_at=r[5],
+                due_at=r[6],
+                resolved_at=r[7],
+            )
+            for r in rows
+        ]
+
+    def resolve_grievance(self, tenant_id: str, grievance_id: str) -> GrievanceTicket | None:
+        from sqlalchemy import text
+
+        now = datetime.now(UTC)
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            row = conn.execute(
+                text(
+                    """
+                    UPDATE grievance_requests
+                    SET status = 'resolved', resolved_at = :resolved_at
+                    WHERE tenant_id = :tenant_id AND grievance_id = CAST(:gid AS uuid)
+                    RETURNING grievance_id, tenant_id, principal_hash, request_type, status, submitted_at, due_at, resolved_at
+                    """
+                ),
+                {"tenant_id": tenant_id, "gid": grievance_id, "resolved_at": now},
+            ).fetchone()
+        if row is None:
+            return None
+        return GrievanceTicket(
+            grievance_id=str(row[0]),
+            tenant_id=str(row[1]),
+            principal_hash=str(row[2]),
+            request_type=row[3],
+            status=row[4],
+            submitted_at=row[5],
+            due_at=row[6],
+            resolved_at=row[7],
+        )
+
+    def schedule_erasure(
+        self,
+        *,
+        tenant_id: str,
+        principal_identifier: str,
+        identifier_type: IdentifierType,
+        notice_sent_at: datetime | None = None,
+    ) -> ErasureJob:
+        from sqlalchemy import text
+
+        sent = notice_sent_at or datetime.now(UTC)
+        execute_after = sent + timedelta(hours=PRE_ERASURE_NOTICE_HOURS)
+        job = ErasureJob(
+            erasure_job_id=str(uuid4()),
+            tenant_id=tenant_id,
+            principal_hash=hash_identifier(principal_identifier, identifier_type),
+            identifier_type=identifier_type,
+            status="scheduled_notice",
+            notice_sent_at=sent,
+            execute_after=execute_after,
+        )
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO erasure_jobs
+                        (erasure_job_id, tenant_id, principal_hash, identifier_type, status, notice_sent_at, execute_after)
+                    VALUES
+                        (CAST(:job_id AS uuid), :tenant_id, :principal_hash, :identifier_type, 'scheduled_notice', :notice_sent_at, :execute_after)
+                    """
+                ),
+                {
+                    "job_id": job.erasure_job_id,
+                    "tenant_id": tenant_id,
+                    "principal_hash": job.principal_hash,
+                    "identifier_type": identifier_type,
+                    "notice_sent_at": sent,
+                    "execute_after": execute_after,
+                },
+            )
+        return job
+
+    def execute_erasure(
+        self,
+        *,
+        tenant_id: str,
+        job_id: str,
+        principal_identifier: str,
+        suppression_store: object,
+        now: datetime | None = None,
+    ) -> ErasureJob | None:
+        from sqlalchemy import text
+
+        current = now or datetime.now(UTC)
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            row = conn.execute(
+                text(
+                    "SELECT erasure_job_id, tenant_id, principal_hash, identifier_type, status, "
+                    "notice_sent_at, execute_after, completed_at FROM erasure_jobs "
+                    "WHERE tenant_id = :tenant_id AND erasure_job_id = CAST(:job_id AS uuid)"
+                ),
+                {"tenant_id": tenant_id, "job_id": job_id},
+            ).fetchone()
+            if row is None:
+                return None
+            if current < row[6]:
+                raise ComplianceViolationError(
+                    f"Cannot execute erasure before 48-hour pre-erasure notice window "
+                    f"elapses at {row[6].isoformat()}."
+                )
+            conn.execute(
+                text(
+                    "UPDATE erasure_jobs SET status = 'completed', completed_at = :now "
+                    "WHERE tenant_id = :tenant_id AND erasure_job_id = CAST(:job_id AS uuid)"
+                ),
+                {"tenant_id": tenant_id, "job_id": job_id, "now": current},
+            )
+        suppression_store.add_tombstone(  # type: ignore[attr-defined]
+            tenant_id=tenant_id,
+            identifier=principal_identifier,
+            identifier_type=row[3],
+            reason="dpdp_gdpr_erasure",
+        )
+        return ErasureJob(
+            erasure_job_id=str(row[0]),
+            tenant_id=str(row[1]),
+            principal_hash=str(row[2]),
+            identifier_type=row[3],
+            status="completed",
+            notice_sent_at=row[5],
+            execute_after=row[6],
+            completed_at=current,
+        )

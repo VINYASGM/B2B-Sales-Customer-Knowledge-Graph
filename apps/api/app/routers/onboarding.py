@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
-from pydantic import Field
-
 from app.graph.contracts import AuthContext, CamelModel
 from app.ingestion.customer_service import ingest_customer_content
 from app.ingestion.models import EpisodeFormat
 from app.routers import STEWARD_ROLES, record_audit_event, require_rest_auth
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import Field
 
 router = APIRouter(prefix="/api/onboarding", tags=["onboarding"])
 

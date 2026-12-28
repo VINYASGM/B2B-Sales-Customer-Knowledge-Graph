@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     # LLM Routing (India-only VPC regions or local vLLM/Ollama in airgapped mode)
     llm_provider: Literal["local_vllm", "local_ollama", "bedrock", "vertex"] = "local_vllm"
     llm_region: str = "local"
+    llm_base_url: str = ""
+    llm_tenant_spend_cap_inr: float = Field(default=500.0, ge=0.0)
 
     # OIDC / OAuth 2.1 Resource Server (RFC 9728 / RFC 8707)
     oidc_issuer: str = "https://localhost/.well-known/oidc-dev"
@@ -61,14 +63,21 @@ class Settings(BaseSettings):
     # Pseudonymous Audit Log HMAC Secret
     audit_hmac_secret: str = Field(default="dev-only-audit-hmac-secret-change-me", min_length=16)
 
+    # HTTP Security Guards
+    max_request_bytes: int = Field(default=25 * 1024 * 1024, ge=1)
+    rate_limit_per_minute: int = Field(default=300, ge=1)
+
     @model_validator(mode="after")
     def validate_data_residency_and_security(self) -> Settings:
-        if not self.airgapped_mode and self.llm_provider in {"bedrock", "vertex"}:
-            if self.llm_region not in ALLOWED_INDIA_VPC_REGIONS:
-                raise ValueError(
-                    f"VPC LLM region '{self.llm_region}' violates India-only residency "
-                    f"(allowed: {sorted(ALLOWED_INDIA_VPC_REGIONS)})."
-                )
+        if (
+            not self.airgapped_mode
+            and self.llm_provider in {"bedrock", "vertex"}
+            and self.llm_region not in ALLOWED_INDIA_VPC_REGIONS
+        ):
+            raise ValueError(
+                f"VPC LLM region '{self.llm_region}' violates India-only residency "
+                f"(allowed: {sorted(ALLOWED_INDIA_VPC_REGIONS)})."
+            )
         if self.environment in {"staging", "production"}:
             if self.oidc_dev_stub_enabled:
                 raise ValueError(

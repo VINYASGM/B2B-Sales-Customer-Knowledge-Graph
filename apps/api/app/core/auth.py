@@ -1,18 +1,17 @@
 """OIDC / OAuth 2.1 Resource Server (RFC 9728, RFC 8707), Local OIDC Stub, and RBAC/ABAC Policy."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 from urllib.parse import urlparse
 
 import jwt
+from app.core.config import Settings, get_settings
+from app.core.db import RLSContext
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
 from pydantic import BaseModel
-
-from app.core.config import Settings, get_settings
-from app.core.db import RLSContext
 
 RoleType = Literal["admin", "steward", "manager", "rep", "viewer"]
 _KNOWN_ROLES = frozenset({"admin", "steward", "manager", "rep", "viewer"})
@@ -82,7 +81,7 @@ class LocalOIDCDevStub:
         if not self._settings.oidc_dev_stub_enabled:
             raise PermissionError("Local OIDC dev stub is disabled.")
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         payload: dict[str, Any] = {
             "iss": self._settings.oidc_issuer,
             "sub": user_id,

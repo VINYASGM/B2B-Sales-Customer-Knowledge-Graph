@@ -11,9 +11,9 @@ import tempfile
 import types
 import unittest
 from dataclasses import FrozenInstanceError
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 API_ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = API_ROOT.parents[1]
@@ -46,7 +46,6 @@ from app.er import (
 from app.ingestion import (
     AirgappedViolationError,
     BaseConnector,
-    ConnectorHealth,
     GhostErasureGuard,
     IngestionPipeline,
     IngestionValidationError,
@@ -55,7 +54,6 @@ from app.ingestion import (
     RawEpisode,
     TallyPrimeConnector,
     build_default_replay_connectors,
-    canonical_payload_hash,
     parse_shadow_content,
     parse_shadow_file,
     resolve_airgapped_mode,
@@ -236,7 +234,7 @@ class TestIngestion(unittest.TestCase):
         self.assertEqual(set(connectors.keys()), expected)
 
         pipeline = IngestionPipeline()
-        now = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 26, 12, 0, tzinfo=UTC)
         for name, conn in connectors.items():
             self.assertIsInstance(conn, BaseConnector)
             res = pipeline.ingest_connector(connector=conn, tenant_id="tenant-in-01", now=now)
@@ -255,12 +253,12 @@ class TestIngestion(unittest.TestCase):
         self.assertTrue(conn.health().is_stale())
         self.assertIsNone(conn.health().age_hours())
 
-        cutoff = datetime(2026, 12, 11, 0, 0, tzinfo=timezone.utc)
+        cutoff = datetime(2026, 12, 11, 0, 0, tzinfo=UTC)
         recent = conn.fetch_raw_records(since=cutoff)
         self.assertEqual(len(recent), 1)
         self.assertEqual(recent[0]["voucher_number"], "TP-2026-002")
 
-        sync_at = datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc)
+        sync_at = datetime(2026, 12, 20, 0, 0, tzinfo=UTC)
         health = conn.record_sync_result(record_count=1, synced_at=sync_at)
         self.assertFalse(health.is_stale(now=sync_at + timedelta(hours=12)))
         self.assertTrue(health.is_stale(now=sync_at + timedelta(hours=25)))
@@ -791,7 +789,7 @@ class TestBlockingMatchingAndResolution(unittest.TestCase):
                 generate_candidate_pairs_duckdb([rec])
 
         try:
-            import splink  # noqa: F401
+            import splink  # noqa: F401  # type: ignore[import-not-found]
         except ImportError:
             with self.assertRaises(OptionalDependencyError):
                 link_records_with_splink([rec])
@@ -989,7 +987,7 @@ class TestWorkersAndTransactionalEnqueue(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(reg_two_pass.clusters[pm.right_cluster_id].contested_review)
 
     async def test_enqueue_uses_sql_defer_without_commit_or_close(self) -> None:
-        mock_result = unittest.mock.MagicMock()
+        mock_result = MagicMock()
         mock_result.scalar_one.return_value = 42
 
         mock_session = AsyncMock()
@@ -1084,7 +1082,7 @@ class TestWorkersAndTransactionalEnqueue(unittest.IsolatedAsyncioTestCase):
             source_record_id="INV-1",
             raw_payload={"amount": 100},
         )
-        mock_result = unittest.mock.MagicMock()
+        mock_result = MagicMock()
         mock_result.scalar_one_or_none.return_value = ep.episode_id
         mock_session = AsyncMock()
         mock_session.execute.return_value = mock_result

@@ -37,9 +37,28 @@ function parseArgs(argv) {
   return options;
 }
 
+function resolvePythonCommand(options = {}) {
+  const env = options.env || process.env;
+  const platform = options.platform || process.platform;
+  const spawn = options.spawn || spawnSync;
+
+  if (env.PYTHON) {
+    return env.PYTHON;
+  }
+
+  const candidates = platform === 'win32' ? ['py', 'python'] : ['python3', 'python'];
+  for (const candidate of candidates) {
+    const probe = spawn(candidate, ['--version'], { stdio: 'ignore' });
+    if (!probe.error && probe.status === 0) {
+      return candidate;
+    }
+  }
+
+  return platform === 'win32' ? 'python' : 'python3';
+}
+
 function runPython(args) {
-  const pythonCommand =
-    process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python');
+  const pythonCommand = resolvePythonCommand();
 
   const result = spawnSync(pythonCommand, args, {
     stdio: 'inherit',
@@ -105,4 +124,8 @@ function main() {
   console.log('[graphify-bridge] Codebase topology extraction complete.');
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { resolvePythonCommand, runPython };
