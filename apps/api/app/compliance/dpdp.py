@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Literal
@@ -255,6 +256,13 @@ class ErasureWorkflow:
         job.status = "completed"
         job.completed_at = current_time
         return job
+
+    def list_for_tenant(self, tenant_id: str) -> list[ErasureJob]:
+        return sorted(
+            (j for j in self.jobs.values() if j.tenant_id == tenant_id),
+            key=lambda j: j.notice_sent_at,
+            reverse=True,
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -558,6 +566,7 @@ class PostgresDPDPStore:
         suppression_store: object,
         now: datetime | None = None,
     ) -> ErasureJob | None:
+        from app.compliance.suppression import PostgresSuppressionStore
         from sqlalchemy import text
 
         current = now or datetime.now(UTC)
@@ -578,6 +587,14 @@ class PostgresDPDPStore:
                     f"Cannot execute erasure before 48-hour pre-erasure notice window "
                     f"elapses at {row[6].isoformat()}."
                 )
+            principal_hash = str(row[2])
+            id_type = row[3]
+            if hash_identifier(principal_identifier, id_type) != principal_hash:
+                raise ComplianceViolationError(
+                    "Provided principal identifier does not match erasure job hash."
+                )
+
+            # 1. Mark job completed
             conn.execute(
                 text(
                     "UPDATE erasure_jobs SET status = 'completed', completed_at = :now "
@@ -585,19 +602,145 @@ class PostgresDPDPStore:
                 ),
                 {"tenant_id": tenant_id, "job_id": job_id, "now": current},
             )
-        suppression_store.add_tombstone(  # type: ignore[attr-defined]
-            tenant_id=tenant_id,
-            identifier=principal_identifier,
-            identifier_type=row[3],
-            reason="dpdp_gdpr_erasure",
-        )
+
+            # 2. Insert suppression tombstone inside the same tenant-scoped transaction
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO suppression_tombstones (tenant_id, identifier_hash, identifier_type, reason, erased_at)
+                    VALUES (:tenant_id, :identifier_hash, :identifier_type, :reason, :erased_at)
+                    ON CONFLICT (tenant_id, identifier_hash, identifier_type) DO NOTHING
+                    """
+                ),
+                {
+                    "tenant_id": tenant_id,
+                    "identifier_hash": principal_hash,
+                    "identifier_type": id_type,
+                    "reason": "dpdp_gdpr_erasure",
+                    "erased_at": current,
+                },
+            )
+
+            # 3. Pseudonymize matching rows in contacts
+            contact_rows = conn.execute(
+                text(
+                    "SELECT contact_id, primary_email, primary_phone FROM contacts "
+                    "WHERE tenant_id = :tenant_id AND erased_at IS NULL"
+                ),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+            for c_row in contact_rows:
+                contact_id = str(c_row[0])
+                candidate = c_row[1] if id_type == "email" else (c_row[2] if id_type == "phone" else None)
+                if (
+                    isinstance(candidate, str)
+                    and candidate
+                    and hash_identifier(candidate, id_type) == principal_hash
+                ):
+                    conn.execute(
+                        text(
+                            "UPDATE contacts SET canonical_name = :erased_name, "
+                            "primary_email = NULL, primary_phone = NULL, erased_at = :now "
+                            "WHERE tenant_id = :tenant_id AND contact_id = CAST(:contact_id AS uuid)"
+                        ),
+                        {
+                            "tenant_id": tenant_id,
+                            "contact_id": contact_id,
+                            "erased_name": f"[ERASED:{contact_id[:8]}]",
+                            "now": current,
+                        },
+                    )
+
+            # 4. Strip matching stakeholder PII from ckg_account_projections JSONB
+            proj_rows = conn.execute(
+                text("SELECT account_id, payload FROM ckg_account_projections WHERE tenant_id = :tenant_id"),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+            for p_row in proj_rows:
+                account_id = str(p_row[0])
+                raw_payload = p_row[1]
+                payload = json.loads(raw_payload) if isinstance(raw_payload, str) else raw_payload
+                if not isinstance(payload, dict):
+                    continue
+                stakeholders = payload.get("stakeholders")
+                if not isinstance(stakeholders, list):
+                    continue
+                modified = False
+                for stk in stakeholders:
+                    if not isinstance(stk, dict):
+                        continue
+                    stk_val = (
+                        stk.get("email")
+                        if id_type == "email"
+                        else (stk.get("phone") if id_type == "phone" else stk.get("id"))
+                    )
+                    if (
+                        isinstance(stk_val, str)
+                        and stk_val
+                        and hash_identifier(stk_val, id_type) == principal_hash
+                    ):
+                        sid = str(stk.get("id") or account_id)
+                        stk["name"] = f"[ERASED:{sid[:8]}]"
+                        stk["email"] = ""
+                        stk["phone"] = None
+                        stk["suppressed"] = True
+                        stk["suppressionReason"] = "dpdp_gdpr_erasure"
+                        modified = True
+                if modified:
+                    conn.execute(
+                        text(
+                            "UPDATE ckg_account_projections SET payload = CAST(:payload AS jsonb), "
+                            "updated_at = :now WHERE tenant_id = :tenant_id AND account_id = :account_id"
+                        ),
+                        {
+                            "tenant_id": tenant_id,
+                            "account_id": account_id,
+                            "payload": json.dumps(payload),
+                            "now": current,
+                        },
+                    )
+
+        if not isinstance(suppression_store, PostgresSuppressionStore):
+            suppression_store.add_tombstone(  # type: ignore[attr-defined]
+                tenant_id=tenant_id,
+                identifier=principal_identifier,
+                identifier_type=id_type,
+                reason="dpdp_gdpr_erasure",
+            )
         return ErasureJob(
             erasure_job_id=str(row[0]),
             tenant_id=str(row[1]),
-            principal_hash=str(row[2]),
-            identifier_type=row[3],
+            principal_hash=principal_hash,
+            identifier_type=id_type,
             status="completed",
             notice_sent_at=row[5],
             execute_after=row[6],
             completed_at=current,
         )
+
+    def list_erasures(self, tenant_id: str) -> list[ErasureJob]:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            rows = conn.execute(
+                text(
+                    "SELECT erasure_job_id, tenant_id, principal_hash, identifier_type, status, "
+                    "notice_sent_at, execute_after, completed_at FROM erasure_jobs "
+                    "WHERE tenant_id = :tenant_id ORDER BY notice_sent_at DESC"
+                ),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+        return [
+            ErasureJob(
+                erasure_job_id=str(r[0]),
+                tenant_id=str(r[1]),
+                principal_hash=str(r[2]),
+                identifier_type=r[3],
+                status=r[4],
+                notice_sent_at=r[5],
+                execute_after=r[6],
+                completed_at=r[7],
+            )
+            for r in rows
+        ]

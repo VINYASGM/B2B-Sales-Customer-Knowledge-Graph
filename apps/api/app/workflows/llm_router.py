@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import ipaddress
+from collections.abc import Callable
 from enum import StrEnum
 from typing import Any, Literal, Protocol
 from urllib.parse import urlparse
@@ -368,6 +369,9 @@ class IndiaVpcLlmProvider:
         return str(text), self.cost_per_call_inr
 
 
+SpendCallback = Callable[[str, str, str, float], None]
+
+
 class LlmRouter:
     """Routes extraction vs synthesis tiers with prompt caching and per-tenant spend caps."""
 
@@ -377,12 +381,14 @@ class LlmRouter:
         *,
         provider: LlmProvider | None = None,
         spend_ledger: SpendLedger | None = None,
+        on_spend: SpendCallback | None = None,
     ) -> None:
         self.config = config
         self._provider: LlmProvider = provider or StubLlmProvider(
             cost_per_call_inr=config.estimated_call_cost_inr
         )
         self._spend_ledger: SpendLedger = spend_ledger or InMemorySpendLedger()
+        self._on_spend = on_spend
         self._cache: dict[tuple[str, ModelTier, str], LlmResponse] = {}
 
     def select_model(self, tier: ModelTier) -> str:
@@ -420,6 +426,8 @@ class LlmRouter:
             tier=tier,
             cost_inr=cost_inr,
         )
+        if self._on_spend is not None:
+            self._on_spend(tenant_id, self.config.provider, tier.value, cost_inr)
 
         response = LlmResponse(
             text=text,
@@ -438,6 +446,7 @@ def build_llm_router_from_settings(
     settings: Any,
     *,
     spend_ledger: SpendLedger | None = None,
+    on_spend: SpendCallback | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> LlmRouter:
     """Build an LlmRouter from Settings; never selects StubLlmProvider outside development."""
@@ -481,4 +490,4 @@ def build_llm_router_from_settings(
             airgapped_mode=settings.airgapped_mode,
             transport=transport,
         )
-    return LlmRouter(cfg, provider=provider, spend_ledger=spend_ledger)
+    return LlmRouter(cfg, provider=provider, spend_ledger=spend_ledger, on_spend=on_spend)

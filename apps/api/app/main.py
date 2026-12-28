@@ -37,6 +37,12 @@ from app.mcp import router as mcp_router
 from app.routers import accounts, compliance, onboarding, scim, signals, stewardship, territory
 from app.workflows.account_brief import AccountBriefWorkflow
 from app.workflows.lead_discovery import LeadDiscoveryWorkflow
+from app.workflows.llm_router import (
+    InMemorySpendLedger,
+    LlmRouter,
+    PostgresSpendLedger,
+    build_llm_router_from_settings,
+)
 from app.workflows.territory_query import TerritoryQueryWorkflow
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse, PlainTextResponse
@@ -224,6 +230,7 @@ def create_app(
     brief_workflow: AccountBriefWorkflow | None = None,
     territory_workflow: TerritoryQueryWorkflow | None = None,
     lead_discovery_workflow: LeadDiscoveryWorkflow | None = None,
+    llm_router: LlmRouter | None = None,
     token_verifier: TokenVerifier | None = None,
     audit_logger: AuditLogger | None = None,
     storage_backend: str | None = None,
@@ -316,8 +323,29 @@ def create_app(
     configure_observability()
     metrics = MetricsRegistry()
     app.state.metrics = metrics
-    app.state.brief_workflow = brief_workflow or AccountBriefWorkflow()
-    app.state.territory_workflow = territory_workflow or TerritoryQueryWorkflow()
+    if backend == "postgres":
+        engine = getattr(repo, "_sync_engine", None)
+        spend_ledger = (
+            PostgresSpendLedger(engine=engine)
+            if engine is not None
+            else PostgresSpendLedger(database_url=settings.database_url)
+        )
+        active_llm_router = llm_router or build_llm_router_from_settings(
+            settings,
+            spend_ledger=spend_ledger,
+            on_spend=metrics.record_llm_spend,
+        )
+    else:
+        spend_ledger = InMemorySpendLedger()
+        active_llm_router = llm_router
+    if active_llm_router is not None and active_llm_router._on_spend is None:
+        active_llm_router._on_spend = metrics.record_llm_spend
+    app.state.spend_ledger = spend_ledger
+    app.state.llm_router = active_llm_router
+    app.state.brief_workflow = brief_workflow or AccountBriefWorkflow(llm_router=active_llm_router)
+    app.state.territory_workflow = territory_workflow or TerritoryQueryWorkflow(
+        llm_router=active_llm_router
+    )
     app.state.lead_discovery_workflow = lead_discovery_workflow or LeadDiscoveryWorkflow(
         suppression_store=app.state.suppression_store,
         on_bounce_gate_block=metrics.record_bounce_gate_block,

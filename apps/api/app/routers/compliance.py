@@ -1,7 +1,7 @@
 """DPDP Act 2023 / Rules 2025 compliance router: 22-language notices, grievances, erasure, suppressions."""
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Literal
 
 from app.compliance.dpdp import (
@@ -211,6 +211,19 @@ async def resolve_grievance(
     return _grievance_dict(ticket)
 
 
+@router.get("/erasure")
+async def list_erasures(
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
+    dpdp_store = getattr(request.app.state, "dpdp_store", None)
+    if isinstance(dpdp_store, PostgresDPDPStore):
+        jobs = dpdp_store.list_erasures(auth.tenant_id)
+    else:
+        jobs = request.app.state.erasure_workflow.list_for_tenant(auth.tenant_id)
+    return [_erasure_dict(j) for j in jobs]
+
+
 @router.post("/erasure", status_code=status.HTTP_201_CREATED)
 async def schedule_erasure(
     body: ScheduleErasureRequest,
@@ -332,3 +345,44 @@ async def list_suppressions(
         }
         for e in entries
     ]
+
+
+@router.get("/connectors")
+async def list_connectors(
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
+    from app.ingestion.connectors import PostgresCursorStore, build_default_replay_connectors
+
+    connectors = build_default_replay_connectors()
+    cursor_rows: dict[str, dict[str, object]] = {}
+    engine = getattr(request.app.state.repo, "_sync_engine", None)
+    if getattr(request.app.state, "storage_backend", "memory") == "postgres" and engine is not None:
+        cursor_rows = PostgresCursorStore(engine=engine).list_cursors(auth.tenant_id)
+
+    now = datetime.now(UTC)
+    out: list[dict[str, object]] = []
+    for source_system, connector in connectors.items():
+        row = cursor_rows.get(source_system)
+        last_synced = row.get("last_synced_at") if row else None
+        is_stale = True
+        last_synced_iso: str | None = None
+        if isinstance(last_synced, datetime):
+            synced_utc = last_synced if last_synced.tzinfo else last_synced.replace(tzinfo=UTC)
+            last_synced_iso = synced_utc.isoformat()
+            age_hours = (now - synced_utc).total_seconds() / 3600.0
+            is_stale = age_hours > connector.stale_after_hours
+        raw_count = row.get("last_record_count") if row else None
+        out.append(
+            {
+                "sourceSystem": source_system,
+                "mode": connector.mode,
+                "staleAfterHours": connector.stale_after_hours,
+                "lastSyncedAt": last_synced_iso,
+                "lastRecordCount": raw_count if isinstance(raw_count, int) else 0,
+                "lastError": str(row["last_error"]) if row and row.get("last_error") else None,
+                "cursorValue": str(row["cursor_value"]) if row and row.get("cursor_value") else None,
+                "isStale": is_stale,
+            }
+        )
+    return out

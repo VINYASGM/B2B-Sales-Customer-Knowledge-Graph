@@ -103,3 +103,24 @@ async def test_compliance_erasure_enforces_48h_wait_and_creates_tombstone() -> N
             identifier="purge@buyer.in",
             identifier_type="email",
         )
+
+        erasure_list = await client.get("/api/compliance/erasure")
+        assert erasure_list.status_code == 200
+        assert len(erasure_list.json()) >= 2
+
+
+@pytest.mark.asyncio
+async def test_compliance_connectors_returns_staleness_cards() -> None:
+    app = create_app()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        resp = await client.get("/api/compliance/connectors")
+        assert resp.status_code == 200
+        items = resp.json()
+        assert len(items) >= 3
+        sources = {item["sourceSystem"] for item in items}
+        assert "tally_prime" in sources
+        assert "hubspot" in sources
+        sample = items[0]
+        assert "staleAfterHours" in sample
+        assert "isStale" in sample
+        assert "mode" in sample

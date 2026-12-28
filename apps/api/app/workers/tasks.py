@@ -6,9 +6,13 @@ the real `procrastinate` package. The underlying async task handlers remain dire
 """
 from __future__ import annotations
 
+import gzip
+import json
+import os
 import re
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 from app.er.blocking import EntityRecord, SharedEmailBlacklist
@@ -291,13 +295,30 @@ async def maintain_audit_partitions(
     }
 
 
+def _parse_cursor_timestamp(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC)
+
+
+def _extract_record_timestamp(record: dict[str, Any]) -> datetime | None:
+    raw = record.get("updated_at") or record.get("modified_at") or record.get("created_at")
+    if not isinstance(raw, str):
+        return None
+    return _parse_cursor_timestamp(raw)
+
+
 async def sync_connector(
     *,
     tenant_id: str,
     source_system: str,
     airgapped_mode: bool = True,
     allow_live_http: bool = False,
-    cursor_store: dict[tuple[str, str], str | None] | None = None,
+    cursor_store: Any | None = None,
     pipeline: IngestionPipeline | None = None,
 ) -> dict[str, Any]:
     """Run incremental connector sync with replay fallback in air-gapped mode and staleness output."""
@@ -313,7 +334,25 @@ async def sync_connector(
     connector.airgapped_mode = airgapped_mode
     connector.allow_live_http = allow_live_http
 
-    records = connector.fetch_raw_records()
+    prev_cursor: str | None = None
+    if cursor_store is not None:
+        get_fn = getattr(cursor_store, "get_cursor", None)
+        if callable(get_fn):
+            raw_cur = get_fn(tenant_id, source_system)
+            prev_cursor = None if raw_cur is None else str(raw_cur)
+        elif isinstance(cursor_store, dict):
+            prev_cursor = cursor_store.get((tenant_id, source_system))
+
+    since_dt = _parse_cursor_timestamp(prev_cursor)
+    records = connector.fetch_raw_records(since=since_dt)
+    if since_dt is not None:
+        filtered: list[dict[str, Any]] = []
+        for rec in records:
+            rec_ts = _extract_record_timestamp(rec)
+            if rec_ts is None or rec_ts > since_dt:
+                filtered.append(rec)
+        records = filtered
+
     batch = await ingest_episode_batch(
         tenant_id=tenant_id,
         source_system=source_system,
@@ -322,9 +361,28 @@ async def sync_connector(
         pipeline=pipeline,
         stale_after_hours=connector.stale_after_hours,
     )
-    cursor_value = getattr(connector, "last_cursor", None)
+
+    connector_cursor = getattr(connector, "last_cursor", None)
+    if connector_cursor is not None:
+        cursor_value: str | None = str(connector_cursor)
+    else:
+        record_timestamps = [
+            ts for rec in records if (ts := _extract_record_timestamp(rec)) is not None
+        ]
+        cursor_value = max(record_timestamps).isoformat() if record_timestamps else prev_cursor
+
     if cursor_store is not None:
-        cursor_store[(tenant_id, source_system)] = cursor_value
+        save_fn = getattr(cursor_store, "save_cursor", None)
+        if callable(save_fn):
+            save_fn(
+                tenant_id,
+                source_system,
+                cursor_value,
+                record_count=len(records),
+            )
+        elif isinstance(cursor_store, dict):
+            cursor_store[(tenant_id, source_system)] = cursor_value
+
     health = connector.record_sync_result(
         record_count=len(records),
         quarantined_count=batch["quarantined_count"],
@@ -346,7 +404,88 @@ TASK_HANDLERS: dict[str, Callable[..., Awaitable[dict[str, Any]]]] = {
 }
 
 
-def build_procrastinate_app(connector: Any, *, schema: str = PROCRASTINATE_SCHEMA) -> Any:
+def _validate_audit_partition_name(partition_name: str) -> str:
+    match = _AUDIT_PARTITION_RE.match(partition_name)
+    if not match or not (1 <= int(match.group(2)) <= 12):
+        raise ValueError(f"Invalid audit partition name: {partition_name!r}")
+    return partition_name
+
+
+def build_postgres_audit_partition_callbacks(
+    *,
+    engine: Any,
+    archive_dir: str | Path,
+) -> tuple[
+    Callable[[str], Awaitable[str]],
+    Callable[[], Awaitable[list[str]]],
+    Callable[[str], Awaitable[None]],
+    Callable[[str], Awaitable[None]],
+]:
+    """Build Postgres callbacks for monthly audit partition creation, archive (.ndjson.gz), and drop."""
+    target_dir = Path(archive_dir)
+    if not str(target_dir).strip():
+        raise ValueError("AUDIT_ARCHIVE_DIR must be non-empty.")
+
+    async def _ensure_partition(month_iso: str) -> str:
+        from sqlalchemy import text
+
+        with engine.begin() as conn:
+            result = conn.execute(
+                text("SELECT ensure_security_audit_partition(CAST(:month_start AS date))"),
+                {"month_start": month_iso},
+            )
+            return str(result.scalar_one())
+
+    async def _list_partitions() -> list[str]:
+        from sqlalchemy import text
+
+        with engine.begin() as conn:
+            result = conn.execute(
+                text(
+                    """
+                    SELECT child.relname AS child_name
+                    FROM pg_inherits
+                    JOIN pg_class parent ON pg_inherits.inhparent = parent.oid
+                    JOIN pg_class child ON pg_inherits.inhrelid = child.oid
+                    WHERE parent.relname = 'security_audit_logs'
+                    ORDER BY child.relname
+                    """
+                )
+            )
+            return [str(name) for name in result.scalars().all()]
+
+    async def _archive_partition(partition_name: str) -> None:
+        from sqlalchemy import text
+
+        safe_name = _validate_audit_partition_name(partition_name)
+        target_dir.mkdir(parents=True, exist_ok=True)
+        final_path = target_dir / f"{safe_name}.ndjson.gz"
+        tmp_path = target_dir / f".{safe_name}.ndjson.gz.tmp"
+        with engine.begin() as conn:
+            rows = conn.execute(text(f"SELECT * FROM {safe_name}")).mappings().all()
+        with gzip.open(tmp_path, "wt", encoding="utf-8") as fh:
+            for row in rows:
+                fh.write(json.dumps(dict(row), default=str, sort_keys=True) + "\n")
+        tmp_path.replace(final_path)
+
+    async def _drop_partition(partition_name: str) -> None:
+        from sqlalchemy import text
+
+        safe_name = _validate_audit_partition_name(partition_name)
+        with engine.begin() as conn:
+            conn.execute(text(f"DROP TABLE IF EXISTS {safe_name}"))
+
+    return _ensure_partition, _list_partitions, _archive_partition, _drop_partition
+
+
+def build_procrastinate_app(
+    connector: Any,
+    *,
+    schema: str = PROCRASTINATE_SCHEMA,
+    audit_engine: Any | None = None,
+    audit_archive_dir: str | Path | None = None,
+    cursor_store: Any | None = None,
+) -> Any:
     """Create a real Procrastinate App with P2 tasks registered on the `procrastinate` schema.
 
     Procrastinate v2 selects its schema via Postgres `search_path` on the connector pool;
@@ -435,23 +574,59 @@ def build_procrastinate_app(connector: Any, *, schema: str = PROCRASTINATE_SCHEM
         retention_days: int = 365,
     ) -> dict[str, Any]:
         del timestamp
+        if audit_engine is not None and audit_archive_dir:
+            ensure_cb, list_cb, archive_cb, drop_cb = build_postgres_audit_partition_callbacks(
+                engine=audit_engine,
+                archive_dir=audit_archive_dir,
+            )
+            return await maintain_audit_partitions(
+                retention_days=retention_days,
+                ensure_partition=ensure_cb,
+                list_partitions=list_cb,
+                archive_partition=archive_cb,
+                drop_partition=drop_cb,
+            )
         return await maintain_audit_partitions(retention_days=retention_days)
 
+    sync_cron = os.getenv("CONNECTOR_SYNC_CRON", "0 */6 * * *")
+
+    @app.periodic(cron=sync_cron)
     @app.task(
         name=TASK_SYNC_CONNECTOR,
         queue=DEFAULT_QUEUES[TASK_SYNC_CONNECTOR],
     )
     async def _sync_connector_task(
-        tenant_id: str,
-        source_system: str,
-        airgapped_mode: bool = True,
+        timestamp: int = 0,
+        tenant_id: str | None = None,
+        source_system: str | None = None,
+        airgapped_mode: bool | None = None,
         allow_live_http: bool = False,
     ) -> dict[str, Any]:
-        return await sync_connector(
-            tenant_id=tenant_id,
-            source_system=source_system,
-            airgapped_mode=airgapped_mode,
-            allow_live_http=allow_live_http,
+        del timestamp
+        effective_tenant = tenant_id or os.getenv("CONNECTOR_SYNC_TENANT_ID", "tenant-default")
+        effective_airgapped = (
+            airgapped_mode
+            if airgapped_mode is not None
+            else os.getenv("AIRGAPPED_MODE", "true").strip().lower() not in {"0", "false", "no", "off"}
         )
+        sources = (
+            [source_system]
+            if source_system
+            else [
+                s.strip()
+                for s in os.getenv("CONNECTOR_SYNC_SOURCES", "tally_prime,hubspot,zoho_crm").split(",")
+                if s.strip()
+            ]
+        )
+        results: dict[str, Any] = {}
+        for src in sources:
+            results[src] = await sync_connector(
+                tenant_id=effective_tenant,
+                source_system=src,
+                airgapped_mode=effective_airgapped,
+                allow_live_http=allow_live_http,
+                cursor_store=cursor_store,
+            )
+        return results[sources[0]] if len(sources) == 1 else {"results": results}
 
     return app

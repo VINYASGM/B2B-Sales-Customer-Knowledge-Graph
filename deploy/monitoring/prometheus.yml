@@ -1,0 +1,27 @@
+# Internal Prometheus scrape config for B2B Sales CKG stack.
+# Keep Prometheus on `ckg_internal` only; never expose /metrics through Caddy.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: ckg-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]
+        labels:
+          service: ckg-api
+
+  - job_name: ckg-api-readiness
+    metrics_path: /ready
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["api:8000"]
+        labels:
+          probe: readiness
+    # Note: pair with blackbox_exporter if alerting on non-200 HTTP status;
+    # /ready returns JSON (200 ready / 503 not_ready), not Prometheus exposition text.

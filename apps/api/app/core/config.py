@@ -60,8 +60,9 @@ class Settings(BaseSettings):
     oidc_dev_stub_enabled: bool = False
     oidc_dev_stub_secret: str = Field(default="dev-only-change-in-production", min_length=16)
 
-    # Pseudonymous Audit Log HMAC Secret
+    # Pseudonymous Audit Log HMAC Secret & Cold Partition Archive
     audit_hmac_secret: str = Field(default="dev-only-audit-hmac-secret-change-me", min_length=16)
+    audit_archive_dir: str = ""
 
     # HTTP Security Guards
     max_request_bytes: int = Field(default=25 * 1024 * 1024, ge=1)

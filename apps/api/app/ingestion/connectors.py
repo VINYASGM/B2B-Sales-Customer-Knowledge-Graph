@@ -4,9 +4,9 @@ from __future__ import annotations
 import os
 import time
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import httpx
 from app.ingestion.base import BaseConnector
@@ -432,6 +432,132 @@ class GemConnector(BaseConnector):
                 "updated_at": "2026-12-22T04:00:00Z",
             },
         )
+
+
+class CursorStore(Protocol):
+    """Protocol for tenant-scoped incremental connector sync cursors."""
+
+    def get_cursor(self, tenant_id: str, source_system: str) -> str | None: ...
+
+    def save_cursor(
+        self,
+        tenant_id: str,
+        source_system: str,
+        cursor_value: str | None,
+        *,
+        record_count: int = 0,
+        error: str | None = None,
+    ) -> None: ...
+
+
+class PostgresCursorStore:
+    """PostgreSQL 17 RLS-scoped cursor store backed by connector_sync_cursors (migration 0006)."""
+
+    def __init__(self, *, engine: Any | None = None, database_url: str | None = None) -> None:
+        if engine is not None:
+            self._engine = engine
+        else:
+            from app.core.config import get_settings
+            from sqlalchemy import create_engine
+
+            self._engine = create_engine(
+                database_url or get_settings().database_url,
+                pool_pre_ping=True,
+            )
+
+    @staticmethod
+    def _bind_tenant(conn: Any, tenant_id: str) -> None:
+        from sqlalchemy import text
+
+        conn.execute(
+            text("SELECT set_config('app.current_tenant_id', :tenant_id, true)"),
+            {"tenant_id": tenant_id},
+        )
+
+    def get_cursor(self, tenant_id: str, source_system: str) -> str | None:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:
+            self._bind_tenant(conn, tenant_id)
+            row = conn.execute(
+                text(
+                    """
+                    SELECT cursor_value FROM connector_sync_cursors
+                    WHERE tenant_id = :tenant_id AND source_system = :source_system
+                    """
+                ),
+                {"tenant_id": tenant_id, "source_system": source_system},
+            ).fetchone()
+        if row is None or row[0] is None:
+            return None
+        return str(row[0])
+
+    def save_cursor(
+        self,
+        tenant_id: str,
+        source_system: str,
+        cursor_value: str | None,
+        *,
+        record_count: int = 0,
+        error: str | None = None,
+    ) -> None:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:
+            self._bind_tenant(conn, tenant_id)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO connector_sync_cursors (
+                        tenant_id, source_system, cursor_value, last_synced_at,
+                        last_record_count, last_error, updated_at
+                    )
+                    VALUES (
+                        :tenant_id, :source_system, :cursor_value, :synced_at,
+                        :record_count, :error, :synced_at
+                    )
+                    ON CONFLICT (tenant_id, source_system) DO UPDATE SET
+                        cursor_value = EXCLUDED.cursor_value,
+                        last_synced_at = EXCLUDED.last_synced_at,
+                        last_record_count = EXCLUDED.last_record_count,
+                        last_error = EXCLUDED.last_error,
+                        updated_at = EXCLUDED.updated_at
+                    """
+                ),
+                {
+                    "tenant_id": tenant_id,
+                    "source_system": source_system,
+                    "cursor_value": cursor_value,
+                    "synced_at": datetime.now(UTC),
+                    "record_count": record_count,
+                    "error": error,
+                },
+            )
+
+    def list_cursors(self, tenant_id: str) -> dict[str, dict[str, Any]]:
+        from sqlalchemy import text
+
+        with self._engine.begin() as conn:
+            self._bind_tenant(conn, tenant_id)
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT source_system, cursor_value, last_synced_at, last_record_count, last_error
+                    FROM connector_sync_cursors
+                    WHERE tenant_id = :tenant_id
+                    """
+                ),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+        return {
+            str(r[0]): {
+                "cursor_value": str(r[1]) if r[1] is not None else None,
+                "last_synced_at": r[2],
+                "last_record_count": int(r[3] or 0),
+                "last_error": str(r[4]) if r[4] is not None else None,
+            }
+            for r in rows
+        }
 
 
 def build_default_replay_connectors() -> dict[str, BaseConnector]:
