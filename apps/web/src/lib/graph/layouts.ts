@@ -54,10 +54,15 @@ export function computeLayoutFingerprint(
   return `${nodes.length}:${edges.length}:${hashSeed(`${nIds}|${eIds}`)}`;
 }
 
+function nodeCardSize(n: GraphNodeData): { w: number; h: number } {
+  const isPerson = n.tier === "PERSON" || n.entityKind === "person";
+  return isPerson ? { w: 184, h: 66 } : { w: 214, h: 80 };
+}
+
 export function computeClusterBounds(
   nodes: GraphNodeData[],
   positions: Record<string, NodePosition>,
-  padding = 46
+  padding = 42
 ): ClusterBound[] {
   const byGroup = new Map<string, GraphNodeData[]>();
   for (const n of nodes) {
@@ -76,9 +81,7 @@ export function computeClusterBounds(
     let maxY = -Infinity;
     for (const n of groupNodes) {
       const p = positions[n.id];
-      const isPerson = n.tier === "PERSON" || n.entityKind === "person";
-      const w = isPerson ? 176 : 210;
-      const h = isPerson ? 62 : 78;
+      const { w, h } = nodeCardSize(n);
       minX = Math.min(minX, p.x);
       minY = Math.min(minY, p.y);
       maxX = Math.max(maxX, p.x + w);
@@ -89,9 +92,9 @@ export function computeClusterBounds(
         id: `cluster:${label}`,
         label,
         x: Math.round(minX - padding),
-        y: Math.round(minY - padding - 18),
+        y: Math.round(minY - padding - 20),
         width: Math.round(maxX - minX + padding * 2),
-        height: Math.round(maxY - minY + padding * 2 + 18),
+        height: Math.round(maxY - minY + padding * 2 + 20),
         count: groupNodes.length,
       });
     }
@@ -125,6 +128,63 @@ function tierRadius(tier: GraphNodeData["tier"]): number {
   }
 }
 
+function tierRank(tier: GraphNodeData["tier"]): number {
+  switch (tier) {
+    case "COMMERCIAL_GROUP":
+      return 0;
+    case "LEGAL_ENTITY":
+      return 1;
+    case "TAX_UNIT":
+      return 2;
+    case "SITE_OR_LAB":
+      return 3;
+    case "PERSON":
+      return 4;
+    default:
+      return 2;
+  }
+}
+
+function resolveRectOverlaps(
+  items: Array<{ id: string; x: number; y: number; w: number; h: number }>,
+  gapX = 28,
+  gapY = 26,
+  iterations = 48
+): void {
+  for (let iter = 0; iter < iterations; iter++) {
+    let moved = false;
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i];
+        const b = items[j];
+        const acx = a.x + a.w / 2;
+        const acy = a.y + a.h / 2;
+        const bcx = b.x + b.w / 2;
+        const bcy = b.y + b.h / 2;
+        const dx = bcx - acx;
+        const dy = bcy - acy;
+        const overlapX = (a.w + b.w) / 2 + gapX - Math.abs(dx);
+        const overlapY = (a.h + b.h) / 2 + gapY - Math.abs(dy);
+        if (overlapX > 0 && overlapY > 0) {
+          moved = true;
+          if (overlapX < overlapY) {
+            const sign = dx === 0 ? (i < j ? -1 : 1) : Math.sign(dx);
+            const push = overlapX / 2 + 0.5;
+            a.x -= sign * push;
+            b.x += sign * push;
+          } else {
+            const sign = dy === 0 ? (i < j ? -1 : 1) : Math.sign(dy);
+            const push = overlapY / 2 + 0.5;
+            a.y -= sign * push;
+            b.y += sign * push;
+          }
+        }
+      }
+    }
+    if (!moved) break;
+  }
+}
+
 export function computeForceLayout(
   nodes: GraphNodeData[],
   edges: GraphEdgeData[],
@@ -135,95 +195,167 @@ export function computeForceLayout(
     return { positions: {}, visibleNodeIds };
   }
 
-  const width = options.width ?? 1280;
-  const height = options.height ?? 820;
-  const ticks = Math.min(options.ticks ?? 160, 220);
+  const ticks = Math.min(options.ticks ?? 140, 200);
+  const hullPadding = 42;
+  const hullTopHeader = 20;
+  const clusterGap = 96;
 
-  // Compute deterministic cluster anchor centers per commercialGroup / accountId
-  const groupKeys = Array.from(
-    new Set(nodes.map((n) => n.commercialGroup ?? n.accountId ?? "default"))
-  ).sort();
-  const groupCenters = new Map<string, NodePosition>();
-  const clusterRadius = groupKeys.length <= 1 ? 0 : Math.min(width, height) * 0.34;
-  groupKeys.forEach((key, idx) => {
-    const angle = (2 * Math.PI * idx) / Math.max(1, groupKeys.length) - Math.PI / 2;
-    groupCenters.set(key, {
-      x: width / 2 + Math.cos(angle) * clusterRadius,
-      y: height / 2 + Math.sin(angle) * clusterRadius,
+  // Group nodes deterministically by commercialGroup / accountId
+  const byGroup = new Map<string, GraphNodeData[]>();
+  for (const n of nodes) {
+    const key = n.commercialGroup ?? n.accountId ?? "default";
+    const list = byGroup.get(key) ?? [];
+    list.push(n);
+    byGroup.set(key, list);
+  }
+  const groupKeys = Array.from(byGroup.keys()).sort();
+
+  interface PackedCluster {
+    key: string;
+    rects: Array<{ id: string; x: number; y: number; w: number; h: number }>;
+    boxW: number;
+    boxH: number;
+  }
+
+  const clusters: PackedCluster[] = groupKeys.map((key) => {
+    const gNodes = (byGroup.get(key) ?? []).slice().sort((a, b) => {
+      const rDiff = tierRank(a.tier) - tierRank(b.tier);
+      return rDiff !== 0 ? rDiff : a.id.localeCompare(b.id);
     });
-  });
+    const gIds = new Set(gNodes.map((n) => n.id));
 
-  // Deterministic initial placement around conglomerate cluster anchor (zero Math.random)
-  const simNodes: ForceNodeDatum[] = nodes.map((n, idx) => {
-    const h = hashSeed(`${n.id}:${idx}`);
-    const angle = (h % 3600) * (Math.PI / 1800);
-    const groupKey = n.commercialGroup ?? n.accountId ?? "default";
-    const anchor = groupCenters.get(groupKey) ?? { x: width / 2, y: height / 2 };
-    const ring = n.tier === "COMMERCIAL_GROUP" ? 24 : n.tier === "LEGAL_ENTITY" ? 80 : n.tier === "PERSON" ? 165 : 125;
-    const jitter = ((h % 100) / 100) * 36;
+    // Local force layout per cluster so internal relationships stay tight & readable
+    const simNodes: ForceNodeDatum[] = gNodes.map((n, idx) => {
+      const h = hashSeed(`${n.id}:${idx}`);
+      const angle = (h % 3600) * (Math.PI / 1800);
+      const { w, h: nh } = nodeCardSize(n);
+      const rank = tierRank(n.tier);
+      const rad = Math.hypot(w / 2, nh / 2) + 18;
+      return {
+        id: n.id,
+        tier: n.tier,
+        radius: Math.max(tierRadius(n.tier), rad),
+        groupKey: key,
+        x: Math.cos(angle) * (40 + rank * 65),
+        y: rank * 115 + Math.sin(angle) * 28,
+      };
+    });
+
+    const simLinks: ForceLinkDatum[] = edges
+      .filter((e) => gIds.has(e.source) && gIds.has(e.target))
+      .map((e) => ({ source: e.source, target: e.target }));
+
+    const sim = forceSimulation<ForceNodeDatum>(simNodes)
+      .force(
+        "link",
+        forceLink<ForceNodeDatum, ForceLinkDatum>(simLinks)
+          .id((d) => d.id)
+          .distance(190)
+          .strength(0.35)
+      )
+      .force("charge", forceManyBody<ForceNodeDatum>().strength(-420).distanceMax(650))
+      .force("yBias", forceY<ForceNodeDatum>((d) => tierRank(d.tier) * 110).strength(0.22))
+      .force("xCenter", forceX<ForceNodeDatum>(0).strength(0.08))
+      .force("center", forceCenter(0, 0))
+      .force(
+        "collide",
+        forceCollide<ForceNodeDatum>().radius((d) => d.radius + 12).iterations(3)
+      )
+      .stop();
+
+    for (let i = 0; i < ticks; i++) {
+      sim.tick();
+    }
+
+    const rects = gNodes.map((n, i) => {
+      const sn = simNodes[i];
+      const { w, h } = nodeCardSize(n);
+      return {
+        id: n.id,
+        x: (Number.isFinite(sn.x) ? (sn.x as number) : 0) - w / 2,
+        y: (Number.isFinite(sn.y) ? (sn.y as number) : 0) - h / 2,
+        w,
+        h,
+      };
+    });
+
+    // Guarantee zero card-to-card overlap inside the cluster box
+    resolveRectOverlaps(rects, 28, 24, 56);
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const r of rects) {
+      minX = Math.min(minX, r.x);
+      minY = Math.min(minY, r.y);
+      maxX = Math.max(maxX, r.x + r.w);
+      maxY = Math.max(maxY, r.y + r.h);
+    }
+
+    // Shift node coordinates so the outer hull top-left is exactly (0, 0)
+    const shiftX = hullPadding - minX;
+    const shiftY = hullPadding + hullTopHeader - minY;
+    for (const r of rects) {
+      r.x += shiftX;
+      r.y += shiftY;
+    }
+
     return {
-      id: n.id,
-      tier: n.tier,
-      radius: tierRadius(n.tier),
-      groupKey,
-      x: anchor.x + Math.cos(angle) * (ring + jitter),
-      y: anchor.y + Math.sin(angle) * (ring + jitter),
+      key,
+      rects,
+      boxW: Math.ceil(maxX - minX + hullPadding * 2),
+      boxH: Math.ceil(maxY - minY + hullPadding * 2 + hullTopHeader),
     };
   });
 
-  const simLinks: ForceLinkDatum[] = edges
-    .filter((e) => visibleNodeIds.has(e.source) && visibleNodeIds.has(e.target))
-    .map((e) => ({ source: e.source, target: e.target }));
+  // Sort largest clusters first for balanced shelf packing (zero inter-cluster hull collision!)
+  clusters.sort((a, b) => b.boxW * b.boxH - a.boxW * a.boxH || a.key.localeCompare(b.key));
+  const totalArea = clusters.reduce((sum, c) => sum + (c.boxW + clusterGap) * (c.boxH + clusterGap), 0);
+  const widest = Math.max(...clusters.map((c) => c.boxW), 600);
+  const targetRowWidth = Math.max(widest, Math.sqrt(totalArea) * 1.45);
 
-  const sim = forceSimulation<ForceNodeDatum>(simNodes)
-    .force(
-      "link",
-      forceLink<ForceNodeDatum, ForceLinkDatum>(simLinks)
-        .id((d) => d.id)
-        .distance((l) => {
-          const s = typeof l.source === "object" ? l.source : undefined;
-          const t = typeof l.target === "object" ? l.target : undefined;
-          if (s && t && s.groupKey !== t.groupKey) return 260;
-          if (s?.tier === "PERSON" || t?.tier === "PERSON") return 110;
-          return 150;
-        })
-        .strength((l) => {
-          const s = typeof l.source === "object" ? l.source : undefined;
-          const t = typeof l.target === "object" ? l.target : undefined;
-          return s && t && s.groupKey !== t.groupKey ? 0.1 : 0.38;
-        })
-    )
-    .force("charge", forceManyBody<ForceNodeDatum>().strength(-340).distanceMax(600))
-    .force(
-      "clusterX",
-      forceX<ForceNodeDatum>((d) => groupCenters.get(d.groupKey)?.x ?? width / 2).strength(
-        groupKeys.length > 1 ? 0.14 : 0.04
-      )
-    )
-    .force(
-      "clusterY",
-      forceY<ForceNodeDatum>((d) => groupCenters.get(d.groupKey)?.y ?? height / 2).strength(
-        groupKeys.length > 1 ? 0.14 : 0.04
-      )
-    )
-    .force("center", forceCenter(width / 2, height / 2))
-    .force(
-      "collide",
-      forceCollide<ForceNodeDatum>().radius((d) => d.radius + 14).iterations(2)
-    )
-    .stop();
+  const rows: Array<{ items: PackedCluster[]; width: number; height: number }> = [];
+  let curItems: PackedCluster[] = [];
+  let curW = 0;
+  let curH = 0;
 
-  for (let i = 0; i < ticks; i++) {
-    sim.tick();
+  for (const c of clusters) {
+    const nextW = curItems.length === 0 ? c.boxW : curW + clusterGap + c.boxW;
+    if (curItems.length > 0 && nextW > targetRowWidth) {
+      rows.push({ items: curItems, width: curW, height: curH });
+      curItems = [c];
+      curW = c.boxW;
+      curH = c.boxH;
+    } else {
+      curItems.push(c);
+      curW = nextW;
+      curH = Math.max(curH, c.boxH);
+    }
+  }
+  if (curItems.length > 0) {
+    rows.push({ items: curItems, width: curW, height: curH });
   }
 
+  const maxRowW = Math.max(...rows.map((r) => r.width), 0);
   const positions: Record<string, NodePosition> = {};
-  for (const n of simNodes) {
-    positions[n.id] = {
-      x: Math.round((Number.isFinite(n.x) ? (n.x as number) : width / 2) * 10) / 10,
-      y: Math.round((Number.isFinite(n.y) ? (n.y as number) : height / 2) * 10) / 10,
-    };
+  let cursorY = 0;
+
+  for (const row of rows) {
+    let cursorX = (maxRowW - row.width) / 2;
+    for (const c of row.items) {
+      const offsetY = (row.height - c.boxH) / 2;
+      for (const r of c.rects) {
+        positions[r.id] = {
+          x: Math.round((cursorX + r.x) * 10) / 10,
+          y: Math.round((cursorY + offsetY + r.y) * 10) / 10,
+        };
+      }
+      cursorX += c.boxW + clusterGap;
+    }
+    cursorY += row.height + clusterGap;
   }
+
   return { positions, visibleNodeIds };
 }
 
@@ -424,33 +556,33 @@ export function getMiniMapNodeColor(
   colorBy: "role" | "confidence",
   theme: "light" | "dark"
 ): string {
-  if (!node) return theme === "dark" ? "#8b70ff" : "#5b3fe8";
+  if (!node) return theme === "dark" ? "#3cb4ac" : "#172338";
   if (colorBy === "confidence") {
     const b = classifyConfidenceBucket(node.confidence ?? null, {
       activeFire: Boolean(node.activeFire),
       hasConflict: Boolean(node.hasConflict || node.contested || node.diffState === "disputed"),
     });
     if (theme === "dark") {
-      if (b === "fire") return "#ff708c";
+      if (b === "fire") return "#e06d7a";
       if (b === "conflict") return "#d9ad5b";
-      if (b === "verified") return "#3ee6cd";
-      if (b === "high") return "#3ac7bf";
-      if (b === "moderate") return "#5aaee6";
-      if (b === "low") return "#8b70ff";
-      if (b === "very_low") return "#c26188";
-      return "#676285";
+      if (b === "verified") return "#3cb4ac";
+      if (b === "high") return "#2c8a86";
+      if (b === "moderate") return "#5a9ed1";
+      if (b === "low") return "#c9973e";
+      if (b === "very_low") return "#c45c72";
+      return "#4f627f";
     }
     if (b === "fire") return "#b42318";
-    if (b === "conflict") return "#9a5e00";
-    if (b === "verified") return "#096e61";
-    if (b === "high") return "#0b7a6c";
-    if (b === "moderate") return "#0e6ca3";
-    if (b === "low") return "#5b3fe8";
-    if (b === "very_low") return "#a62c58";
-    return "#717a96";
+    if (b === "conflict") return "#a66300";
+    if (b === "verified") return "#147d78";
+    if (b === "high") return "#2a968f";
+    if (b === "moderate") return "#2c6a98";
+    if (b === "low") return "#b7821b";
+    if (b === "very_low") return "#b44353";
+    return "#98a2b3";
   }
-  if (node.activeFire) return theme === "dark" ? "#ff839b" : "#b42318";
-  if (node.contested || node.hasConflict) return theme === "dark" ? "#f2cf8d" : "#9a5e00";
-  if (node.tier === "PERSON") return theme === "dark" ? "#64ddf2" : "#036b82";
-  return theme === "dark" ? "#8b70ff" : "#5b3fe8";
+  if (node.activeFire) return theme === "dark" ? "#e06d7a" : "#b42318";
+  if (node.contested || node.hasConflict) return theme === "dark" ? "#d9ad5b" : "#a66300";
+  if (node.tier === "PERSON") return theme === "dark" ? "#72b3e3" : "#1e4e79";
+  return theme === "dark" ? "#3cb4ac" : "#172338";
 }

@@ -148,7 +148,7 @@ function ScopedGraphInner({
               label: (
                 <div className="text-left leading-snug space-y-1">
                   <div
-                    className="text-[11px] flex items-center justify-between gap-1.5"
+                    className="text-xs flex items-center justify-between gap-1.5"
                     style={{ color: confStyle ? confStyle.color : "var(--color-text-muted)" }}
                   >
                     <span className="truncate">{TIER_LABEL[n.tier]}</span>
@@ -166,7 +166,7 @@ function ScopedGraphInner({
                   </div>
                   {n.statutoryId && (
                     <div
-                      className="text-[11px] font-mono truncate opacity-85"
+                      className="text-xs font-mono truncate opacity-85"
                       style={{ color: confStyle ? confStyle.color : "var(--color-text-secondary)" }}
                     >
                       {n.statutoryId}
@@ -195,7 +195,7 @@ function ScopedGraphInner({
             style: {
               width: 236,
               padding: "10px 12px",
-              borderRadius: 16,
+              borderRadius: 10,
               background: confStyle
                 ? confStyle.background
                 : isSelected
@@ -285,7 +285,7 @@ function ScopedGraphInner({
           const m = getBucketMeta(b);
           return (
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono tabular-nums border"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono tabular-nums border"
               style={{
                 color: m.inkVar,
                 backgroundColor: m.bgVar,
@@ -368,125 +368,126 @@ function ScopedGraphInner({
         </div>
       </div>
 
-      {/* Clear Legend */}
-      <div className="glass-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--color-text-secondary)]">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[var(--color-status-observed)] inline-block" />
-          <span>Source link</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 border-b border-dashed border-[var(--color-status-inference)] inline-block" />
-          <span>AI guess link</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--color-status-danger)] inline-block" />
-          <span>Urgent issue</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-[var(--color-status-warning)] inline-block" />
-          <span>Needs review</span>
-        </span>
-      </div>
-
       {scopedNodes.length === 0 ? (
         <div className="glass-card p-8 text-center text-sm text-[var(--color-text-secondary)]">
           No company links active at the selected date.
         </div>
       ) : (
         <>
+          {/* Clear Legend & Frame */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-            <div
-              className="h-[380px] glass-card bg-[var(--color-canvas-bg)] overflow-hidden"
-              aria-label="Company tree diagram"
+        <div className="glass-card overflow-hidden flex flex-col">
+          <div
+            className="h-[400px] bg-[var(--color-canvas-bg)]"
+            aria-label="Company tree diagram"
+          >
+            <ReactFlow
+              colorMode={theme}
+              nodes={nodes}
+              edges={edges}
+              fitView
+              nodesDraggable={false}
+              onNodeClick={(_, node) => {
+                const raw = node.data?.raw as GraphNodeData | undefined;
+                if (raw) {
+                  setSelectedId(raw.id);
+                  onInspectProvenance(raw.provenanceId, raw.label, raw.id);
+                }
+              }}
+              onEdgeClick={(_, edge) => {
+                const raw = edge.data?.raw as GraphEdgeData | undefined;
+                if (raw && onInspectEdge) {
+                  onInspectEdge(raw);
+                }
+              }}
             >
-              <ReactFlow
-                colorMode={theme}
-                nodes={nodes}
-                edges={edges}
-                fitView
-                nodesDraggable={false}
-                onNodeClick={(_, node) => {
-                  const raw = node.data?.raw as GraphNodeData | undefined;
-                  if (raw) {
-                    setSelectedId(raw.id);
-                    onInspectProvenance(raw.provenanceId, raw.label, raw.id);
-                  }
-                }}
-                onEdgeClick={(_, edge) => {
-                  const raw = edge.data?.raw as GraphEdgeData | undefined;
-                  if (raw && onInspectEdge) {
-                    onInspectEdge(raw);
-                  }
-                }}
-              >
-                <Background color="var(--canvas-dot-a)" gap={22} size={1.2} />
-                <Controls showInteractive={false} />
-              </ReactFlow>
-            </div>
-
-            <div className="glass-card overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
-                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)]">
-                  {table.getHeaderGroups().map((hg) => (
-                    <tr key={hg.id}>
-                      {hg.headers.map((header) => (
-                        <th key={header.id} scope="col" className="px-4 py-3 text-xs font-medium">
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                        </th>
-                      ))}
-                      <th scope="col" className="px-4 py-3 text-xs font-medium text-right">
-                        Proof
-                      </th>
-                    </tr>
-                  ))}
-                </thead>
-                <tbody className="divide-y divide-[var(--color-border-subtle)]">
-                  {table.getRowModel().rows.map((row) => {
-                    const item = row.original;
-                    const isSelected = item.id === selectedId;
-                    return (
-                      <tr
-                        key={row.id}
-                        tabIndex={0}
-                        onClick={() => focusNode(item.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            focusNode(item.id);
-                            onInspectProvenance(item.provenanceId, item.label, item.id);
-                          }
-                        }}
-                        className={
-                          isSelected
-                            ? "bg-[var(--color-surface-elevated)] cursor-pointer"
-                            : "hover:bg-[var(--color-surface-recessed)] cursor-pointer"
-                        }
-                      >
-                        {row.getVisibleCells().map((cell) => (
-                          <td key={cell.id} className="px-4 py-3 align-top">
-                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                          </td>
-                        ))}
-                        <td className="px-4 py-3 text-right">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              focusNode(item.id);
-                              onInspectProvenance(item.provenanceId, item.label, item.id);
-                            }}
-                            className="min-h-[34px] px-3 glass-pill text-xs font-medium"
-                          >
-                            See proof
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+              <Background color="var(--canvas-dot-a)" gap={22} size={1.2} />
+              <Controls showInteractive={false} />
+            </ReactFlow>
           </div>
+          <div className="px-4 py-2 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--color-text-secondary)]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-0.5 bg-[var(--color-status-observed)] inline-block" />
+              <span>Source link</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-0.5 border-b border-dashed border-[var(--color-status-inference)] inline-block" />
+              <span>AI guess link</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--color-status-danger)] inline-block" />
+              <span>Urgent issue</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-[var(--color-status-warning)] inline-block" />
+              <span>Needs review</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="glass-card overflow-x-auto lg:overflow-x-visible">
+          <table className="w-full text-left border-collapse text-[13.5px]">
+            <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-xs text-[var(--color-text-secondary)]">
+              {table.getHeaderGroups().map((hg) => (
+                <tr key={hg.id}>
+                  {hg.headers.map((header) => (
+                    <th key={header.id} scope="col" className="px-4 py-3 font-medium">
+                      {flexRender(header.column.columnDef.header, header.getContext())}
+                    </th>
+                  ))}
+                  <th scope="col" className="px-4 py-3 font-medium text-right">
+                    Proof
+                  </th>
+                </tr>
+              ))}
+            </thead>
+            <tbody className="divide-y divide-[var(--color-border-subtle)]">
+              {table.getRowModel().rows.map((row) => {
+                const item = row.original;
+                const isSelected = item.id === selectedId;
+                return (
+                  <tr
+                    key={row.id}
+                    tabIndex={0}
+                    onClick={() => focusNode(item.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        focusNode(item.id);
+                        onInspectProvenance(item.provenanceId, item.label, item.id);
+                      }
+                    }}
+                    className={
+                      isSelected
+                        ? "bg-[var(--color-surface-elevated)] cursor-pointer"
+                        : "hover:bg-[var(--color-surface-recessed)] cursor-pointer"
+                    }
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <td key={cell.id} className="px-4 py-3 align-top">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    ))}
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          focusNode(item.id);
+                          onInspectProvenance(item.provenanceId, item.label, item.id);
+                        }}
+                        className="min-h-[32px] px-3 btn-secondary text-xs"
+                      >
+                        See proof
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
           {selectedNode && (
             <div className="glass-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -516,7 +517,7 @@ function ScopedGraphInner({
                 onClick={() =>
                   onInspectProvenance(selectedNode.provenanceId, selectedNode.label, selectedNode.id)
                 }
-                className="min-h-[40px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium shrink-0 hover:opacity-90"
+                className="min-h-[38px] px-4 btn-primary text-[13px] shrink-0"
               >
                 See proof
               </button>

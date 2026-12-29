@@ -116,10 +116,23 @@ test("computeClusterBounds and computeLayoutFingerprint produce deterministic cl
   assert.equal(fp1, fp2, "Fingerprint must be invariant to node/edge input order");
 
   const layout = computeForceLayout(nodes, edges, { width: 1200, height: 800, ticks: 120 });
-  const bounds = computeClusterBounds(nodes, layout.positions, 36);
+  const bounds = computeClusterBounds(nodes, layout.positions, 42);
   assert.ok(bounds.length >= 2);
   for (const b of bounds) {
     assert.ok(Number.isFinite(b.x) && Number.isFinite(b.y) && b.width > 0 && b.height > 0);
+  }
+  // Guarantee zero pairwise collision between any two conglomerate cluster boxes
+  for (let i = 0; i < bounds.length; i++) {
+    for (let j = i + 1; j < bounds.length; j++) {
+      const a = bounds[i];
+      const b = bounds[j];
+      const separated =
+        a.x + a.width <= b.x ||
+        b.x + b.width <= a.x ||
+        a.y + a.height <= b.y ||
+        b.y + b.height <= a.y;
+      assert.ok(separated, `Cluster boxes overlapped: ${a.label} and ${b.label}`);
+    }
   }
 
   const confStyle = getConfidenceNodeStyle(nodes[0]);

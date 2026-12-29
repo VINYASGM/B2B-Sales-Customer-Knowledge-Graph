@@ -34,14 +34,14 @@ function AuthCallbackInner() {
 
   if (error) {
     return (
-      <div className="glass-card p-6 max-w-md mx-auto mt-12 space-y-3">
-        <h1 className="text-lg font-medium text-white">Could not sign in</h1>
-        <p role="alert" className="text-xs text-[var(--color-status-danger)]">
+      <div className="glass-card p-7 max-w-md mx-auto mt-14 space-y-3.5">
+        <h1 className="text-[20px] font-semibold text-[var(--color-text-primary)]">Could not sign in</h1>
+        <p role="alert" className="text-sm text-[var(--color-status-danger)]">
           {error}
         </p>
         <Link
           href="/"
-          className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+          className="inline-flex items-center justify-center min-h-[40px] px-5 btn-primary text-sm"
         >
           Back to accounts
         </Link>

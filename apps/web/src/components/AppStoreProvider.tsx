@@ -64,6 +64,9 @@ interface AppStoreContextValue {
   isLoading: boolean;
   apiError: string | null;
   approvedDraftIds: string[];
+  dismissedSignalIds: string[];
+  dismissedMatchIds: string[];
+  dismissedFlagIds: string[];
   theme: "light" | "dark";
   toggleTheme: () => void;
   addFlag: (flag: Omit<FlaggedIssue, "id" | "reportedAt" | "status">) => void;
@@ -71,6 +74,10 @@ interface AppStoreContextValue {
   adjudicateMatch: (id: string, decision: "merged" | "split") => void;
   rollbackMatch: (id: string) => void;
   approveDraft: (id: string) => void;
+  dismissSignal: (id: string) => void;
+  clearApprovedSignals: (ids: string[]) => void;
+  clearCompletedMatches: () => void;
+  clearResolvedFlags: () => void;
   refreshAll: () => Promise<void>;
   logoutAndPurge: () => Promise<void>;
   searchOpen: boolean;
@@ -88,7 +95,10 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
   const sessionGenRef = useRef(0);
   const [authError, setAuthError] = useState<string | null>(null);
   const [approvedDraftIds, setApprovedDraftIds] = useState<string[]>([]);
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [dismissedSignalIds, setDismissedSignalIds] = useState<string[]>([]);
+  const [dismissedMatchIds, setDismissedMatchIds] = useState<string[]>([]);
+  const [dismissedFlagIds, setDismissedFlagIds] = useState<string[]>([]);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [searchOpen, setSearchOpen] = useState(false);
 
   const principal = session?.principal ?? null;
@@ -111,6 +121,9 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
       void purgeTenantUserCache(prev);
       qc.clear();
       setApprovedDraftIds([]);
+      setDismissedSignalIds([]);
+      setDismissedMatchIds([]);
+      setDismissedFlagIds([]);
     }
     prevTenantKeyRef.current = tenantUserKey;
   }, [tenantUserKey, qc]);
@@ -152,6 +165,9 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
           await purgeAllOfflineData();
           qc.clear();
           setApprovedDraftIds([]);
+          setDismissedSignalIds([]);
+          setDismissedMatchIds([]);
+          setDismissedFlagIds([]);
         },
       }),
     [getToken, clearSessionState, qc]
@@ -380,6 +396,43 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     },
   });
 
+  const dismissSignal = useCallback((id: string) => {
+    setDismissedSignalIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }, []);
+
+  const clearApprovedSignals = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    setDismissedSignalIds((prev) => {
+      const next = new Set(prev);
+      ids.forEach((id) => next.add(id));
+      return Array.from(next);
+    });
+  }, []);
+
+  const clearCompletedMatches = useCallback(() => {
+    const completedIds = (matchesQuery.data ?? [])
+      .filter((m) => m.status !== "pending")
+      .map((m) => m.id);
+    if (completedIds.length === 0) return;
+    setDismissedMatchIds((prev) => {
+      const next = new Set(prev);
+      completedIds.forEach((id) => next.add(id));
+      return Array.from(next);
+    });
+  }, [matchesQuery.data]);
+
+  const clearResolvedFlags = useCallback(() => {
+    const resolvedIds = (flagsQuery.data ?? [])
+      .filter((f) => f.status !== "open")
+      .map((f) => f.id);
+    if (resolvedIds.length === 0) return;
+    setDismissedFlagIds((prev) => {
+      const next = new Set(prev);
+      resolvedIds.forEach((id) => next.add(id));
+      return Array.from(next);
+    });
+  }, [flagsQuery.data]);
+
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
 
   const logoutAndPurge = async () => {
@@ -388,6 +441,9 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
     await purgeAllOfflineData();
     qc.clear();
     setApprovedDraftIds([]);
+    setDismissedSignalIds([]);
+    setDismissedMatchIds([]);
+    setDismissedFlagIds([]);
     const cfg = getOidcConfig();
     if (cfg && typeof window !== "undefined") {
       try {
@@ -436,6 +492,9 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
           flagsQuery.isLoading,
         apiError: firstError instanceof Error ? firstError.message : null,
         approvedDraftIds,
+        dismissedSignalIds,
+        dismissedMatchIds,
+        dismissedFlagIds,
         theme,
         toggleTheme,
         addFlag: (flag) => addFlagMutation.mutate(flag),
@@ -444,6 +503,10 @@ function AppStoreInner({ children }: { children: React.ReactNode }) {
           adjudicateMatchMutation.mutate({ id, decision }),
         rollbackMatch: (id) => rollbackMatchMutation.mutate(id),
         approveDraft: (id) => approveDraftMutation.mutate(id),
+        dismissSignal,
+        clearApprovedSignals,
+        clearCompletedMatches,
+        clearResolvedFlags,
         refreshAll,
         logoutAndPurge,
         searchOpen,

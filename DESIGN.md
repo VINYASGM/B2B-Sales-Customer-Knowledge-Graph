@@ -1,95 +1,67 @@
-# DESIGN.md — Customer Knowledge Graph for B2B Sales
+# DESIGN.md — ThinkGraph (Customer Knowledge Graph for B2B Sales)
 
-> **Design System:** Dark-Default Violet/Cyan/Mint + Matching High-Contrast Light Theme  
-> **Compliance Floor:** WCAG 2.2 Level AA (`>= 4.5:1` text, `>= 3:1` UI/graphics) + APCA Dark Readability + `ADR-0008` / `ADR-0015`
+> **Design System:** Light-First Enterprise Navy / Slate / Teal + Matching Calm Dark Navy Theme  
+> **Compliance Floor:** WCAG 2.2 Level AA (`>= 4.5:1` text, `>= 3:1` UI/graphics) + APCA Readability + `ADR-0008` / `ADR-0015`
 
 ---
 
 ## 1. Dual Theme Token Architecture
 
-Both themes share identical semantic CSS variables (`apps/web/src/app/globals.css`). SSR defaults to `<html class="dark">` with zero flash; toggling switches cleanly between `.dark` and `:root` / `.light`.
+Both themes share identical semantic CSS variables (`apps/web/src/app/globals.css`). SSR defaults to `<html class="light">` for crisp enterprise readability; the theme toggle switches cleanly between `.light` and `.dark`.
 
-### Dark Theme (Default — `.dark`)
+### Light Theme (Default — `:root` / `.light`)
+| Token | Value | Purpose & Verified Contrast |
+| :--- | :--- | :--- |
+| `--color-canvas-bg` | `#f7f8fa` | Primary neutral workspace background |
+| `--color-surface-sidebar` | `#172338` | Enterprise Navy left navigation rail (`#f8fafc` text: `15.7:1`) |
+| `--color-sidebar-surface-active` | `#24354d` | Secondary Navy active/hover rail fill (`#f8fafc`: `12.4:1`) |
+| `--color-surface-raised` | `#ffffff` | Flat crisp cards & panels (`1px solid #e4e7ec`) |
+| `--color-surface-elevated` | `#f1f4f7` | Subtle table header, chip, and segmented track surface |
+| `--color-text-primary` | `#202938` | Primary ink (`14.6:1` on `#fff`, `13.8:1` on `#f7f8fa`) |
+| `--color-text-secondary` | `#667085` | Subtitles, metadata labels (`4.97:1` on `#fff`) |
+| `--color-text-muted` | `#5b6472` | Small readable metadata (`5.98:1` on `#fff`, nudged from `#8993a4` for AA) |
+| `--color-text-disabled` | `#8993a4` | Disabled/decorative muted accents |
+| `--color-action-primary` | `#172338` | Primary Navy CTA (`#fff`: `15.7:1`, hover `#24354d`) |
+| `--color-accent-teal` | `#147d78` | Brand spot, active indicator, observed links (`4.96:1` on `#fff`) |
+| `--color-border-frosted` | `#e4e7ec` | Default 1 px card/table hairline |
+| `--color-border-input` | `#d0d5dd` | Visible form input border |
+| `--color-status-observed` | `#0f6f6a` | Observed fact teal |
+| `--color-status-inference` | `#1e4e79` | AI guess / inference slate-blue |
+| `--color-status-warning` | `#8a5200` | Disputed / stale amber |
+| `--color-status-danger` | `#a4262c` | Active fire / urgent crimson |
+
+### Dark Theme (`.dark`)
 | Token | Value | Purpose |
 | :--- | :--- | :--- |
-| `--color-canvas-bg` | `#0b0a16` | Primary deep-indigo canvas |
-| `--color-surface-sidebar` | `#100f1d` | Sidebar & recessed wells |
-| `--color-surface-raised` | `#141326` | Primary cards & panels |
-| `--color-surface-elevated` | `#211d38` | Pills, popovers, controls |
-| `--color-surface-interactive` | `#282343` | Hover/active interactive fill |
-| `--color-text-primary` | `#f2f0ff` | Primary ink (APCA Lc ~98 / high WCAG) |
-| `--color-text-secondary` | `#aaa5c1` | Subtitles, metadata labels |
-| `--color-text-muted` | `#8f8aa8` | Captions, subtle IDs (boosted for AA contrast) |
-| `--color-action-primary` | `#8b70ff` | Primary CTA violet (`--color-text-on-action: #0b0a16`) |
-| `--color-status-observed` | `#29d9c0` | Observed fact mint-teal |
-| `--color-status-inference` | `#64ddf2` | AI guess / inference cyan |
-| `--color-status-warning` | `#f2cf8d` | Disputed / stale amber |
-| `--color-status-danger` | `#ff839b` | Active fire / urgent crimson-rose |
-| `--color-edge-label-bg` | `#141326` | Graph edge pill backdrop |
-
-### Light Theme (`:root` / `.light`)
-| Token | Value | Purpose |
-| :--- | :--- | :--- |
-| `--color-canvas-bg` | `#f4f6fa` | Crisp icy slate-white canvas |
-| `--color-surface-sidebar` | `#ebeff5` | Sidebar & recessed wells |
-| `--color-surface-raised` | `#ffffff` | Primary cards & panels |
-| `--color-surface-elevated` | `#f1f4f9` | Pills, popovers, controls |
-| `--color-surface-interactive` | `#e4e9f2` | Hover/active interactive fill |
-| `--color-text-primary` | `#131626` | Deep ink (`>= 16:1` on `#ffffff`) |
-| `--color-text-secondary` | `#4a5068` | Secondary text (`>= 7.5:1` on `#ffffff`) |
-| `--color-text-muted` | `#5a6178` | Muted metadata (`>= 5.8:1` on `#ffffff`) |
-| `--color-action-primary` | `#5b3fe8` | Primary CTA violet (`--color-text-on-action: #ffffff`, `>= 6.1:1`) |
-| `--color-status-observed` | `#0b7a6c` | Observed fact teal (`>= 5.1:1`) |
-| `--color-status-inference` | `#036b82` | AI guess / inference cyan (`>= 5.9:1`) |
-| `--color-status-warning` | `#9a5e00` | Disputed / stale amber (`>= 4.8:1`) |
-| `--color-status-danger` | `#b42318` | Active fire / urgent crimson (`>= 6.2:1`) |
-| `--color-edge-label-bg` | `#ffffff` | Graph edge pill backdrop |
+| `--color-canvas-bg` | `#0d1420` | Deep navy workspace canvas |
+| `--color-surface-sidebar` | `#0a101a` | Deeper navy rail |
+| `--color-surface-raised` | `#121c2c` | Primary cards & panels (`1px solid #25334a`) |
+| `--color-surface-elevated` | `#1a263a` | Table headers & tracks |
+| `--color-text-primary` | `#eef2f6` | Primary ink (`15.5:1` on `#121c2c`) |
+| `--color-text-secondary` | `#b4bece` | Secondary text (`9.3:1` on `#121c2c`) |
+| `--color-text-muted` | `#9aa7bc` | Muted readable metadata |
+| `--color-action-primary` | `#3cb4ac` | Teal primary CTA (`--color-text-on-action: #0c1320`, `7.4:1`) |
 
 ---
 
-## 2. Surfaces, Borders, Radius & Elevation
+## 2. Surfaces, Borders, Radius & Typography
 
-- **Hairline Borders:** `1px` crisp dividers (`--color-border-frosted`, `--color-border-subtle`) over nested box-shadows.
-- **Border Radius:** Cards `20px`, inputs/inner tiles `14px`, buttons/pills `9999px`.
-- **Ambient Elevation:** Soft token-driven `--shadow-ambient` calibrated per theme (deeper ink shadow in dark mode, light diffused shadow in light mode).
-
----
-
-## 3. Graph Encodings & Dual-Surface Split (`ADR-0015`)
-
-- **Full-Canvas Explorer (`/graph`):** Opens immediately in seeded `d3-force` layout across all ~120–150 nodes (4-tier company tree + People/Buying Committee) with switcher (`Force` | `Company Tree` | `Focus N-hop`), filter pills, edge click provenance, and synchronized keyboard-navigable TanStack Table.
-- **Account Brief Mini-Graph (`ScopedGraphExplorer`):** Strictly capped at `<= 25` nodes per account, sharing the same layout helper and visual encodings.
-- **Semantic Node & Edge Language:**
-  - Shapes/Icons distinguish `Commercial Group`, `Legal Entity`, `Tax Unit`, `Site / Lab`, and `Person` (never color-only).
-  - Edges: Solid stroke = `Observed Fact`, dashed stroke = `AI Inference`, amber highlight = `Disputed / Conflict`, crimson glow = `Active P1 Fire`.
-  - Bi-temporal diff rings: `added` (observed teal), `modified` (inference cyan), `superseded` (muted dashed), `disputed` (warning amber).
+- **Flat Enterprise Surfaces:** Zero heavy blur/glassmorphism, zero radial background blobs, zero glowing borders.
+- **Border Radius:** Cards `12px`, panels/graphs `10px`, inputs/controls `8px`, pills/badges `9999px` or `6px`.
+- **Elevation:** Single hairline border (`1px solid var(--color-border-frosted)`) + `0 1px 2px rgba(16, 24, 40, 0.04)` subtle shadow. Stronger shadow strictly reserved for dialogs/drawers.
+- **Typography Scale:** System geometric sans-serif (`ui-sans-serif, system-ui, ...`), `h1` `28–32px` (`600`), `h2` `18–21px` (`600`), `h3` `15–17px` (`600`), body `14–15px`, tables `13–14px`, metadata `12–13px` (`11px` hard minimum for dense graph chips). KPI numerals use `font-weight: 600` + `tabular-nums`. Sentence case across labels (avoid tracked ALL-CAPS eyebrows).
 
 ---
 
-## 4. Typography & Plain-English Copy Discipline
+## 3. Graph Encodings & Confidence Heatmap Scale
 
-- **Typeface:** Geometric/neo-grotesque sans-serif + `tabular-nums` for ARR, dates, hashes, and counts.
-- **Weight Hierarchy:** Light-to-regular (`300–400`) KPI numerals; medium (`500`) headings and active tabs.
-- **Plain-English UI + Subtle Metadata:** User-facing headings, tabs, buttons, and drawer sections use plain English (`Accounts`, `Knowledge Graph`, `Source & Proof`, `Verify fact`, `Report a wrong detail`, `True date`, `Saved date`), keeping technical identifiers (`GSTIN`, `PAN`, `SHA-256`, `PROV-O`, `as_of`, `system_as_of`) in subtle metadata rows.
-- **Accessibility & Motion:** Keyboard focus rings (`2px` `--color-action-primary`, `offset 2px`), `24×24 px` minimum interactive floor (`44×48 px` touch target goal), compositor-only transitions, and `@media (prefers-reduced-motion: reduce)` parity.
-
----
-
-## 5. Confidence Heatmap & Graph Overlay Scale
-
-Sequential, colorblind-safe, monotonic-luminance ramp aligned with the dark violet/cyan/mint system (every pair verified WCAG 2.2 AA `>= 6.15:1` text, `>= 3.18:1` SC 1.4.11 border, and APCA `>= Lc 75.0`):
-
-| Tier / State | Token Prefix | Dark (Ink / Bg / Border) | Light (Ink / Bg / Border) | Non-Color Cue (`SC 1.4.1`) |
-| :--- | :--- | :--- | :--- | :--- |
-| `< 60%` Very Low | `--color-heat-0-*` | `#f5f3ff` / `#3a1d32` / `#c26188` | `#6b1332` / `#fae6ed` / `#a62c58` | `!!` prefix + `%` + 1/5 bar |
-| `60–74%` Low | `--color-heat-1-*` | `#f5f3ff` / `#34265a` / `#8b70ff` | `#351e6e` / `#ece5fc` / `#5b3fe8` | `!` prefix + `%` + 2/5 bar |
-| `75–84%` Moderate | `--color-heat-2-*` | `#f5f3ff` / `#1b4770` / `#5aaee6` | `#093857` / `#d2eafa` / `#0e6ca3` | `~` / `AI` + `%` + 3/5 bar |
-| `85–94%` High | `--color-heat-3-*` | `#f5f3ff` / `#13606e` / `#3ac7bf` | `#033832` / `#9ee3d7` / `#0b7a6c` | `%` + 4/5 bar |
-| `95–100%` Verified | `--color-heat-4-*` | `#0b0a16` / `#3ee6cd` / `#78f5e2` | `#ffffff` / `#096e61` / `#065047` | Check icon + `%` + 5/5 bar |
-| Disputed / Conflict | `--color-heat-conflict-*` | `#f7dfa8` / `#2d2517` / `#d9ad5b` | `#693e00` / `#fdf0d5` / `#9a5e00` | Dashed border + hatch + triangle |
-| Active Fire (P1) | `--color-heat-fire-*` | `#ffc4d0` / `#381623` / `#ff708c` | `#85160f` / `#fde3e1` / `#b42318` | Double border + flame + `P1` |
-| Not Checked | `--color-heat-not-checked-*` | `#d2cee8` / `#141326` / `#676285` | `#434963` / `#eef2f7` / `#717a96` | Dotted border + hatch + `—` |
-| Checked — None Found | `--color-heat-none-found-*` | `#d8d4ec` / `#1d1b33` / `#7a749b` | `#3a4059` / `#e3e8f2` / `#646d8a` | Muted solid border + `0` |
-
-- **Progressive Edge Disclosure:** Edge labels render on hover, selection, `ego` mode, when `<= 28` edges are visible, or when toggled via `Labels`. AI-inference edge animation runs only on active/hovered connections (never continuously across 150 nodes).
-- **1-Hop Spotlight:** Hovering or selecting a node dims non-adjacent nodes (`0.22`) and edges (`0.14`) via compositor-only opacity transitions.
+- **Full-Canvas Explorer (`/graph`):** Dedicated route with seeded clustered `d3-force`, `Company Tree`, and `Focus` layouts, `Confidence | Role` coloring, `Graph | Heatmap | Split` views, and keyboard-navigable TanStack Table parity (`ADR-0015`).
+- **Account Brief Mini-Graph (`ScopedGraphExplorer`):** Capped at `<= 25` nodes per account (`ADR-0008`/`ADR-0015`).
+- **Restrained Enterprise Heatmap Ramp (Light / Dark, WCAG AA + Non-Color Cues):**
+  - `< 60%` Very Low: Rose tint (`#fbecef` / `#7a1e2c` light, `#3a1a24` / `#ffd6de` dark) + `!!`
+  - `60–74%` Low: Warm amber tint (`#fdf3db` / `#5c3b00` light, `#332713` / `#ffe7b8` dark) + `!`
+  - `75–84%` Moderate: Slate-blue tint (`#e5eff8` / `#173f5f` light, `#162e47` / `#cbe4fa` dark) + `~`
+  - `85–94%` High: Soft teal tint (`#d3efea` / `#0d5552` light, `#124446` / `#c2f0eb` dark) + `•`
+  - `95–100%` Verified: Solid Teal (`#147d78` / `#fff` light, `#3cb4ac` / `#0c1320` dark) + `✓`
+  - Conflict: Dashed amber hatched cell (`▲`) | Active P1 Fire: Double crimson border (`!`) | Not Checked: Dotted neutral hatch (`—`) | Checked — None Found: Solid slate neutral (`0`).
+- **Accessibility & Motion:** `2px` teal focus ring (`offset 2px`), calm `120–180ms` color/border transitions (no button bounce), and `@media (prefers-reduced-motion: reduce)` parity.

@@ -13,6 +13,7 @@ import {
 } from "@/components/GlobalGraphCanvas";
 import { ConfidenceSummaryStrip } from "@/components/ConfidenceSummaryStrip";
 import { ConfidenceHeatmap } from "@/components/ConfidenceHeatmap";
+import { HierarchyMatrixHeatmap } from "@/components/HierarchyMatrixHeatmap";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { LiquidSegmentedControl } from "@/components/LiquidSegmentedControl";
 import {
@@ -54,16 +55,17 @@ function KnowledgeGraphContent() {
   const tenantUserKey = principal ? `${principal.tenantId}:${principal.userId}` : isDemoMode ? "demo" : "anon";
 
   // Hydrate shareable view & filter state from URL query params
-  const view = (searchParams.get("view") as WorkspaceView) || "graph";
+  // Default cleanly to the 4-tier hierarchy (Owner -> Legal Name -> Tax Unit -> Location) without raw people clutter
+  const view = (searchParams.get("view") as WorkspaceView) || "split";
   const colorBy = (searchParams.get("colorBy") as GraphColorMode) || "confidence";
-  const layoutMode = (searchParams.get("layout") as GraphLayoutMode) || "force";
-  const axis = (searchParams.get("axis") as HeatmapAxis) || "dimensions";
+  const layoutMode = (searchParams.get("layout") as GraphLayoutMode) || "hierarchy";
+  const axis = (searchParams.get("axis") as HeatmapAxis) || "tiers";
   const bucket = (searchParams.get("bucket") as ConfidenceFilterBucket) || "all";
   const asOf = searchParams.get("asOf") || null;
   const systemAsOf = searchParams.get("systemAsOf") || null;
   const conglomerate = searchParams.get("group") || "all";
   const territory = searchParams.get("territory") || "all";
-  const entityKind = (searchParams.get("kind") as "all" | "company" | "person") || "all";
+  const entityKind = (searchParams.get("kind") as "all" | "company" | "person") || "company";
   const epistemic = (searchParams.get("epistemic") as "all" | "OBSERVED_FACT" | "AI_INFERENCE") || "all";
   const onlyConflicts = searchParams.get("conflicts") === "1";
   const onlyFires = searchParams.get("fires") === "1";
@@ -236,7 +238,7 @@ function KnowledgeGraphContent() {
   const hasActiveFilters =
     conglomerate !== "all" ||
     territory !== "all" ||
-    entityKind !== "all" ||
+    entityKind !== "company" ||
     epistemic !== "all" ||
     bucket !== "all" ||
     onlyConflicts ||
@@ -261,49 +263,55 @@ function KnowledgeGraphContent() {
   };
 
   return (
-    <div className="space-y-4">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div>
-          <h1 className="text-[var(--color-text-primary)]">Knowledge Graph</h1>
-          <p className="text-sm text-[var(--color-text-secondary)] max-w-[66ch]">
-            Inspect entity relationships, confidence scores, conflicts, and AI guesses across all accounts. Switch between Graph, Heatmap, or Split view.
+    <div className="space-y-3.5">
+      <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-[var(--color-text-primary)]">4-Tier Hierarchy &amp; Knowledge Graph</h1>
+          <p className="mt-0.5 text-[14.5px] text-[var(--color-text-secondary)]">
+            Owner group → Legal name (PAN / CIN) → Tax unit (GSTIN) → Location (Site / Lab). People are optional via the filter below.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          {graph && (
+            <div className="flex items-center gap-3 text-[13px] font-mono tabular-nums text-[var(--color-text-secondary)]">
+              <span>{graph.totalConglomerates} groups</span>
+              <span aria-hidden="true">·</span>
+              <span>{graph.totalCompanyNodes} hierarchy nodes</span>
+              {graph.totalPersonNodes > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{graph.totalPersonNodes} people</span>
+                </>
+              )}
+            </div>
+          )}
+
           <LiquidSegmentedControl
             ariaLabel="Workspace view"
             size="sm"
             value={view}
-            onChange={(v) => updateParams({ view: v === "graph" ? null : v })}
+            onChange={(v) => updateParams({ view: v === "split" ? null : v })}
             options={[
-              { id: "graph", label: "Graph" },
+              { id: "split", label: "4-Tier + Graph" },
               { id: "heatmap", label: "Heatmap" },
-              { id: "split", label: "Split" },
+              { id: "graph", label: "Graph only" },
             ]}
           />
-
-          {graph && (
-            <div className="flex flex-wrap gap-1.5 text-xs font-mono tabular-nums">
-              <span className="glass-pill px-2.5 py-1">{graph.totalConglomerates} groups</span>
-              <span className="glass-pill px-2.5 py-1">{graph.totalCompanyNodes} org</span>
-              <span className="glass-pill px-2.5 py-1">{graph.totalPersonNodes} people</span>
-            </div>
-          )}
         </div>
       </header>
 
-      {/* Filter Pills */}
-      <div className="glass-card p-3.5 flex flex-wrap items-center gap-2.5">
+      {/* Compact Single-Row Filter Toolbar */}
+      <div className="glass-card px-3.5 py-2.5 flex flex-wrap items-center gap-2">
         <LiquidSegmentedControl
           ariaLabel="Entity kind"
           size="sm"
           value={entityKind}
-          onChange={(v) => updateParams({ kind: v === "all" ? null : v })}
+          onChange={(v) => updateParams({ kind: v === "company" ? null : v })}
           options={[
-            { id: "all", label: "Companies + People" },
-            { id: "company", label: "Companies" },
-            { id: "person", label: "People" },
+            { id: "company", label: "4-Tier Hierarchy" },
+            { id: "all", label: "+ People" },
+            { id: "person", label: "People only" },
           ]}
         />
 
@@ -311,7 +319,7 @@ function KnowledgeGraphContent() {
           aria-label="Filter conglomerate"
           value={conglomerate}
           onChange={(e) => updateParams({ group: e.target.value })}
-          className="min-h-[40px] px-3 glass-input text-xs"
+          className="h-[38px] px-3 glass-input text-[14px]"
         >
           <option value="all">All conglomerates</option>
           {conglomerates.map((g) => (
@@ -325,7 +333,7 @@ function KnowledgeGraphContent() {
           aria-label="Filter territory"
           value={territory}
           onChange={(e) => updateParams({ territory: e.target.value })}
-          className="min-h-[40px] px-3 glass-input text-xs"
+          className="h-[38px] px-3 glass-input text-[14px]"
         >
           <option value="all">All territories</option>
           {territories.map((t) => (
@@ -339,7 +347,7 @@ function KnowledgeGraphContent() {
           aria-label="Filter observed or AI guess"
           value={epistemic}
           onChange={(e) => updateParams({ epistemic: e.target.value })}
-          className="min-h-[40px] px-3 glass-input text-xs"
+          className="h-[38px] px-3 glass-input text-[14px]"
         >
           <option value="all">Observed + AI guess</option>
           <option value="OBSERVED_FACT">Observed facts only</option>
@@ -350,13 +358,13 @@ function KnowledgeGraphContent() {
           type="button"
           aria-pressed={onlyConflicts}
           onClick={() => updateParams({ conflicts: onlyConflicts ? null : "1" })}
-          className={`min-h-[40px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-medium border ${
+          className={`h-[38px] px-3.5 rounded-lg inline-flex items-center gap-1.5 text-[14px] font-medium border ${
             onlyConflicts
               ? "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)] border-[var(--color-status-warning)]"
-              : "glass-pill"
+              : "btn-secondary"
           }`}
         >
-          <AlertTriangle className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+          <AlertTriangle className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
           <span>Conflicts only</span>
         </button>
 
@@ -364,13 +372,13 @@ function KnowledgeGraphContent() {
           type="button"
           aria-pressed={onlyFires}
           onClick={() => updateParams({ fires: onlyFires ? null : "1" })}
-          className={`min-h-[40px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-medium border ${
+          className={`h-[38px] px-3.5 rounded-lg inline-flex items-center gap-1.5 text-[14px] font-medium border ${
             onlyFires
               ? "bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)] border-[var(--color-status-danger)]"
-              : "glass-pill"
+              : "btn-secondary"
           }`}
         >
-          <Flame className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+          <Flame className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
           <span>Active fires</span>
         </button>
 
@@ -378,15 +386,15 @@ function KnowledgeGraphContent() {
           <button
             type="button"
             onClick={resetAllFilters}
-            className="min-h-[40px] px-3 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+            className="h-[38px] px-3.5 btn-secondary inline-flex items-center gap-1.5 text-[14px] ml-auto"
           >
-            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
             <span>Reset</span>
           </button>
         )}
       </div>
 
-      {/* Dual Bi-Temporal Bar */}
+      {/* Slim Horizontal Dual Bi-Temporal Bar */}
       <BiTemporalControlBar
         asOf={asOf}
         systemAsOf={systemAsOf}
@@ -408,14 +416,14 @@ function KnowledgeGraphContent() {
           <button
             type="button"
             onClick={() => void graphQuery.refetch()}
-            className="min-h-[44px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-primary)]"
+            className="min-h-[40px] px-4 btn-secondary inline-flex items-center gap-1.5 text-[13px]"
           >
             <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
             <span>Retry</span>
           </button>
         </div>
       ) : filteredGraph && graph ? (
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           <ConfidenceSummaryStrip
             summary={confidenceSummary}
             activeBucket={bucket}
@@ -430,38 +438,87 @@ function KnowledgeGraphContent() {
 
           {filteredGraph.nodes.length === 0 ? (
             <div className="glass-card p-10 text-center space-y-3">
-              <p className="text-sm font-medium text-[var(--color-text-primary)]">
+              <p className="text-[15px] font-semibold text-[var(--color-text-primary)]">
                 No nodes match these filters.
               </p>
-              <p className="text-xs text-[var(--color-text-secondary)]">
+              <p className="text-sm text-[var(--color-text-secondary)]">
                 Clear the confidence band, conflict filter, or time-travel date to view the graph again.
               </p>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+                className="min-h-[40px] px-5 btn-primary text-sm"
               >
                 Reset filters
               </button>
             </div>
+          ) : view === "split" ? (
+            <div className="space-y-4">
+              <HierarchyMatrixHeatmap
+                accounts={accounts.filter((a) =>
+                  (conglomerate === "all" || a.hierarchy.commercialGroup === conglomerate) &&
+                  (territory === "all" || a.territory === territory)
+                )}
+                totalAccountCount={accounts.length}
+                nodes={filteredGraph.nodes}
+                selectedNodeId={selectedNodeId}
+                onSelectNode={(n) => {
+                  updateParams({ focus: n.id });
+                  void handleInspectNode(n);
+                }}
+                onJumpLatest={resetAllFilters}
+              />
+              <GlobalGraphCanvas
+                graph={filteredGraph}
+                colorBy={colorBy}
+                onColorByChange={(next) =>
+                  updateParams({ colorBy: next === "confidence" ? null : next })
+                }
+                layoutMode={layoutMode}
+                onLayoutModeChange={(next) =>
+                  updateParams({ layout: next === "hierarchy" ? null : next })
+                }
+                selectedNodeId={selectedNodeId}
+                onSelectNode={(id) => updateParams({ focus: id })}
+                highlightedNodeIds={highlightedNodeIds}
+                onInspectNode={(n) => void handleInspectNode(n)}
+                onInspectEdge={(e) => void handleInspectEdge(e)}
+                compactHeight
+              />
+            </div>
           ) : (
             <>
-              {(view === "heatmap" || view === "split") && (
-                <ConfidenceHeatmap
-                  model={heatmapModel}
-                  axis={axis}
-                  onAxisChange={(next) => {
-                    setSelectedCellKey(null);
-                    setHighlightedNodeIds(null);
-                    updateParams({ axis: next === "dimensions" ? null : next });
-                  }}
-                  selectedCellKey={selectedCellKey}
-                  onSelectCell={(cell) => void handleSelectHeatmapCell(cell)}
-                  compact={view === "split"}
-                />
+              {view === "heatmap" && (
+                <div className="space-y-4">
+                  <HierarchyMatrixHeatmap
+                    accounts={accounts.filter((a) =>
+                      (conglomerate === "all" || a.hierarchy.commercialGroup === conglomerate) &&
+                      (territory === "all" || a.territory === territory)
+                    )}
+                    totalAccountCount={accounts.length}
+                    nodes={filteredGraph.nodes}
+                    selectedNodeId={selectedNodeId}
+                    onSelectNode={(n) => {
+                      updateParams({ focus: n.id });
+                      void handleInspectNode(n);
+                    }}
+                    onJumpLatest={resetAllFilters}
+                  />
+                  <ConfidenceHeatmap
+                    model={heatmapModel}
+                    axis={axis}
+                    onAxisChange={(next) => {
+                      setSelectedCellKey(null);
+                      setHighlightedNodeIds(null);
+                      updateParams({ axis: next === "tiers" ? null : next });
+                    }}
+                    selectedCellKey={selectedCellKey}
+                    onSelectCell={(cell) => void handleSelectHeatmapCell(cell)}
+                  />
+                </div>
               )}
 
-              {(view === "graph" || view === "split") && (
+              {view === "graph" && (
                 <GlobalGraphCanvas
                   graph={filteredGraph}
                   colorBy={colorBy}
@@ -470,14 +527,13 @@ function KnowledgeGraphContent() {
                   }
                   layoutMode={layoutMode}
                   onLayoutModeChange={(next) =>
-                    updateParams({ layout: next === "force" ? null : next })
+                    updateParams({ layout: next === "hierarchy" ? null : next })
                   }
                   selectedNodeId={selectedNodeId}
                   onSelectNode={(id) => updateParams({ focus: id })}
                   highlightedNodeIds={highlightedNodeIds}
                   onInspectNode={(n) => void handleInspectNode(n)}
                   onInspectEdge={(e) => void handleInspectEdge(e)}
-                  compactHeight={view === "split"}
                 />
               )}
             </>

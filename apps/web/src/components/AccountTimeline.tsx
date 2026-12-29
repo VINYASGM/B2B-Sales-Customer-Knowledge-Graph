@@ -60,7 +60,7 @@ export function AccountTimeline({
         compact
       />
 
-      <div className="glass-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="glass-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <LiquidSegmentedControl
           ariaLabel="Filter history"
           size="sm"
@@ -78,20 +78,20 @@ export function AccountTimeline({
           No history records match the active time-travel date and category.
         </div>
       ) : (
-        <ol className="space-y-3 border-l border-[var(--color-border-strong)] ml-3 pl-5">
+        <ol className="space-y-3 border-l-2 border-[var(--color-border-frosted)] ml-2.5 pl-5">
           {visibleEvents.map((ev) => (
             <li key={ev.id} className="glass-card p-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-mono text-[var(--color-text-secondary)]">
+                  <span className="text-xs font-mono text-[var(--color-text-secondary)] tabular-nums">
                     {ev.validFrom ?? ev.date}
                     {ev.validUntil ? ` → ${ev.validUntil}` : ""}
                   </span>
-                  <span className="glass-pill text-[11px] px-2.5 py-0.5 font-medium">
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] text-xs font-medium">
                     {CATEGORY_LABELS[ev.category] ?? ev.category}
                   </span>
                   {ev.diffState && ev.diffState !== "unchanged" && (
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)]">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)]">
                       {ev.diffState}
                     </span>
                   )}
@@ -100,16 +100,16 @@ export function AccountTimeline({
                 <button
                   type="button"
                   onClick={() => onInspectProvenance(ev.provenanceId, ev.title)}
-                  className="min-h-[36px] px-3.5 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+                  className="min-h-[32px] px-3 btn-secondary inline-flex items-center gap-1.5 text-xs"
                 >
                   <FileSearch className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>See proof</span>
                 </button>
               </div>
-              <h3 className="text-sm font-medium">{ev.title}</h3>
-              <p className="text-sm text-[var(--color-text-secondary)]">{ev.summary}</p>
+              <h3 className="text-[15px] font-semibold text-[var(--color-text-primary)]">{ev.title}</h3>
+              <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{ev.summary}</p>
               {ev.ingestedAt && (
-                <p className="text-[11px] font-mono text-[var(--color-text-muted)]">
+                <p className="text-xs font-mono text-[var(--color-text-muted)]">
                   Saved on: {ev.ingestedAt}
                 </p>
               )}

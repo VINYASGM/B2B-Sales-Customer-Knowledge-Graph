@@ -341,8 +341,8 @@ export default function ComplianceAdminPage() {
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="glass-card p-4 space-y-1">
-          <div className="text-xs text-[var(--color-text-secondary)]">Apps needing sync</div>
-          <div className="text-2xl kpi-number">
+          <div className="text-[13px] text-[var(--color-text-secondary)]">Apps needing sync</div>
+          <div className="text-[28px] leading-tight kpi-number">
             {connectorsQuery.isLoading ? "…" : staleConnectorCount}
           </div>
           <div className="text-xs font-mono text-[var(--color-text-muted)]">
@@ -350,15 +350,15 @@ export default function ComplianceAdminPage() {
           </div>
         </div>
         <div className="glass-card p-4 space-y-1">
-          <div className="text-xs text-[var(--color-text-secondary)]">Open requests</div>
-          <div className="text-2xl kpi-number">
+          <div className="text-[13px] text-[var(--color-text-secondary)]">Open requests</div>
+          <div className="text-[28px] leading-tight kpi-number">
             {grievancesQuery.isLoading ? "…" : openGrievanceCount}
           </div>
           <div className="text-xs font-mono text-[var(--color-text-muted)]">90-day limit</div>
         </div>
         <div className="glass-card p-4 space-y-1">
-          <div className="text-xs text-[var(--color-text-secondary)]">Planned deletes</div>
-          <div className="text-2xl kpi-number">
+          <div className="text-[13px] text-[var(--color-text-secondary)]">Planned deletes</div>
+          <div className="text-[28px] leading-tight kpi-number">
             {erasuresQuery.isLoading ? "…" : pendingErasureCount}
           </div>
           <div className="text-xs font-mono text-[var(--color-text-muted)]">48-hour wait</div>
@@ -368,7 +368,7 @@ export default function ComplianceAdminPage() {
       <Tabs.Root defaultValue="connectors" className="space-y-4">
         <Tabs.List
           aria-label="Privacy sections"
-          className="flex flex-wrap gap-2 p-1.5 rounded-2xl liquid-glass-track"
+          className="flex flex-wrap items-center gap-x-2 gap-y-0 border-b border-[var(--color-border-frosted)] max-w-full"
         >
           {[
             { id: "connectors", label: "Apps" },
@@ -380,7 +380,7 @@ export default function ComplianceAdminPage() {
             <Tabs.Trigger
               key={tab.id}
               value={tab.id}
-              className="min-h-[40px] px-4 rounded-full text-xs font-medium text-[var(--color-text-secondary)] data-[state=active]:bg-[var(--color-action-primary)] data-[state=active]:text-[var(--color-text-on-action)] hover:text-[var(--color-text-primary)]"
+              className="tg-tab-trigger"
             >
               {tab.label}
             </Tabs.Trigger>
@@ -461,7 +461,7 @@ export default function ComplianceAdminPage() {
               <h2>Add privacy notice (DPDP)</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label htmlFor="notice-version" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="notice-version" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Version
                   </label>
                   <input
@@ -471,18 +471,18 @@ export default function ComplianceAdminPage() {
                     value={noticeVersion}
                     onChange={(e) => setNoticeVersion(e.target.value)}
                     placeholder="v2.0"
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="notice-lang" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="notice-lang" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Language (22 Indian languages)
                   </label>
                   <select
                     id="notice-lang"
                     value={noticeLang}
                     onChange={(e) => setNoticeLang(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   >
                     {SCHEDULED_LANGUAGES.map((l) => (
                       <option key={l.code} value={l.code}>
@@ -493,7 +493,7 @@ export default function ComplianceAdminPage() {
                 </div>
               </div>
               <div className="space-y-1">
-                <label htmlFor="notice-text" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                <label htmlFor="notice-text" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                   Notice Text
                 </label>
                 <textarea
@@ -520,7 +520,7 @@ export default function ComplianceAdminPage() {
               <button
                 type="submit"
                 disabled={registerNoticeMutation.isPending}
-                className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+                className="min-h-[40px] px-5 btn-primary text-sm"
               >
                 {registerNoticeMutation.isPending ? "Saving…" : "Save notice"}
               </button>
@@ -539,9 +539,9 @@ export default function ComplianceAdminPage() {
               No privacy notices added yet. Add one above.
             </div>
           ) : (
-            <div className="glass-card overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
+            <div className="glass-card overflow-x-auto lg:overflow-x-visible">
+              <table className="w-full text-left text-[14px]">
+                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-[13px] text-[var(--color-text-secondary)]">
                   <tr>
                     <th className="p-3 font-medium">Version</th>
                     <th className="p-3 font-medium">Language</th>
@@ -584,7 +584,7 @@ export default function ComplianceAdminPage() {
             <h2>Add customer request</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label htmlFor="grv-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                <label htmlFor="grv-id" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                   Email, phone, PAN, or ID (kept hidden)
                 </label>
                 <input
@@ -595,18 +595,18 @@ export default function ComplianceAdminPage() {
                   value={grvIdentifier}
                   onChange={(e) => setGrvIdentifier(e.target.value)}
                   placeholder="contact@company.in"
-                  className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                  className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                 />
               </div>
               <div className="space-y-1">
-                <label htmlFor="grv-type" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                <label htmlFor="grv-type" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                   Kind of info
                 </label>
                 <select
                   id="grv-type"
                   value={grvIdType}
                   onChange={(e) => setGrvIdType(e.target.value as ComplianceIdentifierType)}
-                  className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                  className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                 >
                   {IDENTIFIER_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -616,14 +616,14 @@ export default function ComplianceAdminPage() {
                 </select>
               </div>
               <div className="space-y-1">
-                <label htmlFor="grv-req" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                <label htmlFor="grv-req" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                   Request type
                 </label>
                 <select
                   id="grv-req"
                   value={grvReqType}
                   onChange={(e) => setGrvReqType(e.target.value as GrievanceTicket["requestType"])}
-                  className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                  className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                 >
                   {(["grievance", "access", "correction", "erasure", "withdrawal"] as const).map((r) => (
                     <option key={r} value={r}>
@@ -640,7 +640,7 @@ export default function ComplianceAdminPage() {
             <button
               type="submit"
               disabled={submitGrievanceMutation.isPending}
-              className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+              className="min-h-[40px] px-5 btn-primary text-sm"
             >
               {submitGrievanceMutation.isPending ? "Sending…" : "Send request"}
             </button>
@@ -670,9 +670,9 @@ export default function ComplianceAdminPage() {
               No requests match this filter.
             </div>
           ) : (
-            <div className="glass-card overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
+            <div className="glass-card overflow-x-auto lg:overflow-x-visible">
+              <table className="w-full text-left text-[14px]">
+                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-[13px] text-[var(--color-text-secondary)]">
                   <tr>
                     <th className="p-3 font-medium">Type</th>
                     <th className="p-3 font-medium">Hidden ID</th>
@@ -738,7 +738,7 @@ export default function ComplianceAdminPage() {
               <h2>Plan data delete (48-hour wait)</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label htmlFor="era-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="era-id" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Email, phone, PAN, or ID
                   </label>
                   <input
@@ -749,18 +749,18 @@ export default function ComplianceAdminPage() {
                     value={eraIdentifier}
                     onChange={(e) => setEraIdentifier(e.target.value)}
                     placeholder="person@company.in"
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="era-type" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="era-type" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Kind of info
                   </label>
                   <select
                     id="era-type"
                     value={eraIdType}
                     onChange={(e) => setEraIdType(e.target.value as ComplianceIdentifierType)}
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   >
                     {IDENTIFIER_TYPES.map((t) => (
                       <option key={t.value} value={t.value}>
@@ -777,7 +777,7 @@ export default function ComplianceAdminPage() {
               <button
                 type="submit"
                 disabled={scheduleErasureMutation.isPending}
-                className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+                className="min-h-[40px] px-5 btn-primary text-sm"
               >
                 {scheduleErasureMutation.isPending ? "Saving…" : "Plan delete"}
               </button>
@@ -796,9 +796,9 @@ export default function ComplianceAdminPage() {
               No deletes planned.
             </div>
           ) : (
-            <div className="glass-card overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
+            <div className="glass-card overflow-x-auto lg:overflow-x-visible">
+              <table className="w-full text-left text-[14px]">
+                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-[13px] text-[var(--color-text-secondary)]">
                   <tr>
                     <th className="p-3 font-medium">Hidden ID</th>
                     <th className="p-3 font-medium">Type</th>
@@ -860,7 +860,7 @@ export default function ComplianceAdminPage() {
               <h2>Block a contact</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="space-y-1">
-                  <label htmlFor="sup-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="sup-id" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Email, phone, PAN, or ID
                   </label>
                   <input
@@ -871,18 +871,18 @@ export default function ComplianceAdminPage() {
                     value={supIdentifier}
                     onChange={(e) => setSupIdentifier(e.target.value)}
                     placeholder="optout@company.in"
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="sup-type" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="sup-type" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Type
                   </label>
                   <select
                     id="sup-type"
                     value={supIdType}
                     onChange={(e) => setSupIdType(e.target.value as ComplianceIdentifierType)}
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   >
                     {IDENTIFIER_TYPES.map((t) => (
                       <option key={t.value} value={t.value}>
@@ -892,14 +892,14 @@ export default function ComplianceAdminPage() {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="sup-channel" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="sup-channel" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Channel
                   </label>
                   <select
                     id="sup-channel"
                     value={supChannel}
                     onChange={(e) => setSupChannel(e.target.value as SuppressionChannel)}
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   >
                     {SUPPRESSION_CHANNELS.map((ch) => (
                       <option key={ch.value} value={ch.value}>
@@ -909,7 +909,7 @@ export default function ComplianceAdminPage() {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="sup-source" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                  <label htmlFor="sup-source" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                     Source
                   </label>
                   <input
@@ -917,7 +917,7 @@ export default function ComplianceAdminPage() {
                     type="text"
                     value={supSource}
                     onChange={(e) => setSupSource(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                    className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
                   />
                 </div>
               </div>
@@ -928,7 +928,7 @@ export default function ComplianceAdminPage() {
               <button
                 type="submit"
                 disabled={createSuppressionMutation.isPending}
-                className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
+                className="min-h-[40px] px-5 btn-primary text-sm"
               >
                 {createSuppressionMutation.isPending ? "Blocking…" : "Block contact"}
               </button>
@@ -947,9 +947,9 @@ export default function ComplianceAdminPage() {
               No blocked contacts yet.
             </div>
           ) : (
-            <div className="glass-card overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
+            <div className="glass-card overflow-x-auto lg:overflow-x-visible">
+              <table className="w-full text-left text-[14px]">
+                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-[13px] text-[var(--color-text-secondary)]">
                   <tr>
                     <th className="p-3 font-medium">Hidden ID</th>
                     <th className="p-3 font-medium">Channel</th>
@@ -976,7 +976,7 @@ export default function ComplianceAdminPage() {
       {/* Destructive Action Confirmation Dialog for Erasure Execution */}
       <Dialog.Root open={execTarget !== null} onOpenChange={(open) => !open && setExecTarget(null)}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-[var(--color-canvas-bg)]/75 backdrop-blur-sm" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)]" />
           <Dialog.Content className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-md glass-card p-5 space-y-4">
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--color-border-subtle)]">
               <Dialog.Title className="text-sm font-medium">Delete data for good?</Dialog.Title>
@@ -1007,7 +1007,7 @@ export default function ComplianceAdminPage() {
                 });
               }}
             >
-              <label htmlFor="confirm-erasure-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
+              <label htmlFor="confirm-erasure-id" className="block text-[14px] font-medium text-[var(--color-text-primary)]">
                 Type again ({execTarget ? IDENTIFIER_TYPE_LABELS[execTarget.identifierType] ?? execTarget.identifierType : ""})
               </label>
               <input
@@ -1018,7 +1018,7 @@ export default function ComplianceAdminPage() {
                 spellCheck={false}
                 value={execIdentifier}
                 onChange={(e) => setExecIdentifier(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 glass-input text-sm"
+                className="w-full min-h-[42px] px-3.5 glass-input text-[14.5px]"
               />
               {execErr && (
                 <p role="alert" className="text-xs text-[var(--color-status-danger)]">

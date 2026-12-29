@@ -137,126 +137,149 @@ export default function FieldCapturePage() {
   };
 
   return (
-    <div className="space-y-6 max-w-2xl">
-      <div>
+    <div className="space-y-5 max-w-[1120px]">
+      <header>
         <h1 className="text-[var(--color-text-primary)]">Field notes</h1>
-        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--color-text-secondary)] max-w-[68ch]">
           Quick notes from visits or trade shows. We pull out emails, phones, GSTINs, and part counts. Works offline and clears when you sign out.
         </p>
-      </div>
+      </header>
 
-      <form onSubmit={handleSubmit} className="glass-card p-5 space-y-4">
-        <div className="space-y-1.5">
-          <label htmlFor="fc-location" className="text-xs font-medium text-[var(--color-text-secondary)]">
-            Place or booth (optional)
-          </label>
-          <input
-            id="fc-location"
-            type="text"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="Example: Elecrama Hall 4 or Peenya Plant 2"
-            className="w-full min-h-[44px] px-3.5 glass-input text-sm"
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="fc-body" className="text-xs font-medium text-[var(--color-text-secondary)]">
-            Your note
-          </label>
-          <textarea
-            id="fc-body"
-            rows={4}
-            value={noteBody}
-            onChange={(e) => setNoteBody(e.target.value)}
-            placeholder="Example: Met Deepa rao@oem.in +91 98450 12345. Wants 5 ORIN-NANO."
-            className="w-full p-3.5 glass-input text-sm"
-          />
-        </div>
-
-        {error && (
-          <p role="alert" className="text-xs text-[var(--color-status-danger)]">
-            {error}
-          </p>
-        )}
-        {statusMessage && (
-          <p role="status" className="text-xs text-[var(--color-status-observed)]">
-            {statusMessage}
-          </p>
-        )}
-
-        <div className="flex flex-wrap gap-2.5">
-          <button
-            type="submit"
-            disabled={submitting}
-            className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium hover:opacity-90 disabled:opacity-60"
-          >
-            <Send className="w-4 h-4" strokeWidth={1.5} />
-            <span>{submitting ? "Saving…" : "Save note"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleVoiceHint}
-            className="min-h-[44px] px-4 inline-flex items-center gap-2 glass-pill text-sm font-medium hover:bg-[var(--color-surface-raised)]"
-          >
-            <Mic className="w-4 h-4" strokeWidth={1.5} />
-            <span>Speak note</span>
-          </button>
-        </div>
-      </form>
-
-      {lastResult && (
-        <section aria-labelledby="fc-parsed-heading" className="glass-card p-5 space-y-2 text-xs">
-          <h2 id="fc-parsed-heading" className="text-sm font-medium">
-            What we found in your note
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] gap-5 items-start">
+        <form onSubmit={handleSubmit} className="glass-card p-5 space-y-4">
+          <h2 className="text-[16px] font-semibold pb-2 border-b border-[var(--color-border-subtle)]">
+            Capture a visit note
           </h2>
-          <div className="font-mono text-[var(--color-text-secondary)]">
-            {lastResult.episodeId} · type: {lastResult.messageKind}
-            {lastResult.activeFire ? " · URGENT ISSUE FOUND" : ""}
-          </div>
-          <div>GSTINs: {lastResult.gstins.length ? lastResult.gstins.join(", ") : "None"}</div>
-          <div>Emails: {lastResult.emails.length ? lastResult.emails.join(", ") : "None"}</div>
-          <div>Phones: {lastResult.phones.length ? lastResult.phones.join(", ") : "None"}</div>
-          <div>
-            Parts:{" "}
-            {lastResult.bomItems.length
-              ? lastResult.bomItems.map((b) => `${b.part_number}×${b.quantity}`).join(", ")
-              : "None"}
-          </div>
-        </section>
-      )}
 
-      <section aria-labelledby="fc-queue-heading" className="glass-card p-5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="fc-queue-heading" className="text-sm font-medium inline-flex items-center gap-2">
-            <CloudOff className="w-4 h-4" strokeWidth={1.5} />
-            <span>Waiting to send ({queued.length})</span>
-          </h2>
-          <button
-            type="button"
-            disabled={syncing || queued.length === 0}
-            onClick={() => void flushQueue()}
-            className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium disabled:opacity-50"
-          >
-            <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>{syncing ? "Sending…" : "Send now"}</span>
-          </button>
-        </div>
-        {queued.length === 0 ? (
-          <p className="text-xs text-[var(--color-text-secondary)]">All notes are sent.</p>
-        ) : (
-          <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
-            {queued.map((item) => (
-              <li key={item.id} className="py-2.5 space-y-1">
-                <div className="font-mono text-[var(--color-text-secondary)]">
-                  {item.captureId} {item.location ? `· ${item.location}` : ""}
+          <div className="space-y-1.5">
+            <label htmlFor="fc-location" className="block text-[13px] font-medium text-[var(--color-text-primary)]">
+              Place or booth <span className="font-normal text-[var(--color-text-secondary)]">(optional)</span>
+            </label>
+            <input
+              id="fc-location"
+              type="text"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              placeholder="Example: Elecrama Hall 4 or Peenya Plant 2"
+              className="w-full min-h-[40px] px-3.5 glass-input text-sm"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="fc-body" className="block text-[13px] font-medium text-[var(--color-text-primary)]">
+              Your note
+            </label>
+            <textarea
+              id="fc-body"
+              rows={7}
+              value={noteBody}
+              onChange={(e) => setNoteBody(e.target.value)}
+              placeholder="Example: Met Deepa rao@oem.in +91 98450 12345. Wants 5 ORIN-NANO."
+              className="w-full p-3.5 glass-input text-sm leading-relaxed"
+            />
+          </div>
+
+          {error && (
+            <p role="alert" className="text-[13px] text-[var(--color-status-danger)]">
+              {error}
+            </p>
+          )}
+          {statusMessage && (
+            <p role="status" className="text-[13px] text-[var(--color-status-observed)]">
+              {statusMessage}
+            </p>
+          )}
+
+          <div className="pt-2 border-t border-[var(--color-border-subtle)] flex flex-wrap gap-2.5">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="min-h-[40px] px-5 btn-primary inline-flex items-center gap-2 text-sm disabled:opacity-60"
+            >
+              <Send className="w-4 h-4" strokeWidth={1.6} />
+              <span>{submitting ? "Saving…" : "Save note"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleVoiceHint}
+              className="min-h-[40px] px-4 btn-secondary inline-flex items-center gap-2 text-sm"
+            >
+              <Mic className="w-4 h-4" strokeWidth={1.6} />
+              <span>Speak note</span>
+            </button>
+          </div>
+        </form>
+
+        <div className="space-y-4">
+          {lastResult && (
+            <section aria-labelledby="fc-parsed-heading" className="glass-card p-5 space-y-2.5 text-[13px]">
+              <h2 id="fc-parsed-heading" className="text-[15px] font-semibold">
+                What we found in your note
+              </h2>
+              <div className="text-xs font-mono text-[var(--color-text-secondary)]">
+                {lastResult.episodeId} · type: {lastResult.messageKind}
+                {lastResult.activeFire ? " · URGENT ISSUE FOUND" : ""}
+              </div>
+              <dl className="divide-y divide-[var(--color-border-subtle)] pt-1">
+                <div className="py-2 flex justify-between gap-3">
+                  <dt className="text-[var(--color-text-secondary)]">GSTINs</dt>
+                  <dd className="font-mono text-right">{lastResult.gstins.length ? lastResult.gstins.join(", ") : "None"}</dd>
                 </div>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                <div className="py-2 flex justify-between gap-3">
+                  <dt className="text-[var(--color-text-secondary)]">Emails</dt>
+                  <dd className="font-mono text-right break-all">{lastResult.emails.length ? lastResult.emails.join(", ") : "None"}</dd>
+                </div>
+                <div className="py-2 flex justify-between gap-3">
+                  <dt className="text-[var(--color-text-secondary)]">Phones</dt>
+                  <dd className="font-mono text-right">{lastResult.phones.length ? lastResult.phones.join(", ") : "None"}</dd>
+                </div>
+                <div className="py-2 flex justify-between gap-3">
+                  <dt className="text-[var(--color-text-secondary)]">Parts</dt>
+                  <dd className="font-mono text-right">
+                    {lastResult.bomItems.length
+                      ? lastResult.bomItems.map((b) => `${b.part_number}×${b.quantity}`).join(", ")
+                      : "None"}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          )}
+
+          <section aria-labelledby="fc-queue-heading" className="glass-card overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between gap-2">
+              <h2 id="fc-queue-heading" className="text-[15px] font-semibold inline-flex items-center gap-2">
+                <CloudOff className="w-4 h-4 text-[var(--color-text-secondary)]" strokeWidth={1.6} />
+                <span>Waiting to send ({queued.length})</span>
+              </h2>
+              <button
+                type="button"
+                disabled={syncing || queued.length === 0}
+                onClick={() => void flushQueue()}
+                className="min-h-[34px] px-3 btn-secondary inline-flex items-center gap-1.5 text-xs disabled:opacity-50"
+              >
+                <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.6} />
+                <span>{syncing ? "Sending…" : "Send now"}</span>
+              </button>
+            </div>
+            <div className="p-5">
+              {queued.length === 0 ? (
+                <p className="text-[13px] text-[var(--color-text-secondary)]">All notes are sent.</p>
+              ) : (
+                <ul className="divide-y divide-[var(--color-border-subtle)] text-[13px]">
+                  {queued.map((item) => (
+                    <li key={item.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                      <div className="text-xs font-mono text-[var(--color-text-secondary)]">
+                        {item.captureId} {item.location ? `· ${item.location}` : ""}
+                      </div>
+                      <p>{item.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
