@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
+import { ComplianceDsrPanels } from "@/components/ComplianceDsrPanels";
 import type {
   ComplianceIdentifierType,
   ErasureJob,
@@ -50,6 +51,8 @@ const SCHEDULED_LANGUAGES: Array<{ code: string; label: string }> = [
 const IDENTIFIER_TYPES: Array<{ value: ComplianceIdentifierType; label: string }> = [
   { value: "email", label: "Email" },
   { value: "phone", label: "Phone" },
+  { value: "ip_address", label: "IP Address" },
+  { value: "device_id", label: "Device ID" },
   { value: "pan", label: "PAN" },
   { value: "external_id", label: "Work ID" },
 ];
@@ -71,6 +74,8 @@ const REQUEST_TYPE_LABELS: Record<GrievanceTicket["requestType"], string> = {
 const IDENTIFIER_TYPE_LABELS: Record<ComplianceIdentifierType, string> = {
   email: "Email",
   phone: "Phone",
+  ip_address: "IP Address",
+  device_id: "Device ID",
   pan: "PAN",
   external_id: "Work ID",
 };
@@ -972,6 +977,8 @@ export default function ComplianceAdminPage() {
           )}
         </Tabs.Content>
       </Tabs.Root>
+
+      <ComplianceDsrPanels canSteward={canSteward} />
 
       {/* Destructive Action Confirmation Dialog for Erasure Execution */}
       <Dialog.Root open={execTarget !== null} onOpenChange={(open) => !open && setExecTarget(null)}>

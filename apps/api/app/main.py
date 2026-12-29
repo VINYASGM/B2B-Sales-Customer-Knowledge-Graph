@@ -43,6 +43,7 @@ from app.routers import (
     accounts,
     compliance,
     graph,
+    leads,
     onboarding,
     scim,
     signals,
@@ -453,6 +454,7 @@ def create_app(
     app.include_router(accounts.router)
     app.include_router(graph.router)
     app.include_router(territory.router)
+    app.include_router(leads.router)
     app.include_router(signals.router)
     app.include_router(stewardship.router)
     app.include_router(onboarding.router)

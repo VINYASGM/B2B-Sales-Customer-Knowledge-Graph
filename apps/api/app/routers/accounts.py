@@ -22,7 +22,7 @@ from app.routers import (
     record_audit_event,
     require_rest_auth,
 )
-from app.workflows.account_brief import AccountBriefWorkflow
+from app.workflows.account_brief import AccountBriefWorkflow, match_accounts_by_lookup
 from app.workflows.champion_graph import find_warm_intro_paths
 from app.workflows.collaboration import (
     InMemoryCollaborationStore,
@@ -30,6 +30,7 @@ from app.workflows.collaboration import (
     create_account_note,
     create_brief_snapshot,
 )
+from app.workflows.next_need_signals import infer_account_next_needs
 from app.workflows.objection_coach import build_readiness_coach
 from app.workflows.whitespace import build_whitespace_matrix
 
@@ -183,6 +184,23 @@ async def create_account(
     return summary.model_dump(by_alias=True)
 
 
+@router.get("/lookup")
+async def lookup_accounts(
+    request: Request,
+    q: str = Query(default=""),
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
+    accounts = request.app.state.repo.list_accounts(auth)
+    hits = match_accounts_by_lookup(accounts, q)
+    record_audit_event(
+        request,
+        action="account.lookup",
+        resource="accounts:lookup",
+        metadata={"matchCount": len(hits)},
+    )
+    return [h.model_dump(by_alias=True) for h in hits]
+
+
 @router.get("/whitespace")
 async def get_whitespace_matrix(
     request: Request,
@@ -296,6 +314,67 @@ async def review_account_evidence(
         metadata={"reviewAction": body.action, "winningSource": body.winning_source},
     )
     return review.model_dump(by_alias=True)
+
+
+@router.get("/{account_id}/brief")
+async def get_account_brief(
+    account_id: str,
+    request: Request,
+    as_of: str | None = Query(default=None),
+    system_as_of: str | None = Query(default=None),
+    max_hops: int = Query(default=2, ge=1, le=2),
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> dict[str, object]:
+    repo = request.app.state.repo
+    account = repo.get_account_at_time(
+        account_id,
+        auth,
+        as_of=as_of,
+        system_as_of=system_as_of,
+    )
+    if account is None:
+        raise HTTPException(status_code=404, detail=f"Account {account_id!r} not found")
+    health_entries = repo.list_source_health(auth)
+    unreachable = {e.source_system for e in health_entries if e.status == "unreachable"}
+    penalties = {e.source_system: e.penalty for e in health_entries if e.status != "healthy"}
+    peer_accounts = repo.list_accounts(auth)
+    custom_entities = repo.list_custom_entities(auth, account_id=account_id)
+    workflow: AccountBriefWorkflow = request.app.state.brief_workflow
+    brief = await workflow.build_brief(
+        account=account,
+        auth=auth,
+        raw_text_hits=[ev.summary for ev in account.timeline[:3]],
+        cached_public_snapshot="Cached statutory status available",
+        max_hops=max_hops,
+        unreachable_sources=unreachable,
+        source_penalties=penalties,
+        peer_accounts=peer_accounts,
+        custom_entities=custom_entities,
+    )
+    return brief.model_dump(by_alias=True)
+
+
+@router.get("/{account_id}/next-needs")
+async def get_account_next_needs(
+    account_id: str,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> dict[str, object]:
+    repo = request.app.state.repo
+    account = repo.get_account(account_id, auth)
+    if account is None:
+        raise HTTPException(status_code=404, detail=f"Account {account_id!r} not found")
+    peers = repo.list_accounts(auth)
+    health_entries = repo.list_source_health(auth)
+    unreachable = {e.source_system for e in health_entries if e.status == "unreachable"}
+    penalties = {e.source_system: e.penalty for e in health_entries if e.status != "healthy"}
+    inf = infer_account_next_needs(
+        account,
+        peers,
+        unreachable_sources=unreachable,
+        source_penalties=penalties,
+    )
+    return inf.model_dump(by_alias=True)
 
 
 @router.get("/{account_id}/stream")

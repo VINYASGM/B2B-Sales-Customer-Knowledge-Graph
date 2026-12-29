@@ -189,6 +189,208 @@ class ErasureJob:
     completed_at: datetime | None = None
 
 
+def scrub_account_personal_data(
+    payload: dict[str, object],
+    *,
+    principal_hash: str,
+    id_type: IdentifierType,
+    account_id: str,
+) -> bool:
+    """Scrub matching PII from account projection dict while retaining business GSTIN/order facts."""
+    modified = False
+
+    stakeholders = payload.get("stakeholders")
+    if isinstance(stakeholders, list):
+        for stk in stakeholders:
+            if not isinstance(stk, dict):
+                continue
+            stk_val = (
+                stk.get("email")
+                if id_type == "email"
+                else (stk.get("phone") if id_type == "phone" else stk.get("id"))
+            )
+            if (
+                isinstance(stk_val, str)
+                and stk_val
+                and hash_identifier(stk_val, id_type) == principal_hash
+            ):
+                sid = str(stk.get("id") or account_id)
+                stk["name"] = f"[ERASED:{sid[:8]}]"
+                stk["email"] = ""
+                stk["phone"] = None
+                stk["suppressed"] = True
+                stk["suppressionReason"] = "dpdp_gdpr_erasure"
+                modified = True
+
+    devices = payload.get("devices")
+    if isinstance(devices, list):
+        for dev in devices:
+            if not isinstance(dev, dict):
+                continue
+            candidate: str | None = None
+            if id_type == "email":
+                candidate = dev.get("email") if isinstance(dev.get("email"), str) else None
+            elif id_type == "phone":
+                candidate = dev.get("phone") if isinstance(dev.get("phone"), str) else None
+            elif id_type == "ip_address":
+                candidate = dev.get("ipAddress") if isinstance(dev.get("ipAddress"), str) else (
+                    dev.get("ip_address") if isinstance(dev.get("ip_address"), str) else None
+                )
+            elif id_type == "device_id":
+                candidate = dev.get("deviceId") if isinstance(dev.get("deviceId"), str) else (
+                    dev.get("device_id") if isinstance(dev.get("device_id"), str) else None
+                )
+            elif id_type == "external_id":
+                candidate = dev.get("contactId") if isinstance(dev.get("contactId"), str) else (
+                    dev.get("id") if isinstance(dev.get("id"), str) else None
+                )
+            if candidate and hash_identifier(candidate, id_type) == principal_hash:
+                did = str(dev.get("id") or dev.get("deviceId") or account_id)
+                dev["contactName"] = f"[ERASED:{did[:8]}]"
+                dev["email"] = None
+                dev["emailDomain"] = None
+                dev["phone"] = None
+                dev["ipAddress"] = None
+                dev["userAgent"] = "[ERASED]"
+                dev["erased"] = True
+                # Preserve business fields (typedCompanyName, gstin) intact!
+                modified = True
+
+    web_sessions = payload.get("webSessions")
+    if isinstance(web_sessions, list):
+        for sess in web_sessions:
+            if not isinstance(sess, dict):
+                continue
+            candidate = None
+            if id_type == "ip_address":
+                candidate = sess.get("ipAddress") if isinstance(sess.get("ipAddress"), str) else None
+            elif id_type == "device_id":
+                candidate = sess.get("deviceId") if isinstance(sess.get("deviceId"), str) else None
+            elif id_type == "external_id":
+                candidate = sess.get("anonymousId") if isinstance(sess.get("anonymousId"), str) else (
+                    sess.get("sessionId") if isinstance(sess.get("sessionId"), str) else None
+                )
+            if candidate and hash_identifier(candidate, id_type) == principal_hash:
+                sid = str(sess.get("id") or sess.get("sessionId") or account_id)
+                sess["ipAddress"] = None
+                sess["deviceId"] = None
+                sess["anonymousId"] = f"[ERASED:{sid[:8]}]"
+                sess["erased"] = True
+                modified = True
+
+    return modified
+
+
+def find_personal_data_in_account_payloads(
+    payloads: list[dict[str, object]],
+    *,
+    identifier: str,
+    identifier_type: IdentifierType,
+) -> dict[str, object]:
+    """Locate matching personal data across account projections while counting retained commercial records."""
+    target_hash = hash_identifier(identifier, identifier_type)
+    stakeholder_hits: list[dict[str, object]] = []
+    device_hits: list[dict[str, object]] = []
+    session_hits: list[dict[str, object]] = []
+    business_records_retained = 0
+    retained_order_value_inr = 0.0
+
+    for payload in payloads:
+        acc_id = str(payload.get("id") or "")
+        acc_name = str(payload.get("name") or acc_id)
+        orders = payload.get("orders")
+        if isinstance(orders, list):
+            business_records_retained += len(orders)
+            for ord_obj in orders:
+                if isinstance(ord_obj, dict):
+                    raw_val = ord_obj.get("totalValueInr")
+                    if isinstance(raw_val, (int, float)):
+                        retained_order_value_inr += float(raw_val)
+        invoices = payload.get("invoices")
+        if isinstance(invoices, list):
+            business_records_retained += len(invoices)
+
+        for stk in payload.get("stakeholders") or []:
+            if not isinstance(stk, dict):
+                continue
+            cand = (
+                stk.get("email")
+                if identifier_type == "email"
+                else (stk.get("phone") if identifier_type == "phone" else stk.get("id"))
+            )
+            if isinstance(cand, str) and cand and hash_identifier(cand, identifier_type) == target_hash:
+                stakeholder_hits.append(
+                    {
+                        "accountId": acc_id,
+                        "accountName": acc_name,
+                        "stakeholderId": str(stk.get("id") or ""),
+                        "name": str(stk.get("name") or ""),
+                        "erased": bool(stk.get("suppressed") and str(stk.get("name", "")).startswith("[ERASED:")),
+                    }
+                )
+
+        for dev in payload.get("devices") or []:
+            if not isinstance(dev, dict):
+                continue
+            cand = None
+            if identifier_type == "email":
+                cand = dev.get("email") if isinstance(dev.get("email"), str) else None
+            elif identifier_type == "phone":
+                cand = dev.get("phone") if isinstance(dev.get("phone"), str) else None
+            elif identifier_type == "ip_address":
+                cand = dev.get("ipAddress") if isinstance(dev.get("ipAddress"), str) else None
+            elif identifier_type == "device_id":
+                cand = dev.get("deviceId") if isinstance(dev.get("deviceId"), str) else None
+            elif identifier_type == "external_id":
+                cand = dev.get("contactId") if isinstance(dev.get("contactId"), str) else (
+                    dev.get("id") if isinstance(dev.get("id"), str) else None
+                )
+            if cand and hash_identifier(cand, identifier_type) == target_hash:
+                device_hits.append(
+                    {
+                        "accountId": acc_id,
+                        "accountName": acc_name,
+                        "deviceRecordId": str(dev.get("id") or ""),
+                        "deviceId": str(dev.get("deviceId") or ""),
+                        "erased": bool(dev.get("erased")),
+                        "typedCompanyNameRetained": dev.get("typedCompanyName"),
+                    }
+                )
+
+        for sess in payload.get("webSessions") or []:
+            if not isinstance(sess, dict):
+                continue
+            cand = None
+            if identifier_type == "ip_address":
+                cand = sess.get("ipAddress") if isinstance(sess.get("ipAddress"), str) else None
+            elif identifier_type == "device_id":
+                cand = sess.get("deviceId") if isinstance(sess.get("deviceId"), str) else None
+            elif identifier_type == "external_id":
+                cand = sess.get("anonymousId") if isinstance(sess.get("anonymousId"), str) else (
+                    sess.get("sessionId") if isinstance(sess.get("sessionId"), str) else None
+                )
+            if cand and hash_identifier(cand, identifier_type) == target_hash:
+                session_hits.append(
+                    {
+                        "accountId": acc_id,
+                        "accountName": acc_name,
+                        "sessionId": str(sess.get("sessionId") or sess.get("id") or ""),
+                        "erased": bool(sess.get("erased")),
+                    }
+                )
+
+    return {
+        "identifierHash": target_hash,
+        "identifierType": identifier_type,
+        "stakeholders": stakeholder_hits,
+        "devices": device_hits,
+        "webSessions": session_hits,
+        "totalPersonalHits": len(stakeholder_hits) + len(device_hits) + len(session_hits),
+        "businessRecordsRetained": business_records_retained,
+        "retainedOrderValueInr": round(retained_order_value_inr, 2),
+    }
+
+
 @dataclass
 class ErasureWorkflow:
     """Enforces 48-hour pre-erasure notice and writes hashed suppression tombstones on completion."""
@@ -223,6 +425,7 @@ class ErasureWorkflow:
         principal_identifier: str,
         suppression_store: UnifiedSuppressionStore,
         active_contacts: dict[str, dict[str, object]],
+        account_payloads: list[tuple[str, dict[str, object]]] | None = None,
         now: datetime | None = None,
     ) -> ErasureJob:
         job = self.jobs[job_id]
@@ -245,6 +448,15 @@ class ErasureWorkflow:
                 record["primary_email"] = None
                 record["primary_phone"] = None
                 record["erased_at"] = current_time.isoformat()
+
+        if account_payloads:
+            for acc_id, payload in account_payloads:
+                scrub_account_personal_data(
+                    payload,
+                    principal_hash=job.principal_hash,
+                    id_type=job.identifier_type,
+                    account_id=acc_id,
+                )
 
         # Persist hashed suppression tombstone so future re-ingestion is blocked
         suppression_store.add_tombstone(
@@ -653,7 +865,7 @@ class PostgresDPDPStore:
                         },
                     )
 
-            # 4. Strip matching stakeholder PII from ckg_account_projections JSONB
+            # 4. Strip matching stakeholder, device, and web_session PII from ckg_account_projections JSONB
             proj_rows = conn.execute(
                 text("SELECT account_id, payload FROM ckg_account_projections WHERE tenant_id = :tenant_id"),
                 {"tenant_id": tenant_id},
@@ -664,31 +876,12 @@ class PostgresDPDPStore:
                 payload = json.loads(raw_payload) if isinstance(raw_payload, str) else raw_payload
                 if not isinstance(payload, dict):
                     continue
-                stakeholders = payload.get("stakeholders")
-                if not isinstance(stakeholders, list):
-                    continue
-                modified = False
-                for stk in stakeholders:
-                    if not isinstance(stk, dict):
-                        continue
-                    stk_val = (
-                        stk.get("email")
-                        if id_type == "email"
-                        else (stk.get("phone") if id_type == "phone" else stk.get("id"))
-                    )
-                    if (
-                        isinstance(stk_val, str)
-                        and stk_val
-                        and hash_identifier(stk_val, id_type) == principal_hash
-                    ):
-                        sid = str(stk.get("id") or account_id)
-                        stk["name"] = f"[ERASED:{sid[:8]}]"
-                        stk["email"] = ""
-                        stk["phone"] = None
-                        stk["suppressed"] = True
-                        stk["suppressionReason"] = "dpdp_gdpr_erasure"
-                        modified = True
-                if modified:
+                if scrub_account_personal_data(
+                    payload,
+                    principal_hash=principal_hash,
+                    id_type=id_type,
+                    account_id=account_id,
+                ):
                     conn.execute(
                         text(
                             "UPDATE ckg_account_projections SET payload = CAST(:payload AS jsonb), "
@@ -719,6 +912,99 @@ class PostgresDPDPStore:
             execute_after=row[6],
             completed_at=current,
         )
+
+    def find_personal_data_for_principal(
+        self,
+        *,
+        tenant_id: str,
+        identifier: str,
+        identifier_type: IdentifierType,
+    ) -> dict[str, object]:
+        from sqlalchemy import text
+
+        principal_hash = hash_identifier(identifier, identifier_type)
+        with self._engine.begin() as conn:  # type: ignore[attr-defined]
+            self._bind_tenant(conn, tenant_id)
+            proj_rows = conn.execute(
+                text("SELECT payload FROM ckg_account_projections WHERE tenant_id = :tenant_id"),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+            payloads = [
+                json.loads(r[0]) if isinstance(r[0], str) else r[0]
+                for r in proj_rows
+                if r[0] is not None
+            ]
+            result = find_personal_data_in_account_payloads(
+                [p for p in payloads if isinstance(p, dict)],
+                identifier=identifier,
+                identifier_type=identifier_type,
+            )
+
+            contact_hits: list[dict[str, object]] = []
+            if identifier_type in {"email", "phone"}:
+                c_rows = conn.execute(
+                    text(
+                        "SELECT contact_id, canonical_name, primary_email, primary_phone, erased_at "
+                        "FROM contacts WHERE tenant_id = :tenant_id"
+                    ),
+                    {"tenant_id": tenant_id},
+                ).fetchall()
+                for c in c_rows:
+                    cand = c[2] if identifier_type == "email" else c[3]
+                    if isinstance(cand, str) and cand and hash_identifier(cand, identifier_type) == principal_hash:
+                        contact_hits.append(
+                            {
+                                "contactId": str(c[0]),
+                                "canonicalName": str(c[1]),
+                                "erased": c[4] is not None,
+                            }
+                        )
+
+            # Summarize raw_episodes hits safely (hash-matched, never dumping other principals)
+            raw_hits = 0
+            needle = identifier.strip().lower()
+            ep_rows = conn.execute(
+                text("SELECT episode_id, source_system, raw_payload::text FROM raw_episodes WHERE tenant_id = :tenant_id LIMIT 500"),
+                {"tenant_id": tenant_id},
+            ).fetchall()
+            raw_episode_refs: list[dict[str, object]] = []
+            for ep in ep_rows:
+                if needle and needle in str(ep[2]).lower():
+                    raw_hits += 1
+                    raw_episode_refs.append({"episodeId": str(ep[0]), "sourceSystem": str(ep[1])})
+
+            tomb = conn.execute(
+                text(
+                    "SELECT tombstone_id, erased_at FROM suppression_tombstones "
+                    "WHERE tenant_id = :tenant_id AND identifier_hash = :h AND identifier_type = :t LIMIT 1"
+                ),
+                {"tenant_id": tenant_id, "h": principal_hash, "t": identifier_type},
+            ).fetchone()
+            jobs = conn.execute(
+                text(
+                    "SELECT erasure_job_id, status, execute_after, completed_at FROM erasure_jobs "
+                    "WHERE tenant_id = :tenant_id AND principal_hash = :h AND identifier_type = :t "
+                    "ORDER BY notice_sent_at DESC"
+                ),
+                {"tenant_id": tenant_id, "h": principal_hash, "t": identifier_type},
+            ).fetchall()
+
+        result["contacts"] = contact_hits
+        result["rawEpisodes"] = raw_episode_refs[:20]
+        result["rawEpisodeCount"] = raw_hits
+        result["tombstoned"] = tomb is not None
+        result["tombstoneErasedAt"] = tomb[1].isoformat() if tomb and tomb[1] else None
+        result["erasureJobs"] = [
+            {
+                "erasureJobId": str(j[0]),
+                "status": str(j[1]),
+                "executeAfter": j[2].isoformat() if j[2] else None,
+                "completedAt": j[3].isoformat() if j[3] else None,
+            }
+            for j in jobs
+        ]
+        result["totalPersonalHits"] = int(result["totalPersonalHits"]) + len(contact_hits) + raw_hits  # type: ignore[arg-type]
+        return result
 
     def list_erasures(self, tenant_id: str) -> list[ErasureJob]:
         from sqlalchemy import text

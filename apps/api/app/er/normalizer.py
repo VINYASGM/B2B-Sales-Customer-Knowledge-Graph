@@ -1,6 +1,7 @@
 """Indian statutory identifier normalizer (GSTIN, PAN, CIN/LLPIN, +91 E.164, legal suffixes)."""
 from __future__ import annotations
 
+import ipaddress
 import re
 from dataclasses import dataclass
 
@@ -439,3 +440,64 @@ def extract_email_domain(raw_email: str | None) -> str | None:
     if "." in cleaned and " " not in cleaned and "/" not in cleaned:
         return cleaned
     return None
+
+
+_INDIAN_PIN_RE = re.compile(r"\b([1-9][0-9]{5})\b")
+_ADDR_NOISE_RE = re.compile(
+    r"\b(?:plot|no|unit|phase|ph|sector|sec|midc|gidc|sipcot|industrial|ind|estate|area|park|road|rd|street|st|lane|near|opp)\b\.?",
+    re.IGNORECASE,
+)
+_CGNAT_NET = ipaddress.ip_network("100.64.0.0/10")
+
+
+def normalize_indian_pin(raw: str | None) -> str | None:
+    """Extract and validate a strict 6-digit Indian PIN code (first digit 1-9)."""
+    if not raw:
+        return None
+    cleaned = re.sub(r"\s+", "", str(raw))
+    if re.fullmatch(r"[1-9][0-9]{5}", cleaned):
+        return cleaned
+    match = _INDIAN_PIN_RE.search(str(raw))
+    return match.group(1) if match else None
+
+
+def normalize_address(
+    street: str | None,
+    city: str | None = None,
+    pin_code: str | None = None,
+) -> str:
+    """Normalize an Indian industrial postal address for resilient street+PIN matching."""
+    parts = [p for p in (street or "", city or "") if p and p.strip()]
+    joined = " ".join(parts).lower()
+    joined = _ADDR_NOISE_RE.sub(" ", joined)
+    joined = re.sub(r"[^a-z0-9\s]+", " ", joined)
+    pin = normalize_indian_pin(pin_code) or normalize_indian_pin(street)
+    tokens = sorted({t for t in _WHITESPACE_RE.sub(" ", joined).strip().split(" ") if t and t != pin})
+    core = " ".join(tokens)
+    if pin:
+        return f"{core}|{pin}" if core else pin
+    return core
+
+
+def normalize_ip(raw: str | None) -> str | None:
+    """Canonicalize IPv4/IPv6 (unwrapping IPv4-mapped IPv6) via stdlib ipaddress."""
+    if not raw or not str(raw).strip():
+        return None
+    try:
+        addr = ipaddress.ip_address(str(raw).strip())
+        if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:
+            return str(addr.ipv4_mapped)
+        return str(addr)
+    except ValueError:
+        return None
+
+
+def is_private_or_nat_ip(raw: str | None) -> bool:
+    """Return True when IP falls in RFC1918 private, loopback, link-local, or CGNAT space."""
+    norm = normalize_ip(raw)
+    if not norm:
+        return False
+    addr = ipaddress.ip_address(norm)
+    if addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_multicast:
+        return True
+    return isinstance(addr, ipaddress.IPv4Address) and addr in _CGNAT_NET

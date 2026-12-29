@@ -11,7 +11,7 @@ from pydantic import Field
 
 from app.graph.contracts import AuthContext, CamelModel, TerritoryChip
 from app.routers import SSE_HEADERS, format_sse_event, record_audit_event, require_rest_auth
-from app.workflows.territory_query import TerritoryQueryWorkflow
+from app.workflows.territory_query import TerritoryQueryWorkflow, TerritoryStructuredFilters
 from app.workflows.territory_simulator import simulate_territory_plan
 
 router = APIRouter(prefix="/api/territory", tags=["territory"])
@@ -20,6 +20,7 @@ router = APIRouter(prefix="/api/territory", tags=["territory"])
 class TerritoryQueryRequest(CamelModel):
     query: str = Field(default="")
     chips: list[TerritoryChip] | None = None
+    filters: TerritoryStructuredFilters | None = None
     hops: Literal[1, 2] = 2
 
 
@@ -39,7 +40,13 @@ async def query_territory(
     repo = request.app.state.repo
     workflow: TerritoryQueryWorkflow = request.app.state.territory_workflow
     accounts = repo.list_accounts(auth)
-    result = await workflow.execute(accounts=accounts, query=body.query, chips=body.chips, hops=body.hops)
+    result = await workflow.execute(
+        accounts=accounts,
+        query=body.query,
+        chips=body.chips,
+        filters=body.filters,
+        hops=body.hops,
+    )
     return result.model_dump(by_alias=True)
 
 

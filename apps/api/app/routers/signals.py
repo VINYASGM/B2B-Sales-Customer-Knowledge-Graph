@@ -13,6 +13,7 @@ from app.workflows.decision_logs import (
     build_decision_entry,
     compute_signal_calibration,
 )
+from app.workflows.next_need_signals import infer_account_next_needs
 from app.workflows.signal_analytics import compute_signal_analytics
 
 router = APIRouter(prefix="/api", tags=["signals"])
@@ -47,6 +48,28 @@ async def list_signals(
     repo = request.app.state.repo
     signals = repo.list_signals(auth)
     return [s.model_dump(by_alias=True) for s in signals]
+
+
+@router.get("/signals/inferred")
+async def list_inferred_signals(
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
+    repo = request.app.state.repo
+    accounts = repo.list_accounts(auth)
+    health_entries = repo.list_source_health(auth)
+    unreachable = {e.source_system for e in health_entries if e.status == "unreachable"}
+    penalties = {e.source_system: e.penalty for e in health_entries if e.status != "healthy"}
+    inferred = [
+        infer_account_next_needs(
+            acc,
+            accounts,
+            unreachable_sources=unreachable,
+            source_penalties=penalties,
+        ).model_dump(by_alias=True)
+        for acc in accounts
+    ]
+    return inferred
 
 
 @router.get("/signals/analytics")

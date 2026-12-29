@@ -25,6 +25,7 @@ import { buildAccountConfidenceStrip } from "@/lib/graph/confidence";
 import { AccountTimeline } from "@/components/AccountTimeline";
 import { BiTemporalControlBar } from "@/components/BiTemporalControlBar";
 import { CollabAndIntrosPanel, DesignInAndCoachPanel } from "@/components/AccountExtensionsPanels";
+import { AccountBriefSections } from "@/components/AccountBriefSections";
 import type { EvidenceInspectorBundle, GraphEdgeData, GraphNodeData, HeatmapCell } from "@/types/domain";
 
 export default function AccountBriefPage({
@@ -298,8 +299,15 @@ export default function AccountBriefPage({
 
         <Tabs.Content value="brief" className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-            {/* Primary Left Column: Key Facts as clean hairline rows inside 1 card */}
-            <section className="lg:col-span-2 glass-card overflow-hidden" aria-labelledby="claims-heading">
+            <div className="lg:col-span-2 space-y-4 min-w-0">
+              <AccountBriefSections
+                accountId={account.id}
+                asOf={asOf}
+                systemAsOf={systemAsOf}
+                onOpenEvidence={(pid, lbl) => openEvidence(pid, lbl)}
+              />
+              {/* Primary Left Column: Key Facts as clean hairline rows inside 1 card */}
+              <section className="glass-card overflow-hidden" aria-labelledby="claims-heading">
               <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between gap-2">
                 <h2 id="claims-heading" className="text-[16px] font-semibold">Key facts</h2>
                 <span className="text-xs text-[var(--color-text-secondary)] tabular-nums">
@@ -353,6 +361,7 @@ export default function AccountBriefPage({
                 </ul>
               )}
             </section>
+            </div>
 
             {/* Right Supporting Rail: Sources Checked + Draft Email */}
             <div className="space-y-4 lg:sticky lg:top-20">

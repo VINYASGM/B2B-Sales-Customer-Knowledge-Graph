@@ -9,8 +9,11 @@ from dataclasses import dataclass, field
 from app.er.normalizer import (
     canonicalize_company_name,
     extract_email_domain,
+    normalize_address,
     normalize_email,
     normalize_indian_phone,
+    normalize_indian_pin,
+    normalize_ip,
     parse_cin,
     validate_gstin,
     validate_pan,
@@ -110,6 +113,64 @@ class EntityRecord:
     epistemic_tier: str = "OBSERVED_FACT"
     recorded_at: str = ""
     extra_fields: dict[str, object] = field(default_factory=dict)
+    shipping_addresses: tuple[str, ...] = ()
+    pin_codes: tuple[str, ...] = ()
+    ip_addresses: tuple[str, ...] = ()
+    device_ids: tuple[str, ...] = ()
+
+
+class SharedIpRegistry:
+    """Tracks shared NAT, office gateway, and ISP CGNAT IPs as supernode hubs excluded from auto-merge."""
+
+    def __init__(
+        self,
+        *,
+        known_nat_ips: Sequence[str] = (),
+        min_distinct_orgs: int = 3,
+    ) -> None:
+        self.min_distinct_orgs = max(2, min_distinct_orgs)
+        self._explicit_shared: set[str] = set()
+        self._ip_orgs: dict[str, set[str]] = defaultdict(set)
+        for ip in known_nat_ips:
+            norm = normalize_ip(ip)
+            if norm:
+                self._explicit_shared.add(norm)
+
+    def mark_shared(self, raw_ip: str) -> None:
+        norm = normalize_ip(raw_ip)
+        if norm:
+            self._explicit_shared.add(norm)
+
+    def observe(self, raw_ip: str | None, org_key: str) -> None:
+        norm = normalize_ip(raw_ip)
+        if norm and org_key.strip():
+            self._ip_orgs[norm].add(org_key.strip().lower())
+
+    @classmethod
+    def from_records(
+        cls,
+        records: Sequence[EntityRecord],
+        *,
+        known_nat_ips: Sequence[str] = (),
+        min_distinct_orgs: int = 3,
+    ) -> SharedIpRegistry:
+        reg = cls(known_nat_ips=known_nat_ips, min_distinct_orgs=min_distinct_orgs)
+        for rec in records:
+            org_key = rec.pan or (canonicalize_company_name(rec.name).core_name or rec.xref_id)
+            for ip in rec.ip_addresses:
+                reg.observe(ip, org_key)
+        return reg
+
+    def is_shared_ip(self, raw_ip: str | None) -> tuple[bool, str | None]:
+        norm = normalize_ip(raw_ip)
+        if not norm:
+            return False, None
+        if norm in self._explicit_shared:
+            return True, f"explicit_nat_or_gateway:{norm}"
+        orgs = self._ip_orgs.get(norm)
+        if orgs and len(orgs) >= self.min_distinct_orgs:
+            return True, f"shared_across_{len(orgs)}_distinct_orgs:{norm}"
+        return False, None
 
 
 @dataclass(frozen=True, slots=True)
@@ -211,6 +272,7 @@ def build_blocking_keys(
     record: EntityRecord,
     *,
     blacklist: SharedEmailBlacklist | None = None,
+    shared_ip_registry: SharedIpRegistry | None = None,
     verify_gstin_checksum: bool = True,
 ) -> tuple[str, ...]:
     """Compute typed deterministic & trigram blocking keys, excluding supernode hubs."""
@@ -258,6 +320,31 @@ def build_blocking_keys(
         for gram in _name_trigrams(norm_name.core_name):
             keys.add(f"tri:{gram}")
 
+    for raw_pin in record.pin_codes:
+        pin = normalize_indian_pin(raw_pin)
+        if pin:
+            keys.add(f"pin:{pin}")
+
+    for raw_addr in record.shipping_addresses:
+        addr_key = normalize_address(raw_addr, record.city)
+        if addr_key and "|" in addr_key:
+            keys.add(f"addr:{addr_key}")
+
+    for raw_ip in record.ip_addresses:
+        norm_ip = normalize_ip(raw_ip)
+        if not norm_ip:
+            continue
+        if shared_ip_registry is not None:
+            is_shared, _ = shared_ip_registry.is_shared_ip(norm_ip)
+            if is_shared:
+                continue
+        keys.add(f"ip:{norm_ip}")
+
+    for raw_dev in record.device_ids:
+        dev = raw_dev.strip().lower()
+        if dev:
+            keys.add(f"dev:{dev}")
+
     return tuple(sorted(keys))
 
 
@@ -265,11 +352,13 @@ def generate_candidate_pairs(
     records: Sequence[EntityRecord],
     *,
     blacklist: SharedEmailBlacklist | None = None,
+    shared_ip_registry: SharedIpRegistry | None = None,
     max_block_size: int = 50,
     verify_gstin_checksum: bool = True,
 ) -> BlockingResult:
     """Generate deduplicated candidate xref pairs via smart blocking with supernode isolation."""
     bl = blacklist or SharedEmailBlacklist()
+    ip_reg = shared_ip_registry or SharedIpRegistry.from_records(records)
     n = len(records)
     naive = n * (n - 1) // 2
 
@@ -286,9 +375,21 @@ def generate_candidate_pairs(
                 isolated.append(SupernodeNotice(block_key=key, block_size=1, reason=reason))
                 seen_isolated_keys.add(key)
 
+        for raw_ip in rec.ip_addresses:
+            is_shared, ip_reason = ip_reg.is_shared_ip(raw_ip)
+            if is_shared:
+                norm_ip = normalize_ip(raw_ip) or raw_ip
+                key = f"ip:{norm_ip}"
+                if key not in seen_isolated_keys:
+                    isolated.append(
+                        SupernodeNotice(block_key=key, block_size=3, reason=ip_reason or "shared_ip_supernode")
+                    )
+                    seen_isolated_keys.add(key)
+
         for bkey in build_blocking_keys(
             rec,
             blacklist=bl,
+            shared_ip_registry=ip_reg,
             verify_gstin_checksum=verify_gstin_checksum,
         ):
             blocks[bkey].append(rec)

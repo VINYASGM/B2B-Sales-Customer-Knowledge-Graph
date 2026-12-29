@@ -11,8 +11,9 @@ from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 
 from app.graph.contracts import AuditEvent, AuditLogger, AuthContext, TokenVerifier
-from app.workflows.account_brief import AccountBriefWorkflow
-from app.workflows.lead_discovery import LeadDiscoveryWorkflow
+from app.workflows.account_brief import AccountBriefWorkflow, match_accounts_by_lookup
+from app.workflows.lead_discovery import LeadDiscoveryWorkflow, discover_public_lookalikes
+from app.workflows.next_need_signals import infer_account_next_needs
 from app.workflows.territory_query import TerritoryQueryWorkflow
 
 from .auth import InsufficientScopeError, InvalidTokenError
@@ -57,6 +58,39 @@ READ_ONLY_TOOLS: list[dict[str, Any]] = [
                 "icp_keywords": {"type": "array", "items": {"type": "string"}},
                 "technographic_keywords": {"type": "array", "items": {"type": "string"}},
             },
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "lookup_account",
+        "description": "Look up an account by company name, GSTIN, PAN, CIN, email domain, or phone (read-only).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"query": {"type": "string"}},
+            "required": ["query"],
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "discover_public_leads",
+        "description": "Rank public-record companies that have never ordered (order_count=0) resembling existing customers.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "top_k": {"type": "integer"},
+                "industry": {"type": "string"},
+                "pin_prefix": {"type": "string"},
+            },
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "get_next_need_inference",
+        "description": "Infer buying stage, project activity, and likely next product needs with evidence citations.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"account_id": {"type": "string"}},
+            "required": ["account_id"],
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False},
     },
@@ -274,6 +308,46 @@ async def _handle_tool_call(
                 "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}],
                 "structuredContent": payload,
             },
+        )
+
+    if tool_name == "lookup_account":
+        q_text = str(arguments.get("query", ""))
+        hits = match_accounts_by_lookup(repo.list_accounts(auth), q_text)
+        payload = {"hits": [h.model_dump(by_alias=True) for h in hits]}
+        _emit_audit(audit_logger, auth, action="mcp.tools_call", resource=tool_name, outcome="allowed", metadata={"hits": len(hits)})
+        return _jsonrpc_result(
+            req_id,
+            {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}], "structuredContent": payload},
+        )
+
+    if tool_name == "discover_public_leads":
+        res = discover_public_lookalikes(
+            repo.list_accounts(auth),
+            repo.list_prospects(auth),
+            top_k=int(arguments.get("top_k", 10)),
+            industry=arguments.get("industry"),
+            pin_prefix=arguments.get("pin_prefix"),
+        )
+        payload = res.model_dump(by_alias=True)
+        _emit_audit(audit_logger, auth, action="mcp.tools_call", resource=tool_name, outcome="allowed", metadata={"leads": len(res.leads)})
+        return _jsonrpc_result(
+            req_id,
+            {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}], "structuredContent": payload},
+        )
+
+    if tool_name == "get_next_need_inference":
+        account_id = str(arguments.get("account_id", ""))
+        account = repo.get_account(account_id, auth)
+        if account is None:
+            _emit_audit(audit_logger, auth, action="mcp.tools_call", resource=tool_name, outcome="denied", metadata={"account_id": account_id})
+            return _jsonrpc_error(req_id, -32004, "Account not found or unauthorized")
+        peers = repo.list_accounts(auth)
+        inf = infer_account_next_needs(account, peers)
+        payload = inf.model_dump(by_alias=True)
+        _emit_audit(audit_logger, auth, action="mcp.tools_call", resource=tool_name, outcome="allowed", metadata={"account_id": account_id})
+        return _jsonrpc_result(
+            req_id,
+            {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}], "structuredContent": payload},
         )
 
     _emit_audit(audit_logger, auth, action="mcp.tools_call", resource=tool_name, outcome="denied")

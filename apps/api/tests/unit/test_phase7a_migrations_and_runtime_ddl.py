@@ -25,7 +25,7 @@ def _script_dir() -> ScriptDirectory:
 def test_alembic_has_single_head_and_merges_both_branches() -> None:
     script = _script_dir()
     heads = script.get_heads()
-    assert heads == ["0008_evidence_reviews_docs"]
+    assert heads == ["0009_commerce_er_prospects_dpdp"]
 
     ancestors = {rev.revision for rev in script.walk_revisions("base", "heads")}
     assert "0002_audit_partition_helper" in ancestors
@@ -35,6 +35,7 @@ def test_alembic_has_single_head_and_merges_both_branches() -> None:
     assert "0006_compliance_and_scim_tables" in ancestors
     assert "0007_writebacks_and_phase6_rls" in ancestors
     assert "0008_evidence_reviews_docs" in ancestors
+    assert "0009_commerce_er_prospects_dpdp" in ancestors
 
 
 def test_snapshot_migration_defines_schema_rls_and_grants() -> None:

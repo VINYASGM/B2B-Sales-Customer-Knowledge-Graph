@@ -1,0 +1,240 @@
+{
+  "version": "1.0.0",
+  "description": "Labeled ER evaluation pairs for addresses, Indian PIN codes, shared NAT IPs, typos, and personal/role emails.",
+  "sharedNatIps": [
+    "203.0.113.42"
+  ],
+  "pairs": [
+    {
+      "id": "er-true-typo-gstin",
+      "category": "true_merge_typo_gstin",
+      "expectedDecision": "AUTO_MERGE",
+      "left": {
+        "xref_id": "g1-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "erp",
+        "source_record_id": "erp-1",
+        "episode_id": "ep-1",
+        "name": "Apex Robotics & Drives Pvt. Ltd.",
+        "pan": "AAECA1024B",
+        "gstin": "29AAECA1024B1ZE",
+        "city": "Bengaluru",
+        "pin_codes": [
+          "560058"
+        ],
+        "shipping_addresses": [
+          "Plot 16, Peenya Industrial Area Phase 3, Bengaluru 560058"
+        ]
+      },
+      "right": {
+        "xref_id": "g1-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-1",
+        "episode_id": "ep-2",
+        "name": "Apex Robotix Pvt",
+        "gstin": "29AAECA1024B1ZE",
+        "city": "Bengaluru",
+        "pin_codes": [
+          "560058"
+        ],
+        "shipping_addresses": [
+          "Plot 16, Peenya Ind Area Ph 3, Bengaluru 560058"
+        ]
+      }
+    },
+    {
+      "id": "er-true-multisite-pan-domain",
+      "category": "true_merge_multisite_pan",
+      "expectedDecision": "AUTO_MERGE",
+      "left": {
+        "xref_id": "g2-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "erp",
+        "source_record_id": "erp-2",
+        "episode_id": "ep-3",
+        "name": "Bajaj Precision Robotics Pvt. Ltd.",
+        "pan": "AABCB4821K",
+        "gstin": "27AABCB4821K1ZQ",
+        "domain": "bajajrobotics.in",
+        "city": "Pune",
+        "pin_codes": [
+          "411026"
+        ],
+        "shipping_addresses": [
+          "Plot 10, Bhosari MIDC Sector 7, Pune 411026"
+        ]
+      },
+      "right": {
+        "xref_id": "g2-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "erp",
+        "source_record_id": "erp-3",
+        "episode_id": "ep-4",
+        "name": "Bajaj Precision Robotics - Bengaluru Plant",
+        "gstin": "29AABCB4821K1ZM",
+        "domain": "bajajrobotics.in",
+        "city": "Bengaluru",
+        "pin_codes": [
+          "560058"
+        ],
+        "shipping_addresses": [
+          "Plot 40, Peenya Industrial Area Phase 3, Bengaluru 560058"
+        ]
+      }
+    },
+    {
+      "id": "er-neg-gmail",
+      "category": "negative_personal_email",
+      "expectedDecisionNot": "AUTO_MERGE",
+      "left": {
+        "xref_id": "g3-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-3",
+        "episode_id": "ep-5",
+        "name": "Alpha Motors India",
+        "email": "buyer.india@gmail.com",
+        "city": "Pune",
+        "pin_codes": [
+          "411026"
+        ]
+      },
+      "right": {
+        "xref_id": "g3-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-4",
+        "episode_id": "ep-6",
+        "name": "Zenith Controls Pune",
+        "email": "buyer.india@gmail.com",
+        "city": "Pune",
+        "pin_codes": [
+          "411026"
+        ]
+      }
+    },
+    {
+      "id": "er-neg-role-email",
+      "category": "negative_role_email",
+      "expectedDecisionNot": "AUTO_MERGE",
+      "left": {
+        "xref_id": "g4-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-5",
+        "episode_id": "ep-7",
+        "name": "Kaveri Components",
+        "email": "purchase@element14.com",
+        "city": "Chennai"
+      },
+      "right": {
+        "xref_id": "g4-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-6",
+        "episode_id": "ep-8",
+        "name": "Malabar Hydraulics",
+        "email": "purchase@element14.com",
+        "city": "Chennai"
+      }
+    },
+    {
+      "id": "er-neg-shared-nat-ip-and-pin",
+      "category": "negative_shared_nat_ip_industrial_pin",
+      "expectedDecisionNot": "AUTO_MERGE",
+      "expectSharedIpBlocked": true,
+      "left": {
+        "xref_id": "g5-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-7",
+        "episode_id": "ep-9",
+        "name": "Apex Robotics & Drives Pvt. Ltd.",
+        "ip_addresses": [
+          "203.0.113.42"
+        ],
+        "pin_codes": [
+          "560058"
+        ],
+        "city": "Bengaluru"
+      },
+      "right": {
+        "xref_id": "g5-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-8",
+        "episode_id": "ep-10",
+        "name": "Peenya CNC Spindles LLP",
+        "ip_addresses": [
+          "203.0.113.42"
+        ],
+        "pin_codes": [
+          "560058"
+        ],
+        "city": "Bengaluru"
+      }
+    },
+    {
+      "id": "er-neg-shared-nat-ip-third-company",
+      "category": "negative_shared_nat_ip_industrial_pin",
+      "expectedDecisionNot": "AUTO_MERGE",
+      "expectSharedIpBlocked": true,
+      "left": {
+        "xref_id": "g6-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-9",
+        "episode_id": "ep-11",
+        "name": "Peenya CNC Spindles LLP",
+        "ip_addresses": [
+          "203.0.113.42"
+        ],
+        "pin_codes": [
+          "560058"
+        ],
+        "city": "Bengaluru"
+      },
+      "right": {
+        "xref_id": "g6-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-10",
+        "episode_id": "ep-12",
+        "name": "Kaveri Solar Inverters Pvt. Ltd.",
+        "ip_addresses": [
+          "203.0.113.42"
+        ],
+        "pin_codes": [
+          "560058"
+        ],
+        "city": "Bengaluru"
+      }
+    },
+    {
+      "id": "er-borderline-phone-fuzzy-no-gstin",
+      "category": "borderline_possible_match",
+      "expectedDecision": "POSSIBLE_MATCH",
+      "left": {
+        "xref_id": "g7-l",
+        "tenant_id": "tenant-demo",
+        "source_system": "crm",
+        "source_record_id": "crm-7",
+        "episode_id": "ep-13",
+        "name": "Deccan Motion Systems",
+        "phone": "+919822544556",
+        "city": "Pune"
+      },
+      "right": {
+        "xref_id": "g7-r",
+        "tenant_id": "tenant-demo",
+        "source_system": "web",
+        "source_record_id": "web-14",
+        "episode_id": "ep-14",
+        "name": "Deccan Motion Sys",
+        "phone": "9822544556",
+        "city": "Nagpur"
+      }
+    }
+  ]
+}

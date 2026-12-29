@@ -85,3 +85,74 @@ def test_gold_eval_precision_recall_thresholds() -> None:
     precision, recall = _precision_recall(tp, fp, fn)
     assert precision >= 0.95, f"Gold Eval precision {precision:.3f} below threshold 0.95"
     assert recall >= 0.95, f"Gold Eval recall {recall:.3f} below threshold 0.95"
+
+
+def test_er_address_pin_and_shared_ip_gold_evals() -> None:
+    import sys
+
+    api_root = Path(__file__).resolve().parents[1] / "apps" / "api"
+    if str(api_root) not in sys.path:
+        sys.path.insert(0, str(api_root))
+
+    from app.er.blocking import EntityRecord, SharedIpRegistry
+    from app.er.matcher import EntityMatcher
+
+    gold_path = Path(__file__).parent / "fixtures" / "er_address_ip_gold.json"
+    data = json.loads(gold_path.read_text(encoding="utf-8"))
+    matcher = EntityMatcher(shared_ip_registry=SharedIpRegistry(known_nat_ips=data.get("sharedNatIps", [])))
+
+    tp = fp = fn = 0
+    for pair in data["pairs"]:
+        left_raw, right_raw = pair["left"], pair["right"]
+        left = EntityRecord(
+            xref_id=left_raw["xref_id"],
+            tenant_id=left_raw["tenant_id"],
+            source_system=left_raw["source_system"],
+            source_record_id=left_raw["source_record_id"],
+            episode_id=left_raw["episode_id"],
+            name=left_raw["name"],
+            pan=left_raw.get("pan"),
+            gstin=left_raw.get("gstin"),
+            email=left_raw.get("email"),
+            domain=left_raw.get("domain"),
+            phone=left_raw.get("phone"),
+            city=left_raw.get("city"),
+            shipping_addresses=tuple(left_raw.get("shipping_addresses") or ()),
+            pin_codes=tuple(left_raw.get("pin_codes") or ()),
+            ip_addresses=tuple(left_raw.get("ip_addresses") or ()),
+        )
+        right = EntityRecord(
+            xref_id=right_raw["xref_id"],
+            tenant_id=right_raw["tenant_id"],
+            source_system=right_raw["source_system"],
+            source_record_id=right_raw["source_record_id"],
+            episode_id=right_raw["episode_id"],
+            name=right_raw["name"],
+            pan=right_raw.get("pan"),
+            gstin=right_raw.get("gstin"),
+            email=right_raw.get("email"),
+            domain=right_raw.get("domain"),
+            phone=right_raw.get("phone"),
+            city=right_raw.get("city"),
+            shipping_addresses=tuple(right_raw.get("shipping_addresses") or ()),
+            pin_codes=tuple(right_raw.get("pin_codes") or ()),
+            ip_addresses=tuple(right_raw.get("ip_addresses") or ()),
+        )
+        score = matcher.score_pair(left, right)
+        predicted_merge = score.decision == "AUTO_MERGE"
+        expected_merge = pair.get("expectedDecision") == "AUTO_MERGE"
+        if predicted_merge and expected_merge:
+            tp += 1
+        elif predicted_merge and not expected_merge:
+            fp += 1
+        elif not predicted_merge and expected_merge:
+            fn += 1
+
+        if pair.get("expectedDecision"):
+            assert score.decision == pair["expectedDecision"], f"{pair['id']}: {score}"
+        if pair.get("expectedDecisionNot"):
+            assert score.decision != pair["expectedDecisionNot"], f"{pair['id']}: {score}"
+
+    precision, recall = _precision_recall(tp, fp, fn)
+    assert precision >= 0.95, f"ER address/IP precision {precision:.3f} < 0.95"
+    assert recall >= 0.95, f"ER address/IP recall {recall:.3f} < 0.95"

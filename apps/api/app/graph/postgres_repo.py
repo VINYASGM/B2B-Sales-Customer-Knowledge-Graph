@@ -13,6 +13,8 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
+from app.compliance.dpdp import find_personal_data_in_account_payloads
+from app.compliance.suppression import IdentifierType
 from app.core.audit import AuditLogger as CoreAuditLogger
 from app.core.auth import OIDCResourceServer
 from app.core.config import Settings, get_settings
@@ -26,6 +28,8 @@ from app.graph.contracts import (
     AccountRecord,
     AuditEvent,
     AuthContext,
+    CustomEntityRecord,
+    EntityTypeDefinition,
     EpistemicKind,
     EvidenceInspectorBundle,
     EvidenceReviewAction,
@@ -34,9 +38,11 @@ from app.graph.contracts import (
     GlobalGraphResponse,
     PossibleMatchCase,
     PossibleMatchSide,
+    PublicProspectRecord,
     SemanticSearchHit,
     SignalItem,
     SourceDocumentRecord,
+    SourceHealthEntry,
     apply_match_decision_to_account,
 )
 from app.graph.tei import EMBEDDING_DIM, TeiEmbeddingClient
@@ -1127,6 +1133,195 @@ class PostgresGraphRepository:
                 },
             )
         return doc
+
+    def list_prospects(self, auth: AuthContext) -> list[PublicProspectRecord]:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            rows = conn.execute(
+                text(
+                    "SELECT payload FROM ckg_public_prospects "
+                    "WHERE tenant_id = :tenant_id AND order_count = 0 ORDER BY prospect_id"
+                ),
+                {"tenant_id": auth.tenant_id},
+            ).fetchall()
+        return [PublicProspectRecord.model_validate(r[0]) for r in rows]
+
+    def upsert_prospect(self, prospect: PublicProspectRecord, auth: AuthContext) -> PublicProspectRecord:
+        if prospect.order_count != 0:
+            raise ValueError("Public prospects stored in ckg_public_prospects must have order_count == 0.")
+        scoped = prospect if prospect.tenant_id == auth.tenant_id else prospect.model_copy(update={"tenant_id": auth.tenant_id})
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_public_prospects (tenant_id, prospect_id, payload, order_count, updated_at)
+                    VALUES (:tenant_id, :prospect_id, CAST(:payload AS jsonb), 0, now())
+                    ON CONFLICT (tenant_id, prospect_id)
+                    DO UPDATE SET payload = EXCLUDED.payload, order_count = 0, updated_at = now()
+                    """
+                ),
+                {
+                    "tenant_id": auth.tenant_id,
+                    "prospect_id": scoped.id,
+                    "payload": scoped.model_dump_json(by_alias=True),
+                },
+            )
+        return scoped
+
+    def list_entity_types(self, auth: AuthContext) -> list[EntityTypeDefinition]:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            rows = conn.execute(
+                text("SELECT payload FROM ckg_entity_types WHERE tenant_id = :tenant_id ORDER BY type_key"),
+                {"tenant_id": auth.tenant_id},
+            ).fetchall()
+        return [EntityTypeDefinition.model_validate(r[0]) for r in rows]
+
+    def register_entity_type(self, defn: EntityTypeDefinition, auth: AuthContext) -> EntityTypeDefinition:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_entity_types (tenant_id, type_key, payload, created_at)
+                    VALUES (:tenant_id, :type_key, CAST(:payload AS jsonb), now())
+                    ON CONFLICT (tenant_id, type_key)
+                    DO UPDATE SET payload = EXCLUDED.payload
+                    """
+                ),
+                {
+                    "tenant_id": auth.tenant_id,
+                    "type_key": defn.type_key,
+                    "payload": defn.model_dump_json(by_alias=True),
+                },
+            )
+        return defn
+
+    def list_custom_entities(
+        self,
+        auth: AuthContext,
+        *,
+        type_key: str | None = None,
+        account_id: str | None = None,
+    ) -> list[CustomEntityRecord]:
+        clauses = ["tenant_id = :tenant_id"]
+        params: dict[str, object] = {"tenant_id": auth.tenant_id}
+        if type_key:
+            clauses.append("type_key = :type_key")
+            params["type_key"] = type_key
+        if account_id:
+            clauses.append("account_id = :account_id")
+            params["account_id"] = account_id
+        sql = f"SELECT payload FROM ckg_custom_entities WHERE {' AND '.join(clauses)} ORDER BY ingested_at DESC"
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            rows = conn.execute(text(sql), params).fetchall()
+        return [CustomEntityRecord.model_validate(r[0]) for r in rows]
+
+    def upsert_custom_entity(self, entity: CustomEntityRecord, auth: AuthContext) -> CustomEntityRecord:
+        ing_raw = entity.ingested_at.replace("Z", "+00:00") if entity.ingested_at else datetime.now(UTC).isoformat()
+        ing_dt = datetime.fromisoformat(ing_raw)
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_custom_entities (
+                        tenant_id, entity_id, type_key, account_id, payload, valid_from, ingested_at
+                    )
+                    VALUES (
+                        :tenant_id, :entity_id, :type_key, :account_id, CAST(:payload AS jsonb), :valid_from, :ingested_at
+                    )
+                    ON CONFLICT (tenant_id, entity_id)
+                    DO UPDATE SET type_key = EXCLUDED.type_key, account_id = EXCLUDED.account_id,
+                                  payload = EXCLUDED.payload, valid_from = EXCLUDED.valid_from,
+                                  ingested_at = EXCLUDED.ingested_at
+                    """
+                ),
+                {
+                    "tenant_id": auth.tenant_id,
+                    "entity_id": entity.entity_id,
+                    "type_key": entity.type_key,
+                    "account_id": entity.account_id,
+                    "payload": entity.model_dump_json(by_alias=True),
+                    "valid_from": entity.valid_from,
+                    "ingested_at": ing_dt,
+                },
+            )
+        return entity
+
+    def list_source_health(self, auth: AuthContext) -> list[SourceHealthEntry]:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            rows = conn.execute(
+                text(
+                    "SELECT source_system, status, penalty::float, last_checked_at, error_detail "
+                    "FROM ckg_source_health WHERE tenant_id = :tenant_id ORDER BY source_system"
+                ),
+                {"tenant_id": auth.tenant_id},
+            ).fetchall()
+        return [
+            SourceHealthEntry(
+                source_system=str(r[0]),
+                status=r[1],
+                penalty=float(r[2]),
+                last_checked_at=r[3].isoformat() if hasattr(r[3], "isoformat") else str(r[3]),
+                error_detail=str(r[4]) if r[4] is not None else None,
+            )
+            for r in rows
+        ]
+
+    def set_source_health(self, entry: SourceHealthEntry, auth: AuthContext) -> SourceHealthEntry:
+        src = entry.source_system.strip().lower()
+        checked = datetime.fromisoformat(entry.last_checked_at) if entry.last_checked_at else datetime.now(UTC)
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO ckg_source_health (
+                        tenant_id, source_system, status, penalty, last_checked_at, error_detail
+                    )
+                    VALUES (
+                        :tenant_id, :source_system, :status, :penalty, :last_checked_at, :error_detail
+                    )
+                    ON CONFLICT (tenant_id, source_system)
+                    DO UPDATE SET status = EXCLUDED.status, penalty = EXCLUDED.penalty,
+                                  last_checked_at = EXCLUDED.last_checked_at, error_detail = EXCLUDED.error_detail
+                    """
+                ),
+                {
+                    "tenant_id": auth.tenant_id,
+                    "source_system": src,
+                    "status": entry.status,
+                    "penalty": entry.penalty,
+                    "last_checked_at": checked,
+                    "error_detail": entry.error_detail,
+                },
+            )
+        return entry.model_copy(update={"source_system": src, "last_checked_at": checked.isoformat()})
+
+    def find_personal_data(
+        self,
+        auth: AuthContext,
+        identifier: str,
+        identifier_type: str,
+    ) -> dict[str, object]:
+        with self._sync_engine.begin() as conn:
+            self._bind_rls(conn, auth)
+            rows = conn.execute(
+                text("SELECT payload FROM ckg_account_projections WHERE tenant_id = :tenant_id"),
+                {"tenant_id": auth.tenant_id},
+            ).fetchall()
+        payloads = [json.loads(r[0]) if isinstance(r[0], str) else r[0] for r in rows if r[0] is not None]
+        from typing import cast
+
+        return find_personal_data_in_account_payloads(
+            [p for p in payloads if isinstance(p, dict)],
+            identifier=identifier,
+            identifier_type=cast(IdentifierType, identifier_type),
+        )
 
     def close(self) -> None:
         self._sync_engine.dispose()

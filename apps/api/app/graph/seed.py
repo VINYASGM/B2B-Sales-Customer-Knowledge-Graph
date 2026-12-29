@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
-from typing import Literal
+from pathlib import Path
+from typing import Literal, cast
 from uuid import uuid4
+
+from app.compliance.dpdp import find_personal_data_in_account_payloads
+from app.compliance.suppression import IdentifierType
 
 from .bitemporal_query import (
     assemble_global_graph,
@@ -19,27 +24,74 @@ from .contracts import (
     ClaimItem,
     ContestedClusterInfo,
     CoverageCheck,
+    CustomEntityRecord,
+    DeviceRecord,
     DraftOutreach,
+    EntityTypeDefinition,
     EpistemicKind,
     EvidenceInspectorBundle,
     EvidenceReviewAction,
     EvidenceReviewRecord,
+    ExternalSignalRecord,
     FlaggedIssue,
     GlobalGraphResponse,
     GraphEdgeData,
     GraphNodeData,
     HierarchyInfo,
     HierarchyTier,
+    OrderRecord,
     PossibleMatchCase,
     PossibleMatchSide,
+    PostalAddress,
     ProvenanceRecord,
+    PublicProspectRecord,
     SemanticSearchHit,
     SignalItem,
     SourceDocumentRecord,
+    SourceHealthEntry,
     Stakeholder,
     TimelineEvent,
+    WebSessionRecord,
     apply_match_decision_to_account,
 )
+
+_SYNTHETIC_SAMPLE_PATH = Path(__file__).resolve().parents[1] / "ingestion" / "samples" / "synthetic_b2b_bundle.json"
+
+
+def load_synthetic_bundle_data() -> dict[str, object]:
+    """Load deterministic synthetic B2B commerce/session/prospect bundle if present."""
+    if not _SYNTHETIC_SAMPLE_PATH.exists():
+        return {}
+    return json.loads(_SYNTHETIC_SAMPLE_PATH.read_text(encoding="utf-8"))
+
+
+def _enrich_accounts_with_synthetic(accounts: list[AccountRecord]) -> list[AccountRecord]:
+    bundle = load_synthetic_bundle_data()
+    raw_accounts = bundle.get("accounts")
+    if not isinstance(raw_accounts, list):
+        return accounts
+    by_id = {str(item.get("id")): item for item in raw_accounts if isinstance(item, dict) and item.get("id")}
+    enriched: list[AccountRecord] = []
+    for acc in accounts:
+        raw = by_id.get(acc.id)
+        if raw is None:
+            enriched.append(acc)
+            continue
+        enriched.append(
+            acc.model_copy(
+                update={
+                    "email_domains": list(raw.get("emailDomains") or []),
+                    "phones": list(raw.get("phones") or []),
+                    "addresses": [PostalAddress.model_validate(a) for a in (raw.get("addresses") or [])],
+                    "product_categories": list(raw.get("productCategories") or []),
+                    "orders": [OrderRecord.model_validate(o) for o in (raw.get("orders") or [])],
+                    "web_sessions": [WebSessionRecord.model_validate(s) for s in (raw.get("webSessions") or [])],
+                    "devices": [DeviceRecord.model_validate(d) for d in (raw.get("devices") or [])],
+                    "external_signals": [ExternalSignalRecord.model_validate(es) for es in (raw.get("externalSignals") or [])],
+                }
+            )
+        )
+    return enriched
 
 
 def _seed_accounts() -> list[AccountRecord]:
@@ -413,7 +465,29 @@ class InMemoryGraphRepository:
     """Thread-safe in-memory repository used standalone prior to P1 DB adapter wiring."""
 
     def __init__(self, *, seed: bool = True) -> None:
-        self._accounts = _seed_accounts() if seed else []
+        self._accounts = _enrich_accounts_with_synthetic(_seed_accounts()) if seed else []
+        bundle = load_synthetic_bundle_data() if seed else {}
+        raw_prospects = bundle.get("prospects")
+        self._prospects: list[PublicProspectRecord] = (
+            [PublicProspectRecord.model_validate(p) for p in raw_prospects if isinstance(p, dict)]
+            if isinstance(raw_prospects, list)
+            else []
+        )
+        raw_etypes = bundle.get("entityTypes")
+        self._entity_types: dict[tuple[str, str], EntityTypeDefinition] = {}
+        if isinstance(raw_etypes, list):
+            for et in raw_etypes:
+                if isinstance(et, dict):
+                    defn = EntityTypeDefinition.model_validate(et)
+                    self._entity_types[("tenant-demo", defn.type_key)] = defn
+        raw_cents = bundle.get("customEntities")
+        self._custom_entities: dict[tuple[str, str], CustomEntityRecord] = {}
+        if isinstance(raw_cents, list):
+            for ce in raw_cents:
+                if isinstance(ce, dict):
+                    rec = CustomEntityRecord.model_validate(ce)
+                    self._custom_entities[("tenant-demo", rec.entity_id)] = rec
+        self._source_health: dict[tuple[str, str], SourceHealthEntry] = {}
         self._signals: list[SignalItem] = (
             [
                 SignalItem(
@@ -856,3 +930,73 @@ class InMemoryGraphRepository:
     def save_source_document(self, doc: SourceDocumentRecord, auth: AuthContext) -> SourceDocumentRecord:
         self._source_docs[(auth.tenant_id, doc.doc_id)] = doc
         return doc
+
+    def list_prospects(self, auth: AuthContext) -> list[PublicProspectRecord]:
+        return [p for p in self._prospects if p.tenant_id == auth.tenant_id]
+
+    def upsert_prospect(self, prospect: PublicProspectRecord, auth: AuthContext) -> PublicProspectRecord:
+        scoped = prospect if prospect.tenant_id == auth.tenant_id else prospect.model_copy(update={"tenant_id": auth.tenant_id})
+        for idx, existing in enumerate(self._prospects):
+            if existing.id == scoped.id and existing.tenant_id == auth.tenant_id:
+                self._prospects[idx] = scoped
+                return scoped
+        self._prospects.append(scoped)
+        return scoped
+
+    def list_entity_types(self, auth: AuthContext) -> list[EntityTypeDefinition]:
+        return [v for (tid, _), v in sorted(self._entity_types.items()) if tid == auth.tenant_id]
+
+    def register_entity_type(self, defn: EntityTypeDefinition, auth: AuthContext) -> EntityTypeDefinition:
+        self._entity_types[(auth.tenant_id, defn.type_key)] = defn
+        return defn
+
+    def list_custom_entities(
+        self,
+        auth: AuthContext,
+        *,
+        type_key: str | None = None,
+        account_id: str | None = None,
+    ) -> list[CustomEntityRecord]:
+        out: list[CustomEntityRecord] = []
+        for (tid, _), rec in self._custom_entities.items():
+            if tid != auth.tenant_id:
+                continue
+            if type_key and rec.type_key != type_key:
+                continue
+            if account_id and rec.account_id != account_id:
+                continue
+            out.append(rec)
+        return out
+
+    def upsert_custom_entity(self, entity: CustomEntityRecord, auth: AuthContext) -> CustomEntityRecord:
+        self._custom_entities[(auth.tenant_id, entity.entity_id)] = entity
+        return entity
+
+    def list_source_health(self, auth: AuthContext) -> list[SourceHealthEntry]:
+        return [v for (tid, _), v in sorted(self._source_health.items()) if tid == auth.tenant_id]
+
+    def set_source_health(self, entry: SourceHealthEntry, auth: AuthContext) -> SourceHealthEntry:
+        self._source_health[(auth.tenant_id, entry.source_system.strip().lower())] = entry.model_copy(
+            update={"source_system": entry.source_system.strip().lower()}
+        )
+        return self._source_health[(auth.tenant_id, entry.source_system.strip().lower())]
+
+    def find_personal_data(
+        self,
+        auth: AuthContext,
+        identifier: str,
+        identifier_type: str,
+    ) -> dict[str, object]:
+        payloads = [a.model_dump(by_alias=True) for a in self.list_accounts(auth)]
+        res = find_personal_data_in_account_payloads(
+            payloads,
+            identifier=identifier,
+            identifier_type=cast(IdentifierType, identifier_type),
+        )
+        res["contacts"] = []
+        res["rawEpisodes"] = []
+        res["rawEpisodeCount"] = 0
+        res["tombstoned"] = False
+        res["tombstoneErasedAt"] = None
+        res["erasureJobs"] = []
+        return res

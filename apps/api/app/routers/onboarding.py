@@ -7,13 +7,24 @@ import hmac
 import json
 import os
 import time
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, Literal
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import PlainTextResponse
 from pydantic import Field
 
-from app.graph.contracts import AuthContext, CamelModel
+from app.graph.contracts import (
+    AuthContext,
+    CamelModel,
+    CustomEntityRecord,
+    DeviceRecord,
+    ExternalSignalRecord,
+    OrderRecord,
+    WebSessionRecord,
+)
 from app.ingestion.bom_rfq import ChannelKind, parse_channel_message
 from app.ingestion.customer_service import ingest_customer_content
 from app.ingestion.models import EpisodeFormat, thaw_json
@@ -75,6 +86,11 @@ async def download_onboarding_sample(
         if not sample_path.exists():
             raise HTTPException(status_code=404, detail="Sample bundle file not found.")
         return json.loads(sample_path.read_text(encoding="utf-8"))
+    if kind == "synthetic-bundle":
+        sample_path = _resolve_sample_path("synthetic_b2b_bundle.json")
+        if not sample_path.exists():
+            raise HTTPException(status_code=404, detail="Synthetic bundle file not found.")
+        return json.loads(sample_path.read_text(encoding="utf-8"))
     if kind == "flat-csv":
         sample_path = _resolve_sample_path("showcase_import.csv")
         if not sample_path.exists():
@@ -84,7 +100,137 @@ async def download_onboarding_sample(
             media_type="text/csv; charset=utf-8",
             headers={"Content-Disposition": 'attachment; filename="showcase_import.csv"'},
         )
-    raise HTTPException(status_code=404, detail=f"Unknown sample kind '{kind}'. Use bundle-json or flat-csv.")
+    raise HTTPException(status_code=404, detail=f"Unknown sample kind '{kind}'. Use bundle-json, synthetic-bundle, or flat-csv.")
+
+
+class IncrementalEventItem(CamelModel):
+    event_kind: Literal["order", "web_session", "device", "external_signal", "custom_entity"]
+    account_id: str | None = None
+    payload: dict[str, Any]
+
+
+class IncrementalEventsRequest(CamelModel):
+    events: list[IncrementalEventItem] = Field(min_length=1, max_length=100)
+
+
+@router.post("/events", status_code=status.HTTP_201_CREATED)
+async def ingest_incremental_events(
+    body: IncrementalEventsRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
+) -> dict[str, object]:
+    """Incrementally append orders, web sessions, devices, external signals, or custom entities without full rebuild."""
+    repo = request.app.state.repo
+    now = datetime.now(UTC)
+    now_iso = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    ingested: list[dict[str, object]] = []
+    modified_accounts: dict[str, Any] = {}
+
+    for item in body.events:
+        if item.event_kind == "custom_entity":
+            raw = dict(item.payload)
+            raw.setdefault("entityId", f"ce-{uuid4().hex[:10]}")
+            raw.setdefault("accountId", item.account_id)
+            raw.setdefault("validFrom", now.date().isoformat())
+            raw["ingestedAt"] = now_iso
+            ce = CustomEntityRecord.model_validate(raw)
+            saved = repo.upsert_custom_entity(ce, auth)
+            ingested.append(
+                {
+                    "eventKind": "custom_entity",
+                    "entityId": saved.entity_id,
+                    "accountId": saved.account_id,
+                    "validFrom": saved.valid_from,
+                    "ingestedAt": saved.ingested_at,
+                }
+            )
+            continue
+
+        if not item.account_id:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=f"accountId is required for event_kind={item.event_kind!r}.",
+            )
+        acc = modified_accounts.get(item.account_id) or repo.get_account(item.account_id, auth)
+        if acc is None:
+            raise HTTPException(status_code=404, detail=f"Account {item.account_id!r} not found.")
+
+        raw = dict(item.payload)
+        raw["ingestedAt"] = now_iso
+        if item.event_kind == "order":
+            raw.setdefault("id", f"ord-inc-{uuid4().hex[:8]}")
+            raw.setdefault("validFrom", str(raw.get("orderDate") or now.date().isoformat()))
+            raw.setdefault("provenanceId", f"prov-inc-{uuid4().hex[:8]}")
+            order = OrderRecord.model_validate(raw)
+            acc = acc.model_copy(update={"orders": [*acc.orders, order]})
+            ingested.append(
+                {
+                    "eventKind": "order",
+                    "id": order.id,
+                    "accountId": acc.id,
+                    "validFrom": order.valid_from,
+                    "ingestedAt": order.ingested_at,
+                }
+            )
+        elif item.event_kind == "web_session":
+            raw.setdefault("id", f"sess-inc-{uuid4().hex[:8]}")
+            raw.setdefault("validFrom", str(raw.get("startedAt") or now_iso)[:10])
+            raw.setdefault("provenanceId", f"prov-inc-{uuid4().hex[:8]}")
+            sess = WebSessionRecord.model_validate(raw)
+            acc = acc.model_copy(update={"web_sessions": [*acc.web_sessions, sess]})
+            ingested.append(
+                {
+                    "eventKind": "web_session",
+                    "id": sess.id,
+                    "accountId": acc.id,
+                    "validFrom": sess.valid_from,
+                    "ingestedAt": sess.ingested_at,
+                }
+            )
+        elif item.event_kind == "device":
+            raw.setdefault("id", f"dev-inc-{uuid4().hex[:8]}")
+            raw.setdefault("provenanceId", f"prov-inc-{uuid4().hex[:8]}")
+            raw.setdefault("lastSeenAt", now_iso)
+            raw.pop("ingestedAt", None)
+            dev = DeviceRecord.model_validate(raw)
+            acc = acc.model_copy(update={"devices": [*acc.devices, dev]})
+            ingested.append(
+                {
+                    "eventKind": "device",
+                    "id": dev.id,
+                    "accountId": acc.id,
+                    "validFrom": dev.last_seen_at[:10],
+                    "ingestedAt": now_iso,
+                }
+            )
+        elif item.event_kind == "external_signal":
+            raw.setdefault("id", f"ext-inc-{uuid4().hex[:8]}")
+            raw.setdefault("validFrom", str(raw.get("observedAt") or now.date().isoformat()))
+            raw.setdefault("lastSeenAt", str(raw.get("observedAt") or now.date().isoformat()))
+            raw.setdefault("provenanceId", f"prov-inc-{uuid4().hex[:8]}")
+            sig = ExternalSignalRecord.model_validate(raw)
+            acc = acc.model_copy(update={"external_signals": [*acc.external_signals, sig]})
+            ingested.append(
+                {
+                    "eventKind": "external_signal",
+                    "id": sig.id,
+                    "accountId": acc.id,
+                    "validFrom": sig.valid_from,
+                    "ingestedAt": sig.ingested_at,
+                }
+            )
+        modified_accounts[acc.id] = acc
+
+    for acc in modified_accounts.values():
+        repo.upsert_account(acc, auth)
+
+    record_audit_event(
+        request,
+        action="onboarding.events.incremental",
+        resource="onboarding:events",
+        metadata={"count": len(ingested)},
+    )
+    return {"accepted": len(ingested), "ingested": ingested}
 
 
 @router.post("/preview")

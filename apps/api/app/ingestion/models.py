@@ -12,7 +12,7 @@ from uuid import uuid4
 
 ConnectorMode = Literal["replay", "live"]
 EpisodeFormat = Literal["csv", "json", "ndjson"]
-IdentifierType = Literal["email", "phone", "pan", "external_id"]
+IdentifierType = Literal["email", "phone", "pan", "external_id", "ip_address", "device_id"]
 SuppressionChannel = Literal["all", "email", "whatsapp", "phone", "linkedin", "lead_discovery"]
 QuarantineSeverity = Literal["warning", "high", "critical"]
 

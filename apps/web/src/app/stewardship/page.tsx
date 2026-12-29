@@ -150,6 +150,21 @@ export default function StewardshipWorkbenchPage() {
                       <span>{m.sharedEmailWarning}</span>
                     </div>
                   )}
+                  <div className="flex flex-wrap gap-1.5 text-[11.5px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)]">
+                      {m.sharedEmailWarning ? "shared email guarded" : "corporate email/domain"}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)]">
+                      {m.reason.toLowerCase().includes("ip")
+                        ? "shared IP / NAT supernode ignored"
+                        : "shared IP / NAT guard active"}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)]">
+                      {m.reason.toLowerCase().includes("pin")
+                        ? "PIN-only match capped"
+                        : "statutory PAN/GSTIN weighted"}
+                    </span>
+                  </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px]">
                     {[

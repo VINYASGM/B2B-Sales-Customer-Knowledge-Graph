@@ -67,12 +67,20 @@ function AccountsHubContent() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const qDigits = q.replace(/\D+/g, "");
     const list = accounts.filter((a) => {
       if (status === "fire" && !a.activeFire.hasFire) return false;
       if (status === "contested" && !a.contestedCluster.isContested) return false;
       if (territoryFilter !== "all" && a.territory !== territoryFilter) return false;
       if (industryFilter !== "all" && a.industry !== industryFilter) return false;
       if (!q) return true;
+      const inDomains = (a.emailDomains ?? []).some((d) => d.toLowerCase().includes(q));
+      const inEmails = a.stakeholders.some((s) => !s.suppressed && s.email.toLowerCase().includes(q));
+      const inPhones =
+        qDigits.length >= 6 &&
+        [...(a.phones ?? []), ...a.stakeholders.map((s) => s.phone ?? "")].some((ph) =>
+          ph.replace(/\D+/g, "").includes(qDigits)
+        );
       return (
         a.name.toLowerCase().includes(q) ||
         a.hierarchy.legalEntity.toLowerCase().includes(q) ||
@@ -80,7 +88,10 @@ function AccountsHubContent() {
         a.hierarchy.gstin.toLowerCase().includes(q) ||
         (a.hierarchy.cin ?? "").toLowerCase().includes(q) ||
         a.region.toLowerCase().includes(q) ||
-        a.industry.toLowerCase().includes(q)
+        a.industry.toLowerCase().includes(q) ||
+        inDomains ||
+        inEmails ||
+        inPhones
       );
     });
     return [...list].sort((a, b) =>
@@ -89,6 +100,27 @@ function AccountsHubContent() {
         : a.name.localeCompare(b.name)
     );
   }, [accounts, query, status, territoryFilter, industryFilter, sortMode]);
+
+  const matchBadgeFor = (a: (typeof accounts)[number]): string | null => {
+    const q = query.trim().toLowerCase();
+    if (!q) return null;
+    const qDigits = q.replace(/\D+/g, "");
+    if (a.hierarchy.gstin.toLowerCase().includes(q)) return `Matched GSTIN: ${a.hierarchy.gstin}`;
+    if (a.hierarchy.pan.toLowerCase().includes(q)) return `Matched PAN: ${a.hierarchy.pan}`;
+    const dom = (a.emailDomains ?? []).find((d) => d.toLowerCase().includes(q));
+    if (dom) return `Matched email domain: ${dom}`;
+    if (q.includes("@")) {
+      const stk = a.stakeholders.find((s) => !s.suppressed && s.email.toLowerCase().includes(q));
+      if (stk) return `Matched email: ${stk.email}`;
+    }
+    if (qDigits.length >= 6) {
+      const ph = [...(a.phones ?? []), ...a.stakeholders.map((s) => s.phone ?? "")].find((p) =>
+        p.replace(/\D+/g, "").includes(qDigits)
+      );
+      if (ph) return `Matched phone: ${ph}`;
+    }
+    return `Matched name / region`;
+  };
 
   const totalArr = useMemo(
     () => accounts.reduce((sum, a) => sum + a.arrInrLakhs, 0),
@@ -147,7 +179,7 @@ function AccountsHubContent() {
           <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
             <div className="relative flex-1 min-w-0">
               <label htmlFor="account-filter-input" className="sr-only">
-                Filter accounts by name, PAN, GSTIN, or city
+                Filter accounts by company name, GSTIN, email domain, or phone
               </label>
               <Search
                 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] pointer-events-none"
@@ -158,7 +190,7 @@ function AccountsHubContent() {
                 type="search"
                 value={query}
                 onChange={(e) => updateParams(e.target.value, status)}
-                placeholder="Find by name, PAN, GSTIN, or city…"
+                placeholder="Company name, GSTIN, email domain, or phone…"
                 className="w-full min-h-[40px] pl-9 pr-3.5 glass-input text-sm placeholder:text-[var(--color-text-secondary)]"
               />
             </div>
@@ -375,6 +407,11 @@ function AccountsHubContent() {
                       <div className="text-[13.5px] text-[var(--color-text-secondary)] mt-0.5">
                         {acc.industry}
                       </div>
+                      {matchBadgeFor(acc) && (
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)] text-[11.5px] font-mono">
+                          {matchBadgeFor(acc)}
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-4 align-middle">
                       <div className="text-[var(--color-text-primary)]">{acc.region}</div>
