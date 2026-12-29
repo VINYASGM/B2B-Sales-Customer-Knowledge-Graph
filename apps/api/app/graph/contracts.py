@@ -80,6 +80,7 @@ class ClaimItem(CamelModel):
     ingested_at: str | None = None
     invalidated_at: str | None = None
     diff_state: DiffState = "unchanged"
+    explanation: str | None = None
 
 
 class Stakeholder(CamelModel):
@@ -404,6 +405,7 @@ UncertaintyLabel = Literal[
     "uncertain_single_weak",
     "disputed",
     "degraded_stale",
+    "unknown",
 ]
 CustomFieldType = Literal["string", "number", "boolean", "date", "string_list"]
 SourceHealthStatus = Literal["healthy", "degraded", "unreachable"]
@@ -609,6 +611,7 @@ class CorroborationSummary(CamelModel):
     degraded_by_missing_source: bool = False
     last_seen_at: str
     uncertainty_label: UncertaintyLabel
+    explanation: str | None = None
 
 
 class SourceHealthEntry(CamelModel):

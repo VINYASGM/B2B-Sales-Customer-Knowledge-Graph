@@ -1,6 +1,6 @@
 # Project State
 
-## Current Phase: Phases 0–6 & Phase H Complete (Live External Credentials / Pilot Traffic Pending)
+## Current Phase: Phase 13 Pre-Evals & 6 Bonus Features Complete (Strict TDD)
 **Last Updated**: 2026-12-29
 
 ### Status Overview
@@ -21,11 +21,23 @@
   - Enable Chrome remote debugging (`chrome://inspect/#remote-debugging`) and provision a `thinkgraph` realm user (currently `0` users; only `admin` in `master`) to run the interactive browser SSO login/logout check against `https://localhost`.
   - When moving to external/pilot rollout, configure live third-party connector tokens (`Probe42`/`Tofler`/`GSTN`/`GeM`/CRM), add `CKG_WEBHOOK_SECRET` (if enabling signed webhooks; also pass it through `deploy/docker-compose.yml`), and capture pilot p50/p95 SLA telemetry.
 - **Git & Verification Status**:
-  - Active branch: `feature/production-readiness` (HEAD `44e7e46` + uncommitted Phase 5/6/H/11 changes + refreshed `.antigravity/graph.json` and `docs/architecture/`).
-  - Phase 11 (Full-Canvas `/graph`, 6-Conglomerate Dataset, Unique Per-Node Evidence, Dual Bi-Temporal Time-Travel & `ckg.bundle.v1` Ingestion) completed & deployed live on PostgreSQL 17:
-    - Alembic head: **`0008_evidence_reviews_docs`** (26 chars <= `VARCHAR(32)` `alembic_version.version_num`), **`33`** RLS-forced tables (`ckg_evidence_reviews`, `ckg_source_documents` `t/t`, `ckg_app rolbypassrls = f`).
-    - Reseeded live stack (`scripts/seed-showcase.py`): `6` conglomerates, `14` accounts (`15` rows incl. pre-existing account in DB), `114` unique showcase nodes (`64` company + `50` person), `287` relational `graph_edges` (`0` orphan endpoints, `0` orphan `evidence_ids`), `370` unique provenance records, `28` `ckg_source_documents`, `406` `raw_episodes`.
-    - Live `PostgresGraphRepository` checks: Sahyadri distinct hashes (`5d364844` vs `c9db1e70`), cross-tenant fail-closed (`None`), dual bi-temporal (`48.5L` present vs `34.0L` at `2025-05-01`, `1` timeline event at `system_as_of=2025-01-01`), `ckg_evidence_reviews` RLS write+read smoke verified & cleaned.
-    - Verified tests: API unit `232/232` (227 + 5 compose contract tests), web unit `20/20`, root hooks `103/103`, web `typecheck`/`lint`/`build` exit `0` (13 routes incl. `/graph`).
-    - Graphify refreshed: `.antigravity/graph.json` (`2898` AST nodes, `8210` edges), `docs/architecture/` (`3022` notes + `graph.canvas`).
-    - Browser visual QA pending: Chrome remote debugging port (`chrome://inspect/#remote-debugging`) is not enabled (`DevToolsActivePort` ENOENT).
+  - Active branch: **`feat/pre-evals-and-bonus-features`** (branched from `main`, preserving unrelated dirty files in `deploy/` and `__pycache__`).
+  - Phase 13 ADR: **`docs/adr/0017-pre-evals-and-bonus-features.md`** (`ADR-0016` already occupied by commerce/DPDP DSR).
+  - Pre-Eval ER Benchmark (`evals/fixtures/hard_messy_er_benchmark.json`, 128 pairs / 8 categories): **Match Rate `98.44%`**, **False-Merge Rate `0.00%`**, **Precision `100.00%`**, **Recall `100.00%`**, **Possible-Match Rate `16.41%`**, **Supernode FP `0`**, **PIN-Only FP `0`**.
+  - Pre-Eval Latency Baseline (`scripts/benchmark_latency.py`, in-process, zero network):
+    - `account_lookup`: p50 `0.050 ms` / p95 `0.057 ms`
+    - `account_brief`: p50 `15.438 ms` / p95 `17.642 ms`
+    - `territory_query`: p50 `15.551 ms` / p95 `27.941 ms`
+    - `er_matching` (256 records): p50 `2620.103 ms` / p95 `3507.628 ms` (baseline candidate for per-record memoization if ER batch latency becomes a target)
+  - Verified Phase 13 suites:
+    - `evals/`: **`7/7` passed** (`test_gold_evals.py` + `test_hard_er_benchmark.py`)
+    - API unit tests: **`282/282` non-docker passed** + **`5/5` `test_phase10_deploy_auth_contract.py` passed** (**`287/287`** total)
+    - Web tests: **`34/34` passed**; `npm run typecheck`, `npm run lint` (`0` errors, `3` pre-existing warnings), and `npm run build` (`14/14` static pages, `13` routes) exited `0`
+    - Graphify refreshed: `.antigravity/graph.json` (**`2860` AST nodes, `7055` edges, `168` communities**), `docs/architecture/` (`3021` notes + `graph.canvas`)
+  - Note on Windows pytest exit: running all unit tests in one process hit Python 3.13 ProactorEventLoop `0xc0000008` during `anyio` `TestClient` socket GC on two runs; clean isolated run via `subprocess` passed `282/282` exit `0`, and `test_writeback_gate.py` / `test_phase5_webhook_and_writeback_exec.py` passed `3/3` and `6/6` standalone.
+  - Live browser smoke test (desktop `1280×800` + mobile `375×812`, FastAPI memory/air-gapped `:8000` + Next.js dev `:3005`):
+    - **PASS**: `/accounts/bajaj-precision-robotics` `AccountBriefSections` (all 5 regions + 5 `Why:` explanations + active-fire pause), `EvidenceDrawer` open + `Escape` close, `Phone 1-screen`/`Full brief` toggle, dark/light contrast, zero horizontal overflow (`1265/1280` desktop, `375/375` mobile), all 4 mobile touch targets exact `44px` height (`44×44` Call/Email, `151×44` See proof/Full brief).
+    - **Fixed live**: duplicate hero `<header>` hidden in `Phone 1-screen` mode in [accounts/[id]/page.tsx](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/apps/web/src/app/accounts/[id]/page.tsx) (`MobileOneScreenBrief.top`: `735.85px` → **`187.63px`**; `scrollHeight`: `1484px` → `935px`; `typecheck`/`lint` `0` errors, `34/34` web tests passed).
+    - **Open minor notes**: `NEXT_PUBLIC_DEMO_FIXTURES=true` serves static 3-account demo fallback (`bajaj`, `aether-ev`, `iitm`) for `listAccounts`/`getAccount` while `getAccountBrief` hits real FastAPI (`[bajaj, kavach]`); `favicon.ico` 404; bottom `See proof`/`Full brief` row ~120px behind fixed `"Phone menu"` at `375×812`; `h1` absent in `Phone 1-screen` mode (`<h2>` used); pre-existing `AppShell.tsx` `"ThinkGra..."` truncation & `"Knowledge Graph"` wrap at `375px`; full non-demo OIDC browser QA still requires provisioned `thinkgraph` realm user.
+    - Both local dev servers stopped cleanly after smoke test.
+  - Historical Phase 11 live stack status preserved: Alembic `0008_evidence_reviews_docs`, `33` RLS-forced tables (plus `0009_commerce_er_prospects_dpdp` per `ADR-0016`).

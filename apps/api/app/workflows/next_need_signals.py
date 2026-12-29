@@ -10,7 +10,8 @@ from datetime import UTC, datetime
 from pydantic import Field
 
 from app.er.corroboration import SourceObservation, compute_corroboration
-from app.graph.contracts import AccountRecord, CamelModel, EpistemicKind, SignalItem
+from app.graph.contracts import AccountRecord, CamelModel, EpistemicKind, SignalItem, UncertaintyLabel
+from app.graph.explanations import explain_next_need, explain_stage_and_industry
 
 _TIER_PRIORITY: dict[str, int] = {
     "critical_push": 0,
@@ -30,6 +31,7 @@ class NextNeedItem(CamelModel):
     sources: list[str] = Field(default_factory=list)
     evidence_pillars: list[str] = Field(default_factory=list)
     degraded: bool = False
+    explanation: str | None = None
 
 
 class AccountNeedInference(CamelModel):
@@ -43,6 +45,9 @@ class AccountNeedInference(CamelModel):
     evidence_pillars_used: list[str] = Field(default_factory=list)
     degraded: bool = False
     suppressed_by_fire: bool = False
+    uncertainty_label: UncertaintyLabel = "moderate_confidence"
+    stage_explanation: str = ""
+    industry_explanation: str = ""
 
 
 def _ordered_categories(acc: AccountRecord) -> set[str]:
@@ -243,16 +248,25 @@ def infer_account_next_needs(
         if corr.degraded_by_missing_source:
             any_degraded = True
         pillars_global.update(pillars)
+        rationale_text = "; ".join(rationale_parts) or "Graph signal correlation"
         needs.append(
             NextNeedItem(
                 product_category=cat,
-                rationale="; ".join(rationale_parts) or "Graph signal correlation",
+                rationale=rationale_text,
                 confidence=corr.corroborated_confidence,
                 epistemic=EpistemicKind.AI_INFERENCE,
                 evidence_ids=list(dict.fromkeys(ev_ids)),
                 sources=corr.sources,
                 evidence_pillars=pillars,
                 degraded=corr.degraded_by_missing_source,
+                explanation=explain_next_need(
+                    product_category=cat,
+                    evidence_pillars=pillars,
+                    sources=corr.sources,
+                    confidence=corr.corroborated_confidence,
+                    rationale=rationale_text,
+                    degraded=corr.degraded_by_missing_source,
+                ),
             )
         )
 
@@ -261,14 +275,69 @@ def infer_account_next_needs(
         pillars_global.add("own_history")
 
     needs.sort(key=lambda n: (-n.confidence, -len(n.evidence_pillars), n.product_category))
-    ind_conf = 0.92 if (account.orders and account.external_signals) else (0.78 if account.orders else 0.65)
-    if unreach:
-        ind_conf = round(ind_conf * 0.85, 4)
+
+    cited_claim_count = sum(1 for c in account.claims if c.provenance_id in account.provenance)
+    active_session_count = sum(1 for s in account.web_sessions if not s.erased)
+    ext_signal_count = len(account.external_signals)
+    max_corr_conf = max((n.confidence for n in needs), default=0.0)
+    max_indep_sources = max((len(n.sources) for n in needs), default=0)
+    no_hard_evidence = (
+        len(account.orders) == 0
+        and active_session_count == 0
+        and ext_signal_count == 0
+        and cited_claim_count == 0
+    )
+    only_weak_signal = (
+        len(account.orders) == 0
+        and active_session_count == 0
+        and cited_claim_count == 0
+        and ext_signal_count <= 1
+        and max_indep_sources <= 1
+        and max_corr_conf < 0.45
+    )
+    is_unknown = no_hard_evidence or only_weak_signal
+
+    if is_unknown:
+        buying_stage = "unknown"
+        inferred_industry = "unknown"
+        ind_conf = 0.0
+        uncertainty_label: UncertaintyLabel = "unknown"
+        project_activity = "Insufficient verified activity"
+    else:
+        inferred_industry = account.industry
+        ind_conf = 0.92 if (account.orders and account.external_signals) else (0.78 if account.orders else 0.65)
+        if unreach:
+            ind_conf = round(ind_conf * 0.85, 4)
+        if any_degraded:
+            uncertainty_label = "degraded_stale"
+        elif ind_conf >= 0.85:
+            uncertainty_label = "high_confidence"
+        elif ind_conf >= 0.65:
+            uncertainty_label = "moderate_confidence"
+        else:
+            uncertainty_label = "uncertain_single_weak"
+
+    stage_explanation, industry_explanation = explain_stage_and_industry(
+        is_unknown=is_unknown,
+        buying_stage=buying_stage,
+        inferred_industry=inferred_industry,
+        order_count=len(account.orders),
+        active_session_count=active_session_count,
+        external_signal_count=ext_signal_count,
+        cited_claim_count=cited_claim_count,
+        max_signal_confidence=max_corr_conf,
+        has_tender=has_tender,
+        has_abandoned=bool(recent_abandoned),
+        has_hiring=has_hiring,
+        has_import=has_import,
+        last_order_age=last_order_age,
+        degraded=any_degraded,
+    )
 
     return AccountNeedInference(
         account_id=account.id,
         account_name=account.name,
-        inferred_industry=account.industry,
+        inferred_industry=inferred_industry,
         inferred_industry_confidence=ind_conf,
         project_activity=project_activity,
         buying_stage=buying_stage,
@@ -276,6 +345,9 @@ def infer_account_next_needs(
         evidence_pillars_used=sorted(pillars_global),
         degraded=any_degraded,
         suppressed_by_fire=account.active_fire.has_fire,
+        uncertainty_label=uncertainty_label,
+        stage_explanation=stage_explanation,
+        industry_explanation=industry_explanation,
     )
 
 

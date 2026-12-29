@@ -137,3 +137,11 @@ flowchart TD
 - **Codebase Memory Substrate**: `.antigravity/graph.json`, Obsidian ADRs (`docs/adr/`, `ADR-0001`–`ADR-0010`), and `docs/architecture/`.
 - **Behavioral Skills Suite** (`.agents/skills/`): `to-prd`, `design-an-interface`, `tdd`, `git-guardrails`, `think-first`, `simplify`, `surgical-edits`, `goal-driven-dev`, `coderabbit-remediate`.
 - **Review Gates**: `.coderabbit.yaml`, `.github/workflows/coderabbit.yml`, `.antigravity/scripts/parse-coderabbit-review.js`.
+
+---
+
+### 4. Phase 13 Architectural Updates (`ADR-0017`)
+- **Zero-Cycle Explanation Module**: Shared deterministic rationale builders live in `apps/api/app/graph/explanations.py` so both `app.er.corroboration` and `app.workflows.*` consume identical plain-English formatting without introducing reverse `er -> workflows` import cycles.
+- **Role-Email Domain Isolation in ER**: `EntityMatcher.score_pair` avoids extracting `corporate_domain` anchors from blocked/role email addresses when `record.domain` is unset, ensuring `shared_email_blocked` cannot be bypassed by shared corporate role mailboxes.
+- **Core-Brand Conflict Guard**: `_has_conflicting_brand_tokens` prevents false merges across distinct companies sharing Indian prefixes (`Sri`), cities, or industrial descriptors in the same PIN code, while preserving minor spelling-drift tolerance (`fuzz.ratio >= 88`).
+- **Dual Account Layout Mode**: `accounts/[id]/page.tsx` supports toggling between full desktop multi-tab brief and `100dvh`-fitted `MobileOneScreenBrief` reusing the shared `EvidenceDrawer` and `account-brief` TanStack Query cache.

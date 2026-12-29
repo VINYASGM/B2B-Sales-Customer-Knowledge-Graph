@@ -18,6 +18,7 @@ from app.graph.contracts import (
     Stakeholder,
     SuppressionChecker,
 )
+from app.graph.explanations import explain_lookalike
 
 
 class DiscoveryCandidate(CamelModel):
@@ -70,6 +71,7 @@ class LookalikeLeadCandidate(CamelModel):
     order_count: int = 0
     last_seen_at: str
     epistemic: EpistemicKind = EpistemicKind.AI_INFERENCE
+    explanation: str | None = None
 
 
 class PublicLeadDiscoveryResult(CamelModel):
@@ -228,6 +230,7 @@ def discover_public_lookalikes(
             for sig in sorted(prospect.external_signals, key=lambda s: s.last_seen_at, reverse=True)
         ]
 
+        anchors = [name for _, name in scored_anchors[:3]]
         leads.append(
             LookalikeLeadCandidate(
                 prospect_id=prospect.id,
@@ -241,13 +244,23 @@ def discover_public_lookalikes(
                 gstin=prospect.gstin,
                 pan=prospect.pan,
                 similarity_score=similarity_score,
-                matched_customer_anchors=[name for _, name in scored_anchors[:3]],
+                matched_customer_anchors=anchors,
                 evidence_reasons=evidence,
                 product_categories=prospect.product_categories,
                 hsn_codes=prospect.hsn_codes,
                 never_ordered_verified=True,
                 order_count=0,
                 last_seen_at=prospect.last_seen_at,
+                explanation=explain_lookalike(
+                    company_name=prospect.company_name,
+                    similarity_score=similarity_score,
+                    anchors=anchors,
+                    hsn_count=len(p_hsns),
+                    cat_count=len(p_cats),
+                    city=prospect.address.city,
+                    state=prospect.address.state,
+                    signal_count=len(evidence),
+                ),
             )
         )
 

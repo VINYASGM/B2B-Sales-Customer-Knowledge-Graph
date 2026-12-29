@@ -15,6 +15,7 @@ from app.er.normalizer import (
     normalize_indian_pin,
     normalize_ip,
     parse_cin,
+    phonetic_company_key,
     validate_gstin,
     validate_pan,
 )
@@ -319,6 +320,10 @@ def build_blocking_keys(
             keys.add(f"prefix:{first_tok[:4]}")
         for gram in _name_trigrams(norm_name.core_name):
             keys.add(f"tri:{gram}")
+
+    phonetic_key = phonetic_company_key(record.name)
+    if len(phonetic_key) >= 4:
+        keys.add(f"phonetic:{phonetic_key}")
 
     for raw_pin in record.pin_codes:
         pin = normalize_indian_pin(raw_pin)

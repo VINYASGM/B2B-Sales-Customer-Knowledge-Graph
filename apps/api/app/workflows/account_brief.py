@@ -20,8 +20,10 @@ from app.graph.contracts import (
     ClaimItem,
     CoverageCheck,
     CustomEntityRecord,
+    EpistemicKind,
     GraphNodeData,
 )
+from app.graph.explanations import explain_claim
 from app.graph.ppr import run_personalized_pagerank
 from app.workflows.llm_router import LlmRouter, ModelTier
 from app.workflows.next_need_signals import infer_account_next_needs
@@ -74,7 +76,27 @@ class AccountBriefPayload(CamelModel):
 
 
 def _filter_cited_claims(account: AccountRecord) -> list[ClaimItem]:
-    return [c for c in account.claims if c.provenance_id in account.provenance]
+    enriched: list[ClaimItem] = []
+    for c in account.claims:
+        prov = account.provenance.get(c.provenance_id)
+        if prov is None:
+            continue
+        if c.epistemic == EpistemicKind.AI_INFERENCE and not c.explanation:
+            c = c.model_copy(
+                update={
+                    "explanation": explain_claim(
+                        label=c.label,
+                        value=c.value,
+                        source_label=prov.source_label,
+                        confidence=prov.confidence,
+                        stale_over_90d=c.stale_over_90d,
+                        has_conflict=prov.conflict_with is not None,
+                        is_inference=True,
+                    )
+                }
+            )
+        enriched.append(c)
+    return enriched
 
 
 def _build_disclosures(
@@ -445,11 +467,22 @@ class AccountBriefWorkflow:
         }
         purchase_history = _build_purchase_history(account)
         browsing_activity = _build_browsing_activity(account)
+        pitch_status = (
+            "suppressed_by_fire"
+            if upsell_suppressed
+            else ("unknown" if need_inf.uncertainty_label == "unknown" else "ready")
+        )
         what_to_pitch: dict[str, object] = {
+            "status": pitch_status,
             "suppressedByFire": upsell_suppressed,
             "buyingStage": need_inf.buying_stage,
             "projectActivity": need_inf.project_activity,
             "inferredIndustry": need_inf.inferred_industry,
+            "inferredIndustryConfidence": need_inf.inferred_industry_confidence,
+            "uncertaintyLabel": need_inf.uncertainty_label,
+            "stageExplanation": need_inf.stage_explanation,
+            "industryExplanation": need_inf.industry_explanation,
+            "explanation": need_inf.stage_explanation,
             "likelyNextNeeds": [] if upsell_suppressed else [n.model_dump(by_alias=True) for n in need_inf.likely_next_needs],
             "degraded": need_inf.degraded,
             "epistemic": "AI_INFERENCE",

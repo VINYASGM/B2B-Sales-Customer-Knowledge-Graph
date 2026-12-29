@@ -93,7 +93,7 @@ CIN_OWNERSHIP_TYPES: dict[str, str] = {
 
 # Ordered longest/most-specific first so compound suffixes canonicalize cleanly.
 _LEGAL_SUFFIX_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"(?:\(\s*opc\s*\)|one\s+person\s+company)\s+(?:private|pvt\.?|p\.?)\s+(?:limited|ltd\.?)\s*$"), "OPC_PRIVATE_LIMITED"),
+    (re.compile(r"(?:\(\s*opc\s*\)|one\s+person\s+company|\bopc)\s+(?:private|pvt\.?|p\.?|\(\s*p\s*\))\s+(?:limited|ltd\.?)\s*$"), "OPC_PRIVATE_LIMITED"),
     (re.compile(r"(?:private|pvt\.?|p\.?|\(\s*p\s*\))\s+(?:limited|ltd\.?)\s*$"), "PRIVATE_LIMITED"),
     (re.compile(r"(?:private|pvt\.?)\s+ltd\s*$"), "PRIVATE_LIMITED"),
     (re.compile(r"(?:public)\s+(?:limited|ltd\.?)\s*$"), "LIMITED"),
@@ -102,6 +102,123 @@ _LEGAL_SUFFIX_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?:limited|ltd\.?)\s*$"), "LIMITED"),
     (re.compile(r"(?:company|co\.?)\s*$"), "COMPANY"),
     (re.compile(r"(?:incorporated|inc\.?)\s*$"), "INC"),
+)
+
+# Declarative B2B abbreviation and airport/city-code expansion table.
+_ABBREVIATION_MAP: dict[str, str] = {
+    "engg": "engineering",
+    "eng": "engineering",
+    "mfg": "manufacturing",
+    "tech": "technologies",
+    "ind": "industries",
+    "inds": "industries",
+    "auto": "automotive",
+    "elec": "electricals",
+    "sys": "systems",
+    "ent": "enterprises",
+    "sol": "solutions",
+    "soln": "solutions",
+    "solns": "solutions",
+    "blr": "bengaluru",
+    "bom": "mumbai",
+    "pnq": "pune",
+    "hyd": "hyderabad",
+    "maa": "chennai",
+}
+
+# Token-level Indian transliteration aliases applied before phonetic digraph folding.
+_INDIAN_TOKEN_ALIASES: dict[str, str] = {
+    "laxmi": "lakshmi",
+    "bishnu": "vishnu",
+    "shree": "shri",
+    "sree": "shri",
+    "sri": "shri",
+    "bharath": "bharat",
+}
+
+# Ordered phonetic folding passes (digraphs/vowels before double-letter collapse).
+_PHONETIC_RULES: tuple[tuple[str, str], ...] = (
+    ("ph", "f"),
+    ("sh", "s"),
+    ("bh", "b"),
+    ("dh", "d"),
+    ("gh", "g"),
+    ("kh", "k"),
+    ("th", "t"),
+    ("x", "ks"),
+    ("w", "v"),
+    ("ee", "i"),
+    ("oo", "u"),
+    ("aa", "a"),
+)
+
+GENERIC_COMPANY_TOKENS: frozenset[str] = frozenset(
+    {
+        "sri",
+        "shri",
+        "shree",
+        "sree",
+        "m",
+        "s",
+        "and",
+        "of",
+        "the",
+        "india",
+        "engineering",
+        "manufacturing",
+        "technologies",
+        "technology",
+        "industries",
+        "industry",
+        "automotive",
+        "electricals",
+        "electrical",
+        "electronics",
+        "systems",
+        "enterprises",
+        "solutions",
+        "works",
+        "motors",
+        "controls",
+        "drives",
+        "robotics",
+        "precision",
+        "metal",
+        "metals",
+        "plastics",
+        "services",
+        "trading",
+        "traders",
+        "suppliers",
+        "exports",
+        "imports",
+        "group",
+        "global",
+        "national",
+        "corporation",
+        "corp",
+        "company",
+        "labs",
+        "lab",
+        "components",
+        "hydraulics",
+        "machinery",
+        "tools",
+        "toolings",
+        "bengaluru",
+        "mumbai",
+        "pune",
+        "hyderabad",
+        "chennai",
+        "delhi",
+        "noida",
+        "ahmedabad",
+        "plant",
+        "unit",
+        "branch",
+        "division",
+        "div",
+    }
 )
 
 _HONORIFIC_PREFIX_RE = re.compile(r"^(?:m\s*/\s*s\.?|messrs\.?)\s+", re.IGNORECASE)
@@ -394,7 +511,9 @@ def canonicalize_company_name(raw: str | None) -> NormalizedCompanyName:
 
     core = re.sub(r"[.\-/]+", " ", core)
     core = _WHITESPACE_RE.sub(" ", core).strip()
-    tokens = tuple(t for t in core.split(" ") if t)
+    raw_tokens = (t for t in core.split(" ") if t)
+    tokens = tuple(_ABBREVIATION_MAP.get(t, t) for t in raw_tokens)
+    core = " ".join(tokens)
 
     suffix_display = {
         "PRIVATE_LIMITED": "Pvt. Ltd.",
@@ -417,6 +536,39 @@ def canonicalize_company_name(raw: str | None) -> NormalizedCompanyName:
         canonical_display=canonical_display,
         tokens=tokens,
     )
+
+
+def _fold_phonetic_token(token: str) -> str:
+    word = _INDIAN_TOKEN_ALIASES.get(token, token)
+    for src, dst in _PHONETIC_RULES:
+        word = word.replace(src, dst)
+    word = re.sub(r"([a-z])\1+", r"\1", word)
+    return word
+
+
+def transliterate_indian_name(raw: str | None) -> str:
+    """Fold Indian transliteration variants and B2B abbreviations into a deterministic string."""
+    norm = canonicalize_company_name(raw)
+    if not norm.tokens:
+        return ""
+    return " ".join(_fold_phonetic_token(tok) for tok in norm.tokens)
+
+
+def phonetic_company_key(raw: str | None) -> str:
+    """Return hyphen-joined phonetic key suitable for ER blocking and similarity comparison."""
+    folded = transliterate_indian_name(raw)
+    return "-".join(folded.split()) if folded else ""
+
+
+def core_brand_tokens(raw: str | None) -> frozenset[str]:
+    """Return phonetic non-generic core brand tokens to guard against false phonetic merges."""
+    norm = canonicalize_company_name(raw)
+    brands = {
+        _fold_phonetic_token(tok)
+        for tok in norm.tokens
+        if tok not in GENERIC_COMPANY_TOKENS and len(tok) >= 2
+    }
+    return frozenset(brands)
 
 
 def normalize_email(raw: str | None) -> str | None:
@@ -443,11 +595,261 @@ def extract_email_domain(raw_email: str | None) -> str | None:
 
 
 _INDIAN_PIN_RE = re.compile(r"\b([1-9][0-9]{5})\b")
+_EXACT_6DIGIT_RE = re.compile(r"^[0-9]{6}$")
 _ADDR_NOISE_RE = re.compile(
     r"\b(?:plot|no|unit|phase|ph|sector|sec|midc|gidc|sipcot|industrial|ind|estate|area|park|road|rd|street|st|lane|near|opp)\b\.?",
     re.IGNORECASE,
 )
 _CGNAT_NET = ipaddress.ip_network("100.64.0.0/10")
+
+PIN_PREFIX2_REGIONS: dict[str, tuple[str, str, str]] = {
+    "11": ("Delhi Region", "Delhi", "07"),
+    "12": ("Haryana Region", "Haryana", "06"),
+    "14": ("Punjab Region", "Punjab", "03"),
+    "20": ("Western UP / NCR Region", "Uttar Pradesh", "09"),
+    "22": ("Lucknow Region", "Uttar Pradesh", "09"),
+    "30": ("Jaipur Region", "Rajasthan", "08"),
+    "36": ("Saurashtra Region", "Gujarat", "24"),
+    "38": ("Ahmedabad Region", "Gujarat", "24"),
+    "39": ("Vadodara / South Gujarat Region", "Gujarat", "24"),
+    "40": ("Mumbai Region", "Maharashtra", "27"),
+    "41": ("Pune Region", "Maharashtra", "27"),
+    "42": ("Nashik Region", "Maharashtra", "27"),
+    "43": ("Aurangabad Region", "Maharashtra", "27"),
+    "44": ("Nagpur Region", "Maharashtra", "27"),
+    "45": ("Indore Region", "Madhya Pradesh", "23"),
+    "46": ("Bhopal Region", "Madhya Pradesh", "23"),
+    "50": ("Hyderabad Region", "Telangana", "36"),
+    "53": ("Visakhapatnam Region", "Andhra Pradesh", "37"),
+    "56": ("Bengaluru Region", "Karnataka", "29"),
+    "60": ("Chennai Region", "Tamil Nadu", "33"),
+    "63": ("Salem / Hosur Region", "Tamil Nadu", "33"),
+    "64": ("Coimbatore Region", "Tamil Nadu", "33"),
+    "68": ("Kochi Region", "Kerala", "32"),
+    "70": ("Kolkata Region", "West Bengal", "19"),
+    "83": ("Jamshedpur / Ranchi Region", "Jharkhand", "20"),
+}
+
+# Prefix-3 sorting district mapping: (district, state, state_code, city_aliases)
+PIN_PREFIX3_DISTRICTS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
+    "110": ("New Delhi", "Delhi", "07", ("delhi", "new delhi")),
+    "121": ("Faridabad", "Haryana", "06", ("faridabad",)),
+    "122": ("Gurugram", "Haryana", "06", ("gurugram", "gurgaon")),
+    "201": ("Gautam Buddha Nagar", "Uttar Pradesh", "09", ("noida", "greater noida", "ghaziabad")),
+    "226": ("Lucknow", "Uttar Pradesh", "09", ("lucknow",)),
+    "302": ("Jaipur", "Rajasthan", "08", ("jaipur",)),
+    "360": ("Rajkot", "Gujarat", "24", ("rajkot",)),
+    "380": ("Ahmedabad", "Gujarat", "24", ("ahmedabad",)),
+    "390": ("Vadodara", "Gujarat", "24", ("vadodara", "baroda")),
+    "395": ("Surat", "Gujarat", "24", ("surat",)),
+    "400": ("Mumbai", "Maharashtra", "27", ("mumbai", "bombay", "navi mumbai", "thane")),
+    "411": ("Pune", "Maharashtra", "27", ("pune", "pimpri", "chinchwad", "bhosari", "poona")),
+    "422": ("Nashik", "Maharashtra", "27", ("nashik", "nasik")),
+    "431": ("Chhatrapati Sambhajinagar", "Maharashtra", "27", ("aurangabad", "chhatrapati sambhajinagar")),
+    "440": ("Nagpur", "Maharashtra", "27", ("nagpur",)),
+    "452": ("Indore", "Madhya Pradesh", "23", ("indore",)),
+    "462": ("Bhopal", "Madhya Pradesh", "23", ("bhopal",)),
+    "500": ("Hyderabad", "Telangana", "36", ("hyderabad", "secunderabad")),
+    "530": ("Visakhapatnam", "Andhra Pradesh", "37", ("visakhapatnam", "vizag")),
+    "560": ("Bengaluru Urban", "Karnataka", "29", ("bengaluru", "bangalore", "peenya", "electronic city")),
+    "600": ("Chennai", "Tamil Nadu", "33", ("chennai", "madras", "ambattur", "guindy")),
+    "635": ("Krishnagiri", "Tamil Nadu", "33", ("hosur", "krishnagiri")),
+    "641": ("Coimbatore", "Tamil Nadu", "33", ("coimbatore",)),
+    "682": ("Ernakulam", "Kerala", "32", ("kochi", "cochin", "ernakulam")),
+    "700": ("Kolkata", "West Bengal", "19", ("kolkata", "calcutta")),
+    "831": ("East Singhbhum", "Jharkhand", "20", ("jamshedpur",)),
+}
+
+
+@dataclass(frozen=True, slots=True)
+class PinLocationResult:
+    raw: str
+    pin_code: str | None
+    original_pin: str | None
+    district: str | None
+    state: str | None
+    state_code: str | None
+    postal_region: str | None
+    prefix3: str | None
+    prefix2: str | None
+    repaired_from_typo: bool = False
+    confidence_penalty: float = 0.0
+    warning: str | None = None
+
+
+def _hamming_distance(a: str, b: str) -> int:
+    if len(a) != len(b):
+        return max(len(a), len(b))
+    return sum(1 for ca, cb in zip(a, b, strict=True) if ca != cb)
+
+
+def _city_matches_entry(city_hint: str, entry: tuple[str, str, str, tuple[str, ...]]) -> bool:
+    norm_city = city_hint.strip().lower()
+    if not norm_city:
+        return False
+    district, _, _, aliases = entry
+    return norm_city in district.lower() or any(norm_city == a or a in norm_city for a in aliases)
+
+
+def _build_pin_result(
+    raw: str,
+    pin_code: str,
+    *,
+    original_pin: str,
+    repaired_from_typo: bool = False,
+    confidence_penalty: float = 0.0,
+    warning: str | None = None,
+) -> PinLocationResult:
+    p3 = pin_code[:3]
+    p2 = pin_code[:2]
+    dist_entry = PIN_PREFIX3_DISTRICTS.get(p3)
+    reg_entry = PIN_PREFIX2_REGIONS.get(p2)
+    return PinLocationResult(
+        raw=raw,
+        pin_code=pin_code,
+        original_pin=original_pin,
+        district=dist_entry[0] if dist_entry else None,
+        state=dist_entry[1] if dist_entry else (reg_entry[1] if reg_entry else None),
+        state_code=dist_entry[2] if dist_entry else (reg_entry[2] if reg_entry else None),
+        postal_region=reg_entry[0] if reg_entry else None,
+        prefix3=p3,
+        prefix2=p2,
+        repaired_from_typo=repaired_from_typo,
+        confidence_penalty=confidence_penalty,
+        warning=warning,
+    )
+
+
+def resolve_indian_pin_location(
+    raw_pin: str | None,
+    *,
+    city_hint: str | None = None,
+    known_pins: tuple[str, ...] | list[str] | set[str] = (),
+) -> PinLocationResult:
+    """Resolve an Indian 6-digit PIN to District/State/Postal Region with 1-digit typo repair."""
+    raw_str = "" if raw_pin is None else str(raw_pin).strip()
+    digits = re.sub(r"[\s-]+", "", raw_str)
+
+    if not _EXACT_6DIGIT_RE.match(digits) or digits[0] in {"0", "9"}:
+        return PinLocationResult(
+            raw=raw_str,
+            pin_code=None,
+            original_pin=digits or None,
+            district=None,
+            state=None,
+            state_code=None,
+            postal_region=None,
+            prefix3=None,
+            prefix2=None,
+            confidence_penalty=1.0,
+            warning=f"Invalid Indian PIN '{raw_str}': expected 6 digits starting with 1-8.",
+        )
+
+    valid_known = sorted(
+        {
+            k_clean
+            for k in known_pins
+            if (k_clean := re.sub(r"[\s-]+", "", str(k)))
+            and _EXACT_6DIGIT_RE.match(k_clean)
+            and k_clean[0] not in {"0", "9"}
+        }
+    )
+
+    if digits in valid_known:
+        return _build_pin_result(raw_str, digits, original_pin=digits)
+
+    # 1. Exact 1-digit typo repair against known canonical PINs
+    one_diff_known = [k for k in valid_known if _hamming_distance(digits, k) == 1]
+    if len(one_diff_known) == 1:
+        repaired = one_diff_known[0]
+        return _build_pin_result(
+            raw_str,
+            repaired,
+            original_pin=digits,
+            repaired_from_typo=True,
+            confidence_penalty=0.20,
+            warning=f"PIN '{digits}' repaired from 1-digit typo to known PIN '{repaired}'.",
+        )
+    if valid_known and not one_diff_known and digits[:3] not in PIN_PREFIX3_DISTRICTS:
+        return PinLocationResult(
+            raw=raw_str,
+            pin_code=None,
+            original_pin=digits,
+            district=None,
+            state=None,
+            state_code=None,
+            postal_region=None,
+            prefix3=digits[:3],
+            prefix2=digits[:2],
+            confidence_penalty=1.0,
+            warning=f"PIN '{digits}' conflicts with known PINs by >= 2 digits; failing closed.",
+        )
+
+    p3 = digits[:3]
+    dist_entry = PIN_PREFIX3_DISTRICTS.get(p3)
+    if city_hint and city_hint.strip():
+        city_matches = [
+            pref for pref, entry in PIN_PREFIX3_DISTRICTS.items() if _city_matches_entry(city_hint, entry)
+        ]
+        if dist_entry and (not city_matches or p3 in city_matches):
+            return _build_pin_result(raw_str, digits, original_pin=digits)
+        if city_matches:
+            one_diff_prefixes = [pref for pref in city_matches if _hamming_distance(p3, pref) == 1]
+            if len(one_diff_prefixes) == 1:
+                repaired = one_diff_prefixes[0] + digits[3:]
+                return _build_pin_result(
+                    raw_str,
+                    repaired,
+                    original_pin=digits,
+                    repaired_from_typo=True,
+                    confidence_penalty=0.20,
+                    warning=(
+                        f"PIN prefix '{p3}' repaired from 1-digit typo to '{one_diff_prefixes[0]}' "
+                        f"for city '{city_hint.strip()}'."
+                    ),
+                )
+            return PinLocationResult(
+                raw=raw_str,
+                pin_code=None,
+                original_pin=digits,
+                district=None,
+                state=None,
+                state_code=None,
+                postal_region=None,
+                prefix3=p3,
+                prefix2=digits[:2],
+                confidence_penalty=1.0,
+                warning=(
+                    f"PIN '{digits}' conflicts with city '{city_hint.strip()}' by >= 2 prefix digits; "
+                    "failing closed."
+                ),
+            )
+
+    if dist_entry:
+        return _build_pin_result(raw_str, digits, original_pin=digits)
+
+    if digits[:2] in PIN_PREFIX2_REGIONS:
+        return _build_pin_result(
+            raw_str,
+            digits,
+            original_pin=digits,
+            confidence_penalty=0.10,
+            warning=f"District unknown for PIN prefix '{p3}'; resolved postal region only.",
+        )
+
+    return PinLocationResult(
+        raw=raw_str,
+        pin_code=None,
+        original_pin=digits,
+        district=None,
+        state=None,
+        state_code=None,
+        postal_region=None,
+        prefix3=p3,
+        prefix2=digits[:2],
+        confidence_penalty=1.0,
+        warning=f"Unknown Indian postal prefix '{p3}'; failing closed.",
+    )
 
 
 def normalize_indian_pin(raw: str | None) -> str | None:
