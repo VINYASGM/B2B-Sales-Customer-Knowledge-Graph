@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/shell-sandbox.js"
 type: "code"
-community: "Community 6"
+community: "Community 84"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_84
 ---
 
 # shell-sandbox.js
@@ -19,9 +19,11 @@ tags:
 - [[isPathWithinWorkspace()]] - `indirect_call` [INFERRED]
 - [[isSubPath()]] - `contains` [EXTRACTED]
 - [[isWindowsPath()]] - `contains` [EXTRACTED]
-- [[main()_5]] - `contains` [EXTRACTED]
+- [[main()_12]] - `contains` [EXTRACTED]
 - [[os]] - `contains` [EXTRACTED]
-- [[path_5]] - `contains` [EXTRACTED]
+- [[path_17]] - `contains` [EXTRACTED]
+- [[ref_os]] - `imports_from` [EXTRACTED]
+- [[ref_path]] - `imports_from` [EXTRACTED]
 - [[test-hooks.js]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_84

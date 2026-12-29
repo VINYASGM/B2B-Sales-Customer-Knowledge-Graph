@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 0"
+community: "Community 33"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_33
 ---
 
 # branch-guard.js
@@ -24,7 +24,7 @@ tags:
 - [[checkGitReset()]] - `contains` [EXTRACTED]
 - [[checkPushDelete()]] - `contains` [EXTRACTED]
 - [[checkPushRefspec()]] - `contains` [EXTRACTED]
-- [[extractGitInvocation()]] - `contains` [EXTRACTED]
+- [[extractGitInvocation()]] - `indirect_call` [INFERRED]
 - [[findSensitiveFiles()]] - `indirect_call` [INFERRED]
 - [[findTrackedSensitiveFiles()]] - `indirect_call` [INFERRED]
 - [[getCurrentGitBranch()]] - `contains` [EXTRACTED]
@@ -35,10 +35,14 @@ tags:
 - [[isForcePushFlag()]] - `contains` [EXTRACTED]
 - [[isProtectedBranch()]] - `indirect_call` [INFERRED]
 - [[isSensitiveFile()]] - `indirect_call` [INFERRED]
-- [[main()]] - `contains` [EXTRACTED]
+- [[lint-enforcer.js]] - `imports_from` [EXTRACTED]
+- [[main()_2]] - `contains` [EXTRACTED]
 - [[open-pr-on-goal.js]] - `imports_from` [EXTRACTED]
-- [[path]] - `contains` [EXTRACTED]
+- [[path_2]] - `contains` [EXTRACTED]
+- [[ref_child_process]] - `imports_from` [EXTRACTED]
+- [[ref_path]] - `imports_from` [EXTRACTED]
 - [[splitShellCommands()]] - `indirect_call` [INFERRED]
+- [[tokenizeArgs()]] - `indirect_call` [INFERRED]
 - [[{ execSync, execFileSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_33

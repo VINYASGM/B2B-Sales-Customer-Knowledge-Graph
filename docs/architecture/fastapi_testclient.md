@@ -1,0 +1,33 @@
+---
+source_file: ""
+type: "concept"
+community: "Community 15"
+tags:
+  - graphify/concept
+  - graphify/EXTRACTED
+  - community/Community_15
+---
+
+# fastapi_testclient
+
+## Connections
+- [[test_phase11_bitemporal_and_graph_api.py]] - `imports_from` [EXTRACTED]
+- [[test_phase11_bundle_ingestion.py]] - `imports_from` [EXTRACTED]
+- [[test_phase5_customer_workflows.py]] - `imports_from` [EXTRACTED]
+- [[test_phase5_webhook_and_writeback_exec.py]] - `imports_from` [EXTRACTED]
+- [[test_phase6_routes.py]] - `imports_from` [EXTRACTED]
+- [[test_phase6_stage1_rest_auth.py]] - `imports_from` [EXTRACTED]
+- [[test_phase9_role_scope_boundary.py]] - `imports_from` [EXTRACTED]
+- [[test_signal_analytics.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2_tenant_context.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2b_territory_auth.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2c_final_auth.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2d_prod_claims_and_draft_scope.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3a_persistent_audit_read.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3b1_rollback_safety.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3b_reversible_rollback.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3d_oidc_security_audit.py]] - `imports_from` [EXTRACTED]
+- [[test_whitespace_matrix.py]] - `imports_from` [EXTRACTED]
+- [[test_writeback_gate.py]] - `imports_from` [EXTRACTED]
+
+#graphify/concept #graphify/EXTRACTED #community/Community_15

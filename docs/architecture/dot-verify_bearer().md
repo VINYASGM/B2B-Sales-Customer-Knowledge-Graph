@@ -1,0 +1,20 @@
+---
+source_file: "apps/api/app/graph/postgres_repo.py"
+type: "code"
+community: "Community 15"
+location: "L1152"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_15
+---
+
+# .verify_bearer()
+
+## Connections
+- [[dot-verify_bearer()_5]] - `calls` [INFERRED]
+- [[AuthContext]] - `calls` [EXTRACTED]
+- [[OIDCTokenVerifierAdapter]] - `method` [EXTRACTED]
+- [[test_steward_role_is_sufficient_without_privileged_scope_and_roles_propagate()]] - `calls` [INFERRED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_15

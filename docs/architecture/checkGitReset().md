@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 0"
-location: "L306"
+community: "Community 33"
+location: "L337"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_33
 ---
 
 # checkGitReset()
@@ -16,4 +16,4 @@ tags:
 - [[getCurrentGitBranch()]] - `calls` [EXTRACTED]
 - [[isProtectedBranch()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_33

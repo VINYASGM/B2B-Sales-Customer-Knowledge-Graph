@@ -1,0 +1,23 @@
+---
+source_file: "apps/api/tests/unit/test_live_llm_providers.py"
+type: "code"
+community: "Community 1"
+location: "L18"
+tags:
+  - graphify/code
+  - graphify/INFERRED
+  - community/Community_1
+---
+
+# test_ollama_provider_posts_generate_and_retries_transient_503()
+
+## Connections
+- [[dot-__init__()_4]] - `calls` [EXTRACTED]
+- [[dot-complete()_2]] - `calls` [INFERRED]
+- [[ModelTier]] - `uses` [INFERRED]
+- [[OllamaLlmProvider]] - `uses` [INFERRED]
+- [[_handler()]] - `indirect_call` [INFERRED]
+- [[asyncio]] - `references` [EXTRACTED]
+- [[test_live_llm_providers.py]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/INFERRED #community/Community_1

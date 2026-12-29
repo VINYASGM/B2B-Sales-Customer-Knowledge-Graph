@@ -1,0 +1,18 @@
+---
+source_file: "apps/web/src/components/GlobalGraphCanvas.tsx"
+type: "code"
+community: "Community 7"
+location: "L58"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_7
+---
+
+# GraphColorMode
+
+## Connections
+- [[GlobalGraphCanvas.tsx]] - `contains` [EXTRACTED]
+- [[graphpage.tsx]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_7

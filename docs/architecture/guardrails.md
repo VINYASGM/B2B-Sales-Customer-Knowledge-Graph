@@ -1,17 +1,20 @@
 ---
-source_file: "package.json"
-type: "concept"
-community: "Community 2"
-location: "L13"
+source_file: ".github/workflows/ci.yml"
+type: "code"
+community: "Community 97"
+location: "L12"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_97
 ---
 
 # guardrails
 
 ## Connections
-- [[keywords]] - `extends` [EXTRACTED]
+- [[jobs_1]] - `contains` [EXTRACTED]
+- [[name_14]] - `contains` [EXTRACTED]
+- [[runs-on_4]] - `contains` [EXTRACTED]
+- [[steps_5]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_97

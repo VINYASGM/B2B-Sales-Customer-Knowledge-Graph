@@ -1,0 +1,85 @@
+---
+source_file: "apps/api/app/graph/postgres_repo.py"
+type: "code"
+community: "Community 10"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_10
+---
+
+# postgres_repo.py
+
+## Connections
+- [[AccountRecord_1]] - `imports` [EXTRACTED]
+- [[AuditEvent_1]] - `imports` [EXTRACTED]
+- [[AuditLogger_1]] - `imports` [EXTRACTED]
+- [[AuthContext]] - `imports` [EXTRACTED]
+- [[EpistemicKind_1]] - `imports` [EXTRACTED]
+- [[EvidenceInspectorBundle_1]] - `imports` [EXTRACTED]
+- [[EvidenceReviewRecord_1]] - `imports` [EXTRACTED]
+- [[FlaggedIssue_1]] - `imports` [EXTRACTED]
+- [[GlobalGraphResponse_1]] - `imports` [EXTRACTED]
+- [[OIDCResourceServer]] - `imports` [EXTRACTED]
+- [[OIDCTokenVerifierAdapter]] - `contains` [EXTRACTED]
+- [[PossibleMatchCase_1]] - `imports` [EXTRACTED]
+- [[PossibleMatchSide]] - `imports` [EXTRACTED]
+- [[PostgreSQL 17 runtime implementations of GraphRepository, AuditLogger, and…]] - `rationale_for` [EXTRACTED]
+- [[PostgresAuditLogger]] - `contains` [EXTRACTED]
+- [[PostgresGraphRepository]] - `contains` [EXTRACTED]
+- [[RLSContext]] - `imports` [EXTRACTED]
+- [[SemanticSearchHit_1]] - `imports` [EXTRACTED]
+- [[Settings]] - `imports` [EXTRACTED]
+- [[SignalItem_1]] - `imports` [EXTRACTED]
+- [[SourceDocumentRecord_1]] - `imports` [EXTRACTED]
+- [[TeiEmbeddingClient]] - `imports` [EXTRACTED]
+- [[_account_territories()]] - `contains` [EXTRACTED]
+- [[_is_account_allowed()]] - `contains` [EXTRACTED]
+- [[_is_match_allowed()]] - `contains` [EXTRACTED]
+- [[_run_sync()]] - `contains` [EXTRACTED]
+- [[apply_match_decision_to_account()]] - `imports` [EXTRACTED]
+- [[apply_rls_context()]] - `imports` [EXTRACTED]
+- [[assemble_global_graph()]] - `imports` [EXTRACTED]
+- [[asyncio_16]] - `imports` [EXTRACTED]
+- [[audit.py]] - `imports_from` [EXTRACTED]
+- [[bitemporal_query.py]] - `imports_from` [EXTRACTED]
+- [[build_async_engine()]] - `imports` [EXTRACTED]
+- [[build_evidence_bundle()]] - `imports` [EXTRACTED]
+- [[build_session_factory()]] - `imports` [EXTRACTED]
+- [[collections_abc]] - `imports_from` [EXTRACTED]
+- [[config.py]] - `imports_from` [EXTRACTED]
+- [[contracts.py]] - `imports_from` [EXTRACTED]
+- [[coreauth.py]] - `imports_from` [EXTRACTED]
+- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[db.py]] - `imports_from` [EXTRACTED]
+- [[filter_account_bitemporal()]] - `imports` [EXTRACTED]
+- [[get_settings()]] - `imports` [EXTRACTED]
+- [[json]] - `imports` [EXTRACTED]
+- [[logging]] - `imports` [EXTRACTED]
+- [[main.py]] - `imports_from` [EXTRACTED]
+- [[sqlalchemy]] - `imports_from` [EXTRACTED]
+- [[sqlalchemy_engine]] - `imports_from` [EXTRACTED]
+- [[sqlalchemy_ext_asyncio]] - `imports_from` [EXTRACTED]
+- [[tei.py]] - `imports_from` [EXTRACTED]
+- [[test_phase11_bitemporal_and_graph_api.py]] - `imports_from` [EXTRACTED]
+- [[test_phase6_stage1_rest_auth.py]] - `imports_from` [EXTRACTED]
+- [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports_from` [EXTRACTED]
+- [[test_phase7c_semantic_search.py]] - `imports_from` [EXTRACTED]
+- [[test_phase9_role_scope_boundary.py]] - `imports_from` [EXTRACTED]
+- [[test_postgres_repo.py]] - `imports_from` [EXTRACTED]
+- [[test_signal_analytics.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2_tenant_context.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2b_territory_auth.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2c_final_auth.py]] - `imports_from` [EXTRACTED]
+- [[test_stage2d_prod_claims_and_draft_scope.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3a_persistent_audit_read.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3b1_rollback_safety.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3b_reversible_rollback.py]] - `imports_from` [EXTRACTED]
+- [[test_stage3d_oidc_security_audit.py]] - `imports_from` [EXTRACTED]
+- [[test_whitespace_matrix.py]] - `imports_from` [EXTRACTED]
+- [[test_writeback_gate.py]] - `imports_from` [EXTRACTED]
+- [[typing]] - `imports_from` [EXTRACTED]
+- [[uuid]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_10

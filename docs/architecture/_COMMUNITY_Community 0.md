@@ -1,43 +1,139 @@
 ---
 type: community
-cohesion: 0.15
-members: 28
+cohesion: 0.04
+members: 124
 ---
 
 # Community 0
 
-**Cohesion:** 0.15 - loosely connected
-**Members:** 28 nodes
+**Cohesion:** 0.04 - loosely connected
+**Members:** 124 nodes
 
 ## Members
-- [[ACTION_CHECKERS]] - code - .antigravity/scripts/branch-guard.js
-- [[GIT_GLOBAL_VALUE_FLAGS]] - code - .antigravity/scripts/branch-guard.js
-- [[PROTECTED_BRANCHES]] - code - .antigravity/scripts/branch-guard.js
-- [[SAFE_ENV_TEMPLATES]] - code - .antigravity/scripts/branch-guard.js
-- [[SENSITIVE_PATH_PATTERNS]] - code - .antigravity/scripts/branch-guard.js
-- [[branch-guard.js]] - code - .antigravity/scripts/branch-guard.js
-- [[checkGitAdd()]] - code - .antigravity/scripts/branch-guard.js
-- [[checkGitBranch()]] - code - .antigravity/scripts/branch-guard.js
-- [[checkGitCommit()]] - code - .antigravity/scripts/branch-guard.js
-- [[checkGitPush()]] - code - .antigravity/scripts/branch-guard.js
-- [[checkGitReset()]] - code - .antigravity/scripts/branch-guard.js
-- [[checkPushDelete()]] - code - .antigravity/scripts/branch-guard.js
-- [[checkPushRefspec()]] - code - .antigravity/scripts/branch-guard.js
-- [[extractGitInvocation()]] - code - .antigravity/scripts/branch-guard.js
-- [[findSensitiveFiles()]] - code - .antigravity/scripts/branch-guard.js
-- [[findTrackedSensitiveFiles()]] - code - .antigravity/scripts/branch-guard.js
-- [[getCurrentGitBranch()]] - code - .antigravity/scripts/branch-guard.js
-- [[getDelimiterLength()]] - code - .antigravity/scripts/branch-guard.js
-- [[getGitFileList()]] - code - .antigravity/scripts/branch-guard.js
-- [[hasAnyCommits()]] - code - .antigravity/scripts/branch-guard.js
-- [[inspectCommand()]] - code - .antigravity/scripts/branch-guard.js
-- [[isForcePushFlag()]] - code - .antigravity/scripts/branch-guard.js
-- [[isProtectedBranch()]] - code - .antigravity/scripts/branch-guard.js
-- [[isSensitiveFile()]] - code - .antigravity/scripts/branch-guard.js
-- [[main()]] - code - .antigravity/scripts/branch-guard.js
-- [[path]] - code - .antigravity/scripts/branch-guard.js
-- [[splitShellCommands()]] - code - .antigravity/scripts/branch-guard.js
-- [[{ execSync, execFileSync }]] - code - .antigravity/scripts/branch-guard.js
+- [[dot-adjudicateMatch()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-approveDraft()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-approveWriteBack()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-checkHardwareBom()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-constructor()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-createAccount()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-createAccountNote()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-createBriefSnapshot()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-createFlag()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-createSuppression()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-downloadOnboardingSample()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-executeErasure()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-executeWriteBack()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getAccount()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getEvidenceBundle()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getGlobalGraph()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getHardwareDesignIn()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getReadinessCoach()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getSignalAnalytics()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getSignalCalibration()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getStewardshipHealth()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getWarmIntros()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-getWhitespaceMatrix()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-ingestOnboarding()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listAccountNotes()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listAccounts()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listAuditEvents()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listBriefSnapshots()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listComplianceNotices()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listConnectors()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listDecisionLogs()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listErasureJobs()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listFlags()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listGrievances()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listMatches()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listSignals()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listSuppressions()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-listWriteBackPlans()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-previewOnboarding()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-previewWriteBack()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-queryTerritory()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-recordDecisionLog()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-registerComplianceNotice()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-request()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-resolveFlag()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-resolveGrievance()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-reviewEvidence()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-rollbackMatch()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-scheduleErasure()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-semanticSearch()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-simulateTerritory()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-submitFieldCapture()]] - code - apps/web/src/lib/api/client.ts
+- [[dot-submitGrievance()]] - code - apps/web/src/lib/api/client.ts
+- [[ACCOUNTS]] - code - apps/web/src/data/fixtures.ts
+- [[ADR-0010]] - concept - apps/web/src/lib/offline/sw-policy.ts
+- [[AccountNote]] - code - apps/web/src/types/domain.ts
+- [[AccountRecord]] - code - apps/web/src/types/domain.ts
+- [[ApiAuthError]] - code - apps/web/src/lib/api/client.ts
+- [[ApiClientOptions]] - code - apps/web/src/lib/api/client.ts
+- [[AppStoreContextValue]] - code - apps/web/src/components/AppStoreProvider.tsx
+- [[AuditEvent]] - code - apps/web/src/types/domain.ts
+- [[BomItemRecord]] - code - apps/web/src/types/domain.ts
+- [[BriefSnapshot]] - code - apps/web/src/types/domain.ts
+- [[BucketCalibrationRow]] - code - apps/web/src/types/domain.ts
+- [[CkgApiClient]] - code - apps/web/src/lib/api/client.ts
+- [[ClaimItem]] - code - apps/web/src/types/domain.ts
+- [[CommunicationRecord]] - code - apps/web/src/types/domain.ts
+- [[ComplianceIdentifierType]] - code - apps/web/src/types/domain.ts
+- [[ComplianceNotice]] - code - apps/web/src/types/domain.ts
+- [[ConnectorStatus]] - code - apps/web/src/types/domain.ts
+- [[ContractRecord]] - code - apps/web/src/types/domain.ts
+- [[CustomerIngestionSummary]] - code - apps/web/src/types/domain.ts
+- [[DATA_HEALTH_GAUGES]] - code - apps/web/src/data/fixtures.ts
+- [[DataHealthGauge]] - code - apps/web/src/types/domain.ts
+- [[DealRecord]] - code - apps/web/src/types/domain.ts
+- [[DecisionLogEntry]] - code - apps/web/src/types/domain.ts
+- [[DecisionOutcome]] - code - apps/web/src/types/domain.ts
+- [[DiffState]] - code - apps/web/src/types/domain.ts
+- [[EpistemicKind]] - code - apps/web/src/types/domain.ts
+- [[ErasureJob]] - code - apps/web/src/types/domain.ts
+- [[EvidenceReviewAction]] - code - apps/web/src/types/domain.ts
+- [[EvidenceReviewRecord]] - code - apps/web/src/types/domain.ts
+- [[FORBIDDEN_PREFIXES]] - code - apps/web/src/lib/offline/sw-policy.ts
+- [[FlaggedIssue]] - code - apps/web/src/types/domain.ts
+- [[GrievanceTicket]] - code - apps/web/src/types/domain.ts
+- [[HardwareDesignInReport]] - code - apps/web/src/types/domain.ts
+- [[HierarchyTier]] - code - apps/web/src/types/domain.ts
+- [[INITIAL_FLAGS]] - code - apps/web/src/data/fixtures.ts
+- [[InvoiceRecord]] - code - apps/web/src/types/domain.ts
+- [[NormalizedCustomerPreview]] - code - apps/web/src/types/domain.ts
+- [[ObjectionPrompt]] - code - apps/web/src/types/domain.ts
+- [[ObsolescenceAlert]] - code - apps/web/src/types/domain.ts
+- [[OnboardingPreviewResult]] - code - apps/web/src/types/domain.ts
+- [[POSSIBLE_MATCHES]] - code - apps/web/src/data/fixtures.ts
+- [[PossibleMatchCase]] - code - apps/web/src/types/domain.ts
+- [[ReadinessCoachResponse]] - code - apps/web/src/types/domain.ts
+- [[RecordValidationError]] - code - apps/web/src/types/domain.ts
+- [[RepCapacityRow]] - code - apps/web/src/types/domain.ts
+- [[SIGNALS]] - code - apps/web/src/data/fixtures.ts
+- [[SemanticSearchResponse]] - code - apps/web/src/types/domain.ts
+- [[SignalAnalyticsResponse]] - code - apps/web/src/types/domain.ts
+- [[SignalCalibrationResponse]] - code - apps/web/src/types/domain.ts
+- [[SignalItem]] - code - apps/web/src/types/domain.ts
+- [[SourceDocumentRecord]] - code - apps/web/src/types/domain.ts
+- [[Stakeholder]] - code - apps/web/src/types/domain.ts
+- [[SupportTicketRecord]] - code - apps/web/src/types/domain.ts
+- [[SuppressionEntry]] - code - apps/web/src/types/domain.ts
+- [[TenderRecord]] - code - apps/web/src/types/domain.ts
+- [[TerritoryChip]] - code - apps/web/src/types/domain.ts
+- [[TerritoryQueryResult]] - code - apps/web/src/types/domain.ts
+- [[TerritorySimulationResponse]] - code - apps/web/src/types/domain.ts
+- [[WarmIntroPath]] - code - apps/web/src/types/domain.ts
+- [[WarmIntroResponse]] - code - apps/web/src/types/domain.ts
+- [[WhitespaceMatrixResponse]] - code - apps/web/src/types/domain.ts
+- [[WhitespaceRow]] - code - apps/web/src/types/domain.ts
+- [[WriteBackFieldDiff]] - code - apps/web/src/types/domain.ts
+- [[WriteBackPlan]] - code - apps/web/src/types/domain.ts
+- [[WriteBackTarget]] - code - apps/web/src/types/domain.ts
+- [[client.ts]] - code - apps/web/src/lib/api/client.ts
+- [[domain.ts]] - code - apps/web/src/types/domain.ts
+- [[fixtures.ts]] - code - apps/web/src/data/fixtures.ts
+- [[frontend-invariants.test.ts]] - code - apps/web/tests/frontend-invariants.test.ts
+- [[isCacheableStaticAsset()]] - code - apps/web/src/lib/offline/sw-policy.ts
+- [[sw-policy.ts]] - code - apps/web/src/lib/offline/sw-policy.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -47,9 +143,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 7]]
+- 37 edges to [[_COMMUNITY_Community 2]]
+- 21 edges to [[_COMMUNITY_Community 7]]
+- 13 edges to [[_COMMUNITY_Community 14]]
+- 9 edges to [[_COMMUNITY_Community 55]]
+- 7 edges to [[_COMMUNITY_Community 75]]
+- 4 edges to [[_COMMUNITY_Community 9]]
 
 ## Top bridge nodes
-- [[branch-guard.js]] - degree 28, connects to 1 community
-- [[isProtectedBranch()]] - degree 10, connects to 1 community
-- [[findTrackedSensitiveFiles()]] - degree 6, connects to 1 community
+- [[domain.ts]] - degree 101, connects to 5 communities
+- [[client.ts]] - degree 52, connects to 5 communities
+- [[CkgApiClient]] - degree 59, connects to 3 communities
+- [[AccountRecord]] - degree 10, connects to 3 communities
+- [[AppStoreContextValue]] - degree 9, connects to 2 communities

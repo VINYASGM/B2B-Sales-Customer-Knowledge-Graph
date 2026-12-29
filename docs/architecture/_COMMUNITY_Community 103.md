@@ -1,0 +1,31 @@
+---
+type: community
+cohesion: 0.33
+members: 6
+---
+
+# Community 103
+
+**Cohesion:** 0.33 - loosely connected
+**Members:** 6 nodes
+
+## Members
+- [[dot-make_engine()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[__enter__()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[__exit__()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[__init__()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[commit()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[execute()_2]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+
+## Live Query (requires Dataview plugin)
+
+```dataview
+TABLE source_file, type FROM #community/Community_103
+SORT file.name ASC
+```
+
+## Connections to other communities
+- 1 edge to [[_COMMUNITY_Community 42]]
+
+## Top bridge nodes
+- [[dot-make_engine()]] - degree 6, connects to 1 community
