@@ -329,12 +329,86 @@ class PostgresGraphRepository:
         accounts = [AccountRecord.model_validate(r[0]) for r in rows]
         return [a for a in accounts if _is_account_allowed(a, auth)]
 
+    @staticmethod
+    def _ensure_ingested_timestamps(account: AccountRecord) -> AccountRecord:
+        """Guarantee every node, edge, claim, stakeholder, and timeline event has ingested_at and valid_from set."""
+        now_dt = datetime.now(UTC)
+        now_iso = now_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        today = now_dt.date().isoformat()
+        prov_map = account.provenance or {}
+
+        nodes = [
+            n.model_copy(
+                update={
+                    "valid_from": n.valid_from or (prov_map[n.provenance_id].valid_from if n.provenance_id in prov_map else today),
+                    "ingested_at": n.ingested_at or (prov_map[n.provenance_id].ingested_at if n.provenance_id in prov_map else now_iso),
+                }
+            )
+            if (not n.ingested_at or not n.valid_from)
+            else n
+            for n in account.graph_nodes
+        ]
+        edges = [
+            e.model_copy(
+                update={
+                    "valid_from": e.valid_from or (prov_map[e.provenance_id].valid_from if e.provenance_id and e.provenance_id in prov_map else today),
+                    "ingested_at": e.ingested_at or (prov_map[e.provenance_id].ingested_at if e.provenance_id and e.provenance_id in prov_map else now_iso),
+                }
+            )
+            if (not e.ingested_at or not e.valid_from)
+            else e
+            for e in account.graph_edges
+        ]
+        claims = [
+            c.model_copy(
+                update={
+                    "valid_from": c.valid_from or c.last_verified_at or today,
+                    "ingested_at": c.ingested_at or (prov_map[c.provenance_id].ingested_at if c.provenance_id in prov_map else now_iso),
+                }
+            )
+            if (not c.ingested_at or not c.valid_from)
+            else c
+            for c in account.claims
+        ]
+        stakeholders = [
+            s.model_copy(
+                update={
+                    "valid_from": s.valid_from or s.last_verified_at or today,
+                    "ingested_at": s.ingested_at or (prov_map[s.provenance_id].ingested_at if s.provenance_id in prov_map else now_iso),
+                }
+            )
+            if (not s.ingested_at or not s.valid_from)
+            else s
+            for s in account.stakeholders
+        ]
+        timeline = [
+            ev.model_copy(
+                update={
+                    "valid_from": ev.valid_from or ev.date or today,
+                    "ingested_at": ev.ingested_at or (prov_map[ev.provenance_id].ingested_at if ev.provenance_id in prov_map else now_iso),
+                }
+            )
+            if (not ev.ingested_at or not ev.valid_from)
+            else ev
+            for ev in account.timeline
+        ]
+        return account.model_copy(
+            update={
+                "graph_nodes": nodes,
+                "graph_edges": edges,
+                "claims": claims,
+                "stakeholders": stakeholders,
+                "timeline": timeline,
+            }
+        )
+
     def upsert_account(self, account: AccountRecord, auth: AuthContext) -> AccountRecord:
         scoped_account = (
             account
             if account.tenant_id == auth.tenant_id
             else account.model_copy(update={"tenant_id": auth.tenant_id})
         )
+        scoped_account = self._ensure_ingested_timestamps(scoped_account)
         if not _is_account_allowed(scoped_account, auth):
             raise PermissionError(f"Not authorized for territory of account {scoped_account.id!r}")
         with self._sync_engine.begin() as conn:

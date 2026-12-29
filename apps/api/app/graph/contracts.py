@@ -340,6 +340,8 @@ class TimelineMilestone(CamelModel):
     category: Literal["Commercial", "Support", "Statutory", "Stewardship"]
     account_id: str
     ingested_at: str | None = None
+    kind: Literal["valid", "recorded", "both"] = "valid"
+    count: int = 1
 
 
 class GlobalGraphResponse(CamelModel):

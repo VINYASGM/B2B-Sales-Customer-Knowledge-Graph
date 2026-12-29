@@ -1149,6 +1149,8 @@ def ingest_customer_content(
                             hop=1,
                             relationship="Registered GSTIN (Merged)",
                             provenance_id=prov_id,
+                            valid_from=now_iso[:10],
+                            ingested_at=now_iso,
                             tenant_id=auth.tenant_id,
                             territory=best_acc.territory,
                         )
@@ -1161,6 +1163,9 @@ def ingest_customer_content(
                                 target=tax_id,
                                 label="REGISTERED_GSTIN",
                                 epistemic=EpistemicKind.OBSERVED_FACT,
+                                provenance_id=prov_id,
+                                valid_from=now_iso[:10],
+                                ingested_at=now_iso,
                             )
                         )
                 if norm["payment_terms"]:
