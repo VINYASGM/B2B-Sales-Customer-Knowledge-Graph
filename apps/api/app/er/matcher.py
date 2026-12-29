@@ -14,6 +14,7 @@ from app.er.blocking import (
 )
 from app.er.normalizer import (
     canonicalize_company_name,
+    core_brand_tokens,
     extract_email_domain,
     normalize_address,
     normalize_email,
@@ -21,6 +22,8 @@ from app.er.normalizer import (
     normalize_indian_pin,
     normalize_ip,
     parse_cin,
+    phonetic_company_key,
+    resolve_indian_pin_location,
     validate_gstin,
     validate_pan,
 )
@@ -53,6 +56,30 @@ class MatchScore:
     features: tuple[FeatureContribution, ...]
     shared_ip_blocked: str | None = None
     weak_signal_only: bool = False
+
+
+def _tokens_fuzzy_match(tok_a: str, tok_b: str) -> bool:
+    if tok_a == tok_b:
+        return True
+    from rapidfuzz import fuzz
+
+    return fuzz.ratio(tok_a, tok_b) >= 88.0
+
+
+def _has_conflicting_brand_tokens(brand_l: frozenset[str], brand_r: frozenset[str]) -> bool:
+    """Return True when both records carry distinct non-typo core brand tokens."""
+    if not brand_l or not brand_r:
+        return False
+    if not (brand_l & brand_r):
+        return True
+    only_l = brand_l - brand_r
+    only_r = brand_r - brand_l
+    if not only_l or not only_r:
+        return False
+    # If every leftover token on left fuzzy-matches one on right, allow minor spelling drift.
+    unmatched_l = [a for a in only_l if not any(_tokens_fuzzy_match(a, b) for b in only_r)]
+    unmatched_r = [b for b in only_r if not any(_tokens_fuzzy_match(a, b) for a in only_l)]
+    return bool(unmatched_l and unmatched_r)
 
 
 def _name_similarity(left_core: str, right_core: str) -> float:
@@ -183,9 +210,13 @@ class EntityMatcher:
                 reasons.append("pan_mismatch")
                 features.append(FeatureContribution("pan", "mismatch", round(w, 3), f"{pan_l} != {pan_r}"))
 
-        # 3. Corporate email domain (generic webmail & national distributors never add positive weight)
-        dom_l = extract_email_domain(left.domain) or extract_email_domain(left.email)
-        dom_r = extract_email_domain(right.domain) or extract_email_domain(right.email)
+        # 3. Corporate email domain (generic webmail, distributors, and role-based emails never add domain weight)
+        em_l = normalize_email(left.email)
+        em_r = normalize_email(right.email)
+        blocked_em_l, _ = self.blacklist.is_non_identifying_email(em_l) if em_l else (False, None)
+        blocked_em_r, _ = self.blacklist.is_non_identifying_email(em_r) if em_r else (False, None)
+        dom_l = extract_email_domain(left.domain) or (None if blocked_em_l else extract_email_domain(em_l))
+        dom_r = extract_email_domain(right.domain) or (None if blocked_em_r else extract_email_domain(em_r))
         if dom_l and dom_r and dom_l == dom_r:
             if self.blacklist.is_hub_domain(dom_l):
                 shared_email_blocked = dom_l
@@ -198,8 +229,6 @@ class EntityMatcher:
                 features.append(FeatureContribution("domain", "match", round(w, 3), dom_l))
 
         # 4. Email address (shared/generic/blacklisted emails strictly blocked from auto-merge)
-        em_l = normalize_email(left.email)
-        em_r = normalize_email(right.email)
         if em_l and em_r and em_l == em_r:
             blocked, block_reason = self.blacklist.is_non_identifying_email(em_l)
             if blocked:
@@ -221,15 +250,41 @@ class EntityMatcher:
             reasons.append(f"exact_phone:{ph_l.e164}")
             features.append(FeatureContribution("phone", "match", round(w, 3), str(ph_l.e164)))
 
-        # 6. Canonical company name similarity via rapidfuzz
+        # 6. Canonical company name similarity via rapidfuzz + guarded Indian phonetic match
         name_l = canonicalize_company_name(left.name)
         name_r = canonicalize_company_name(right.name)
         sim = _name_similarity(name_l.core_name, name_r.core_name)
-        if sim >= 0.94:
+        ph_l = phonetic_company_key(left.name)
+        ph_r = phonetic_company_key(right.name)
+        brand_l = core_brand_tokens(left.name)
+        brand_r = core_brand_tokens(right.name)
+        brands_conflict = _has_conflicting_brand_tokens(brand_l, brand_r)
+        phonetic_match = bool(ph_l and ph_r and ph_l == ph_r and not brands_conflict)
+
+        if phonetic_match:
+            w = _fs_weight(0.84, 0.01)
+            log_odds += w
+            reasons.append(f"phonetic_name_match:{ph_l}")
+            features.append(FeatureContribution("phonetic_name", "match", round(w, 3), ph_l))
+            if sim >= 0.78:
+                features.append(FeatureContribution("name", "match", 0.0, f"sim={sim:.3f}"))
+        elif sim >= 0.94 and not brands_conflict:
             w = _fs_weight(0.82, 0.01)
             log_odds += w
             reasons.append(f"name_exact_or_near:{sim:.2f}")
             features.append(FeatureContribution("name", "match", round(w, 3), f"sim={sim:.3f}"))
+        elif brands_conflict:
+            # Distinct non-generic core brands sharing prefix/descriptors (e.g. Sri Ganesh vs Sri Balaji)
+            w = _fs_disagree_weight(0.85, 0.05)
+            log_odds += w
+            features.append(
+                FeatureContribution(
+                    "name",
+                    "mismatch",
+                    round(w, 3),
+                    f"brand_mismatch:{sorted(brand_l)}!={sorted(brand_r)}",
+                )
+            )
         elif sim >= 0.78:
             w = _fs_weight(0.55, 0.08)
             log_odds += w
@@ -246,15 +301,23 @@ class EntityMatcher:
             log_odds += w
             features.append(FeatureContribution("city", "match", round(w, 3), left.city.strip()))
 
-        # 8. Multiple Shipping Addresses / Indian 6-digit PIN codes
+        # 8. Multiple Shipping Addresses / Indian 6-digit PIN codes & resilient district corroboration
         addr_l = {normalize_address(a, left.city) for a in left.shipping_addresses if a and a.strip()}
         addr_r = {normalize_address(a, right.city) for a in right.shipping_addresses if a and a.strip()}
         street_pin_match = next((a for a in (addr_l & addr_r) if "|" in a), None)
-        pin_l = {normalize_indian_pin(p) for p in left.pin_codes}
-        pin_r = {normalize_indian_pin(p) for p in right.pin_codes}
+        pin_res_l = [resolve_indian_pin_location(p, city_hint=left.city, known_pins=right.pin_codes) for p in left.pin_codes]
+        pin_res_r = [resolve_indian_pin_location(p, city_hint=right.city, known_pins=left.pin_codes) for p in right.pin_codes]
+        for pr in (*pin_res_l, *pin_res_r):
+            if pr.repaired_from_typo and pr.warning:
+                warnings.append(pr.warning)
+        pin_l = {pr.pin_code for pr in pin_res_l if pr.pin_code} | {normalize_indian_pin(p) for p in left.pin_codes}
+        pin_r = {pr.pin_code for pr in pin_res_r if pr.pin_code} | {normalize_indian_pin(p) for p in right.pin_codes}
         pin_l.discard(None)
         pin_r.discard(None)
         shared_pins = sorted(p for p in (pin_l & pin_r) if p)
+        dist_l = {pr.district for pr in pin_res_l if pr.district}
+        dist_r = {pr.district for pr in pin_res_r if pr.district}
+        shared_districts = sorted(dist_l & dist_r)
         if street_pin_match:
             w = _fs_weight(0.65, 0.01)
             log_odds += w
@@ -267,6 +330,14 @@ class EntityMatcher:
             weak_signal_only = True
             reasons.append(f"pin_only_match:{shared_pins[0]}")
             features.append(FeatureContribution("pin_code", "partial", round(w, 3), f"pin_only:{shared_pins[0]}"))
+        elif shared_districts:
+            w = _fs_weight(0.32, 0.15)
+            log_odds += w
+            weak_signal_only = True
+            reasons.append(f"postal_district_match:{shared_districts[0]}")
+            features.append(
+                FeatureContribution("postal_district", "partial", round(w, 3), f"district:{shared_districts[0]}")
+            )
 
         # 9. Shared IP / NAT Supernode guard
         ips_l = {normalize_ip(ip) for ip in left.ip_addresses}
@@ -326,15 +397,18 @@ class EntityMatcher:
         has_phone_match = any(f.field_name == "phone" and f.status == "match" for f in features)
         if hard_conflict:
             decision: MatchDecision = (
-                "POSSIBLE_MATCH" if (sim >= 0.80 or shared_email_blocked) else "NO_MATCH"
+                "POSSIBLE_MATCH" if ((sim >= 0.80 or phonetic_match) and not brands_conflict or shared_email_blocked) else "NO_MATCH"
             )
             reasons.append("legal_id_conflict_requires_review")
         elif shared_email_blocked and not has_non_blocked_anchor:
-            decision = "POSSIBLE_MATCH" if sim >= 0.65 else "NO_MATCH"
+            decision = "POSSIBLE_MATCH" if (sim >= 0.65 and not brands_conflict) else "NO_MATCH"
             reasons.append("auto_merge_blocked_by_shared_email_guard")
         elif shared_ip_blocked and not has_non_blocked_anchor:
-            decision = "POSSIBLE_MATCH" if sim >= 0.78 else "NO_MATCH"
+            decision = "POSSIBLE_MATCH" if (sim >= 0.78 and not brands_conflict) else "NO_MATCH"
             reasons.append("auto_merge_blocked_by_shared_ip_guard")
+        elif brands_conflict and not deterministic_anchor and not has_strong_business_anchor:
+            decision = "NO_MATCH"
+            reasons.append("core_brand_tokens_differ")
         elif only_weak_signals:
             if prob >= self.auto_merge_threshold or prob >= self.possible_match_threshold:
                 decision = "POSSIBLE_MATCH"

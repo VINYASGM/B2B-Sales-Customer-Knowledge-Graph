@@ -11,6 +11,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from app.er.normalizer import resolve_indian_pin_location
 from app.graph.contracts import AccountRecord, CamelModel, TerritoryChip
 from app.workflows.llm_router import LlmRouter, ModelTier
 
@@ -132,11 +133,24 @@ def _account_cities(acc: AccountRecord) -> set[str]:
 
 def _account_districts(acc: AccountRecord) -> set[str]:
     dists = {a.district.lower() for a in acc.addresses if a.district}
+    for a in acc.addresses:
+        if a.pin_code:
+            resolved = resolve_indian_pin_location(a.pin_code, city_hint=a.city)
+            if resolved.district:
+                dists.add(resolved.district.lower())
     for o in acc.orders:
         if o.billing_address.district:
             dists.add(o.billing_address.district.lower())
+        elif o.billing_address.pin_code:
+            resolved = resolve_indian_pin_location(o.billing_address.pin_code, city_hint=o.billing_address.city)
+            if resolved.district:
+                dists.add(resolved.district.lower())
         if o.shipping_address.district:
             dists.add(o.shipping_address.district.lower())
+        elif o.shipping_address.pin_code:
+            resolved = resolve_indian_pin_location(o.shipping_address.pin_code, city_hint=o.shipping_address.city)
+            if resolved.district:
+                dists.add(resolved.district.lower())
     return dists
 
 
@@ -286,6 +300,14 @@ def _rank_accounts(accounts: list[AccountRecord], *, now: datetime | None = None
         rank_score = round(0.60 * value_norm + 0.40 * recency_norm, 4)
 
         primary_addr = acc.addresses[0] if acc.addresses else None
+        resolved_primary_pin = (
+            resolve_indian_pin_location(primary_addr.pin_code, city_hint=primary_addr.city)
+            if primary_addr and primary_addr.pin_code
+            else None
+        )
+        enriched_district = (
+            (primary_addr.district or None) if primary_addr else None
+        ) or (resolved_primary_pin.district if resolved_primary_pin else None)
         primary_contact = next(
             (s for s in acc.stakeholders if not s.suppressed and not s.is_minor_or_b2c_student),
             None,
@@ -294,7 +316,7 @@ def _rank_accounts(accounts: list[AccountRecord], *, now: datetime | None = None
             account_id=acc.id,
             account_name=acc.name,
             primary_pin=primary_addr.pin_code if primary_addr else None,
-            district=primary_addr.district if primary_addr else None,
+            district=enriched_district,
             city=primary_addr.city if primary_addr else acc.region.split(",")[0].strip(),
             region=acc.region,
             industry=acc.industry,

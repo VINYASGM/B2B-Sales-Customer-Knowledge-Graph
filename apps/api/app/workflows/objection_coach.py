@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Literal
 
 from app.graph.contracts import AccountRecord, CamelModel, EpistemicKind
+from app.graph.explanations import explain_readiness_coach
 
 
 class ObjectionPrompt(CamelModel):
@@ -12,6 +13,7 @@ class ObjectionPrompt(CamelModel):
     evidence_basis: str
     suggested_response: str
     severity: Literal["high", "medium", "low"]
+    explanation: str | None = None
 
 
 class ReadinessCoachResponse(CamelModel):
@@ -19,6 +21,7 @@ class ReadinessCoachResponse(CamelModel):
     status: Literal["ready", "insufficient_evidence"]
     objections: list[ObjectionPrompt]
     epistemic: EpistemicKind = EpistemicKind.AI_INFERENCE
+    explanation: str | None = None
     disclosure: str = (
         "AI-generated draft rehearsal suggestions grounded strictly in observed records "
         "(EU AI Act Art. 50 disclosure). Human review required before external use."
@@ -94,15 +97,17 @@ def build_readiness_coach(account: AccountRecord) -> ReadinessCoachResponse:
             if len(prompts) >= 6:
                 break
 
-    if not prompts:
-        return ReadinessCoachResponse(
-            account_id=account.id,
-            status="insufficient_evidence",
-            objections=[],
-        )
-
+    coach_status: Literal["ready", "insufficient_evidence"] = "ready" if prompts else "insufficient_evidence"
     return ReadinessCoachResponse(
         account_id=account.id,
-        status="ready",
+        status=coach_status,
         objections=prompts,
+        explanation=explain_readiness_coach(
+            status=coach_status,
+            prompt_count=len(prompts),
+            has_fire=account.active_fire.has_fire,
+            is_contested=account.contested_cluster.is_contested,
+            stale_count=len(stale_contacts),
+            conflict_count=len(conflicts),
+        ),
     )

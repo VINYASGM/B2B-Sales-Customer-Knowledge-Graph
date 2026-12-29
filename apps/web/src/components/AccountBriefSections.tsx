@@ -12,7 +12,12 @@ const UNCERTAINTY_BADGES: Record<string, string> = {
   uncertain_single_weak: "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]",
   disputed: "bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]",
   degraded_stale: "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]",
+  unknown: "bg-[var(--color-surface-subtle)] text-[var(--color-text-secondary)] border border-[var(--color-border-strong)]",
 };
+
+function formatUncertaintyLabel(label: string): string {
+  return label === "unknown" ? "Unknown" : label.replaceAll("_", " ");
+}
 
 export function AccountBriefSections({
   accountId,
@@ -211,11 +216,16 @@ export function AccountBriefSections({
                     <span className="font-semibold text-[13.5px] text-[var(--color-text-primary)]">{proj.title}</span>
                     {corr && (
                       <span className={`px-2 py-0.5 rounded font-mono ${badgeCls}`}>
-                        {(corr.corroboratedConfidence * 100).toFixed(0)}% · {corr.uncertaintyLabel.replaceAll("_", " ")}
+                        {(corr.corroboratedConfidence * 100).toFixed(0)}% · {formatUncertaintyLabel(corr.uncertaintyLabel)}
                       </span>
                     )}
                   </div>
                   <p className="text-[var(--color-text-secondary)]">{proj.summary}</p>
+                  {corr?.explanation && (
+                    <p className="text-[var(--color-text-primary)]/85 bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] rounded px-2.5 py-1.5 leading-relaxed">
+                      Why: {corr.explanation}
+                    </p>
+                  )}
                   <div className="font-mono text-[var(--color-text-secondary)] flex flex-wrap gap-x-2 gap-y-0.5">
                     <span>Source: {proj.sourceLabel}</span>
                     <span>·</span>
@@ -237,17 +247,33 @@ export function AccountBriefSections({
               <Sparkles className="w-4 h-4 text-[var(--color-accent-teal)]" strokeWidth={1.6} />
               <span>What to Pitch</span>
             </h2>
-            <span className="px-2.5 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] text-xs font-medium">
-              Stage: {pitch.buyingStage}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(pitch.status === "unknown" || pitch.uncertaintyLabel === "unknown") && (
+                <span className={`px-2 py-0.5 rounded text-xs font-medium ${UNCERTAINTY_BADGES.unknown}`}>
+                  Unknown
+                </span>
+              )}
+              <span className="px-2.5 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] text-xs font-medium">
+                Stage: {pitch.buyingStage === "unknown" ? "Unknown" : pitch.buyingStage}
+              </span>
+            </div>
           </div>
           <p className="text-xs text-[var(--color-text-secondary)]">{pitch.projectActivity}</p>
+          {pitch.stageExplanation && (
+            <p className="text-xs text-[var(--color-text-primary)]/85 bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] rounded px-2.5 py-1.5 leading-relaxed">
+              Why: {pitch.stageExplanation}
+            </p>
+          )}
           {pitch.suppressedByFire ? (
             <div className="p-3 rounded-lg bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)] text-xs font-medium">
               Sales pitch paused while active urgent support ticket is open. Resolve the escalation first.
             </div>
           ) : pitch.likelyNextNeeds.length === 0 ? (
-            <p className="text-xs text-[var(--color-text-secondary)]">No strong cross-sell recommendations yet.</p>
+            <p className="text-xs text-[var(--color-text-secondary)]">
+              {pitch.status === "unknown"
+                ? "Insufficient evidence to recommend a pitch yet."
+                : "No strong cross-sell recommendations yet."}
+            </p>
           ) : (
             <ul className="space-y-2">
               {pitch.likelyNextNeeds.map((need) => (
@@ -257,7 +283,7 @@ export function AccountBriefSections({
                 >
                   <div className="space-y-0.5">
                     <div className="font-semibold text-[13px] text-[var(--color-text-primary)]">{need.productCategory}</div>
-                    <div className="text-[var(--color-text-secondary)]">{need.rationale}</div>
+                    <div className="text-[var(--color-text-secondary)]">{need.explanation ?? need.rationale}</div>
                     <div className="font-mono text-[var(--color-text-secondary)]">
                       {(need.confidence * 100).toFixed(0)}% conf · {need.evidencePillars.join(" + ")}
                     </div>

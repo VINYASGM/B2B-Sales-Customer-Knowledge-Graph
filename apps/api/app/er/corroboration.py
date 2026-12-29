@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 
 from app.graph.contracts import CorroborationSummary, UncertaintyLabel
+from app.graph.explanations import explain_corroboration
 
 SOURCE_FAMILY_MAP: dict[str, str] = {
     "probe42": "mca",
@@ -79,6 +80,7 @@ def compute_corroboration(
 
     if not observations:
         degraded = bool(unreachable)
+        empty_label: UncertaintyLabel = "degraded_stale" if degraded else "unknown"
         return CorroborationSummary(
             fact_key=fact_key,
             sources=[],
@@ -88,7 +90,18 @@ def compute_corroboration(
             has_disagreement=False,
             degraded_by_missing_source=degraded,
             last_seen_at=ref_now.date().isoformat(),
-            uncertainty_label="degraded_stale" if degraded else "uncertain_single_weak",
+            uncertainty_label=empty_label,
+            explanation=explain_corroboration(
+                fact_key=fact_key,
+                independent_count=0,
+                sources=(),
+                total_observations=0,
+                has_disagreement=False,
+                stale_count=0,
+                degraded_by_missing=degraded,
+                effective_confidence=0.0,
+                uncertainty_label=empty_label,
+            ),
         )
 
     # Deduplicate non-independent mirror families per normalized value (keep max adjusted weight)
@@ -98,6 +111,7 @@ def compute_corroboration(
     seen_sources: set[str] = set()
     latest_dt: datetime | None = None
     all_stale = True
+    stale_count = 0
     degraded_by_missing = False
 
     for obs in observations:
@@ -118,6 +132,7 @@ def compute_corroboration(
         adj_w = base_w
         if age_days > stale_after_days:
             adj_w *= 0.70
+            stale_count += 1
         else:
             all_stale = False
 
@@ -183,4 +198,15 @@ def compute_corroboration(
         degraded_by_missing_source=degraded_by_missing,
         last_seen_at=(latest_dt or ref_now).date().isoformat(),
         uncertainty_label=label,
+        explanation=explain_corroboration(
+            fact_key=fact_key,
+            independent_count=independent_total,
+            sources=unique_sources,
+            total_observations=len(observations),
+            has_disagreement=has_disagreement,
+            stale_count=stale_count,
+            degraded_by_missing=degraded_by_missing,
+            effective_confidence=effective,
+            uncertainty_label=label,
+        ),
     )
