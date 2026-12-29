@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "code"
-community: "Community 64"
-location: "L48"
+community: "Community 7"
+location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_7
 ---
 
 # FieldCaptureRequest
@@ -16,4 +16,4 @@ tags:
 - [[ingest_field_capture()]] - `references` [EXTRACTED]
 - [[onboarding.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_7

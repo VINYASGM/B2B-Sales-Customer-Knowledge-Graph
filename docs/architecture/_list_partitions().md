@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "code"
-community: "Community 24"
+community: "Community 14"
 location: "L439"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_24
+  - community/Community_14
 ---
 
 # _list_partitions()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[build_postgres_audit_partition_callbacks()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_24
+#graphify/code #graphify/INFERRED #community/Community_14

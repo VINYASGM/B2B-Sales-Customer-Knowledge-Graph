@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/routers/stewardship.py"
 type: "code"
-community: "Community 5"
+community: "Community 31"
 location: "L55"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_31
 ---
 
 # _get_writeback_store()
 
 ## Connections
-- [[dot-__init__()_33]] - `calls` [EXTRACTED]
+- [[dot-__init__()_4]] - `calls` [EXTRACTED]
 - [[PostgresWriteBackStore]] - `uses` [INFERRED]
-- [[Request_3]] - `references` [EXTRACTED]
+- [[Request_6]] - `references` [EXTRACTED]
 - [[WriteBackPlan_1]] - `uses` [INFERRED]
 - [[approve_writeback()]] - `calls` [EXTRACTED]
 - [[execute_writeback()]] - `calls` [EXTRACTED]
@@ -22,4 +22,4 @@ tags:
 - [[preview_writeback()]] - `calls` [EXTRACTED]
 - [[stewardship.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_31

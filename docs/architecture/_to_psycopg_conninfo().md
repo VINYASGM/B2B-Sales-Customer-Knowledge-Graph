@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/runner.py"
 type: "code"
-community: "Community 10"
-location: "L13"
+community: "Community 74"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_74
 ---
 
 # _to_psycopg_conninfo()
@@ -16,4 +16,4 @@ tags:
 - [[runner.py]] - `contains` [EXTRACTED]
 - [[test_worker_runner_builds_procrastinate_app()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_74

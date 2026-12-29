@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 6"
+community: "Community 124"
 location: "L125"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_124
 ---
 
 # Tally Prime ERP / GST invoice connector (replay + live HTTP export adapter).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[TallyPrimeConnector]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_6
+#graphify/rationale #graphify/EXTRACTED #community/Community_124

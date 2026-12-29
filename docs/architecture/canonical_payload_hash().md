@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 34"
+community: "Community 24"
 location: "L48"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_24
 ---
 
 # canonical_payload_hash()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[dot-build_episodes()]] - `calls` [EXTRACTED]
 - [[dot-create()]] - `calls` [EXTRACTED]
-- [[Any_11]] - `references` [EXTRACTED]
+- [[Any_20]] - `references` [EXTRACTED]
 - [[Compute a deterministic SHA-256 hex digest over canonicalized JSON payload…]] - `rationale_for` [EXTRACTED]
 - [[_extract_source_id()]] - `calls` [EXTRACTED]
 - [[base.py]] - `imports` [EXTRACTED]
@@ -25,4 +25,4 @@ tags:
 - [[shadow_parser.py]] - `imports` [EXTRACTED]
 - [[thaw_json()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_24

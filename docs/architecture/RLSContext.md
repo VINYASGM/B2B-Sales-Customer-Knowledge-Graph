@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/core/db.py"
 type: "code"
-community: "Community 21"
-location: "L21"
+community: "Community 17"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_17
 ---
 
 # RLSContext
 
 ## Connections
-- [[dot-list_events()]] - `calls` [EXTRACTED]
-- [[dot-record()_2]] - `calls` [EXTRACTED]
+- [[dot-list_events()_1]] - `calls` [EXTRACTED]
+- [[dot-record()_3]] - `calls` [EXTRACTED]
 - [[dot-territories_csv()]] - `method` [EXTRACTED]
 - [[dot-to_rls_context()]] - `calls` [EXTRACTED]
 - [[AuthenticatedPrincipal]] - `uses` [INFERRED]
@@ -32,4 +32,4 @@ tags:
 - [[test_rls_context_set_local_and_steward_bypass()]] - `uses` [INFERRED]
 - [[test_stage2_tenant_context.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_17

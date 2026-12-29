@@ -1,31 +1,30 @@
 ---
 type: community
-cohesion: 0.14
-members: 16
+cohesion: 0.13
+members: 15
 ---
 
 # Community 71
 
-**Cohesion:** 0.14 - loosely connected
-**Members:** 16 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 15 nodes
 
 ## Members
-- [[api_1]] - code - deploy/docker-compose.yml
-- [[condition_2]] - code - deploy/docker-compose.yml
-- [[condition_3]] - code - deploy/docker-compose.yml
-- [[condition_4]] - code - deploy/docker-compose.yml
-- [[condition_5]] - code - deploy/docker-compose.yml
-- [[container_name_3]] - code - deploy/docker-compose.yml
-- [[depends_on_1]] - code - deploy/docker-compose.yml
-- [[depends_on_2]] - code - deploy/docker-compose.yml
-- [[depends_on_3]] - code - deploy/docker-compose.yml
-- [[deploy_2]] - code - deploy/docker-compose.yml
-- [[keycloak]] - code - deploy/docker-compose.yml
-- [[migrate_1]] - code - deploy/docker-compose.yml
-- [[networks_4]] - code - deploy/docker-compose.yml
-- [[postgres_1]] - code - deploy/docker-compose.yml
-- [[restart_3]] - code - deploy/docker-compose.yml
-- [[tei]] - code - deploy/docker-compose.yml
+- [[auditskills]] - code - package.json
+- [[author]] - code - package.json
+- [[bin]] - code - package.json
+- [[description]] - code - package.json
+- [[evalskills]] - code - package.json
+- [[graphify]] - code - package.json
+- [[graphify_1]] - code - package.json
+- [[keywords]] - code - package.json
+- [[license]] - code - package.json
+- [[main]] - code - package.json
+- [[name_12]] - code - package.json
+- [[package.json]] - code - package.json
+- [[scripts_1]] - code - package.json
+- [[test]] - code - package.json
+- [[version_5]] - code - package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,19 +32,3 @@ members: 16
 TABLE source_file, type FROM #community/Community_71
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 81]]
-- 1 edge to [[_COMMUNITY_Community 104]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 70]]
-- 1 edge to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 88]]
-
-## Top bridge nodes
-- [[api_1]] - degree 9, connects to 4 communities
-- [[depends_on_3]] - degree 4, connects to 1 community
-- [[keycloak]] - degree 3, connects to 1 community
-- [[deploy_2]] - degree 2, connects to 1 community
-- [[depends_on_2]] - degree 2, connects to 1 community

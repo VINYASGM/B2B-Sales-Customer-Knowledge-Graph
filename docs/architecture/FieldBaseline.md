@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 23"
+community: "Community 41"
 location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # FieldBaseline
@@ -23,4 +23,4 @@ tags:
 - [[ghost_erasure.py]] - `contains` [EXTRACTED]
 - [[ingestion__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_41

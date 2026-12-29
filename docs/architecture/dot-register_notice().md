@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 50"
-location: "L81"
+community: "Community 25"
+location: "L548"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_50
+  - community/Community_25
 ---
 
 # .register_notice()
 
 ## Connections
+- [[dot-_bind_tenant()_3]] - `calls` [EXTRACTED]
 - [[ComplianceViolationError]] - `calls` [EXTRACTED]
 - [[DPDPNoticeMetadata]] - `calls` [EXTRACTED]
-- [[DPDPNoticeRegistry]] - `method` [EXTRACTED]
-- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - `calls` [INFERRED]
+- [[PostgresDPDPStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_50
+#graphify/code #graphify/EXTRACTED #community/Community_25

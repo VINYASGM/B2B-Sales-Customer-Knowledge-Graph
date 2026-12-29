@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 33"
+community: "Community 23"
 location: "L93"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_23
 ---
 
 # hasAnyCommits()
@@ -15,4 +15,4 @@ tags:
 - [[branch-guard.js]] - `contains` [EXTRACTED]
 - [[checkGitCommit()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_23

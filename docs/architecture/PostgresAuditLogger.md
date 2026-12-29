@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 21"
-location: "L1060"
+community: "Community 13"
+location: "L1330"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_13
 ---
 
 # PostgresAuditLogger
 
 ## Connections
-- [[dot-__init__()_20]] - `method` [EXTRACTED]
-- [[dot-list_events()]] - `method` [EXTRACTED]
-- [[dot-record()_2]] - `method` [EXTRACTED]
+- [[dot-__init__()_9]] - `method` [EXTRACTED]
+- [[dot-list_events()_1]] - `method` [EXTRACTED]
+- [[dot-record()_3]] - `method` [EXTRACTED]
 - [[AuditEvent_1]] - `uses` [INFERRED]
-- [[AuditLogger_1]] - `uses` [INFERRED]
+- [[AuditLogger]] - `uses` [INFERRED]
 - [[Bridges P3's AuditLogger protocol to P1's hash-chained security_audit_logs…]] - `rationale_for` [EXTRACTED]
 - [[RLSContext]] - `uses` [INFERRED]
 - [[Settings]] - `uses` [INFERRED]
@@ -27,4 +27,4 @@ tags:
 - [[test_postgres_audit_logger_write_then_read_mocked()]] - `uses` [INFERRED]
 - [[test_stage3a_persistent_audit_read.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_13

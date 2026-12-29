@@ -1,23 +1,26 @@
 ---
 type: community
-cohesion: 0.25
-members: 8
+cohesion: 0.18
+members: 11
 ---
 
 # Community 99
 
-**Cohesion:** 0.25 - loosely connected
-**Members:** 8 nodes
+**Cohesion:** 0.18 - loosely connected
+**Members:** 11 nodes
 
 ## Members
-- [[api_2]] - code - .github/workflows/ci.yml
-- [[defaults]] - code - .github/workflows/ci.yml
-- [[defaults_1]] - code - .github/workflows/ci.yml
-- [[defaults_2]] - code - .github/workflows/ci.yml
-- [[name_15]] - code - .github/workflows/ci.yml
-- [[run_2]] - code - .github/workflows/ci.yml
-- [[runs-on_5]] - code - .github/workflows/ci.yml
-- [[working-directory]] - code - .github/workflows/ci.yml
+- [[API_INTERNAL_URL]] - code - deploy/docker-compose.yml
+- [[HOSTNAME]] - code - deploy/docker-compose.yml
+- [[NEXT_PUBLIC_DEMO_FIXTURES]] - code - deploy/docker-compose.yml
+- [[NODE_ENV]] - code - deploy/docker-compose.yml
+- [[PORT]] - code - deploy/docker-compose.yml
+- [[container_name_8]] - code - deploy/docker-compose.yml
+- [[deploy_8]] - code - deploy/docker-compose.yml
+- [[environment_10]] - code - deploy/docker-compose.yml
+- [[networks_9]] - code - deploy/docker-compose.yml
+- [[restart_8]] - code - deploy/docker-compose.yml
+- [[web_2]] - code - deploy/docker-compose.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -27,11 +30,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 87]]
-- 1 edge to [[_COMMUNITY_Community 94]]
-- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_Community 59]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 98]]
 
 ## Top bridge nodes
-- [[api_2]] - degree 5, connects to 2 communities
-- [[defaults_1]] - degree 2, connects to 1 community
-- [[defaults_2]] - degree 2, connects to 1 community
+- [[web_2]] - degree 8, connects to 3 communities
+- [[deploy_8]] - degree 2, connects to 1 community

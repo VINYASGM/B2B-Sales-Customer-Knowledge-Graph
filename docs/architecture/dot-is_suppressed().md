@@ -1,18 +1,19 @@
 ---
-source_file: "apps/api/tests/unit/test_ingestion_and_er.py"
+source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 105"
-location: "L85"
+community: "Community 114"
+location: "L263"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_105
+  - community/Community_114
 ---
 
 # .is_suppressed()
 
 ## Connections
-- [[dot-is_tombstoned()]] - `calls` [EXTRACTED]
-- [[_StubSuppressionChecker]] - `method` [EXTRACTED]
+- [[IdentifierType]] - `references` [EXTRACTED]
+- [[SuppressionChannel_1]] - `references` [EXTRACTED]
+- [[SuppressionChecker]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_105
+#graphify/code #graphify/EXTRACTED #community/Community_114

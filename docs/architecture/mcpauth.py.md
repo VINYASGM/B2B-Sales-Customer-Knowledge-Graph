@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/auth.py"
 type: "code"
-community: "Community 21"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_13
 ---
 
 # mcp/auth.py
@@ -28,4 +28,4 @@ tags:
 - [[test_stage3b1_rollback_safety.py]] - `imports_from` [EXTRACTED]
 - [[test_stage3b_reversible_rollback.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_13

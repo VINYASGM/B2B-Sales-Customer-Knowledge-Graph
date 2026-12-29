@@ -1,22 +1,20 @@
 ---
-source_file: "apps/api/app/compliance/suppression.py"
+source_file: "apps/api/app/workflows/decision_logs.py"
 type: "code"
-community: "Community 29"
-location: "L227"
+community: "Community 22"
+location: "L129"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_22
 ---
 
 # ._bind_tenant()
 
 ## Connections
-- [[dot-add_tombstone()]] - `calls` [EXTRACTED]
-- [[dot-is_suppressed()_3]] - `calls` [EXTRACTED]
-- [[dot-is_tombstoned()_2]] - `calls` [EXTRACTED]
-- [[dot-list_suppressions()]] - `calls` [EXTRACTED]
-- [[dot-suppress()]] - `calls` [EXTRACTED]
-- [[PostgresSuppressionStore]] - `method` [EXTRACTED]
+- [[dot-list_for_tenant()_2]] - `calls` [EXTRACTED]
+- [[dot-record()_1]] - `calls` [EXTRACTED]
+- [[Any_9]] - `references` [EXTRACTED]
+- [[PostgresDecisionLogStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_22

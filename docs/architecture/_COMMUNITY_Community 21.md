@@ -1,55 +1,53 @@
 ---
 type: community
 cohesion: 0.10
-members: 40
+members: 38
 ---
 
 # Community 21
 
 **Cohesion:** 0.10 - loosely connected
-**Members:** 40 nodes
+**Members:** 38 nodes
 
 ## Members
-- [[dot-__init__()_20]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-__init__()_21]] - code - apps/api/app/mcp/auth.py
-- [[dot-list_events()]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-list_events()_1]] - code - apps/api/app/mcp/auth.py
-- [[dot-record()_2]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-record()_3]] - code - apps/api/app/mcp/auth.py
-- [[dot-territories_csv()]] - code - apps/api/app/core/db.py
-- [[AsyncSession]] - code
-- [[AuditEvent_1]] - code - apps/api/app/graph/contracts.py
-- [[Bind tenant, user, and territory scope to the current Postgres transaction…]] - rationale - apps/api/app/core/db.py
-- [[Bridges P3's AuditLogger protocol to P1's hash-chained security_audit_logs…]] - rationale - apps/api/app/graph/postgres_repo.py
-- [[Create a mocked async_sessionmaker returning rows filtered by…]] - rationale - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[In-memory pseudonymous audit recorder used until P1 Postgres…]] - rationale - apps/api/app/mcp/auth.py
-- [[InMemoryAuditLogger]] - code - apps/api/app/mcp/auth.py
-- [[OAuth 2.1 delegated bearer verifier port and pseudonymous security_audit_logs…]] - rationale - apps/api/app/mcp/auth.py
-- [[PostgresAuditLogger]] - code - apps/api/app/graph/postgres_repo.py
-- [[RLSContext]] - code - apps/api/app/core/db.py
-- [[Return deterministic (setting_name, value) pairs for testing or inspection.]] - rationale - apps/api/app/core/db.py
-- [[Stage 2 tenant-context propagation and unsafe-default removal tests.]] - rationale - apps/api/tests/unit/test_stage2_tenant_context.py
-- [[Stage 3A unit tests for persistent audit event retrieval (mocked Postgres + in-…]] - rationale - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[Transaction-scoped Row-Level Security parameters set via SET LOCAL.]] - rationale - apps/api/app/core/db.py
-- [[Yield an AsyncSession inside a transaction with RLS variables applied.]] - rationale - apps/api/app/core/db.py
-- [[_execute()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[_make_fake_session_factory()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[_read()]] - code - apps/api/app/graph/postgres_repo.py
-- [[_write()]] - code - apps/api/app/graph/postgres_repo.py
-- [[apply_rls_context()]] - code - apps/api/app/core/db.py
-- [[async_sessionmaker]] - code
-- [[asyncio_6]] - code
-- [[build_rls_set_local_statements()]] - code - apps/api/app/core/db.py
-- [[get_rls_session()]] - code - apps/api/app/core/db.py
-- [[inspect]] - concept
-- [[mcpauth.py]] - code - apps/api/app/mcp/auth.py
-- [[test_apply_rls_context_rejects_empty_tenant_id()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
-- [[test_postgres_audit_logger_tenant_isolation_and_empty_history_mocked()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_postgres_audit_logger_write_then_read_mocked()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_postgres_repo_methods_have_no_tenant_demo_default()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
-- [[test_stage2_tenant_context.py]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
-- [[test_stage3a_persistent_audit_read.py]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
+- [[dot-__init__()_21]] - code - apps/api/app/ingestion/base.py
+- [[dot-_fetch_live()_1]] - code - apps/api/app/ingestion/base.py
+- [[dot-_filter_since()]] - code - apps/api/app/ingestion/base.py
+- [[dot-_load_fixture_file()]] - code - apps/api/app/ingestion/base.py
+- [[dot-age_hours()]] - code - apps/api/app/ingestion/models.py
+- [[dot-assert_network_allowed()]] - code - apps/api/app/ingestion/base.py
+- [[dot-build_episodes()]] - code - apps/api/app/ingestion/base.py
+- [[dot-fetch_raw_records()]] - code - apps/api/app/ingestion/base.py
+- [[dot-get_connector_health()]] - code - apps/api/app/ingestion/pipeline.py
+- [[dot-health()]] - code - apps/api/app/ingestion/base.py
+- [[dot-is_stale()]] - code - apps/api/app/ingestion/models.py
+- [[dot-live_endpoint_hint()_1]] - code - apps/api/app/ingestion/base.py
+- [[dot-normalize_source_id()]] - code - apps/api/app/ingestion/base.py
+- [[dot-record_sync_result()]] - code - apps/api/app/ingestion/base.py
+- [[dot-replay_records()_1]] - code - apps/api/app/ingestion/base.py
+- [[ABC]] - code
+- [[Abstract BaseConnector enforcing AIRGAPPED_MODE=true and connector staleness…]] - rationale - apps/api/app/ingestion/base.py
+- [[AirgappedViolationError]] - code - apps/api/app/ingestion/models.py
+- [[Any_8]] - code
+- [[BaseConnector]] - code - apps/api/app/ingestion/base.py
+- [[ConnectorHealth]] - code - apps/api/app/ingestion/models.py
+- [[ConnectorMode]] - code
+- [[Convert raw connector dicts into immutable SHA-256 content-hashed RawEpisode…]] - rationale - apps/api/app/ingestion/base.py
+- [[Extract the natural source record identifier using connector candidate fields.]] - rationale - apps/api/app/ingestion/base.py
+- [[Fail closed before any outbound HTTP call when AIRGAPPED_MODE=true or live is…]] - rationale - apps/api/app/ingestion/base.py
+- [[Fetch raw source records using local replay by default; live requires explicit…]] - rationale - apps/api/app/ingestion/base.py
+- [[Path_5]] - code
+- [[Raised when outbound network access is attempted while AIRGAPPED_MODE=true.]] - rationale - apps/api/app/ingestion/models.py
+- [[Return a timezone-aware UTC datetime.]] - rationale - apps/api/app/ingestion/models.py
+- [[Return current connector staleness and sync health metadata.]] - rationale - apps/api/app/ingestion/base.py
+- [[Return deterministic local fixture records (zero outbound HTTP).]] - rationale - apps/api/app/ingestion/base.py
+- [[RuntimeError]] - code
+- [[Typed pluggable connector base class adhering to ADR-0010 air-gap invariants.]] - rationale - apps/api/app/ingestion/base.py
+- [[Visible connector freshness and operational health metadata.]] - rationale - apps/api/app/ingestion/models.py
+- [[base.py]] - code - apps/api/app/ingestion/base.py
+- [[datetime_1]] - code
+- [[datetime_2]] - code
+- [[ensure_utc()]] - code - apps/api/app/ingestion/models.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -59,32 +57,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_Community 10]]
-- 11 edges to [[_COMMUNITY_Community 42]]
-- 10 edges to [[_COMMUNITY_Community 3]]
-- 9 edges to [[_COMMUNITY_Community 26]]
-- 7 edges to [[_COMMUNITY_Community 32]]
-- 6 edges to [[_COMMUNITY_Community 13]]
-- 6 edges to [[_COMMUNITY_Community 20]]
-- 5 edges to [[_COMMUNITY_Community 11]]
-- 5 edges to [[_COMMUNITY_Community 15]]
-- 5 edges to [[_COMMUNITY_Community 17]]
-- 4 edges to [[_COMMUNITY_Community 74]]
-- 4 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 38]]
-- 4 edges to [[_COMMUNITY_Community 22]]
+- 13 edges to [[_COMMUNITY_Community 27]]
+- 10 edges to [[_COMMUNITY_Community 24]]
+- 10 edges to [[_COMMUNITY_Community 42]]
+- 5 edges to [[_COMMUNITY_Community 50]]
+- 3 edges to [[_COMMUNITY_Community 54]]
+- 2 edges to [[_COMMUNITY_Community 88]]
+- 2 edges to [[_COMMUNITY_Community 43]]
+- 2 edges to [[_COMMUNITY_Community 41]]
 - 2 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 34]]
-- 1 edge to [[_COMMUNITY_Community 57]]
-- 1 edge to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 28]]
-- 1 edge to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 51]]
+- 1 edge to [[_COMMUNITY_Community 124]]
+- 1 edge to [[_COMMUNITY_Community 40]]
+- 1 edge to [[_COMMUNITY_Community 73]]
+- 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 33]]
 
 ## Top bridge nodes
-- [[test_stage2_tenant_context.py]] - degree 29, connects to 11 communities
-- [[AuditEvent_1]] - degree 27, connects to 10 communities
-- [[test_stage3a_persistent_audit_read.py]] - degree 21, connects to 9 communities
-- [[mcpauth.py]] - degree 15, connects to 7 communities
-- [[RLSContext]] - degree 19, connects to 4 communities
+- [[BaseConnector]] - degree 31, connects to 9 communities
+- [[base.py]] - degree 21, connects to 9 communities
+- [[ensure_utc()]] - degree 16, connects to 5 communities
+- [[ConnectorHealth]] - degree 14, connects to 3 communities
+- [[dot-build_episodes()]] - degree 10, connects to 3 communities

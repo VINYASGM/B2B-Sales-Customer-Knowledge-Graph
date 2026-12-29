@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase10_deploy_auth_contract.py"
 type: "code"
-community: "Community 17"
-location: "L169"
+community: "Community 10"
+location: "L170"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_10
 ---
 
 # test_env_example_is_production_keycloak_template_not_dev_stub_template()
@@ -17,4 +17,4 @@ tags:
 - [[pytest]] - `calls` [EXTRACTED]
 - [[test_phase10_deploy_auth_contract.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_10

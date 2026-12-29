@@ -1,26 +1,21 @@
 ---
-source_file: "apps/api/app/er/blocking.py"
+source_file: "apps/api/app/workflows/account_brief.py"
 type: "code"
-community: "Community 31"
-location: "L134"
+community: "Community 3"
+location: "L319"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_3
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__init__()_27]] - `calls` [EXTRACTED]
-- [[dot-__init__()_28]] - `calls` [EXTRACTED]
-- [[dot-add_email()]] - `calls` [EXTRACTED]
-- [[dot-test_generic_webmail_and_shared_role_email_never_auto_merge()]] - `calls` [EXTRACTED]
-- [[dot-test_survivorship_contested_banner_reversible_merge_split_and_sod()]] - `calls` [EXTRACTED]
-- [[SharedEmailBlacklist]] - `method` [EXTRACTED]
-- [[build_blocking_keys()]] - `calls` [EXTRACTED]
-- [[generate_candidate_pairs()]] - `calls` [EXTRACTED]
-- [[generate_candidate_pairs_duckdb()]] - `calls` [EXTRACTED]
-- [[run_entity_resolution()]] - `calls` [EXTRACTED]
+- [[AccountBriefWorkflow]] - `method` [EXTRACTED]
+- [[LlmRouter]] - `references` [EXTRACTED]
+- [[create_app()]] - `calls` [EXTRACTED]
+- [[test_account_brief_uses_llm_router_and_falls_back_on_spend_cap_or_timeout()]] - `calls` [EXTRACTED]
+- [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_3

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/layout.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # layout.tsx
@@ -22,4 +22,4 @@ tags:
 - [[refstylesheetappswebsrcappglobals.css]] - `imports_from` [EXTRACTED]
 - [[viewport]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

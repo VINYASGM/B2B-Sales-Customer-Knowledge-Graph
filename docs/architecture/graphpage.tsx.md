@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/graph/page.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 15"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_15
 ---
 
 # graph/page.tsx
@@ -32,6 +32,8 @@ tags:
 - [[GraphNodeData]] - `imports` [EXTRACTED]
 - [[HeatmapAxis]] - `imports` [EXTRACTED]
 - [[HeatmapCell]] - `imports` [EXTRACTED]
+- [[HierarchyMatrixHeatmap()]] - `imports` [EXTRACTED]
+- [[HierarchyMatrixHeatmap.tsx]] - `imports_from` [EXTRACTED]
 - [[KnowledgeGraphContent()]] - `contains` [EXTRACTED]
 - [[KnowledgeGraphPage()]] - `contains` [EXTRACTED]
 - [[KnowledgeGraphSkeleton()]] - `contains` [EXTRACTED]
@@ -48,4 +50,4 @@ tags:
 - [[summarizeGraphConfidence()]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_15

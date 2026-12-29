@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 13"
-location: "L848"
+community: "Community 6"
+location: "L850"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # make_acc()
@@ -20,4 +20,4 @@ tags:
 - [[HierarchyInfo]] - `calls` [EXTRACTED]
 - [[test_step8_territory_query_nl_to_chips_deterministic_counts_and_unmodeled_rejection()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

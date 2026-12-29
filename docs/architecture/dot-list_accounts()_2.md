@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 39"
-location: "L559"
+community: "Community 7"
+location: "L800"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_7
 ---
 
 # .list_accounts()
@@ -17,4 +17,4 @@ tags:
 - [[GraphRepository]] - `method` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_7

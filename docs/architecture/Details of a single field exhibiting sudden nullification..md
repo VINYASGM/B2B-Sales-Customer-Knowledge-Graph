@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "rationale"
-community: "Community 23"
+community: "Community 41"
 location: "L211"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # Details of a single field exhibiting sudden nullification.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[FieldAnomaly]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_23
+#graphify/rationale #graphify/EXTRACTED #community/Community_41

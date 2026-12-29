@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_live_llm_providers.py"
 type: "code"
-community: "Community 1"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # test_live_llm_providers.py
@@ -35,4 +35,4 @@ tags:
 - [[test_vllm_provider_openai_compat_and_airgap_blocks_external_host()]] - `contains` [EXTRACTED]
 - [[test_vpc_provider_enforces_india_regions()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_3

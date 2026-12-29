@@ -1,17 +1,17 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: "deploy/monitoring/alerts.yml"
 type: "code"
-community: "Community 95"
-location: "L57"
+community: "Community 92"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/Community_92
 ---
 
 # name
 
 ## Connections
-- [[postgres-integration-and-evals]] - `contains` [EXTRACTED]
+- [[groups]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/Community_92

@@ -1,12 +1,12 @@
 ---
 source_file: ".coderabbit.yaml"
 type: "code"
-community: "Community 48"
+community: "Community 44"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_48
+  - community/Community_44
 ---
 
 # reviews
@@ -22,4 +22,4 @@ tags:
 - [[request_changes_workflow]] - `contains` [EXTRACTED]
 - [[tools]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/EXTRACTED #community/Community_44

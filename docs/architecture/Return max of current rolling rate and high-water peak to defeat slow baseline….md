@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "rationale"
-community: "Community 23"
+community: "Community 41"
 location: "L44"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # Return max of current rolling rate and high-water peak to defeat slow baseline…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[dot-reference_rate()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_23
+#graphify/rationale #graphify/EXTRACTED #community/Community_41

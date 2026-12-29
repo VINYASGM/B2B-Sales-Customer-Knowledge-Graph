@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase7c_semantic_search.py"
 type: "code"
-community: "Community 52"
+community: "Community 101"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_101
 ---
 
 # test_phase7c_semantic_search.py
@@ -16,7 +16,7 @@ tags:
 - [[EmbeddingDimensionError]] - `imports` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `imports` [EXTRACTED]
 - [[OIDCTokenVerifierAdapter]] - `imports` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `imports` [EXTRACTED]
+- [[SemanticSearchHit]] - `imports` [EXTRACTED]
 - [[Settings]] - `imports` [EXTRACTED]
 - [[TeiEmbeddingClient]] - `imports` [EXTRACTED]
 - [[Unit tests for Phase 7C.4B semantic search contracts, repositories, and…]] - `rationale_for` [EXTRACTED]
@@ -39,4 +39,4 @@ tags:
 - [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `contains` [EXTRACTED]
 - [[time]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_101

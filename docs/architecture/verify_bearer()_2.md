@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
+source_file: "apps/api/tests/unit/test_stage3b1_rollback_safety.py"
 type: "code"
-community: "Community 42"
-location: "L369"
+community: "Community 36"
+location: "L144"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # verify_bearer()
 
 ## Connections
-- [[AuthContext]] - `calls` [EXTRACTED]
-- [[InsufficientScopeError]] - `calls` [EXTRACTED]
-- [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `contains` [EXTRACTED]
+- [[_admin_auth()]] - `calls` [EXTRACTED]
+- [[_steward_auth()]] - `calls` [EXTRACTED]
+- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_36

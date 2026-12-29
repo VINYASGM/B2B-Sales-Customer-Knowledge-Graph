@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/__init__.py"
 type: "rationale"
-community: "Community 57"
-location: "L158"
+community: "Community 31"
+location: "L159"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_57
+  - community/Community_31
 ---
 
 # Record a tenant-scoped audit event via app.state.audit_logger if configured.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[record_audit_event()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_57
+#graphify/rationale #graphify/EXTRACTED #community/Community_31

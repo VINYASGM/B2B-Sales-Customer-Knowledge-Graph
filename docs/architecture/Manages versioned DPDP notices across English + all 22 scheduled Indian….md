@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "rationale"
-community: "Community 50"
+community: "Community 30"
 location: "L77"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_50
+  - community/Community_30
 ---
 
 # Manages versioned DPDP notices across English + all 22 scheduled Indian…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[DPDPNoticeRegistry]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_50
+#graphify/rationale #graphify/EXTRACTED #community/Community_30

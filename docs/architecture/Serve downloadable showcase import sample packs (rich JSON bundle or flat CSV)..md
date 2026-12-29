@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "rationale"
-community: "Community 64"
-location: "L73"
+community: "Community 125"
+location: "L83"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_125
 ---
 
 # Serve downloadable showcase import sample packs (rich JSON bundle or flat CSV).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[download_onboarding_sample()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_64
+#graphify/rationale #graphify/EXTRACTED #community/Community_125

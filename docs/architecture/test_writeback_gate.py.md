@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_writeback_gate.py"
 type: "code"
-community: "Community 15"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_10
 ---
 
 # test_writeback_gate.py
@@ -36,4 +36,4 @@ tags:
 - [[test_writeback_plan_blocks_fire_contested_ghost_erasure_and_suppressed_email()]] - `contains` [EXTRACTED]
 - [[writeback.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_10

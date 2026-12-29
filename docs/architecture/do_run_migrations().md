@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/alembic/env.py"
 type: "code"
-community: "Community 10"
-location: "L57"
+community: "Community 17"
+location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # do_run_migrations()
@@ -17,4 +17,4 @@ tags:
 - [[include_object()]] - `indirect_call` [INFERRED]
 - [[run_async_migrations()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_17

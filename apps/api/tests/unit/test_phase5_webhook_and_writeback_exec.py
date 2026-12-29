@@ -249,7 +249,7 @@ def test_migration_0007_declares_rls_and_single_head() -> None:
     cfg = Config(str(API_DIR / "alembic.ini"))
     cfg.set_main_option("script_location", str(API_DIR / "alembic"))
     script = ScriptDirectory.from_config(cfg)
-    assert script.get_heads() == ["0008_evidence_reviews_docs"]
+    assert script.get_heads() == ["0009_commerce_er_prospects_dpdp"]
 
     mig = (API_DIR / "alembic" / "versions" / "0007_writebacks_and_phase6_rls.py").read_text(
         encoding="utf-8"

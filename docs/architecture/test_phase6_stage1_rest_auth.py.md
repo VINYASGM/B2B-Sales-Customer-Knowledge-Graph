@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_stage1_rest_auth.py"
 type: "code"
-community: "Community 15"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_10
 ---
 
 # test_phase6_stage1_rest_auth.py
@@ -32,4 +32,4 @@ tags:
 - [[test_create_app_auth_configuration_matrix()]] - `contains` [EXTRACTED]
 - [[test_production_environment_rejects_missing_or_invalid_tokens_and_allows_health()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_10

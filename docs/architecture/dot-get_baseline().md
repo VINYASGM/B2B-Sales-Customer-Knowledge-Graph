@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 23"
+community: "Community 41"
 location: "L93"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # .get_baseline()
@@ -18,4 +18,4 @@ tags:
 - [[FieldBaseline]] - `calls` [EXTRACTED]
 - [[GhostErasureGuard]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_41

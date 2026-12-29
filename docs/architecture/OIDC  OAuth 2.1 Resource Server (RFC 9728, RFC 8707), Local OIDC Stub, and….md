@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "rationale"
-community: "Community 36"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # OIDC / OAuth 2.1 Resource Server (RFC 9728, RFC 8707), Local OIDC Stub, and…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[coreauth.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_36
+#graphify/rationale #graphify/EXTRACTED #community/Community_18

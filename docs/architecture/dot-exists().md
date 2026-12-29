@@ -1,17 +1,18 @@
 ---
-source_file: "apps/api/app/ingestion/pipeline.py"
+source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 23"
-location: "L52"
+community: "Community 27"
+location: "L277"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_27
 ---
 
 # .exists()
 
 ## Connections
-- [[InMemoryEpisodeStore]] - `method` [EXTRACTED]
+- [[dot-ingest_episodes()]] - `calls` [INFERRED]
+- [[EpisodeStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_27

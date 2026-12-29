@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # test_workflows_and_mcp.py
@@ -20,7 +20,7 @@ tags:
 - [[AuthContext]] - `imports` [EXTRACTED]
 - [[BiTemporalAssertion]] - `imports` [EXTRACTED]
 - [[BiTemporalGraphStore]] - `imports` [EXTRACTED]
-- [[CheckCoverageState]] - `imports` [EXTRACTED]
+- [[CheckCoverageState_1]] - `imports` [EXTRACTED]
 - [[ClaimItem_1]] - `imports` [EXTRACTED]
 - [[ContestedClusterInfo]] - `imports` [EXTRACTED]
 - [[CoverageCheck]] - `imports` [EXTRACTED]
@@ -72,4 +72,4 @@ tags:
 - [[test_step8_territory_query_nl_to_chips_deterministic_counts_and_unmodeled_rejection()]] - `contains` [EXTRACTED]
 - [[test_step9_lead_discovery_dpdp_suppression_minor_exclusion_and_epistemic_labels()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

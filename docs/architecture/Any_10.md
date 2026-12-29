@@ -1,18 +1,23 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 30"
+community: "Community 24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_30
+  - community/Community_24
 ---
 
 # Any
 
 ## Connections
-- [[_build_rich_account()]] - `references` [EXTRACTED]
-- [[_node_spec()]] - `references` [EXTRACTED]
-- [[_stk_spec()]] - `references` [EXTRACTED]
+- [[_decode_csv_records()]] - `references` [EXTRACTED]
+- [[_decode_json_records()]] - `references` [EXTRACTED]
+- [[_decode_ndjson_records()]] - `references` [EXTRACTED]
+- [[_extract_source_id()]] - `references` [EXTRACTED]
+- [[_normalize_csv_row()]] - `references` [EXTRACTED]
+- [[_reject_non_standard_json_constant()]] - `references` [EXTRACTED]
+- [[parse_shadow_content()]] - `references` [EXTRACTED]
+- [[parse_shadow_file()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_30
+#graphify/code #graphify/EXTRACTED #community/Community_24

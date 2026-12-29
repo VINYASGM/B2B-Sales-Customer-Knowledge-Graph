@@ -1,18 +1,18 @@
 ---
-source_file: "apps/api/app/workers/runner.py"
+source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 10"
-location: "L44"
+community: "Community 100"
+location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_100
 ---
 
 # main()
 
 ## Connections
-- [[create_worker_app()]] - `calls` [EXTRACTED]
-- [[runner.py]] - `contains` [EXTRACTED]
+- [[audit-skills.js]] - `contains` [EXTRACTED]
+- [[runStaticAudit()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_100

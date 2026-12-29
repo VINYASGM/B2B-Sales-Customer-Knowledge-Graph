@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3a_persistent_audit_read.py"
 type: "code"
-community: "Community 21"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_13
 ---
 
 # test_stage3a_persistent_audit_read.py
@@ -23,7 +23,7 @@ tags:
 - [[_make_fake_session_factory()]] - `contains` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
 - [[create_app()]] - `imports` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
 - [[fastapi_testclient]] - `imports_from` [EXTRACTED]
 - [[main.py]] - `imports_from` [EXTRACTED]
 - [[mcpauth.py]] - `imports_from` [EXTRACTED]
@@ -34,4 +34,4 @@ tags:
 - [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `contains` [EXTRACTED]
 - [[unittest_mock]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_13

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/config.py"
 type: "rationale"
-community: "Community 10"
+community: "Community 17"
 location: "L100"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # Return cached Settings instance.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[get_settings()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_10
+#graphify/rationale #graphify/EXTRACTED #community/Community_17

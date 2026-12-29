@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/graph/confidence.ts"
 type: "code"
-community: "Community 14"
+community: "Community 15"
 location: "L280"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_15
 ---
 
 # makeCell()
@@ -20,4 +20,4 @@ tags:
 - [[confidence.ts]] - `contains` [EXTRACTED]
 - [[meanScore()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_15

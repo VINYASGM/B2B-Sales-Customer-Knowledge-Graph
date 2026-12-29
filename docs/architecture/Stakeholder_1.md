@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # Stakeholder
@@ -26,6 +26,7 @@ tags:
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
 - [[is_contact_eligible()]] - `uses` [INFERRED]
 - [[lead_discovery.py]] - `imports` [EXTRACTED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[seed.py]] - `imports` [EXTRACTED]
 - [[tag_contact_staleness()]] - `uses` [INFERRED]
 - [[test_champion_graph_excludes_suppressed_and_minors()]] - `calls` [EXTRACTED]
@@ -38,4 +39,4 @@ tags:
 - [[test_suppression_persistence.py]] - `imports` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 18"
+community: "Community 26"
 location: "L226"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # ._has_pending_match()
@@ -16,4 +16,4 @@ tags:
 - [[dot-_resolve_live_cluster_pair()]] - `calls` [EXTRACTED]
 - [[ResolutionRegistry]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_26

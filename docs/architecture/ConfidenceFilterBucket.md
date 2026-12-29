@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 14"
+community: "Community 15"
 location: "L124"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_15
 ---
 
 # ConfidenceFilterBucket
@@ -18,4 +18,4 @@ tags:
 - [[domain.ts]] - `contains` [EXTRACTED]
 - [[graphpage.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_15

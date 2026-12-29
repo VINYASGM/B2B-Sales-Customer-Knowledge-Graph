@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "rationale"
-community: "Community 69"
+community: "Community 56"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # Hybrid deterministic + Fellegi-Sunter + rapidfuzz linkage scorer & real…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[matcher.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_69
+#graphify/rationale #graphify/EXTRACTED #community/Community_56

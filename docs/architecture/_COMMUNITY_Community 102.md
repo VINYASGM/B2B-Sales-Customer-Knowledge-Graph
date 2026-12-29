@@ -1,21 +1,25 @@
 ---
 type: community
-cohesion: 0.33
-members: 6
+cohesion: 0.36
+members: 10
 ---
 
 # Community 102
 
-**Cohesion:** 0.33 - loosely connected
-**Members:** 6 nodes
+**Cohesion:** 0.36 - loosely connected
+**Members:** 10 nodes
 
 ## Members
-- [[_archive()]] - code - apps/api/tests/unit/test_audit_partition_worker.py
-- [[_drop()]] - code - apps/api/tests/unit/test_audit_partition_worker.py
-- [[_ensure()]] - code - apps/api/tests/unit/test_audit_partition_worker.py
-- [[_list()]] - code - apps/api/tests/unit/test_audit_partition_worker.py
-- [[asyncio_3]] - code
-- [[test_maintain_audit_partitions_creates_next_and_archives_expired()]] - code - apps/api/tests/unit/test_audit_partition_worker.py
+- [[dot-__init__()_3]] - code - apps/api/app/ingestion/connectors.py
+- [[dot-_bind_tenant()]] - code - apps/api/app/ingestion/connectors.py
+- [[dot-get_cursor()]] - code - apps/api/app/ingestion/connectors.py
+- [[dot-list_cursors()]] - code - apps/api/app/ingestion/connectors.py
+- [[dot-save_cursor()]] - code - apps/api/app/ingestion/connectors.py
+- [[Any_1]] - code
+- [[PostgreSQL 17 RLS-scoped cursor store backed by connector_sync_cursors…]] - rationale - apps/api/app/ingestion/connectors.py
+- [[PostgresCursorStore]] - code - apps/api/app/ingestion/connectors.py
+- [[asyncio_1]] - code
+- [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,7 +29,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 7 edges to [[_COMMUNITY_Community 54]]
+- 5 edges to [[_COMMUNITY_Community 88]]
+- 5 edges to [[_COMMUNITY_Community 40]]
+- 4 edges to [[_COMMUNITY_Community 29]]
+- 3 edges to [[_COMMUNITY_Community 74]]
+- 2 edges to [[_COMMUNITY_Community 124]]
+- 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_Community 107]]
 
 ## Top bridge nodes
-- [[test_maintain_audit_partitions_creates_next_and_archives_expired()]] - degree 6, connects to 1 community
+- [[dot-__init__()_3]] - degree 7, connects to 4 communities
+- [[Any_1]] - degree 17, connects to 3 communities
+- [[PostgresCursorStore]] - degree 14, connects to 3 communities
+- [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - degree 7, connects to 3 communities
+- [[dot-list_cursors()]] - degree 4, connects to 1 community

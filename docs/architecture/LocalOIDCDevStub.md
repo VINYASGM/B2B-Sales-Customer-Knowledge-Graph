@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 15"
-location: "L63"
+community: "Community 10"
+location: "L64"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_10
 ---
 
 # LocalOIDCDevStub
 
 ## Connections
-- [[dot-__init__()_13]] - `method` [EXTRACTED]
+- [[dot-__init__()_1]] - `method` [EXTRACTED]
 - [[dot-issue_token()]] - `method` [EXTRACTED]
 - [[dot-verify_token()]] - `method` [EXTRACTED]
 - [[Air-gapped local OIDC token issuerverifier for development and unit tests.]] - `rationale_for` [EXTRACTED]
@@ -47,4 +47,4 @@ tags:
 - [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - `uses` [INFERRED]
 - [[test_writeback_gate.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_10

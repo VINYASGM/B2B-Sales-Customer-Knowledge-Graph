@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 39"
-location: "L1044"
+community: "Community 6"
+location: "L1046"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_6
 ---
 
 # test_step10_next_need_signals_dedupe_burn_budget_and_suppression()
 
 ## Connections
-- [[dot-__init__()_30]] - `calls` [EXTRACTED]
+- [[dot-__init__()_39]] - `calls` [EXTRACTED]
 - [[dot-evaluate()]] - `calls` [INFERRED]
 - [[AccountRecord_1]] - `calls` [EXTRACTED]
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[make_sig()]] - `contains` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_6

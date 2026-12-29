@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase11_bundle_ingestion.py"
 type: "code"
-community: "Community 20"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # test_phase11_bundle_ingestion.py
@@ -28,4 +28,4 @@ tags:
 - [[test_flat_csv_import_creates_distinct_provenance_per_node()]] - `contains` [EXTRACTED]
 - [[test_onboarding_sample_download_endpoints()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_11

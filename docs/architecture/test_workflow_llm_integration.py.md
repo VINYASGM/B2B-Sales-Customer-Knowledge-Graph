@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_workflow_llm_integration.py"
 type: "code"
-community: "Community 13"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_3
 ---
 
 # test_workflow_llm_integration.py
@@ -38,4 +38,4 @@ tags:
 - [[test_account_brief_uses_llm_router_and_falls_back_on_spend_cap_or_timeout()]] - `contains` [EXTRACTED]
 - [[test_territory_query_uses_llm_router_and_preserves_deterministic_counts_on_fallback()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_3

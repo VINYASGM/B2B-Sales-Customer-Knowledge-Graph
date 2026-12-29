@@ -1,17 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0008_evidence_reviews_and_source_docs.py"
+source_file: "apps/api/alembic/versions/0007_writebacks_and_phase6_rls.py"
 type: "code"
-community: "Community 25"
-location: "L27"
+community: "Community 33"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_33
 ---
 
 # upgrade()
 
 ## Connections
-- [[0008_evidence_reviews_and_source_docs.py]] - `contains` [EXTRACTED]
+- [[0007_writebacks_and_phase6_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_33

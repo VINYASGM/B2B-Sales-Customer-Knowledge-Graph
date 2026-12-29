@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 34"
+community: "Community 50"
 location: "L97"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_50
 ---
 
 # .create()
@@ -18,7 +18,7 @@ tags:
 - [[dot-test_postgres_episode_repository_uses_on_conflict_without_commit()]] - `calls` [EXTRACTED]
 - [[dot-test_raw_episode_is_immutable_and_hash_is_order_independent()]] - `calls` [EXTRACTED]
 - [[dot-test_tombstone_blocks_reingestion_of_erased_contact()]] - `calls` [EXTRACTED]
-- [[Any_11]] - `references` [EXTRACTED]
+- [[Any_20]] - `references` [EXTRACTED]
 - [[RawEpisode]] - `method` [EXTRACTED]
 - [[canonical_payload_hash()]] - `calls` [EXTRACTED]
 - [[datetime_2]] - `references` [EXTRACTED]
@@ -29,4 +29,4 @@ tags:
 - [[parse_shadow_content()]] - `calls` [EXTRACTED]
 - [[thaw_json()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_50

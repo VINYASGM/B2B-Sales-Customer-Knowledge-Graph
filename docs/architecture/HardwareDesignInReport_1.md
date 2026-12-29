@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/packs/hardware_design_in.py"
 type: "code"
-community: "Community 28"
+community: "Community 116"
 location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_116
 ---
 
 # HardwareDesignInReport
@@ -17,4 +17,4 @@ tags:
 - [[assess_hardware_design_in()]] - `calls` [EXTRACTED]
 - [[hardware_design_in.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_116

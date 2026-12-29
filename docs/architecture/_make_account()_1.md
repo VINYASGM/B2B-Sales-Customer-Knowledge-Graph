@@ -1,12 +1,12 @@
 ---
-source_file: "apps/api/tests/unit/test_stage2b_territory_auth.py"
+source_file: "apps/api/tests/unit/test_phase5_webhook_and_writeback_exec.py"
 type: "code"
-community: "Community 13"
-location: "L25"
+community: "Community 6"
+location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # _make_account()
@@ -16,11 +16,8 @@ tags:
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
 - [[DraftOutreach]] - `calls` [EXTRACTED]
-- [[GraphNodeData_1]] - `calls` [EXTRACTED]
 - [[HierarchyInfo]] - `calls` [EXTRACTED]
-- [[HierarchyTier_1]] - `uses` [INFERRED]
-- [[test_stage2b_territory_auth.py]] - `contains` [EXTRACTED]
-- [[test_territory_isolation_single_both_multi_and_cross_tenant()]] - `calls` [EXTRACTED]
-- [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - `calls` [EXTRACTED]
+- [[test_execute_writeback_plan_replay_and_live_http()]] - `calls` [EXTRACTED]
+- [[test_phase5_webhook_and_writeback_exec.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

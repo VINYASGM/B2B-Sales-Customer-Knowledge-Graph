@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 17"
+community: "Community 10"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_10
 ---
 
 # pytest
@@ -37,8 +37,9 @@ tags:
 - [[test_parse_channel_message_handles_routine_rfq_and_rejects_empty()]] - `calls` [EXTRACTED]
 - [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
 - [[test_phase11_contracts_and_migration.py]] - `imports` [EXTRACTED]
+- [[test_phase12_contracts_and_migration.py]] - `imports` [EXTRACTED]
+- [[test_phase12_postgres_rls.py]] - `imports` [EXTRACTED]
 - [[test_phase5_webhook_and_writeback_exec.py]] - `imports` [EXTRACTED]
-- [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 - [[test_phase6_stage1_rest_auth.py]] - `imports` [EXTRACTED]
 - [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports` [EXTRACTED]
 - [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
@@ -78,4 +79,4 @@ tags:
 - [[test_writeback_plan_approves_clean_diff_and_rejects_stale_hash_or_version()]] - `calls` [EXTRACTED]
 - [[test_writeback_plan_blocks_fire_contested_ghost_erasure_and_suppressed_email()]] - `calls` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_17
+#graphify/concept #graphify/EXTRACTED #community/Community_10

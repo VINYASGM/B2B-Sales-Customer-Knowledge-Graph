@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 22"
-location: "L114"
+community: "Community 7"
+location: "L115"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # _account_to_entity_record()
@@ -18,4 +18,4 @@ tags:
 - [[extract_email_domain()]] - `calls` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

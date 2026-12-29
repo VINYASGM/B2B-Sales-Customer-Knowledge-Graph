@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_live_connectors.py"
 type: "code"
-community: "Community 6"
+community: "Community 40"
 location: "L208"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_6
+  - community/Community_40
 ---
 
 # test_indian_statutory_and_gem_live_adapters()
@@ -20,4 +20,4 @@ tags:
 - [[parametrize_3]] - `references` [EXTRACTED]
 - [[test_live_connectors.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_6
+#graphify/code #graphify/INFERRED #community/Community_40

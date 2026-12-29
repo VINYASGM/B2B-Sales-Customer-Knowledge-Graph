@@ -1,26 +1,27 @@
 ---
 type: community
-cohesion: 0.45
-members: 11
+cohesion: 0.23
+members: 12
 ---
 
 # Community 88
 
-**Cohesion:** 0.45 - moderately connected
-**Members:** 11 nodes
+**Cohesion:** 0.23 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[healthcheck]] - code - deploy/docker-compose.yml
-- [[healthcheck_1]] - code - deploy/docker-compose.yml
-- [[healthcheck_2]] - code - deploy/docker-compose.yml
-- [[healthcheck_3]] - code - deploy/docker-compose.yml
-- [[healthcheck_4]] - code - deploy/docker-compose.yml
-- [[healthcheck_5]] - code - deploy/docker-compose.yml
-- [[interval]] - code - deploy/docker-compose.yml
-- [[retries]] - code - deploy/docker-compose.yml
-- [[start_period]] - code - deploy/docker-compose.yml
-- [[test_1]] - code - deploy/docker-compose.yml
-- [[timeout]] - code - deploy/docker-compose.yml
+- [[dot-get_cursor()_1]] - code - apps/api/app/ingestion/connectors.py
+- [[dot-save_cursor()_1]] - code - apps/api/app/ingestion/connectors.py
+- [[Air-gap-safe replay and live HTTP connector adapters for Indian B2B sources.]] - rationale - apps/api/app/ingestion/connectors.py
+- [[CursorStore]] - code - apps/api/app/ingestion/connectors.py
+- [[MonkeyPatch_7]] - code
+- [[Phase G2 TDD tests PostgresCursorStore, cursor-based skipping, and periodic…]] - rationale - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[Protocol_3]] - code
+- [[Protocol for tenant-scoped incremental connector sync cursors.]] - rationale - apps/api/app/ingestion/connectors.py
+- [[connectors.py]] - code - apps/api/app/ingestion/connectors.py
+- [[test_build_procrastinate_app_registers_periodic_connector_sync()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[test_phase_g_cursor_store.py]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,16 +31,26 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 71]]
-- 1 edge to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 82]]
-- 1 edge to [[_COMMUNITY_Community 93]]
-- 1 edge to [[_COMMUNITY_Community 89]]
+- 6 edges to [[_COMMUNITY_Community 40]]
+- 5 edges to [[_COMMUNITY_Community 102]]
+- 5 edges to [[_COMMUNITY_Community 54]]
+- 4 edges to [[_COMMUNITY_Community 14]]
+- 3 edges to [[_COMMUNITY_Community 107]]
+- 3 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 2 edges to [[_COMMUNITY_Community 51]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 124]]
+- 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 73]]
+- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 74]]
+- 1 edge to [[_COMMUNITY_Community 55]]
+- 1 edge to [[_COMMUNITY_Community 33]]
+- 1 edge to [[_COMMUNITY_Community 36]]
 
 ## Top bridge nodes
-- [[healthcheck_2]] - degree 6, connects to 1 community
-- [[healthcheck]] - degree 5, connects to 1 community
-- [[healthcheck_1]] - degree 5, connects to 1 community
-- [[healthcheck_3]] - degree 5, connects to 1 community
-- [[healthcheck_4]] - degree 5, connects to 1 community
+- [[connectors.py]] - degree 29, connects to 14 communities
+- [[test_phase_g_cursor_store.py]] - degree 15, connects to 6 communities
+- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - degree 7, connects to 2 communities
+- [[test_build_procrastinate_app_registers_periodic_connector_sync()]] - degree 3, connects to 1 community

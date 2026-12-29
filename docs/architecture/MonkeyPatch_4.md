@@ -1,17 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 20"
+community: "Community 18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_18
 ---
 
 # MonkeyPatch
 
 ## Connections
-- [[test_create_app_auth_configuration_matrix()]] - `references` [EXTRACTED]
-- [[test_production_environment_rejects_missing_or_invalid_tokens_and_allows_health()]] - `references` [EXTRACTED]
+- [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - `references` [EXTRACTED]
+- [[test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/config.py"
 type: "rationale"
-community: "Community 17"
+community: "Community 10"
 location: "L29"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_10
 ---
 
 # Application settings loaded from environment variables.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[Settings]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_17
+#graphify/rationale #graphify/EXTRACTED #community/Community_10

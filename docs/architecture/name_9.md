@@ -1,17 +1,17 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: ".github/workflows/coderabbit.yml"
 type: "code"
-community: "Community 87"
-location: "L1"
+community: "Community 57"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_87
+  - community/Community_57
 ---
 
 # name
 
 ## Connections
-- [[ci.yml]] - `contains` [EXTRACTED]
+- [[steps_5]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_87
+#graphify/code #graphify/EXTRACTED #community/Community_57

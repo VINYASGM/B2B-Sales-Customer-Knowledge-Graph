@@ -1,19 +1,18 @@
 ---
-source_file: "apps/api/tests/unit/test_phase_g_erasure_purge.py"
+source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 51"
-location: "L27"
+community: "Community 49"
+location: "L106"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_51
+  - community/Community_49
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__enter__()_2]] - `calls` [EXTRACTED]
-- [[_FakeErasureEngine]] - `references` [EXTRACTED]
-- [[_FakeTxConn]] - `method` [EXTRACTED]
+- [[BiTemporalGraphStore]] - `method` [EXTRACTED]
+- [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_51
+#graphify/code #graphify/EXTRACTED #community/Community_49

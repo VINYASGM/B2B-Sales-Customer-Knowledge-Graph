@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L107"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # InMemoryCollaborationStore
 
 ## Connections
-- [[dot-__init__()_49]] - `method` [EXTRACTED]
+- [[dot-__init__()_36]] - `method` [EXTRACTED]
 - [[dot-list_notes()]] - `method` [EXTRACTED]
 - [[dot-list_snapshots()]] - `method` [EXTRACTED]
 - [[dot-save_note()]] - `method` [EXTRACTED]
@@ -23,4 +23,4 @@ tags:
 - [[test_collaboration_snapshots_and_notes_separate_internal_notes()]] - `uses` [INFERRED]
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

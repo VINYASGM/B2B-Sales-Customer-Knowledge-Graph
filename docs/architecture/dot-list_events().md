@@ -1,24 +1,19 @@
 ---
-source_file: "apps/api/app/graph/postgres_repo.py"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 21"
-location: "L1093"
+community: "Community 13"
+location: "L771"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_13
 ---
 
 # .list_events()
 
 ## Connections
-- [[AuditEvent_1]] - `calls` [EXTRACTED]
-- [[PostgresAuditLogger]] - `method` [EXTRACTED]
-- [[RLSContext]] - `calls` [EXTRACTED]
-- [[_read()]] - `contains` [EXTRACTED]
-- [[_run_sync()]] - `calls` [EXTRACTED]
-- [[apply_rls_context()]] - `calls` [EXTRACTED]
-- [[test_postgres_audit_logger_tenant_isolation_and_empty_history_mocked()]] - `calls` [INFERRED]
-- [[test_postgres_audit_logger_write_then_read_mocked()]] - `calls` [INFERRED]
+- [[AuditEvent_1]] - `references` [EXTRACTED]
+- [[AuditLogger_1]] - `method` [EXTRACTED]
+- [[list_audit_events()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_13

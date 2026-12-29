@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_live_connectors.py"
 type: "code"
-community: "Community 6"
+community: "Community 40"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_40
 ---
 
 # test_live_connectors.py
@@ -31,4 +31,4 @@ tags:
 - [[test_tally_and_zoho_live_adapters_use_transport_and_block_airgapped()]] - `contains` [EXTRACTED]
 - [[test_zendesk_live_adapter_pagination_backoff_and_airgap_guard()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_40

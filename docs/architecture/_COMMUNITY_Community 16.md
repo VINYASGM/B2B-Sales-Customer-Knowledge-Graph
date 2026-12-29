@@ -1,59 +1,65 @@
 ---
 type: community
-cohesion: 0.06
-members: 44
+cohesion: 0.05
+members: 50
 ---
 
 # Community 16
 
-**Cohesion:** 0.06 - loosely connected
-**Members:** 44 nodes
+**Cohesion:** 0.05 - loosely connected
+**Members:** 50 nodes
 
 ## Members
-- [[dot-__enter__()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-__exit__()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-__init__()_15]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-__init__()_16]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-__init__()_17]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-_bind_tenant()_1]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-begin()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-execute()_1]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-fetchone()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-get_cursor()]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-get_cursor()_1]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-list_cursors()]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-save_cursor()]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-save_cursor()_1]] - code - apps/api/app/ingestion/connectors.py
-- [[CursorStore]] - code - apps/api/app/ingestion/connectors.py
-- [[MonkeyPatch_1]] - code
-- [[MonkeyPatch_2]] - code
-- [[Phase G2 TDD tests PostgresCursorStore, cursor-based skipping, and periodic…]] - rationale - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[PostgreSQL 17 RLS-scoped cursor store backed by connector_sync_cursors…]] - rationale - apps/api/app/ingestion/connectors.py
-- [[PostgresCursorStore]] - code - apps/api/app/ingestion/connectors.py
-- [[Protocol_1]] - code
-- [[Protocol for tenant-scoped incremental connector sync cursors.]] - rationale - apps/api/app/ingestion/connectors.py
-- [[_FakeEngine]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[_FakeResult]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[__enter__()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[__enter__()_2]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[__exit__()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[__exit__()_2]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[_load_0005_module()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[asyncio_5]] - code
-- [[commit()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[commit()_2]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[connect()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[connect()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[execute()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[execute()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_0005_downgrade_only_drops_migration_owned_table_and_preserves_adopted()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_0005_upgrade_orders_validation_before_rls_and_marks_fresh_table()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_build_procrastinate_app_registers_periodic_connector_sync()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[test_phase_g_cursor_store.py]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[@dagrejsdagre]] - concept - apps/web/package.json
+- [[@dagrejsdagre@1.1.5]] - code - apps/web/package.json
+- [[@radix-uireact-dialog]] - concept - apps/web/package.json
+- [[@radix-uireact-dialog@1.1.15]] - code - apps/web/package.json
+- [[@radix-uireact-tabs]] - concept - apps/web/package.json
+- [[@radix-uireact-tabs@1.1.13]] - code - apps/web/package.json
+- [[@tailwindcsspostcss]] - concept - apps/web/package.json
+- [[@tailwindcsspostcss@4.1.14]] - code - apps/web/package.json
+- [[@tanstackreact-query@5.90.5]] - code - apps/web/package.json
+- [[@tanstackreact-table@8.21.3]] - code - apps/web/package.json
+- [[@typesd3-force]] - concept - apps/web/package.json
+- [[@typesd3-force@3.0.10]] - code - apps/web/package.json
+- [[@typesnode]] - concept - apps/web/package.json
+- [[@typesnode@22.18.0]] - code - apps/web/package.json
+- [[@typesreact]] - concept - apps/web/package.json
+- [[@typesreact-dom]] - concept - apps/web/package.json
+- [[@typesreact-dom@19.1.0]] - code - apps/web/package.json
+- [[@typesreact@19.1.0]] - code - apps/web/package.json
+- [[@xyflowreact@12.9.2]] - code - apps/web/package.json
+- [[build]] - code - apps/web/package.json
+- [[d3-force]] - concept - apps/web/package.json
+- [[d3-force@3.0.1]] - code - apps/web/package.json
+- [[dependencies]] - code - apps/web/package.json
+- [[dev]] - code - apps/web/package.json
+- [[devDependencies]] - code - apps/web/package.json
+- [[dexie]] - concept - apps/web/package.json
+- [[dexie@4.4.7]] - code - apps/web/package.json
+- [[eslint]] - concept - apps/web/package.json
+- [[eslint-config-next]] - concept - apps/web/package.json
+- [[eslint-config-next@15.5.6]] - code - apps/web/package.json
+- [[eslint@9.36.0]] - code - apps/web/package.json
+- [[lint]] - code - apps/web/package.json
+- [[lucide-react@0.548.0]] - code - apps/web/package.json
+- [[name_5]] - code - apps/web/package.json
+- [[next@15.5.6]] - code - apps/web/package.json
+- [[private]] - code - apps/web/package.json
+- [[react-dom]] - concept - apps/web/package.json
+- [[react-dom@19.1.0]] - code - apps/web/package.json
+- [[react@19.1.0]] - code - apps/web/package.json
+- [[scripts]] - code - apps/web/package.json
+- [[start]] - code - apps/web/package.json
+- [[tailwindcss]] - concept - apps/web/package.json
+- [[tailwindcss@4.1.14]] - code - apps/web/package.json
+- [[tsx]] - concept - apps/web/package.json
+- [[tsx@4.23.16]] - code - apps/web/package.json
+- [[typecheck]] - code - apps/web/package.json
+- [[typescript]] - concept - apps/web/package.json
+- [[typescript@5.9.3]] - code - apps/web/package.json
+- [[version_1]] - code - apps/web/package.json
+- [[webpackage.json]] - code - apps/web/package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -63,19 +69,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 10]]
-- 5 edges to [[_COMMUNITY_Community 24]]
-- 4 edges to [[_COMMUNITY_Community 11]]
-- 4 edges to [[_COMMUNITY_Community 47]]
-- 3 edges to [[_COMMUNITY_Community 25]]
-- 3 edges to [[_COMMUNITY_Community 17]]
-- 3 edges to [[_COMMUNITY_Community 6]]
-- 1 edge to [[_COMMUNITY_Community 98]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 8 edges to [[_COMMUNITY_Community 2]]
+- 6 edges to [[_COMMUNITY_Community 9]]
+- 4 edges to [[_COMMUNITY_Community 5]]
+- 2 edges to [[_COMMUNITY_Community 65]]
 
 ## Top bridge nodes
-- [[test_phase_g_cursor_store.py]] - degree 15, connects to 5 communities
-- [[PostgresCursorStore]] - degree 14, connects to 3 communities
-- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - degree 11, connects to 3 communities
-- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - degree 11, connects to 3 communities
-- [[dot-__init__()_15]] - degree 7, connects to 3 communities
+- [[webpackage.json]] - degree 28, connects to 3 communities
+- [[@radix-uireact-dialog]] - degree 5, connects to 3 communities
+- [[@radix-uireact-tabs]] - degree 4, connects to 2 communities
+- [[d3-force]] - degree 3, connects to 1 community
+- [[@dagrejsdagre]] - degree 3, connects to 1 community

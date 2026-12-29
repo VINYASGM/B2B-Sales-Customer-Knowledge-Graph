@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 29"
-location: "L269"
+community: "Community 30"
+location: "L481"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_30
 ---
 
 # MinorStudentRecord
@@ -15,4 +15,4 @@ tags:
 - [[dot-store_isolated_minor_record()]] - `calls` [EXTRACTED]
 - [[dpdp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_30

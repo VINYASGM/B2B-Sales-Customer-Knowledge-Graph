@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/compliance.py"
 type: "code"
-community: "Community 47"
-location: "L130"
+community: "Community 29"
+location: "L143"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_29
 ---
 
 # list_notices()
@@ -14,9 +14,9 @@ tags:
 ## Connections
 - [[AuthContext]] - `uses` [INFERRED]
 - [[PostgresDPDPStore]] - `uses` [INFERRED]
-- [[Request_2]] - `references` [EXTRACTED]
+- [[Request_5]] - `references` [EXTRACTED]
 - [[_notice_dict()]] - `calls` [EXTRACTED]
 - [[compliance.py]] - `contains` [EXTRACTED]
-- [[get_1]] - `references` [EXTRACTED]
+- [[get_4]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_29

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 19"
-location: "L271"
+community: "Community 12"
+location: "L272"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # extract_pan_from_gstin()
@@ -19,4 +19,4 @@ tags:
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 - [[validate_gstin()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_12

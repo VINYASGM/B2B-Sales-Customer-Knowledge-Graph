@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_ingestion_and_er.py"
 type: "code"
-community: "Community 19"
+community: "Community 12"
 location: "L567"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # TestIndianStatutoryNormalizer
@@ -17,4 +17,4 @@ tags:
 - [[dot-test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - `method` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_12

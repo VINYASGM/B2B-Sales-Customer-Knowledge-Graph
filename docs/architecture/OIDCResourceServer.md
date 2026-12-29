@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 17"
-location: "L153"
+community: "Community 18"
+location: "L154"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_18
 ---
 
 # OIDCResourceServer
 
 ## Connections
-- [[dot-__init__()_18]] - `method` [EXTRACTED]
+- [[dot-__init__()_15]] - `method` [EXTRACTED]
 - [[dot-verify_bearer()_5]] - `method` [EXTRACTED]
 - [[OIDC  OAuth 2.1 Resource Server with JWKS verification and RFC 8707 audience…]] - `rationale_for` [EXTRACTED]
 - [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
@@ -28,4 +28,4 @@ tags:
 - [[test_phase8_jwks_url.py]] - `imports` [EXTRACTED]
 - [[test_stage3d_oidc_security_audit.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_18

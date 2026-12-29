@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/alembic/env.py"
 type: "code"
-community: "Community 10"
-location: "L37"
+community: "Community 17"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # _get_migration_url()
@@ -17,4 +17,4 @@ tags:
 - [[run_async_migrations()]] - `calls` [EXTRACTED]
 - [[run_migrations_offline()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_17

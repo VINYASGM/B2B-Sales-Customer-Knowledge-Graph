@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 15"
-location: "L69"
+community: "Community 10"
+location: "L70"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_15
+  - community/Community_10
 ---
 
 # .issue_token()
@@ -23,4 +23,4 @@ tags:
 - [[test_whitespace_endpoint_respects_auth_and_territory_scope()]] - `calls` [INFERRED]
 - [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_15
+#graphify/code #graphify/INFERRED #community/Community_10

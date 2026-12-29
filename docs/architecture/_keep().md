@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/bitemporal_query.py"
 type: "code"
-community: "Community 62"
-location: "L123"
+community: "Community 47"
+location: "L387"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_47
 ---
 
 # _keep()
@@ -16,4 +16,4 @@ tags:
 - [[filter_account_bitemporal()]] - `contains` [EXTRACTED]
 - [[is_window_active()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_47

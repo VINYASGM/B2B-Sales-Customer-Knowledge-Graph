@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # EmbeddingDimensionError
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[dot-_post_embeddings()]] - `calls` [EXTRACTED]
 - [[Raised when an embedding vector does not match the pinned 1024 dimensions.]] - `rationale_for` [EXTRACTED]
-- [[ValueError]] - `inherits` [EXTRACTED]
+- [[ValueError_1]] - `inherits` [EXTRACTED]
 - [[accounts.py]] - `imports` [EXTRACTED]
 - [[semantic_search_accounts()]] - `uses` [INFERRED]
 - [[tei.py]] - `contains` [EXTRACTED]
@@ -23,4 +23,4 @@ tags:
 - [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `uses` [INFERRED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

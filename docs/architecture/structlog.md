@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 38"
+community: "Community 8"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_8
 ---
 
 # structlog
@@ -17,4 +17,4 @@ tags:
 - [[main.py]] - `imports` [EXTRACTED]
 - [[observability.py]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_38
+#graphify/concept #graphify/EXTRACTED #community/Community_8

@@ -1,38 +1,37 @@
 ---
 type: community
-cohesion: 0.12
-members: 23
+cohesion: 0.17
+members: 22
 ---
 
 # Community 49
 
-**Cohesion:** 0.12 - loosely connected
-**Members:** 23 nodes
+**Cohesion:** 0.17 - loosely connected
+**Members:** 22 nodes
 
 ## Members
-- [[CHECKS]] - code - scripts/ui-lint-hook.js
-- [[UI_EXTENSIONS]] - code - scripts/ui-lint-hook.js
-- [[fs_2]] - code - .antigravity/scripts/knowledge-injector.js
-- [[fs_3]] - code - scripts/graphify-cli.js
-- [[fs_4]] - code - scripts/ui-lint-hook.js
-- [[graphify-cli.js]] - code - scripts/graphify-cli.js
-- [[knowledge-injector.js]] - code - .antigravity/scripts/knowledge-injector.js
-- [[main()_6]] - code - .antigravity/scripts/knowledge-injector.js
-- [[main()_7]] - code - scripts/graphify-cli.js
-- [[main()_8]] - code - scripts/ui-lint-hook.js
-- [[parseArgs()]] - code - scripts/graphify-cli.js
-- [[path_9]] - code - .antigravity/scripts/knowledge-injector.js
-- [[path_10]] - code - scripts/graphify-cli.js
-- [[path_11]] - code - scripts/ui-lint-hook.js
-- [[readHookTargetPath()]] - code - scripts/ui-lint-hook.js
-- [[ref_fs]] - concept
-- [[ref_path]] - concept
-- [[resolvePythonCommand()]] - code - scripts/graphify-cli.js
-- [[runPython()]] - code - scripts/graphify-cli.js
-- [[scanContent()]] - code - scripts/ui-lint-hook.js
-- [[scanFile()]] - code - scripts/ui-lint-hook.js
-- [[ui-lint-hook.js]] - code - scripts/ui-lint-hook.js
-- [[{ spawnSync }_1]] - code - scripts/graphify-cli.js
+- [[dot-__init__()_38]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-apply_override()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-bump_resolution_version()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-consolidate_pending()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-enqueue_for_consolidation()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-get_resolution_version()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-is_artifact_stale()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-pending_consolidation_count()]] - code - apps/api/app/graph/bitemporal.py
+- [[dot-query()]] - code - apps/api/app/graph/bitemporal.py
+- [[Apply a human override immediately visible via read-your-writes without…]] - rationale - apps/api/app/graph/bitemporal.py
+- [[Bi-temporal assertion store, read-your-writes override overlay, epistemic &…]] - rationale - apps/api/app/graph/bitemporal.py
+- [[BiTemporalAssertion]] - code - apps/api/app/graph/contracts.py
+- [[BiTemporalGraphStore]] - code - apps/api/app/graph/bitemporal.py
+- [[Check whether an assertion is active in both valid time and transaction time.]] - rationale - apps/api/app/graph/bitemporal.py
+- [[ContradictionGroup]] - code - apps/api/app/graph/bitemporal.py
+- [[Flag conflicting active values for the same (subject_id, predicate) pair.]] - rationale - apps/api/app/graph/bitemporal.py
+- [[In-memory bi-temporal assertion store with async consolidation and read-your-…]] - rationale - apps/api/app/graph/bitemporal.py
+- [[Return active assertions for subject_id, preferring active human overrides per…]] - rationale - apps/api/app/graph/bitemporal.py
+- [[bitemporal.py]] - code - apps/api/app/graph/bitemporal.py
+- [[detect_contradictions()]] - code - apps/api/app/graph/bitemporal.py
+- [[is_active_at()]] - code - apps/api/app/graph/bitemporal.py
+- [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -42,19 +41,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 37]]
-- 2 edges to [[_COMMUNITY_Community 67]]
-- 2 edges to [[_COMMUNITY_Community 72]]
-- 2 edges to [[_COMMUNITY_Community 80]]
-- 2 edges to [[_COMMUNITY_Community 90]]
-- 1 edge to [[_COMMUNITY_Community 100]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 84]]
-- 1 edge to [[_COMMUNITY_Community 91]]
+- 14 edges to [[_COMMUNITY_Community 6]]
+- 6 edges to [[_COMMUNITY_Community 7]]
+- 3 edges to [[_COMMUNITY_Community 47]]
+- 1 edge to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 42]]
 
 ## Top bridge nodes
-- [[ref_path]] - degree 13, connects to 9 communities
-- [[ref_fs]] - degree 9, connects to 5 communities
-- [[ui-lint-hook.js]] - degree 11, connects to 1 community
-- [[graphify-cli.js]] - degree 10, connects to 1 community
-- [[scanContent()]] - degree 3, connects to 1 community
+- [[bitemporal.py]] - degree 17, connects to 5 communities
+- [[BiTemporalAssertion]] - degree 16, connects to 2 communities
+- [[BiTemporalGraphStore]] - degree 14, connects to 1 community
+- [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - degree 12, connects to 1 community
+- [[detect_contradictions()]] - degree 6, connects to 1 community

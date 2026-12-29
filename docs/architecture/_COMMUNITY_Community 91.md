@@ -1,25 +1,27 @@
 ---
 type: community
-cohesion: 0.33
-members: 10
+cohesion: 0.21
+members: 12
 ---
 
 # Community 91
 
-**Cohesion:** 0.33 - loosely connected
-**Members:** 10 nodes
+**Cohesion:** 0.21 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[checkGhCli()]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[detectBaseBranch()]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[dispatchPr()]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[getGitBranch()]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[getLatestCommitMessage()]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[hasUnpushedCommits()]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[main()_14]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[open-pr-on-goal.js]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[path_19]] - code - .antigravity/scripts/open-pr-on-goal.js
-- [[{ execFileSync }_1]] - code - .antigravity/scripts/open-pr-on-goal.js
+- [[NEXT_PUBLIC_OIDC_AUDIENCE]] - code - deploy/docker-compose.yml
+- [[NEXT_PUBLIC_OIDC_CLIENT_ID]] - code - deploy/docker-compose.yml
+- [[NEXT_PUBLIC_OIDC_DEV_STUB_ENABLED]] - code - deploy/docker-compose.yml
+- [[NEXT_PUBLIC_OIDC_ISSUER]] - code - deploy/docker-compose.yml
+- [[NEXT_PUBLIC_OIDC_REDIRECT_URI]] - code - deploy/docker-compose.yml
+- [[args]] - code - deploy/docker-compose.yml
+- [[build_1]] - code - deploy/docker-compose.yml
+- [[build_2]] - code - deploy/docker-compose.yml
+- [[build_3]] - code - deploy/docker-compose.yml
+- [[build_4]] - code - deploy/docker-compose.yml
+- [[context]] - code - deploy/docker-compose.yml
+- [[dockerfile]] - code - deploy/docker-compose.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -29,10 +31,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 37]]
-- 1 edge to [[_COMMUNITY_Community 49]]
+- 1 edge to [[_COMMUNITY_Community 122]]
+- 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+- 1 edge to [[_COMMUNITY_Community 99]]
 
 ## Top bridge nodes
-- [[open-pr-on-goal.js]] - degree 14, connects to 3 communities
-- [[main()_14]] - degree 6, connects to 1 community
+- [[build_3]] - degree 4, connects to 1 community
+- [[build_1]] - degree 3, connects to 1 community
+- [[build_2]] - degree 3, connects to 1 community
+- [[build_4]] - degree 3, connects to 1 community

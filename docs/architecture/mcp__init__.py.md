@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/__init__.py"
 type: "code"
-community: "Community 26"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_13
 ---
 
 # mcp/__init__.py
@@ -22,4 +22,4 @@ tags:
 - [[server.py]] - `re_exports` [EXTRACTED]
 - [[test_phase_g_runtime_wiring.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_13

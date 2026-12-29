@@ -1,23 +1,23 @@
 ---
 source_file: "apps/api/app/workflows/territory_query.py"
 type: "code"
-community: "Community 54"
-location: "L74"
+community: "Community 28"
+location: "L318"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_28
 ---
 
 # TerritoryQueryWorkflow
 
 ## Connections
-- [[dot-__init__()_7]] - `method` [EXTRACTED]
+- [[dot-__init__()_33]] - `method` [EXTRACTED]
 - [[dot-compile_chips()]] - `method` [EXTRACTED]
 - [[dot-execute()]] - `method` [EXTRACTED]
 - [[dot-stream_events()]] - `method` [EXTRACTED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
-- [[Compiles NL prompts into editable chips and returns deterministic rollups.]] - `rationale_for` [EXTRACTED]
+- [[Compiles NL prompts or structured filters into editable chips and ranked…]] - `rationale_for` [EXTRACTED]
 - [[LlmRouter]] - `uses` [INFERRED]
 - [[ModelTier]] - `uses` [INFERRED]
 - [[TerritoryChip_1]] - `uses` [INFERRED]
@@ -34,4 +34,4 @@ tags:
 - [[test_workflow_llm_integration.py]] - `imports` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_28

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/components/AppShell.tsx"
 type: "code"
-community: "Community 9"
-location: "L37"
+community: "Community 5"
+location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # AppShell()
@@ -18,4 +18,4 @@ tags:
 - [[layout.tsx]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

@@ -1,12 +1,12 @@
 ---
 source_file: ".github/workflows/coderabbit.yml"
 type: "code"
-community: "Community 59"
+community: "Community 57"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/Community_57
 ---
 
 # permissions
@@ -16,4 +16,4 @@ tags:
 - [[contents]] - `contains` [EXTRACTED]
 - [[pull-requests]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_59
+#graphify/code #graphify/EXTRACTED #community/Community_57

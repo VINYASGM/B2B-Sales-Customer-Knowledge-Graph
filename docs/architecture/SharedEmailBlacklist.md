@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "code"
-community: "Community 31"
-location: "L131"
+community: "Community 19"
+location: "L192"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_19
 ---
 
 # SharedEmailBlacklist
 
 ## Connections
-- [[dot-__init__()_27]] - `references` [EXTRACTED]
-- [[dot-__init__()_28]] - `references` [EXTRACTED]
-- [[dot-__init__()_26]] - `method` [EXTRACTED]
+- [[dot-__init__()_18]] - `references` [EXTRACTED]
+- [[dot-__init__()_19]] - `references` [EXTRACTED]
+- [[dot-__init__()_16]] - `method` [EXTRACTED]
 - [[dot-add_email()]] - `method` [EXTRACTED]
 - [[dot-add_hub_domain()]] - `method` [EXTRACTED]
 - [[dot-explicit_emails()]] - `method` [EXTRACTED]
@@ -36,4 +36,4 @@ tags:
 - [[tasks.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_19

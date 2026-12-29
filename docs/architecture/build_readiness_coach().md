@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/objection_coach.py"
 type: "code"
-community: "Community 28"
+community: "Community 90"
 location: "L28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_90
 ---
 
 # build_readiness_coach()
@@ -22,4 +22,4 @@ tags:
 - [[test_objection_coach_returns_insufficient_evidence_and_art50_disclosure()]] - `calls` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_90

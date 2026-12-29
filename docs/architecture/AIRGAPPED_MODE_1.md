@@ -1,17 +1,18 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: "deploy/docker-compose.yml"
 type: "code"
-community: "Community 95"
-location: "L78"
+community: "Community 61"
+location: "L179"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/Community_61
 ---
 
 # AIRGAPPED_MODE
 
 ## Connections
-- [[env_2]] - `contains` [EXTRACTED]
+- [[environment_1]] - `contains` [EXTRACTED]
+- [[environment_4]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/Community_61

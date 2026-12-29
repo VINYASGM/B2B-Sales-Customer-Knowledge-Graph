@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/db.py"
 type: "rationale"
-community: "Community 21"
-location: "L22"
+community: "Community 17"
+location: "L23"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_17
 ---
 
 # Transaction-scoped Row-Level Security parameters set via SET LOCAL.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[RLSContext]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_21
+#graphify/rationale #graphify/EXTRACTED #community/Community_17

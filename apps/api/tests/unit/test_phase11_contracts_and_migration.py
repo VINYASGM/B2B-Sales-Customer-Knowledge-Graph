@@ -264,7 +264,7 @@ def test_migration_0008_schema_rls_grants_and_downgrade(monkeypatch: pytest.Monk
     cfg = Config(str(API_DIR / "alembic.ini"))
     cfg.set_main_option("script_location", str(API_DIR / "alembic"))
     script = ScriptDirectory.from_config(cfg)
-    assert script.get_heads() == ["0008_evidence_reviews_docs"]
+    assert script.get_heads() == ["0009_commerce_er_prospects_dpdp"]
 
     executed: list[str] = []
     monkeypatch.setattr(mod.op, "execute", lambda sql: executed.append(str(sql)))

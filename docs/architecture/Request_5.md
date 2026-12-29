@@ -1,23 +1,29 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 57"
+community: "Community 29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_57
+  - community/Community_29
 ---
 
 # Request
 
 ## Connections
-- [[create_scim_group()]] - `references` [EXTRACTED]
-- [[create_scim_user()]] - `references` [EXTRACTED]
-- [[delete_scim_group()]] - `references` [EXTRACTED]
-- [[delete_scim_user()]] - `references` [EXTRACTED]
-- [[list_scim_groups()]] - `references` [EXTRACTED]
-- [[list_scim_users()]] - `references` [EXTRACTED]
-- [[update_scim_group()]] - `references` [EXTRACTED]
-- [[update_scim_user()]] - `references` [EXTRACTED]
+- [[create_suppression()]] - `references` [EXTRACTED]
+- [[dsr_lookup()]] - `references` [EXTRACTED]
+- [[execute_erasure()]] - `references` [EXTRACTED]
+- [[get_source_health()]] - `references` [EXTRACTED]
+- [[list_connectors()]] - `references` [EXTRACTED]
+- [[list_erasures()]] - `references` [EXTRACTED]
+- [[list_grievances()]] - `references` [EXTRACTED]
+- [[list_notices()]] - `references` [EXTRACTED]
+- [[list_suppressions()]] - `references` [EXTRACTED]
+- [[register_notice()]] - `references` [EXTRACTED]
+- [[resolve_grievance()]] - `references` [EXTRACTED]
+- [[schedule_erasure()]] - `references` [EXTRACTED]
+- [[submit_grievance()]] - `references` [EXTRACTED]
+- [[update_source_health()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_57
+#graphify/code #graphify/EXTRACTED #community/Community_29

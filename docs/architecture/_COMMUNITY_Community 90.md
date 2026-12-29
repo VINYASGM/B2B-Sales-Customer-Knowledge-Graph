@@ -1,26 +1,27 @@
 ---
 type: community
-cohesion: 0.29
-members: 11
+cohesion: 0.21
+members: 12
 ---
 
 # Community 90
 
-**Cohesion:** 0.29 - loosely connected
-**Members:** 11 nodes
+**Cohesion:** 0.21 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[STALE_PATTERNS]] - code - scripts/audit-skills.js
-- [[audit-skills.js]] - code - scripts/audit-skills.js
-- [[estTokens()]] - code - scripts/audit-skills.js
-- [[extractDescription()]] - code - scripts/audit-skills.js
-- [[extractFrontmatter()]] - code - scripts/audit-skills.js
-- [[fs_8]] - code - scripts/audit-skills.js
-- [[main()_13]] - code - scripts/audit-skills.js
-- [[path_18]] - code - scripts/audit-skills.js
-- [[resolveRef()]] - code - scripts/audit-skills.js
-- [[runStaticAudit()]] - code - scripts/audit-skills.js
-- [[validateRoutingMatrix()]] - code - scripts/audit-skills.js
+- [[Compute DPDP-compliant 1–2 hop warm-intro paths strictly across authorized…]] - rationale - apps/api/app/workflows/champion_graph.py
+- [[Distill grounded objection prompts from observed risks, conflicts, and gaps…]] - rationale - apps/api/app/workflows/objection_coach.py
+- [[FR-A2 DPDP-safe champion movement & multi-hop warm-intro graph.]] - rationale - apps/api/app/workflows/champion_graph.py
+- [[FR-A7 Evidence-grounded pre-call objection & readiness coach (AI_INFERENCE +…]] - rationale - apps/api/app/workflows/objection_coach.py
+- [[ObjectionPrompt_1]] - code - apps/api/app/workflows/objection_coach.py
+- [[ReadinessCoachResponse_1]] - code - apps/api/app/workflows/objection_coach.py
+- [[WarmIntroPath_1]] - code - apps/api/app/workflows/champion_graph.py
+- [[WarmIntroResponse_1]] - code - apps/api/app/workflows/champion_graph.py
+- [[build_readiness_coach()]] - code - apps/api/app/workflows/objection_coach.py
+- [[champion_graph.py]] - code - apps/api/app/workflows/champion_graph.py
+- [[find_warm_intro_paths()]] - code - apps/api/app/workflows/champion_graph.py
+- [[objection_coach.py]] - code - apps/api/app/workflows/objection_coach.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,9 +31,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 37]]
-- 2 edges to [[_COMMUNITY_Community 49]]
+- 12 edges to [[_COMMUNITY_Community 6]]
+- 8 edges to [[_COMMUNITY_Community 7]]
+- 6 edges to [[_COMMUNITY_Community 4]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 33]]
 
 ## Top bridge nodes
-- [[audit-skills.js]] - degree 13, connects to 2 communities
-- [[runStaticAudit()]] - degree 8, connects to 1 community
+- [[champion_graph.py]] - degree 11, connects to 5 communities
+- [[objection_coach.py]] - degree 10, connects to 4 communities
+- [[find_warm_intro_paths()]] - degree 9, connects to 2 communities
+- [[build_readiness_coach()]] - degree 9, connects to 2 communities
+- [[WarmIntroPath_1]] - degree 4, connects to 2 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/llm_router.py"
 type: "rationale"
-community: "Community 1"
-location: "L236"
+community: "Community 3"
+location: "L237"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # Deterministic air-gap-safe LLM provider for unit tests and offline previews.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[StubLlmProvider]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_1
+#graphify/rationale #graphify/EXTRACTED #community/Community_3

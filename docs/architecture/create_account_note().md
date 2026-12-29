@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # create_account_note()
@@ -19,4 +19,4 @@ tags:
 - [[test_collaboration_snapshots_and_notes_separate_internal_notes()]] - `calls` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

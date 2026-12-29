@@ -1,28 +1,29 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 56"
+community: "Community 6"
 location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_6
 ---
 
 # GraphNodeData
 
 ## Connections
-- [[AccountBriefPayload]] - `uses` [INFERRED]
+- [[AccountBriefPayload_1]] - `uses` [INFERRED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[PprSubgraphResult]] - `uses` [INFERRED]
 - [[_build_account_from_normalized()]] - `calls` [EXTRACTED]
 - [[_build_rich_account()]] - `uses` [INFERRED]
+- [[_ensure_four_tier_hierarchy()]] - `calls` [EXTRACTED]
 - [[_extract_bounded_hop_subgraph()]] - `uses` [INFERRED]
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
 - [[_is_authorized()]] - `uses` [INFERRED]
-- [[_make_account()_1]] - `calls` [EXTRACTED]
 - [[_make_account()_2]] - `calls` [EXTRACTED]
-- [[_make_account()_4]] - `calls` [EXTRACTED]
+- [[_make_account()_3]] - `calls` [EXTRACTED]
+- [[_make_account()]] - `calls` [EXTRACTED]
 - [[_seed_accounts()]] - `calls` [EXTRACTED]
 - [[account_brief.py]] - `imports` [EXTRACTED]
 - [[apply_match_decision_to_account()]] - `calls` [EXTRACTED]
@@ -33,6 +34,7 @@ tags:
 - [[filter_account_bitemporal()]] - `uses` [INFERRED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[ppr.py]] - `imports` [EXTRACTED]
 - [[run_personalized_pagerank()]] - `uses` [INFERRED]
 - [[seed.py]] - `imports` [EXTRACTED]
@@ -47,4 +49,4 @@ tags:
 - [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_6

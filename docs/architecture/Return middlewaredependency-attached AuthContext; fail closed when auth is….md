@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/__init__.py"
 type: "rationale"
-community: "Community 63"
-location: "L130"
+community: "Community 81"
+location: "L131"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_81
 ---
 
 # Return middleware/dependency-attached AuthContext; fail closed when auth is…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[get_request_auth()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_63
+#graphify/rationale #graphify/EXTRACTED #community/Community_81

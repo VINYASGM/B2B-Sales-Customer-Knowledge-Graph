@@ -1,18 +1,21 @@
 ---
-source_file: "deploy/docker-compose.yml"
+source_file: ".github/workflows/ci.yml"
 type: "code"
-community: "Community 70"
-location: "L295"
+community: "Community 113"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_113
 ---
 
 # api
 
 ## Connections
-- [[condition]] - `contains` [EXTRACTED]
-- [[depends_on]] - `contains` [EXTRACTED]
+- [[defaults]] - `contains` [EXTRACTED]
+- [[jobs_1]] - `contains` [EXTRACTED]
+- [[name_4]] - `contains` [EXTRACTED]
+- [[runs-on_3]] - `contains` [EXTRACTED]
+- [[steps]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_113

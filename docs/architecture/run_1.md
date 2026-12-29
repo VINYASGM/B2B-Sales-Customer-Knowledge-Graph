@@ -1,21 +1,20 @@
 ---
 source_file: ".github/workflows/ci.yml"
 type: "code"
-community: "Community 94"
-location: "L20"
+community: "Community 113"
+location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_94
+  - community/Community_113
 ---
 
 # run
 
 ## Connections
-- [[steps_3]] - `contains` [EXTRACTED]
-- [[steps_1]] - `contains` [EXTRACTED]
-- [[steps_4]] - `contains` [EXTRACTED]
-- [[steps_2]] - `contains` [EXTRACTED]
-- [[steps_5]] - `contains` [EXTRACTED]
+- [[defaults]] - `contains` [EXTRACTED]
+- [[defaults_1]] - `contains` [EXTRACTED]
+- [[defaults_2]] - `contains` [EXTRACTED]
+- [[working-directory]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_94
+#graphify/code #graphify/EXTRACTED #community/Community_113

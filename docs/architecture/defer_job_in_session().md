@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/workers/enqueue.py"
 type: "code"
-community: "Community 45"
+community: "Community 43"
 location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_43
 ---
 
 # defer_job_in_session()
 
 ## Connections
 - [[dot-test_enqueue_delegates_to_p1_defer_procrastinate_job_when_available()]] - `calls` [EXTRACTED]
-- [[Any_20]] - `references` [EXTRACTED]
+- [[Any_19]] - `references` [EXTRACTED]
 - [[Defer a Procrastinate job strictly inside the active SQLAlchemy AsyncSession.…]] - `rationale_for` [EXTRACTED]
 - [[defer_procrastinate_job()]] - `calls` [EXTRACTED]
 - [[enqueue.py]] - `contains` [EXTRACTED]
@@ -24,4 +24,4 @@ tags:
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 - [[workers__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_43

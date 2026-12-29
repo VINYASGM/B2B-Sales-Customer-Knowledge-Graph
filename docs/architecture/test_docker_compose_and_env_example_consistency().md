@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase7b_docker_and_worker.py"
 type: "code"
-community: "Community 10"
+community: "Community 74"
 location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_74
 ---
 
 # test_docker_compose_and_env_example_consistency()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_phase7b_docker_and_worker.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_74

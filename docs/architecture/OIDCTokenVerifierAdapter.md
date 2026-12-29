@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 15"
-location: "L1146"
+community: "Community 10"
+location: "L1416"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_15
+  - community/Community_10
 ---
 
 # OIDCTokenVerifierAdapter
 
 ## Connections
-- [[dot-__init__()_14]] - `method` [EXTRACTED]
+- [[dot-__init__()_2]] - `method` [EXTRACTED]
 - [[dot-verify_bearer()]] - `method` [EXTRACTED]
 - [[AuthContext]] - `uses` [INFERRED]
 - [[Bridges P3's TokenVerifier protocol to P1's OIDCResourceServer (JWKS  RFC…]] - `rationale_for` [EXTRACTED]
@@ -51,4 +51,4 @@ tags:
 - [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - `uses` [INFERRED]
 - [[test_writeback_gate.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_15
+#graphify/code #graphify/INFERRED #community/Community_10

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L1056"
+community: "Community 1"
+location: "L1326"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # .close()
@@ -19,4 +19,4 @@ tags:
 - [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - `calls` [INFERRED]
 - [[test_postgres_runtime_tables_have_rls_enabled_and_forced()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_11
+#graphify/code #graphify/INFERRED #community/Community_1

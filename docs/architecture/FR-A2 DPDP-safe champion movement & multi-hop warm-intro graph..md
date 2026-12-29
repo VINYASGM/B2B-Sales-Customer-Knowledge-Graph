@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/champion_graph.py"
 type: "rationale"
-community: "Community 28"
+community: "Community 90"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_90
 ---
 
 # FR-A2: DPDP-safe champion movement & multi-hop warm-intro graph.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[champion_graph.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_28
+#graphify/rationale #graphify/EXTRACTED #community/Community_90

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_live_llm_providers.py"
 type: "rationale"
-community: "Community 1"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # Phase C1 RED tests: live Ollama/vLLM/VPC LLM providers, air-gap checks, and…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_live_llm_providers.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_1
+#graphify/rationale #graphify/EXTRACTED #community/Community_3

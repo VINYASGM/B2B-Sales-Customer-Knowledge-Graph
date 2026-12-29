@@ -1,34 +1,33 @@
 ---
 type: community
-cohesion: 0.11
-members: 19
+cohesion: 0.21
+members: 18
 ---
 
 # Community 61
 
-**Cohesion:** 0.11 - loosely connected
-**Members:** 19 nodes
+**Cohesion:** 0.21 - loosely connected
+**Members:** 18 nodes
 
 ## Members
-- [[caddy_config]] - code - deploy/docker-compose.yml
-- [[caddy_data]] - code - deploy/docker-compose.yml
-- [[ckg_internal]] - code - deploy/docker-compose.yml
-- [[container_name_1]] - code - deploy/docker-compose.yml
-- [[deploy]] - code - deploy/docker-compose.yml
-- [[docker-compose.yml]] - code - deploy/docker-compose.yml
-- [[driver]] - code - deploy/docker-compose.yml
-- [[image]] - code - deploy/docker-compose.yml
-- [[keycloak_db_data]] - code - deploy/docker-compose.yml
-- [[name_6]] - code - deploy/docker-compose.yml
-- [[networks_1]] - code - deploy/docker-compose.yml
-- [[networks_2]] - code - deploy/docker-compose.yml
-- [[postgres]] - code - deploy/docker-compose.yml
-- [[postgres_data]] - code - deploy/docker-compose.yml
-- [[restart_1]] - code - deploy/docker-compose.yml
-- [[services]] - code - deploy/docker-compose.yml
-- [[tei_cache]] - code - deploy/docker-compose.yml
-- [[volumes_1]] - code - deploy/docker-compose.yml
-- [[volumes_2]] - code - deploy/docker-compose.yml
+- [[AIRGAPPED_MODE_1]] - code - deploy/docker-compose.yml
+- [[AUDIT_HMAC_SECRET_1]] - code - deploy/docker-compose.yml
+- [[CKG_STORAGE_BACKEND]] - code - deploy/docker-compose.yml
+- [[DATABASE_URL_1]] - code - deploy/docker-compose.yml
+- [[ENVIRONMENT_2]] - code - deploy/docker-compose.yml
+- [[LLM_PROVIDER]] - code - deploy/docker-compose.yml
+- [[LLM_REGION]] - code - deploy/docker-compose.yml
+- [[MIGRATION_DATABASE_URL_2]] - code - deploy/docker-compose.yml
+- [[OIDC_AUDIENCE]] - code - deploy/docker-compose.yml
+- [[OIDC_DEV_STUB_ENABLED]] - code - deploy/docker-compose.yml
+- [[OIDC_ISSUER]] - code - deploy/docker-compose.yml
+- [[OIDC_JWKS_URL]] - code - deploy/docker-compose.yml
+- [[PUBLIC_ORIGIN]] - code - deploy/docker-compose.yml
+- [[TEI_BASE_URL]] - code - deploy/docker-compose.yml
+- [[TEI_EMBEDDING_DIMS]] - code - deploy/docker-compose.yml
+- [[environment_1]] - code - deploy/docker-compose.yml
+- [[environment_3]] - code - deploy/docker-compose.yml
+- [[environment_4]] - code - deploy/docker-compose.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,17 +37,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 81]]
-- 2 edges to [[_COMMUNITY_Community 82]]
-- 1 edge to [[_COMMUNITY_Community 104]]
-- 1 edge to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 71]]
-- 1 edge to [[_COMMUNITY_Community 89]]
-- 1 edge to [[_COMMUNITY_Community 70]]
-- 1 edge to [[_COMMUNITY_Community 93]]
-- 1 edge to [[_COMMUNITY_Community 88]]
+- 1 edge to [[_COMMUNITY_Community 122]]
+- 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 84]]
 
 ## Top bridge nodes
-- [[services]] - degree 10, connects to 8 communities
-- [[postgres]] - degree 9, connects to 2 communities
-- [[deploy]] - degree 2, connects to 1 community
+- [[environment_1]] - degree 16, connects to 1 community
+- [[environment_4]] - degree 12, connects to 1 community
+- [[environment_3]] - degree 7, connects to 1 community

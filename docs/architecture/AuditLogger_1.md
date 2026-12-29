@@ -1,22 +1,27 @@
 ---
-source_file: "apps/api/app/core/audit.py"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 38"
-location: "L183"
+community: "Community 20"
+location: "L769"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_20
 ---
 
 # AuditLogger
 
 ## Connections
-- [[dot-__init__()_29]] - `method` [EXTRACTED]
-- [[dot-write_event()]] - `method` [EXTRACTED]
-- [[PostgresAuditLogger]] - `uses` [INFERRED]
-- [[Writes structured logs to stdout and INSERT-only hash-chained rows to…]] - `rationale_for` [EXTRACTED]
-- [[audit.py]] - `contains` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
+- [[dot-list_events()]] - `method` [EXTRACTED]
+- [[dot-record()_2]] - `method` [EXTRACTED]
+- [[Protocol_1]] - `inherits` [EXTRACTED]
+- [[_emit_audit()]] - `uses` [INFERRED]
+- [[_handle_tool_call()]] - `uses` [INFERRED]
+- [[contracts.py]] - `contains` [EXTRACTED]
+- [[create_app()]] - `uses` [INFERRED]
+- [[graph__init__.py]] - `imports` [EXTRACTED]
+- [[main.py]] - `imports` [EXTRACTED]
+- [[mcp_endpoint()]] - `uses` [INFERRED]
+- [[server.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_20

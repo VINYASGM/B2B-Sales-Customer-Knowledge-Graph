@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 35"
+community: "Community 24"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_24
 ---
 
 # csv
@@ -14,4 +14,4 @@ tags:
 - [[_decode_csv_records()]] - `calls` [EXTRACTED]
 - [[shadow_parser.py]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_35
+#graphify/concept #graphify/EXTRACTED #community/Community_24

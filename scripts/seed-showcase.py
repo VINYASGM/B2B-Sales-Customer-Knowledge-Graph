@@ -1917,8 +1917,162 @@ def main() -> int:
 
     print(f"[showcase] Seeding tenant={TENANT_ID} ({len(accounts)} accounts, {len(global_edges)} edges, {len(source_docs)} docs)...")
     repo = PostgresGraphRepository(database_url=cfg.database_url, settings=cfg)
-    for acc in accounts:
+
+    # Enrich matching showcase accounts with synthetic commerce/session/device/signal data
+    # while keeping build_accounts() itself untouched for Phase 11 integrity checks.
+    from pathlib import Path
+    from app.graph.contracts import (
+        CustomEntityRecord,
+        DeviceRecord,
+        EntityTypeDefinition,
+        ExternalSignalRecord,
+        OrderRecord,
+        PostalAddress,
+        PublicProspectRecord,
+        SourceHealthEntry,
+        WebSessionRecord,
+    )
+
+    syn_candidates = [
+        Path("/app/app/ingestion/samples/synthetic_b2b_bundle.json"),
+        Path(__file__).resolve().parent / "synthetic_b2b_bundle.json",
+    ]
+    syn_bundle: dict[str, Any] = {}
+    for cand in syn_candidates:
+        if cand.exists():
+            syn_bundle = json.loads(cand.read_text(encoding="utf-8"))
+            break
+
+    syn_by_id = {
+        str(a["id"]): a for a in syn_bundle.get("accounts", []) if isinstance(a, dict) and a.get("id")
+    }
+    enriched_accounts: list[AccountRecord] = []
+    for idx, acc in enumerate(accounts):
+        raw = syn_by_id.get(acc.id)
+        if raw is None and syn_bundle.get("accounts"):
+            # Attach deterministic synthetic slice from matching index so every showcase account has rich commerce/session context
+            syn_list = syn_bundle["accounts"]
+            raw = syn_list[idx % len(syn_list)]
+        if raw is not None:
+            acc = acc.model_copy(
+                update={
+                    "email_domains": list(raw.get("emailDomains") or acc.email_domains),
+                    "phones": list(raw.get("phones") or acc.phones),
+                    "addresses": [PostalAddress.model_validate(a) for a in (raw.get("addresses") or [])],
+                    "product_categories": list(raw.get("productCategories") or []),
+                    "orders": [OrderRecord.model_validate(o) for o in (raw.get("orders") or [])],
+                    "web_sessions": [WebSessionRecord.model_validate(s) for s in (raw.get("webSessions") or [])],
+                    "devices": [DeviceRecord.model_validate(d) for d in (raw.get("devices") or [])],
+                    "external_signals": [ExternalSignalRecord.model_validate(es) for es in (raw.get("externalSignals") or [])],
+                }
+            )
+        enriched_accounts.append(acc)
         repo.upsert_account(acc, auth)
+
+    # Also persist remaining synthetic accounts that are not already in the 14 showcase accounts
+    existing_ids = {a.id for a in enriched_accounts}
+    for raw in syn_bundle.get("accounts", []):
+        if not isinstance(raw, dict) or raw.get("id") in existing_ids:
+            continue
+        p_contact = raw.get("primaryContact") or {}
+        prov_id = f"prov-{raw['id']}-syn"
+        syn_acc = AccountRecord(
+            id=str(raw["id"]),
+            name=str(raw["name"]),
+            trade_name=raw.get("tradeName"),
+            industry=str(raw["industry"]),
+            region=str(raw["region"]),
+            owner=str(raw["owner"]),
+            arr_inr_lakhs=float(raw["arrInrLakhs"]),
+            tenant_id=TENANT_ID,
+            territory=raw.get("territory"),
+            hierarchy=HierarchyInfo.model_validate(raw["hierarchy"]),
+            active_fire=ActiveFireInfo.model_validate(raw["activeFire"]),
+            contested_cluster=ContestedClusterInfo.model_validate(raw["contestedCluster"]),
+            coverage_checks=[
+                CoverageCheck(source="Tally Prime ERP", state=CheckCoverageState.VERIFIED, checked_at="2026-12-26"),
+                CoverageCheck(source="DGFT Import Manifest", state=CheckCoverageState.VERIFIED, checked_at="2026-12-24"),
+            ],
+            claims=[],
+            stakeholders=[
+                Stakeholder(
+                    id=str(p_contact.get("id") or f"stk-{raw['id'][:6]}-1"),
+                    name=str(p_contact.get("name") or "Primary Contact"),
+                    role=str(p_contact.get("role") or "Decision Maker"),
+                    department=str(p_contact.get("department") or "Engineering"),
+                    email=str(p_contact.get("email") or "info@example.invalid"),
+                    phone=p_contact.get("phone"),
+                    last_verified_at="2026-12-20",
+                    stale_over_90d=False,
+                    suppressed=False,
+                    consent_tag="DPDP Sec 3(c)(ii) B2B Legitimate",
+                    provenance_id=prov_id,
+                )
+            ]
+            if p_contact
+            else [],
+            graph_nodes=[
+                GraphNodeData(
+                    id=f"{raw['id']}-legal",
+                    label=str(raw["name"]),
+                    tier=HierarchyTier.LEGAL_ENTITY,
+                    statutory_id=str(raw["hierarchy"]["pan"]),
+                    state_code=str(raw["hierarchy"]["gstin"])[:2],
+                    hop=0,
+                    relationship="focal",
+                    account_id=str(raw["id"]),
+                    provenance_id=prov_id,
+                    tenant_id=TENANT_ID,
+                    territory=raw.get("territory"),
+                )
+            ],
+            graph_edges=[],
+            timeline=[],
+            provenance={
+                prov_id: _mk_prov(
+                    prov_id,
+                    "tally_prime",
+                    "Synthetic B2B Commerce Baseline",
+                    f"Deterministic seeded account {raw['name']} with 6 itemized orders and 10 web sessions.",
+                )
+            },
+            draft_outreach=DraftOutreach(
+                subject=f"Follow-up with {raw['name']}",
+                body="Prepared for human approval.",
+                target_stakeholder_id=str(p_contact.get("id") or "stk-none"),
+            ),
+            email_domains=list(raw.get("emailDomains") or []),
+            phones=list(raw.get("phones") or []),
+            addresses=[PostalAddress.model_validate(a) for a in (raw.get("addresses") or [])],
+            product_categories=list(raw.get("productCategories") or []),
+            orders=[OrderRecord.model_validate(o) for o in (raw.get("orders") or [])],
+            web_sessions=[WebSessionRecord.model_validate(s) for s in (raw.get("webSessions") or [])],
+            devices=[DeviceRecord.model_validate(d) for d in (raw.get("devices") or [])],
+            external_signals=[ExternalSignalRecord.model_validate(es) for es in (raw.get("externalSignals") or [])],
+        )
+        repo.upsert_account(syn_acc, auth)
+
+    for raw_p in syn_bundle.get("prospects", []):
+        if isinstance(raw_p, dict):
+            prospect = PublicProspectRecord.model_validate({**raw_p, "tenantId": TENANT_ID})
+            repo.upsert_prospect(prospect, auth)
+    for raw_et in syn_bundle.get("entityTypes", []):
+        if isinstance(raw_et, dict):
+            repo.register_entity_type(EntityTypeDefinition.model_validate(raw_et), auth)
+    for raw_ce in syn_bundle.get("customEntities", []):
+        if isinstance(raw_ce, dict):
+            repo.upsert_custom_entity(CustomEntityRecord.model_validate(raw_ce), auth)
+    for src_name in ("tally_prime", "dgft_import_manifest", "gem_public_tenders", "probe42", "gstn", "company_careers_page"):
+        repo.set_source_health(
+            SourceHealthEntry(
+                source_system=src_name,
+                status="healthy",
+                penalty=0.0,
+                last_checked_at=now.isoformat(),
+            ),
+            auth,
+        )
+
     for m in matches:
         repo.upsert_match(m, auth)
 

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/territory.py"
 type: "code"
-community: "Community 54"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_28
 ---
 
 # territory.py
@@ -20,6 +20,7 @@ tags:
 - [[TerritoryQueryRequest]] - `contains` [EXTRACTED]
 - [[TerritoryQueryWorkflow]] - `imports` [EXTRACTED]
 - [[TerritorySimulationRequest]] - `contains` [EXTRACTED]
+- [[TerritoryStructuredFilters_1]] - `imports` [EXTRACTED]
 - [[collections_abc]] - `imports_from` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
 - [[fastapi_responses]] - `imports_from` [EXTRACTED]
@@ -37,4 +38,4 @@ tags:
 - [[territory_simulator.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_28

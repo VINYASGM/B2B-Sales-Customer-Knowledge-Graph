@@ -464,6 +464,364 @@ export interface AccountRecord {
   sourceDocuments?: Record<string, SourceDocumentRecord>;
   diffSummary?: BiTemporalDiffSummary | null;
   milestones?: TimelineMilestone[];
+  emailDomains?: string[];
+  phones?: string[];
+  addresses?: PostalAddress[];
+  productCategories?: string[];
+  orders?: OrderRecord[];
+  webSessions?: WebSessionRecord[];
+  devices?: DeviceRecord[];
+  externalSignals?: ExternalSignalRecord[];
+  corroborations?: Record<string, CorroborationSummary>;
+  buyingStage?: string | null;
+  likelyNextNeeds?: string[];
+}
+
+export type DataClassification = "business" | "personal";
+export type CustomFieldType = "string" | "number" | "boolean" | "date" | "string_list";
+export type SourceHealthStatus = "healthy" | "degraded" | "unreachable";
+export type UncertaintyLabel =
+  | "high_confidence"
+  | "moderate_confidence"
+  | "uncertain_single_weak"
+  | "disputed"
+  | "degraded_stale";
+
+export interface PurposeMetadata {
+  purpose: string;
+  lawfulBasis: "consent" | "legitimate_interest" | "section_3c_ii_publicly_available" | "contract";
+  retentionUntil?: string | null;
+  collectedAt: string;
+}
+
+export interface PostalAddress {
+  street: string;
+  city: string;
+  district: string;
+  state: string;
+  stateCode: string;
+  pinCode: string;
+  addressKind: "billing" | "shipping" | "registered" | "site";
+}
+
+export interface OrderLineItem {
+  sku: string;
+  productName: string;
+  productCategory: string;
+  hsnCode: string;
+  quantity: number;
+  unitPriceInr: number;
+  lineValueInr: number;
+}
+
+export interface OrderRecord {
+  id: string;
+  orderId: string;
+  orderDate: string;
+  invoiceGstin: string;
+  billingAddress: PostalAddress;
+  shippingAddress: PostalAddress;
+  lineItems: OrderLineItem[];
+  totalValueInr: number;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt: string;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface CartEvent {
+  sku: string;
+  productCategory?: string | null;
+  action: "add" | "remove" | "abandon" | "checkout";
+  quantity: number;
+  occurredAt: string;
+}
+
+export interface WebSessionRecord {
+  id: string;
+  sessionId: string;
+  accountId?: string | null;
+  anonymousId?: string | null;
+  deviceId?: string | null;
+  ipAddress?: string | null;
+  pagesViewed: string[];
+  categoriesViewed: string[];
+  searches: string[];
+  cartEvents: CartEvent[];
+  startedAt: string;
+  endedAt?: string | null;
+  timeOnSiteSec: number;
+  erased: boolean;
+  purposeMeta?: PurposeMetadata | null;
+  validFrom: string;
+  ingestedAt: string;
+  provenanceId: string;
+}
+
+export interface DeviceRecord {
+  id: string;
+  deviceId: string;
+  typedCompanyName?: string | null;
+  contactId?: string | null;
+  contactName?: string | null;
+  email?: string | null;
+  emailDomain?: string | null;
+  phone?: string | null;
+  gstin?: string | null;
+  ipAddress?: string | null;
+  deviceType: "mobile" | "desktop" | "tablet";
+  userAgent: string;
+  platform: "mobile" | "desktop";
+  lastSeenAt: string;
+  erased: boolean;
+  purposeMeta?: PurposeMetadata | null;
+  provenanceId: string;
+}
+
+export interface CorroborationSummary {
+  factKey: string;
+  sources: string[];
+  independentSourceCount: number;
+  baseConfidence: number;
+  corroboratedConfidence: number;
+  hasDisagreement: boolean;
+  degradedByMissingSource: boolean;
+  lastSeenAt: string;
+  uncertaintyLabel: UncertaintyLabel;
+}
+
+export interface ExternalSignalRecord {
+  id: string;
+  signalKind: "import_record" | "tender" | "hiring" | "registry_filing";
+  title: string;
+  summary: string;
+  hsnCodes: string[];
+  productCategories: string[];
+  valueInrLakhs?: number | null;
+  observedAt: string;
+  lastSeenAt: string;
+  sourceLabel: string;
+  sourceUrl?: string | null;
+  sourceWeight: number;
+  provenanceId: string;
+  validFrom: string;
+  ingestedAt: string;
+  corroboration?: CorroborationSummary;
+}
+
+export interface EntityTypeDefinition {
+  typeKey: string;
+  displayName: string;
+  description: string;
+  fieldsSchema: Record<string, CustomFieldType>;
+  classification: DataClassification;
+  createdAt: string;
+}
+
+export interface CustomEntityRecord {
+  entityId: string;
+  typeKey: string;
+  accountId?: string | null;
+  label: string;
+  attributes: Record<string, unknown>;
+  provenanceId?: string | null;
+  validFrom: string;
+  ingestedAt: string;
+}
+
+export interface SourceHealthEntry {
+  sourceSystem: string;
+  status: SourceHealthStatus;
+  penalty: number;
+  lastCheckedAt: string;
+  errorDetail?: string | null;
+}
+
+export interface AccountLookupHit {
+  accountId: string;
+  accountName: string;
+  matchedBy: "gstin" | "pan" | "cin" | "email_domain" | "phone" | "name";
+  matchedValue: string;
+  score: number;
+  region: string;
+  gstin: string;
+  activeFire: boolean;
+  orderCount: number;
+  totalOrderValueInr: number;
+  buyingStage?: string | null;
+}
+
+export interface AccountBriefPayload {
+  accountId: string;
+  accountName: string;
+  resolutionVersion: number;
+  activeFireBanner?: string | null;
+  upsellSuppressed: boolean;
+  contestedBanner?: string | null;
+  citedClaims: ClaimItem[];
+  rawTextEvidence: string[];
+  subgraphNodes: GraphNodeData[];
+  pprScores: Record<string, number>;
+  publicEvidenceSummary?: string | null;
+  publicEvidenceDegraded: boolean;
+  insufficientEvidence: boolean;
+  disclosures: Record<string, string>;
+  whoAndWhere?: {
+    legalEntity: string;
+    commercialGroup: string;
+    pan: string;
+    cin?: string | null;
+    gstin: string;
+    region: string;
+    industry: string;
+    owner: string;
+    emailDomains: string[];
+    phones: string[];
+    addresses: PostalAddress[];
+    contacts: Stakeholder[];
+  } | null;
+  purchaseHistory?: {
+    totalOrders: number;
+    totalValueInr: number;
+    lastOrderDate?: string | null;
+    topHsnCodes: string[];
+    topCategories: string[];
+    recentOrders: OrderRecord[];
+  } | null;
+  browsingActivity?: {
+    sessionCount: number;
+    erasedSessionCount: number;
+    totalTimeOnSiteSec: number;
+    topCategoriesViewed: string[];
+    recentSearches: string[];
+    abandonedCarts: CartEvent[];
+    lastObservedAt?: string | null;
+    recentSessions: WebSessionRecord[];
+    epistemic: EpistemicKind;
+  } | null;
+  publicProjects?: ExternalSignalRecord[];
+  whatToPitch?: {
+    suppressedByFire: boolean;
+    buyingStage: string;
+    projectActivity: string;
+    inferredIndustry: string;
+    likelyNextNeeds: NextNeedItem[];
+    degraded: boolean;
+    epistemic: EpistemicKind;
+  } | null;
+  degradedSources?: string[];
+  customRecords?: CustomEntityRecord[];
+}
+
+export interface TerritoryStructuredFilters {
+  pinCode?: string | null;
+  city?: string | null;
+  district?: string | null;
+  state?: string | null;
+  industry?: string | null;
+  productCategory?: string | null;
+  excludeFire?: boolean;
+}
+
+export interface TerritoryRankedRow {
+  accountId: string;
+  accountName: string;
+  primaryPin?: string | null;
+  district?: string | null;
+  city?: string | null;
+  region: string;
+  industry: string;
+  orderValueInr: number;
+  arrInrLakhs: number;
+  lastOrderDate?: string | null;
+  daysSinceLastOrder?: number | null;
+  activeFire: boolean;
+  topCategory?: string | null;
+  nextNeedSummary?: string | null;
+  primaryContactName?: string | null;
+  primaryContactRole?: string | null;
+  rankScore: number;
+}
+
+export interface LookalikeEvidenceItem {
+  signalId: string;
+  signalKind: string;
+  title: string;
+  sourceLabel: string;
+  lastSeenAt: string;
+  confidence: number;
+  hsnCodes: string[];
+}
+
+export interface LookalikeLeadCandidate {
+  prospectId: string;
+  companyName: string;
+  legalEntity: string;
+  industry: string;
+  city: string;
+  district: string;
+  state: string;
+  pinCode: string;
+  gstin?: string | null;
+  pan?: string | null;
+  similarityScore: number;
+  matchedCustomerAnchors: string[];
+  evidenceReasons: LookalikeEvidenceItem[];
+  productCategories: string[];
+  hsnCodes: string[];
+  neverOrderedVerified: boolean;
+  orderCount: number;
+  lastSeenAt: string;
+  epistemic: EpistemicKind;
+}
+
+export interface PublicLeadDiscoveryResult {
+  leads: LookalikeLeadCandidate[];
+  totalProspectsEvaluated: number;
+  excludedExistingOrOrdered: number;
+}
+
+export interface NextNeedItem {
+  productCategory: string;
+  rationale: string;
+  confidence: number;
+  epistemic: EpistemicKind;
+  evidenceIds: string[];
+  sources: string[];
+  evidencePillars: string[];
+  degraded: boolean;
+}
+
+export interface AccountNeedInference {
+  accountId: string;
+  accountName: string;
+  inferredIndustry: string;
+  inferredIndustryConfidence: number;
+  projectActivity: string;
+  buyingStage: string;
+  likelyNextNeeds: NextNeedItem[];
+  evidencePillarsUsed: string[];
+  degraded: boolean;
+  suppressedByFire: boolean;
+}
+
+export interface DsrLookupResult {
+  identifierHash: string;
+  identifierType: ComplianceIdentifierType;
+  stakeholders: Array<{ accountId: string; accountName: string; stakeholderId: string; name: string; erased: boolean }>;
+  devices: Array<{ accountId: string; accountName: string; deviceRecordId: string; deviceId: string; erased: boolean; typedCompanyNameRetained?: string | null }>;
+  webSessions: Array<{ accountId: string; accountName: string; sessionId: string; erased: boolean }>;
+  contacts?: Array<{ contactId: string; canonicalName: string; erased: boolean }>;
+  rawEpisodes?: Array<{ episodeId: string; sourceSystem: string }>;
+  rawEpisodeCount?: number;
+  tombstoned: boolean;
+  tombstoneErasedAt?: string | null;
+  erasureJobs: Array<{ erasureJobId: string; status: string; executeAfter?: string | null; completedAt?: string | null }>;
+  totalPersonalHits: number;
+  businessRecordsRetained: number;
+  retainedOrderValueInr: number;
 }
 
 export interface TerritoryChip {
@@ -611,6 +969,7 @@ export interface TerritoryQueryResult {
   totalCount: number;
   totalArrInrLakhs: number;
   results: AccountRecord[];
+  rankedRows?: TerritoryRankedRow[];
   summary?: string;
   unsupportedMetric?: string | null;
 }
@@ -633,7 +992,13 @@ export interface SemanticSearchResponse {
   hits: SemanticSearchHit[];
 }
 
-export type ComplianceIdentifierType = "email" | "phone" | "pan" | "external_id";
+export type ComplianceIdentifierType =
+  | "email"
+  | "phone"
+  | "pan"
+  | "external_id"
+  | "ip_address"
+  | "device_id";
 export type SuppressionChannel = "all" | "email" | "whatsapp" | "phone" | "linkedin" | "lead_discovery";
 
 export interface ComplianceNotice {

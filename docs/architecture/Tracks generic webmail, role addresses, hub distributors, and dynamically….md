@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "rationale"
-community: "Community 31"
-location: "L132"
+community: "Community 19"
+location: "L193"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_19
 ---
 
 # Tracks generic webmail, role addresses, hub distributors, and dynamically…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[SharedEmailBlacklist]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_31
+#graphify/rationale #graphify/EXTRACTED #community/Community_19

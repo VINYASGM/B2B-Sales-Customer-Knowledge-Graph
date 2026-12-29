@@ -1,12 +1,12 @@
 ---
 source_file: "deploy/monitoring/alerts.yml"
 type: "code"
-community: "Community 86"
+community: "Community 92"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_92
 ---
 
 # summary
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[annotations]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_92

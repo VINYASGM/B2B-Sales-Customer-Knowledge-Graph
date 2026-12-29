@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "rationale"
-community: "Community 38"
-location: "L22"
+community: "Community 123"
+location: "L23"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_123
 ---
 
 # Configure structlog to emit single-line JSON to stdout for SIEM forwarding.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[configure_structlog()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_38
+#graphify/rationale #graphify/EXTRACTED #community/Community_123

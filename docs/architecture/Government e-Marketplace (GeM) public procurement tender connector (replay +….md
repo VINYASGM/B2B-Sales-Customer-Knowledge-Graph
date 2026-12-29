@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 6"
+community: "Community 40"
 location: "L563"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_40
 ---
 
 # Government e-Marketplace (GeM) public procurement tender connector (replay +…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[GemConnector]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_6
+#graphify/rationale #graphify/EXTRACTED #community/Community_40

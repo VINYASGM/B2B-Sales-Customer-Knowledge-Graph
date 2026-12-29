@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/components/GlobalGraphCanvas.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L82"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # TierIcon()
@@ -15,4 +15,4 @@ tags:
 - [[GlobalGraphCanvas.tsx]] - `contains` [EXTRACTED]
 - [[GlobalGraphInner()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_9

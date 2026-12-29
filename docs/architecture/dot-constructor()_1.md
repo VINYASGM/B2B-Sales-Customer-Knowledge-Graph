@@ -1,18 +1,25 @@
 ---
-source_file: "apps/web/src/lib/offline/db.ts"
+source_file: "apps/web/src/lib/auth/oidc.ts"
 type: "code"
-community: "Community 55"
-location: "L35"
+community: "Community 5"
+location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_5
 ---
 
 # .constructor()
 
 ## Connections
-- [[CkgOfflineDatabase]] - `method` [EXTRACTED]
-- [[getDb()]] - `calls` [EXTRACTED]
+- [[OidcAuthError]] - `method` [EXTRACTED]
+- [[completeAuthCallback()]] - `calls` [EXTRACTED]
+- [[decodeJwtPayload()]] - `calls` [EXTRACTED]
+- [[discoverOidcEndpoints()]] - `calls` [EXTRACTED]
+- [[extractPrincipalFromClaims()]] - `calls` [EXTRACTED]
+- [[refreshOidcSession()]] - `calls` [EXTRACTED]
+- [[sessionFromToken()]] - `calls` [EXTRACTED]
+- [[validateIdTokenClaims()]] - `calls` [EXTRACTED]
+- [[validateOidcEndpointUrl()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_5

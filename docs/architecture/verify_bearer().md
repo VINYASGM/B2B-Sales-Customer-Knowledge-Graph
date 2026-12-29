@@ -1,12 +1,12 @@
 ---
-source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
+source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
 type: "code"
-community: "Community 26"
-location: "L1260"
+community: "Community 13"
+location: "L370"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_13
 ---
 
 # verify_bearer()
@@ -14,7 +14,6 @@ tags:
 ## Connections
 - [[AuthContext]] - `calls` [EXTRACTED]
 - [[InsufficientScopeError]] - `calls` [EXTRACTED]
-- [[InvalidTokenError]] - `calls` [EXTRACTED]
-- [[test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit()]] - `contains` [EXTRACTED]
+- [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_13

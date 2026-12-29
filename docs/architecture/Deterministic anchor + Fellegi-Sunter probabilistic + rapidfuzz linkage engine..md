@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "rationale"
-community: "Community 31"
-location: "L97"
+community: "Community 19"
+location: "L107"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_19
 ---
 
 # Deterministic anchor + Fellegi-Sunter probabilistic + rapidfuzz linkage engine.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[EntityMatcher]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_31
+#graphify/rationale #graphify/EXTRACTED #community/Community_19

@@ -1,27 +1,27 @@
 ---
 type: community
-cohesion: 0.17
+cohesion: 0.27
 members: 12
 ---
 
 # Community 87
 
-**Cohesion:** 0.17 - loosely connected
+**Cohesion:** 0.27 - loosely connected
 **Members:** 12 nodes
 
 ## Members
-- [[branches]] - code - .github/workflows/ci.yml
-- [[ci.yml]] - code - .github/workflows/ci.yml
-- [[contents_1]] - code - .github/workflows/ci.yml
-- [[jobs_1]] - code - .github/workflows/ci.yml
-- [[name_9]] - code - .github/workflows/ci.yml
-- [[name_10]] - code - .github/workflows/ci.yml
-- [[on_1]] - code - .github/workflows/ci.yml
-- [[permissions_1]] - code - .github/workflows/ci.yml
-- [[pull_request_1]] - code - .github/workflows/ci.yml
-- [[push]] - code - .github/workflows/ci.yml
-- [[runs-on_1]] - code - .github/workflows/ci.yml
-- [[web_1]] - code - .github/workflows/ci.yml
+- [[ASK_CONFIRMATION_PATTERNS]] - code - .antigravity/scripts/shell-sandbox.js
+- [[BLOCKED_COMMAND_PATTERNS]] - code - .antigravity/scripts/shell-sandbox.js
+- [[evaluateCommand()]] - code - .antigravity/scripts/shell-sandbox.js
+- [[isAuthorizedScratchDir()]] - code - .antigravity/scripts/shell-sandbox.js
+- [[isPathWithinWorkspace()]] - code - .antigravity/scripts/shell-sandbox.js
+- [[isSubPath()]] - code - .antigravity/scripts/shell-sandbox.js
+- [[isWindowsPath()]] - code - .antigravity/scripts/shell-sandbox.js
+- [[main()_15]] - code - .antigravity/scripts/shell-sandbox.js
+- [[os]] - code - .antigravity/scripts/shell-sandbox.js
+- [[path_19]] - code - .antigravity/scripts/shell-sandbox.js
+- [[ref_os]] - concept
+- [[shell-sandbox.js]] - code - .antigravity/scripts/shell-sandbox.js
 
 ## Live Query (requires Dataview plugin)
 
@@ -31,13 +31,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 94]]
-- 2 edges to [[_COMMUNITY_Community 99]]
-- 1 edge to [[_COMMUNITY_Community 37]]
-- 1 edge to [[_COMMUNITY_Community 97]]
-- 1 edge to [[_COMMUNITY_Community 95]]
+- 2 edges to [[_COMMUNITY_Community 34]]
+- 1 edge to [[_COMMUNITY_Community 53]]
 
 ## Top bridge nodes
-- [[jobs_1]] - degree 6, connects to 4 communities
-- [[web_1]] - degree 5, connects to 2 communities
-- [[ci.yml]] - degree 5, connects to 1 community
+- [[shell-sandbox.js]] - degree 13, connects to 2 communities
+- [[isPathWithinWorkspace()]] - degree 5, connects to 1 community

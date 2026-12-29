@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/__init__.py"
 type: "rationale"
-community: "Community 1"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # Core B2B sales workflows and India-only / air-gapped LLM router.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[workflows__init__.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_1
+#graphify/rationale #graphify/EXTRACTED #community/Community_3

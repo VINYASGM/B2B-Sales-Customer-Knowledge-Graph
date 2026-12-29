@@ -1,30 +1,30 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 22"
-location: "L947"
+community: "Community 7"
+location: "L950"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # ingest_customer_content()
 
 ## Connections
-- [[dot-__init__()_27]] - `calls` [EXTRACTED]
-- [[dot-create_flag()_2]] - `calls` [INFERRED]
+- [[dot-__init__()_18]] - `calls` [EXTRACTED]
+- [[dot-create_flag()]] - `calls` [INFERRED]
 - [[dot-list_accounts()_2]] - `calls` [INFERRED]
 - [[dot-score_pair()]] - `calls` [INFERRED]
 - [[dot-upsert_account()_2]] - `calls` [INFERRED]
-- [[dot-upsert_match()_1]] - `calls` [INFERRED]
+- [[dot-upsert_match()]] - `calls` [INFERRED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[AuthContext]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `calls` [EXTRACTED]
 - [[CustomerIngestionSummary_1]] - `calls` [EXTRACTED]
 - [[EntityMatcher]] - `uses` [INFERRED]
 - [[EntityRecord]] - `calls` [EXTRACTED]
-- [[EpisodeFormat]] - `references` [EXTRACTED]
+- [[EpisodeFormat_2]] - `references` [EXTRACTED]
 - [[EpistemicKind_1]] - `uses` [INFERRED]
 - [[FlaggedIssue_1]] - `calls` [EXTRACTED]
 - [[GraphEdgeData_1]] - `calls` [EXTRACTED]
@@ -58,4 +58,4 @@ tags:
 - [[test_flat_csv_import_creates_distinct_provenance_per_node()]] - `calls` [EXTRACTED]
 - [[test_phase11_bundle_ingestion.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

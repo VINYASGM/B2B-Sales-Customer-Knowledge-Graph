@@ -1,19 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 1"
+community: "Community 101"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_101
 ---
 
 # asyncio
 
 ## Connections
-- [[test_ollama_provider_posts_generate_and_retries_transient_503()]] - `references` [EXTRACTED]
-- [[test_spend_ledger_persists_and_enforces_cap_across_router_instances()]] - `references` [EXTRACTED]
-- [[test_vllm_provider_openai_compat_and_airgap_blocks_external_host()]] - `references` [EXTRACTED]
-- [[test_vpc_provider_enforces_india_regions()]] - `references` [EXTRACTED]
+- [[test_semantic_search_endpoint_auth_validation_audit_and_tei_errors()]] - `references` [EXTRACTED]
+- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_101

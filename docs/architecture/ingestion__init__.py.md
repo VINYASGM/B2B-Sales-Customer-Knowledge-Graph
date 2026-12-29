@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/__init__.py"
 type: "code"
-community: "Community 23"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_24
 ---
 
 # ingestion/__init__.py
@@ -56,4 +56,4 @@ tags:
 - [[test_ingestion_and_er.py]] - `imports_from` [EXTRACTED]
 - [[thaw_json()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_24

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 13"
-location: "L367"
+community: "Community 6"
+location: "L369"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # ActiveFireInfo
@@ -18,11 +18,11 @@ tags:
 - [[_build_account_from_normalized()]] - `calls` [EXTRACTED]
 - [[_build_rich_account()]] - `uses` [INFERRED]
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
-- [[_make_account()]] - `calls` [EXTRACTED]
 - [[_make_account()_1]] - `calls` [EXTRACTED]
 - [[_make_account()_2]] - `calls` [EXTRACTED]
 - [[_make_account()_3]] - `calls` [EXTRACTED]
 - [[_make_account()_4]] - `calls` [EXTRACTED]
+- [[_make_account()]] - `calls` [EXTRACTED]
 - [[_sample_account()]] - `calls` [EXTRACTED]
 - [[_sample_account_with_contacts()]] - `calls` [EXTRACTED]
 - [[_seed_accounts()]] - `calls` [EXTRACTED]
@@ -30,6 +30,7 @@ tags:
 - [[contracts.py]] - `contains` [EXTRACTED]
 - [[customer_service.py]] - `imports` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[make_acc()]] - `calls` [EXTRACTED]
 - [[make_acc()_1]] - `calls` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
@@ -51,4 +52,4 @@ tags:
 - [[test_workflow_llm_integration.py]] - `imports` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

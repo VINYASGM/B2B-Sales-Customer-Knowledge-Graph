@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/territory_simulator.py"
 type: "code"
-community: "Community 39"
+community: "Community 64"
 location: "L61"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_64
 ---
 
 # simulate_territory_plan()
@@ -23,4 +23,4 @@ tags:
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 - [[test_territory_simulator_models_reassignment_and_overload()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_64

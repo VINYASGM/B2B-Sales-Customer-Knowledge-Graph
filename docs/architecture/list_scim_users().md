@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/routers/scim.py"
 type: "code"
-community: "Community 57"
-location: "L49"
+community: "Community 45"
+location: "L50"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_57
+  - community/Community_45
 ---
 
 # list_scim_users()
 
 ## Connections
 - [[AuthContext]] - `uses` [INFERRED]
-- [[Request_5]] - `references` [EXTRACTED]
+- [[Request_8]] - `references` [EXTRACTED]
 - [[_user_dict()]] - `calls` [EXTRACTED]
-- [[get_3]] - `references` [EXTRACTED]
+- [[get_7]] - `references` [EXTRACTED]
 - [[routersscim.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_57
+#graphify/code #graphify/EXTRACTED #community/Community_45

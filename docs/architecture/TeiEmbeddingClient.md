@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 52"
+community: "Community 1"
 location: "L53"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_1
 ---
 
 # TeiEmbeddingClient
 
 ## Connections
-- [[dot-__init__()_12]] - `references` [EXTRACTED]
-- [[dot-__init__()_40]] - `method` [EXTRACTED]
+- [[dot-__init__()]] - `references` [EXTRACTED]
+- [[dot-__init__()_35]] - `method` [EXTRACTED]
 - [[dot-_post_embeddings()]] - `method` [EXTRACTED]
 - [[dot-embed_documents()]] - `method` [EXTRACTED]
 - [[dot-embed_query()]] - `method` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `uses` [INFERRED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_1

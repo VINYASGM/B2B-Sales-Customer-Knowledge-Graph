@@ -1,19 +1,20 @@
 ---
-source_file: "apps/api/tests/unit/test_stage3b1_rollback_safety.py"
+source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 42"
-location: "L143"
+community: "Community 13"
+location: "L1264"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_13
 ---
 
 # verify_bearer()
 
 ## Connections
-- [[_admin_auth()]] - `calls` [EXTRACTED]
-- [[_steward_auth()]] - `calls` [EXTRACTED]
-- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - `contains` [EXTRACTED]
+- [[AuthContext]] - `calls` [EXTRACTED]
+- [[InsufficientScopeError]] - `calls` [EXTRACTED]
+- [[InvalidTokenError]] - `calls` [EXTRACTED]
+- [[test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_13

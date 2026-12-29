@@ -1,17 +1,17 @@
 ---
-source_file: "deploy/monitoring/alerts.yml"
+source_file: ".github/workflows/coderabbit.yml"
 type: "code"
-community: "Community 86"
-location: "L6"
+community: "Community 57"
+location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_57
 ---
 
 # name
 
 ## Connections
-- [[groups]] - `contains` [EXTRACTED]
+- [[coderabbit.yml]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_57

@@ -1,21 +1,21 @@
 ---
-source_file: "apps/api/app/ingestion/connectors.py"
+source_file: "apps/api/app/ingestion/writeback.py"
 type: "code"
-community: "Community 16"
-location: "L619"
+community: "Community 103"
+location: "L229"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_103
 ---
 
 # ._bind_tenant()
 
 ## Connections
-- [[dot-get_cursor()_1]] - `calls` [EXTRACTED]
-- [[dot-list_cursors()]] - `calls` [EXTRACTED]
-- [[dot-save_cursor()_1]] - `calls` [EXTRACTED]
-- [[Any_22]] - `references` [EXTRACTED]
-- [[PostgresCursorStore]] - `method` [EXTRACTED]
+- [[dot-get()]] - `calls` [EXTRACTED]
+- [[dot-list_for_tenant()]] - `calls` [EXTRACTED]
+- [[dot-save()]] - `calls` [EXTRACTED]
+- [[Any_2]] - `references` [EXTRACTED]
+- [[PostgresWriteBackStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_103

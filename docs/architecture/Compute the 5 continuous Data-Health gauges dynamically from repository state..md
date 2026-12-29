@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/stewardship.py"
 type: "rationale"
-community: "Community 5"
+community: "Community 31"
 location: "L160"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_31
 ---
 
 # Compute the 5 continuous Data-Health gauges dynamically from repository state.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[get_stewardship_health()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_5
+#graphify/rationale #graphify/EXTRACTED #community/Community_31

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 16"
+community: "Community 88"
 location: "L587"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_88
 ---
 
 # Protocol for tenant-scoped incremental connector sync cursors.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[CursorStore]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_16
+#graphify/rationale #graphify/EXTRACTED #community/Community_88

@@ -1,44 +1,56 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L105"
+community: "Community 1"
+location: "L112"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # PostgresGraphRepository
 
 ## Connections
-- [[dot-__init__()_12]] - `method` [EXTRACTED]
+- [[dot-__init__()]] - `method` [EXTRACTED]
 - [[dot-_bind_rls()]] - `method` [EXTRACTED]
 - [[dot-_embed_account_claims_best_effort()]] - `method` [EXTRACTED]
+- [[dot-_ensure_ingested_timestamps()]] - `method` [EXTRACTED]
 - [[dot-_ensure_runtime_tables()]] - `method` [EXTRACTED]
 - [[dot-_find_account_for_side_on_conn()]] - `method` [EXTRACTED]
 - [[dot-_list_accounts_on_conn()]] - `method` [EXTRACTED]
-- [[dot-adjudicate_match()]] - `method` [EXTRACTED]
-- [[dot-approve_draft()]] - `method` [EXTRACTED]
+- [[dot-adjudicate_match()_1]] - `method` [EXTRACTED]
+- [[dot-approve_draft()_1]] - `method` [EXTRACTED]
 - [[dot-close()]] - `method` [EXTRACTED]
-- [[dot-create_flag()]] - `method` [EXTRACTED]
-- [[dot-get_account()]] - `method` [EXTRACTED]
-- [[dot-get_account_at_time()]] - `method` [EXTRACTED]
+- [[dot-create_flag()_1]] - `method` [EXTRACTED]
+- [[dot-find_personal_data()_1]] - `method` [EXTRACTED]
+- [[dot-get_account()_1]] - `method` [EXTRACTED]
+- [[dot-get_account_at_time()_1]] - `method` [EXTRACTED]
 - [[dot-get_evidence_bundle()_1]] - `method` [EXTRACTED]
 - [[dot-list_accounts()]] - `method` [EXTRACTED]
-- [[dot-list_flags()]] - `method` [EXTRACTED]
-- [[dot-list_matches()]] - `method` [EXTRACTED]
-- [[dot-list_signals()]] - `method` [EXTRACTED]
+- [[dot-list_custom_entities()_1]] - `method` [EXTRACTED]
+- [[dot-list_entity_types()_1]] - `method` [EXTRACTED]
+- [[dot-list_flags()_1]] - `method` [EXTRACTED]
+- [[dot-list_matches()_1]] - `method` [EXTRACTED]
+- [[dot-list_prospects()_1]] - `method` [EXTRACTED]
+- [[dot-list_signals()_1]] - `method` [EXTRACTED]
+- [[dot-list_source_health()_1]] - `method` [EXTRACTED]
 - [[dot-query_global_graph()]] - `method` [EXTRACTED]
-- [[dot-resolve_flag()]] - `method` [EXTRACTED]
-- [[dot-review_evidence()]] - `method` [EXTRACTED]
-- [[dot-rollback_match()]] - `method` [EXTRACTED]
+- [[dot-register_entity_type()_1]] - `method` [EXTRACTED]
+- [[dot-resolve_flag()_1]] - `method` [EXTRACTED]
+- [[dot-review_evidence()_1]] - `method` [EXTRACTED]
+- [[dot-rollback_match()_1]] - `method` [EXTRACTED]
 - [[dot-save_source_document()]] - `method` [EXTRACTED]
-- [[dot-semantic_search()]] - `method` [EXTRACTED]
+- [[dot-semantic_search()_1]] - `method` [EXTRACTED]
+- [[dot-set_source_health()_1]] - `method` [EXTRACTED]
 - [[dot-upsert_account()]] - `method` [EXTRACTED]
-- [[dot-upsert_match()]] - `method` [EXTRACTED]
+- [[dot-upsert_custom_entity()_1]] - `method` [EXTRACTED]
+- [[dot-upsert_match()_1]] - `method` [EXTRACTED]
+- [[dot-upsert_prospect()_1]] - `method` [EXTRACTED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[AuthContext]] - `uses` [INFERRED]
+- [[CustomEntityRecord_1]] - `uses` [INFERRED]
+- [[EntityTypeDefinition_1]] - `uses` [INFERRED]
 - [[EpistemicKind_1]] - `uses` [INFERRED]
 - [[EvidenceInspectorBundle_1]] - `uses` [INFERRED]
 - [[EvidenceReviewRecord_1]] - `uses` [INFERRED]
@@ -47,18 +59,22 @@ tags:
 - [[PossibleMatchCase_1]] - `uses` [INFERRED]
 - [[PossibleMatchSide]] - `uses` [INFERRED]
 - [[PostgreSQL 17 persistent implementation of GraphRepository with RLS scoping.…]] - `rationale_for` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `uses` [INFERRED]
+- [[PublicProspectRecord]] - `uses` [INFERRED]
+- [[SemanticSearchHit]] - `uses` [INFERRED]
 - [[Settings]] - `uses` [INFERRED]
 - [[SignalItem_1]] - `uses` [INFERRED]
 - [[SourceDocumentRecord_1]] - `uses` [INFERRED]
+- [[SourceHealthEntry_1]] - `uses` [INFERRED]
 - [[TeiEmbeddingClient]] - `uses` [INFERRED]
 - [[_make_mocked_pg_repo()]] - `uses` [INFERRED]
 - [[create_app()]] - `uses` [INFERRED]
-- [[main()_1]] - `uses` [INFERRED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[main.py]] - `imports` [EXTRACTED]
 - [[postgres_repo.py]] - `contains` [EXTRACTED]
 - [[test_bind_rls_rejects_missing_or_empty_tenant_id()]] - `uses` [INFERRED]
 - [[test_ensure_runtime_tables_configures_snapshot_rls_and_grants()]] - `uses` [INFERRED]
+- [[test_global_graph_marks_recorded_data_added_milestones_and_four_tiers()]] - `uses` [INFERRED]
+- [[test_phase11_bitemporal_and_graph_api.py]] - `imports` [EXTRACTED]
 - [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports` [EXTRACTED]
 - [[test_postgres_persistence_across_repo_restart()]] - `uses` [INFERRED]
 - [[test_postgres_repo.py]] - `imports` [EXTRACTED]
@@ -72,4 +88,4 @@ tags:
 - [[test_stage3b1_rollback_safety.py]] - `imports` [EXTRACTED]
 - [[test_stage3b_reversible_rollback.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

@@ -1,17 +1,17 @@
 ---
-source_file: "package.json"
+source_file: ".coderabbit.yaml"
 type: "code"
-community: "Community 77"
-location: "L3"
+community: "Community 44"
+location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_77
+  - community/Community_44
 ---
 
 # version
 
 ## Connections
-- [[package.json]] - `contains` [EXTRACTED]
+- [[dot-coderabbit.yaml]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_77
+#graphify/code #graphify/EXTRACTED #community/Community_44

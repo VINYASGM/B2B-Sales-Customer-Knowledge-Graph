@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/mcp/auth.py"
 type: "code"
-community: "Community 21"
+community: "Community 13"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_13
 ---
 
 # InMemoryAuditLogger
 
 ## Connections
-- [[dot-__init__()_21]] - `method` [EXTRACTED]
-- [[dot-list_events()_1]] - `method` [EXTRACTED]
-- [[dot-record()_3]] - `method` [EXTRACTED]
+- [[dot-__init__()_10]] - `method` [EXTRACTED]
+- [[dot-list_events()_2]] - `method` [EXTRACTED]
+- [[dot-record()_4]] - `method` [EXTRACTED]
 - [[AuditEvent_1]] - `uses` [INFERRED]
 - [[In-memory pseudonymous audit recorder used until P1 Postgres…]] - `rationale_for` [EXTRACTED]
 - [[main.py]] - `imports` [EXTRACTED]
@@ -28,4 +28,4 @@ tags:
 - [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `uses` [INFERRED]
 - [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_13

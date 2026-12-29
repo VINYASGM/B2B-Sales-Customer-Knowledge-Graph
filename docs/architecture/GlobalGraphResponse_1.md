@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 62"
-location: "L345"
+community: "Community 47"
+location: "L347"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_47
 ---
 
 # GlobalGraphResponse
@@ -25,4 +25,4 @@ tags:
 - [[seed.py]] - `imports` [EXTRACTED]
 - [[test_account_record_rich_collections_and_bundle_models()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_47

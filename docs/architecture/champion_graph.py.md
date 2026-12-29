@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/champion_graph.py"
 type: "code"
-community: "Community 28"
+community: "Community 90"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_90
 ---
 
 # champion_graph.py
@@ -24,4 +24,4 @@ tags:
 - [[find_warm_intro_paths()]] - `contains` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_90

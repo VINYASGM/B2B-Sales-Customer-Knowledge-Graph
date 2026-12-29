@@ -12,6 +12,7 @@ tags:
 # signals/page.tsx
 
 ## Connections
+- [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[DecisionCalibrationPanel()]] - `imports` [EXTRACTED]
 - [[DecisionCalibrationPanel.tsx]] - `imports_from` [EXTRACTED]
@@ -20,7 +21,9 @@ tags:
 - [[LiquidSegmentedControl()]] - `imports` [EXTRACTED]
 - [[LiquidSegmentedControl.tsx]] - `imports_from` [EXTRACTED]
 - [[SignalFilter]] - `contains` [EXTRACTED]
+- [[SignalItem]] - `imports` [EXTRACTED]
 - [[SignalsTriagePage()]] - `contains` [EXTRACTED]
+- [[domain.ts]] - `imports_from` [EXTRACTED]
 - [[lucide-react]] - `imports_from` [EXTRACTED]
 - [[next]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]

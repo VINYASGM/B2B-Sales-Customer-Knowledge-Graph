@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "rationale"
-community: "Community 46"
+community: "Community 49"
 location: "L104"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_46
+  - community/Community_49
 ---
 
 # In-memory bi-temporal assertion store with async consolidation and read-your-…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[BiTemporalGraphStore]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_46
+#graphify/rationale #graphify/EXTRACTED #community/Community_49

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/base.py"
 type: "code"
-community: "Community 40"
+community: "Community 21"
 location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_40
+  - community/Community_21
 ---
 
 # .assert_network_allowed()
@@ -17,4 +17,4 @@ tags:
 - [[BaseConnector]] - `method` [EXTRACTED]
 - [[Fail closed before any outbound HTTP call when AIRGAPPED_MODE=true or live is…]] - `rationale_for` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_40
+#graphify/code #graphify/EXTRACTED #community/Community_21

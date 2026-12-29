@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "rationale"
-community: "Community 18"
+community: "Community 26"
 location: "L221"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # Resolve current live cluster IDs through immutable xref lineage (survives prior…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[dot-_resolve_live_cluster_pair()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_18
+#graphify/rationale #graphify/EXTRACTED #community/Community_26

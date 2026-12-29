@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 69"
+community: "Community 56"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # matcher.py
@@ -19,6 +19,7 @@ tags:
 - [[MatchScore]] - `contains` [EXTRACTED]
 - [[OptionalDependencyError]] - `contains` [EXTRACTED]
 - [[SharedEmailBlacklist]] - `imports` [EXTRACTED]
+- [[SharedIpRegistry]] - `imports` [EXTRACTED]
 - [[_effective_pan()]] - `contains` [EXTRACTED]
 - [[_fs_disagree_weight()]] - `contains` [EXTRACTED]
 - [[_fs_weight()]] - `contains` [EXTRACTED]
@@ -35,14 +36,18 @@ tags:
 - [[generate_candidate_pairs_duckdb()]] - `contains` [EXTRACTED]
 - [[link_records_with_splink()]] - `contains` [EXTRACTED]
 - [[math]] - `imports` [EXTRACTED]
+- [[normalize_address()]] - `imports` [EXTRACTED]
 - [[normalize_email()]] - `imports` [EXTRACTED]
 - [[normalize_indian_phone()]] - `imports` [EXTRACTED]
+- [[normalize_indian_pin()]] - `imports` [EXTRACTED]
+- [[normalize_ip()]] - `imports` [EXTRACTED]
 - [[normalizer.py]] - `imports_from` [EXTRACTED]
 - [[parse_cin()]] - `imports` [EXTRACTED]
 - [[resolution.py]] - `imports_from` [EXTRACTED]
 - [[tasks.py]] - `imports_from` [EXTRACTED]
+- [[test_phase12_er_address_ip.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[validate_gstin()]] - `imports` [EXTRACTED]
 - [[validate_pan()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_56

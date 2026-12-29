@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_phase10_deploy_auth_contract.py"
 type: "code"
-community: "Community 4"
-location: "L54"
+community: "Community 82"
+location: "L55"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_82
 ---
 
 # compose()
 
 ## Connections
-- [[Any_16]] - `references` [EXTRACTED]
+- [[Any_27]] - `references` [EXTRACTED]
 - [[TempPathFactory]] - `references` [EXTRACTED]
 - [[fixture]] - `references` [EXTRACTED]
 - [[json]] - `calls` [EXTRACTED]
@@ -21,4 +21,4 @@ tags:
 - [[subprocess]] - `calls` [EXTRACTED]
 - [[test_phase10_deploy_auth_contract.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_82

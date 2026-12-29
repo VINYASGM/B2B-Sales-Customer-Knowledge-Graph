@@ -1,19 +1,18 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/api/app/mcp/auth.py"
 type: "code"
-community: "Community 5"
-location: "L530"
+community: "Community 13"
+location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_13
 ---
 
 # .list_events()
 
 ## Connections
 - [[AuditEvent_1]] - `references` [EXTRACTED]
-- [[AuditLogger]] - `method` [EXTRACTED]
-- [[list_audit_events()]] - `indirect_call` [INFERRED]
+- [[InMemoryAuditLogger]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_13

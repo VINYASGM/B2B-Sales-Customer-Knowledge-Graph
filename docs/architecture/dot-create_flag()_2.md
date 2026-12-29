@@ -1,20 +1,21 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 32"
-location: "L573"
+community: "Community 11"
+location: "L763"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_11
 ---
 
 # .create_flag()
 
 ## Connections
+- [[dot-list_accounts()_1]] - `calls` [EXTRACTED]
 - [[AuthContext]] - `references` [EXTRACTED]
 - [[FlaggedIssue_1]] - `references` [EXTRACTED]
-- [[GraphRepository]] - `method` [EXTRACTED]
-- [[ingest_customer_content()]] - `calls` [INFERRED]
+- [[InMemoryGraphRepository]] - `method` [EXTRACTED]
+- [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_11

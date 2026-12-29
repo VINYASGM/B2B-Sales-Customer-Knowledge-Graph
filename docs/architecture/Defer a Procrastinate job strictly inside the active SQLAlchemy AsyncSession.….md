@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/enqueue.py"
 type: "rationale"
-community: "Community 45"
+community: "Community 43"
 location: "L52"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_43
 ---
 
 # Defer a Procrastinate job strictly inside the active SQLAlchemy AsyncSession.…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[defer_job_in_session()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_45
+#graphify/rationale #graphify/EXTRACTED #community/Community_43

@@ -1,40 +1,39 @@
 ---
 type: community
 cohesion: 0.08
-members: 25
+members: 24
 ---
 
 # Community 44
 
 **Cohesion:** 0.08 - loosely connected
-**Members:** 25 nodes
+**Members:** 24 nodes
 
 ## Members
-- [[$schema_1]] - code - .antigravity/settings.json
-- [[dot-antigravitysettings.json]] - code - .antigravity/settings.json
-- [[autoRemediation_1]] - code - .antigravity/settings.json
-- [[automatedReviewEngine_1]] - code - .antigravity/settings.json
-- [[automatedReviewer_1]] - code - .antigravity/settings.json
-- [[baseBranch_1]] - code - .antigravity/settings.json
-- [[configPath_1]] - code - .antigravity/settings.json
-- [[disallowHallucinatedDependencies_1]] - code - .antigravity/settings.json
-- [[enabled_1]] - code - .antigravity/settings.json
-- [[enforceSurgicalEdits_1]] - code - .antigravity/settings.json
-- [[enforceTdd_1]] - code - .antigravity/settings.json
-- [[goalPolicy_1]] - code - .antigravity/settings.json
-- [[instructions_2]] - code - .antigravity/settings.json
-- [[instructions_3]] - code - .antigravity/settings.json
-- [[knowledgeSources_1]] - code - .antigravity/settings.json
-- [[name_2]] - code - .antigravity/settings.json
-- [[openPrOnExhaustion_1]] - code - .antigravity/settings.json
-- [[parserScript_1]] - code - .antigravity/settings.json
-- [[planningPolicy_1]] - code - .antigravity/settings.json
-- [[primaryContextSource_1]] - code - .antigravity/settings.json
-- [[requireGraphTopologyQuery_1]] - code - .antigravity/settings.json
-- [[reviewGate_1]] - code - .antigravity/settings.json
-- [[secondaryContextSource_1]] - code - .antigravity/settings.json
-- [[taskPrefix_1]] - code - .antigravity/settings.json
-- [[version_2]] - code - .antigravity/settings.json
+- [[dot-coderabbit.yaml]] - code - .coderabbit.yaml
+- [[ast-grep]] - code - .coderabbit.yaml
+- [[auto_reply]] - code - .coderabbit.yaml
+- [[auto_review]] - code - .coderabbit.yaml
+- [[base_branches]] - code - .coderabbit.yaml
+- [[chat]] - code - .coderabbit.yaml
+- [[collapse_walkthrough]] - code - .coderabbit.yaml
+- [[drafts]] - code - .coderabbit.yaml
+- [[early_access]] - code - .coderabbit.yaml
+- [[enabled_2]] - code - .coderabbit.yaml
+- [[enabled_3]] - code - .coderabbit.yaml
+- [[enabled_4]] - code - .coderabbit.yaml
+- [[enabled_5]] - code - .coderabbit.yaml
+- [[eslint_1]] - code - .coderabbit.yaml
+- [[high_level_summary]] - code - .coderabbit.yaml
+- [[instructions_4]] - code - .coderabbit.yaml
+- [[language]] - code - .coderabbit.yaml
+- [[poem]] - code - .coderabbit.yaml
+- [[profile]] - code - .coderabbit.yaml
+- [[request_changes_workflow]] - code - .coderabbit.yaml
+- [[reviews]] - code - .coderabbit.yaml
+- [[shellcheck]] - code - .coderabbit.yaml
+- [[tools]] - code - .coderabbit.yaml
+- [[version_4]] - code - .coderabbit.yaml
 
 ## Live Query (requires Dataview plugin)
 

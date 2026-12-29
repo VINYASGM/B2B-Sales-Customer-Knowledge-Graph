@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_security_middleware.py"
 type: "code"
-community: "Community 3"
+community: "Community 8"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_8
 ---
 
 # test_security_middleware.py
@@ -23,4 +23,4 @@ tags:
 - [[test_rate_limit_blocks_excess_requests_with_429()]] - `contains` [EXTRACTED]
 - [[test_responses_include_mandatory_security_headers()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_8

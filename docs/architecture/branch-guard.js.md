@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 33"
+community: "Community 23"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_23
 ---
 
 # branch-guard.js
@@ -36,13 +36,13 @@ tags:
 - [[isProtectedBranch()]] - `indirect_call` [INFERRED]
 - [[isSensitiveFile()]] - `indirect_call` [INFERRED]
 - [[lint-enforcer.js]] - `imports_from` [EXTRACTED]
-- [[main()_2]] - `contains` [EXTRACTED]
+- [[main()_5]] - `contains` [EXTRACTED]
 - [[open-pr-on-goal.js]] - `imports_from` [EXTRACTED]
-- [[path_2]] - `contains` [EXTRACTED]
+- [[path_6]] - `contains` [EXTRACTED]
 - [[ref_child_process]] - `imports_from` [EXTRACTED]
 - [[ref_path]] - `imports_from` [EXTRACTED]
 - [[splitShellCommands()]] - `indirect_call` [INFERRED]
 - [[tokenizeArgs()]] - `indirect_call` [INFERRED]
 - [[{ execSync, execFileSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_23

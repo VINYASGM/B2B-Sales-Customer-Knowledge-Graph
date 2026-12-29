@@ -2,7 +2,7 @@
 source_file: "apps/web/src/app/accounts/[id]/page.tsx"
 type: "code"
 community: "Community 2"
-location: "L145"
+location: "L124"
 tags:
   - graphify/code
   - graphify/EXTRACTED

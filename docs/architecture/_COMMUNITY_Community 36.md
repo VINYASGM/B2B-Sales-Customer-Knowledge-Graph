@@ -1,43 +1,41 @@
 ---
 type: community
-cohesion: 0.11
-members: 28
+cohesion: 0.23
+members: 26
 ---
 
 # Community 36
 
-**Cohesion:** 0.11 - loosely connected
-**Members:** 28 nodes
+**Cohesion:** 0.23 - loosely connected
+**Members:** 26 nodes
 
 ## Members
-- [[FastAPI dependency factory enforcing RFC 8707  OAuth 2.1 scopes.]] - rationale - apps/api/app/core/auth.py
-- [[Minimal SCIM 2.0 receiver service for users, groups, and territory assignments.]] - rationale - apps/api/app/core/scim.py
-- [[OIDC  OAuth 2.1 Resource Server (RFC 9728, RFC 8707), Local OIDC Stub, and…]] - rationale - apps/api/app/core/auth.py
-- [[Phase B4 RED tests automated monthly audit log partition creation & 365-day…]] - rationale - apps/api/tests/unit/test_audit_partition_worker.py
-- [[Return RFC 9728 OAuth 2.0 Protected Resource Metadata document.]] - rationale - apps/api/app/core/auth.py
-- [[Rolescope boundary tests for first-party browser tokens.]] - rationale - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[Stage 2D tests fail-closed production territory claims and ckgdraftapprove…]] - rationale - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
-- [[TestClient_5]] - code
-- [[TestClient_6]] - code
-- [[_dependency()_1]] - code - apps/api/app/core/auth.py
-- [[_setup()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[_setup_app()]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
-- [[build_protected_resource_metadata()]] - code - apps/api/app/core/auth.py
-- [[coreauth.py]] - code - apps/api/app/core/auth.py
-- [[corescim.py]] - code - apps/api/app/core/scim.py
-- [[datetime_9]] - concept
-- [[fastapi_security]] - concept
-- [[jwt]] - concept
-- [[pydantic]] - concept
-- [[require_scopes()]] - code - apps/api/app/core/auth.py
-- [[test_audit_partition_worker.py]] - code - apps/api/tests/unit/test_audit_partition_worker.py
-- [[test_draft_approval_requires_draft_role_and_territory()]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
-- [[test_phase9_role_scope_boundary.py]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_production_oidc_missing_empty_and_whitespace_territories_fail_closed()]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
-- [[test_rep_can_approve_draft_with_read_scope_but_viewer_cannot_even_with_privileged_scope()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_stage2d_prod_claims_and_draft_scope.py]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
-- [[test_unknown_roles_are_filtered_and_missing_roles_default_to_viewer()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_viewer_cannot_exercise_privileged_scopes_even_when_token_contains_them()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[dot-verify_bearer()_4]] - code - apps/api/app/graph/contracts.py
+- [[In-memory transactional simulator for PostgresGraphRepository unit tests.]] - rationale - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[Stage 3B tests for complete reversible entity resolution rollback (mocked…]] - rationale - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[Stage 3B.1 tests for cross-territory rollback authorization, legacy snapshot…]] - rationale - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[TokenVerifier]] - code - apps/api/app/graph/contracts.py
+- [[_FakePgStore]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[_admin_auth()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[_make_account()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[_make_match()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[_make_mocked_pg_repo()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[_steward_auth()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[_verify_request_token()]] - code - apps/api/app/routers/__init__.py
+- [[parametrize_2]] - code
+- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_cross_territory_admin_rollback_and_tenant_isolation_mocked()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_cross_territory_merge_authorized_and_unauthorized_rollback_mocked()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_legacy_match_without_snapshot_rejected_without_state_change_mocked()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_postgres_cross_tenant_and_territory_rollback_rejected_mocked()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[test_postgres_merge_and_complete_rollback_restores_all_records_mocked()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[test_postgres_repeated_rollback_is_idempotent_mocked()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[test_postgres_rollback_transaction_atomicity_on_failure_mocked()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[test_same_territory_merge_and_rollback_mocked()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_stage3b1_rollback_safety.py]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_stage3b_reversible_rollback.py]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[unittest_mock]] - concept
+- [[verify_bearer()_2]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -47,45 +45,27 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 23 edges to [[_COMMUNITY_Community 15]]
-- 16 edges to [[_COMMUNITY_Community 17]]
-- 13 edges to [[_COMMUNITY_Community 10]]
-- 11 edges to [[_COMMUNITY_Community 13]]
-- 9 edges to [[_COMMUNITY_Community 20]]
-- 9 edges to [[_COMMUNITY_Community 3]]
-- 6 edges to [[_COMMUNITY_Community 41]]
-- 5 edges to [[_COMMUNITY_Community 38]]
-- 5 edges to [[_COMMUNITY_Community 5]]
-- 4 edges to [[_COMMUNITY_Community 21]]
-- 4 edges to [[_COMMUNITY_Community 74]]
-- 4 edges to [[_COMMUNITY_Community 22]]
-- 3 edges to [[_COMMUNITY_Community 8]]
-- 2 edges to [[_COMMUNITY_Community 32]]
-- 2 edges to [[_COMMUNITY_Community 52]]
-- 2 edges to [[_COMMUNITY_Community 1]]
-- 2 edges to [[_COMMUNITY_Community 24]]
-- 2 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 47]]
-- 1 edge to [[_COMMUNITY_Community 39]]
-- 1 edge to [[_COMMUNITY_Community 102]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 26]]
-- 1 edge to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 19]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 57]]
-- 1 edge to [[_COMMUNITY_Community 4]]
-- 1 edge to [[_COMMUNITY_Community 45]]
-- 1 edge to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 54]]
-- 1 edge to [[_COMMUNITY_Community 62]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 65]]
+- 19 edges to [[_COMMUNITY_Community 6]]
+- 16 edges to [[_COMMUNITY_Community 1]]
+- 14 edges to [[_COMMUNITY_Community 13]]
+- 11 edges to [[_COMMUNITY_Community 11]]
+- 9 edges to [[_COMMUNITY_Community 8]]
+- 5 edges to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 81]]
+- 4 edges to [[_COMMUNITY_Community 20]]
+- 3 edges to [[_COMMUNITY_Community 7]]
+- 2 edges to [[_COMMUNITY_Community 17]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 121]]
+- 1 edge to [[_COMMUNITY_Community 3]]
+- 1 edge to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 43]]
+- 1 edge to [[_COMMUNITY_Community 88]]
+- 1 edge to [[_COMMUNITY_Community 95]]
 
 ## Top bridge nodes
-- [[datetime_9]] - degree 26, connects to 20 communities
-- [[pydantic]] - degree 15, connects to 11 communities
-- [[coreauth.py]] - degree 38, connects to 10 communities
-- [[test_stage2d_prod_claims_and_draft_scope.py]] - degree 29, connects to 10 communities
-- [[test_phase9_role_scope_boundary.py]] - degree 19, connects to 7 communities
+- [[test_stage3b_reversible_rollback.py]] - degree 38, connects to 10 communities
+- [[test_stage3b1_rollback_safety.py]] - degree 28, connects to 8 communities
+- [[unittest_mock]] - degree 9, connects to 7 communities
+- [[TokenVerifier]] - degree 16, connects to 6 communities
+- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - degree 14, connects to 4 communities

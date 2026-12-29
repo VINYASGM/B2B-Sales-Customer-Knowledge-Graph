@@ -1,17 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0003_runtime_territory_rls.py"
+source_file: "apps/api/alembic/versions/0002_runtime_projection_rls.py"
 type: "code"
-community: "Community 25"
-location: "L59"
+community: "Community 33"
+location: "L110"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_33
 ---
 
 # downgrade()
 
 ## Connections
-- [[0003_runtime_territory_rls.py]] - `contains` [EXTRACTED]
+- [[0002_runtime_projection_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_33

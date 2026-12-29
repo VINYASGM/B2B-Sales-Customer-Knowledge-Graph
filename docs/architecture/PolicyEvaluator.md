@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 74"
-location: "L264"
+community: "Community 18"
+location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_18
 ---
 
 # PolicyEvaluator
@@ -21,4 +21,4 @@ tags:
 - [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
 - [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_18

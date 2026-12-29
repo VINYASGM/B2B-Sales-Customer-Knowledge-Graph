@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/territory_query.py"
 type: "code"
-community: "Community 54"
-location: "L164"
+community: "Community 28"
+location: "L430"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_28
 ---
 
 # .stream_events()
@@ -18,4 +18,4 @@ tags:
 - [[TerritoryChip_1]] - `references` [EXTRACTED]
 - [[TerritoryQueryWorkflow]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_28

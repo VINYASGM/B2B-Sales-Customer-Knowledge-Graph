@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/tests/unit/test_phase_g_erasure_purge.py"
+source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 51"
-location: "L90"
+community: "Community 4"
+location: "L108"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_51
+  - community/Community_4
 ---
 
 # .__init__()
 
 ## Connections
-- [[_FakeErasureEngine]] - `method` [EXTRACTED]
-- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [EXTRACTED]
-- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [EXTRACTED]
+- [[InMemoryCollaborationStore]] - `method` [EXTRACTED]
+- [[_get_collab_store()]] - `calls` [EXTRACTED]
+- [[test_collaboration_snapshots_and_notes_separate_internal_notes()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_51
+#graphify/code #graphify/EXTRACTED #community/Community_4

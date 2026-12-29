@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "rationale"
-community: "Community 52"
+community: "Community 4"
 location: "L106"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_4
 ---
 
 # Embed raw documents/assertions at index time without instruction prefix.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[dot-embed_documents()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_52
+#graphify/rationale #graphify/EXTRACTED #community/Community_4

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "rationale"
-community: "Community 34"
-location: "L304"
+community: "Community 50"
+location: "L449"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_50
 ---
 
 # Receive signed channel webhooks (HMAC-SHA256 + replay window, fail-closed).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ingest_signed_webhook()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_34
+#graphify/rationale #graphify/EXTRACTED #community/Community_50

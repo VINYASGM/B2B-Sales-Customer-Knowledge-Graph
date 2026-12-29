@@ -1,18 +1,20 @@
 ---
-source_file: "apps/api/app/ingestion/models.py"
+source_file: "apps/api/app/compliance/suppression.py"
 type: "code"
-community: "Community 27"
-location: "L255"
+community: "Community 35"
+location: "L354"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_35
 ---
 
 # .is_tombstoned()
 
 ## Connections
-- [[IdentifierType]] - `references` [EXTRACTED]
-- [[SuppressionChecker]] - `method` [EXTRACTED]
+- [[dot-_bind_tenant()_5]] - `calls` [EXTRACTED]
+- [[IdentifierType_3]] - `references` [EXTRACTED]
+- [[PostgresSuppressionStore]] - `method` [EXTRACTED]
+- [[hash_identifier()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_35

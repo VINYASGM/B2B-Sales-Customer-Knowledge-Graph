@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/package.json"
 type: "concept"
-community: "Community 7"
+community: "Community 9"
 location: "L18"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # @xyflow/react
@@ -17,4 +17,4 @@ tags:
 - [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
 - [[webpackage.json]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_7
+#graphify/concept #graphify/EXTRACTED #community/Community_9

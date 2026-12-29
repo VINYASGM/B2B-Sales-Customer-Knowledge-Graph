@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import re
 from enum import StrEnum
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 def to_camel(name: str) -> str:
@@ -391,6 +391,234 @@ class DraftOutreach(CamelModel):
     target_stakeholder_id: str
 
 
+DataClassification = Literal["business", "personal"]
+LawfulBasisKind = Literal[
+    "consent",
+    "legitimate_interest",
+    "section_3c_ii_publicly_available",
+    "contract",
+]
+UncertaintyLabel = Literal[
+    "high_confidence",
+    "moderate_confidence",
+    "uncertain_single_weak",
+    "disputed",
+    "degraded_stale",
+]
+CustomFieldType = Literal["string", "number", "boolean", "date", "string_list"]
+SourceHealthStatus = Literal["healthy", "degraded", "unreachable"]
+
+_INDIAN_PIN_RE = re.compile(r"^[1-9][0-9]{5}$")
+_HSN_CODE_RE = re.compile(r"^[0-9]{4}(?:[0-9]{2}){0,2}$")
+
+
+class PurposeMetadata(CamelModel):
+    purpose: str
+    lawful_basis: LawfulBasisKind
+    retention_until: str | None = None
+    collected_at: str
+
+
+class PostalAddress(CamelModel):
+    street: str
+    city: str
+    district: str
+    state: str
+    state_code: str
+    pin_code: str
+    address_kind: Literal["billing", "shipping", "registered", "site"] = "shipping"
+
+    @field_validator("pin_code")
+    @classmethod
+    def _validate_indian_pin(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not _INDIAN_PIN_RE.match(cleaned):
+            raise ValueError(f"Invalid 6-digit Indian PIN code: {value!r}")
+        return cleaned
+
+
+class ProductItem(CamelModel):
+    sku: str
+    name: str
+    category: str
+    hsn_code: str
+    unit: str = "pcs"
+
+    @field_validator("hsn_code")
+    @classmethod
+    def _validate_hsn(cls, value: str) -> str:
+        cleaned = re.sub(r"\s+", "", value)
+        if not _HSN_CODE_RE.match(cleaned):
+            raise ValueError(f"Invalid HSN code (expected 4, 6, or 8 digits): {value!r}")
+        return cleaned
+
+
+class OrderLineItem(CamelModel):
+    sku: str
+    product_name: str
+    product_category: str
+    hsn_code: str
+    quantity: int = Field(ge=1)
+    unit_price_inr: float = Field(ge=0.0)
+    line_value_inr: float = Field(ge=0.0)
+
+
+class OrderRecord(CamelModel):
+    id: str
+    order_id: str
+    order_date: str
+    invoice_gstin: str
+    billing_address: PostalAddress
+    shipping_address: PostalAddress
+    line_items: list[OrderLineItem] = Field(default_factory=list)
+    total_value_inr: float = Field(ge=0.0)
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class CartEvent(CamelModel):
+    sku: str
+    product_category: str | None = None
+    action: Literal["add", "remove", "abandon", "checkout"]
+    quantity: int = Field(ge=1)
+    occurred_at: str
+
+
+class WebSessionRecord(CamelModel):
+    id: str
+    session_id: str
+    account_id: str | None = None
+    anonymous_id: str | None = None
+    device_id: str | None = None
+    ip_address: str | None = None
+    pages_viewed: list[str] = Field(default_factory=list)
+    categories_viewed: list[str] = Field(default_factory=list)
+    searches: list[str] = Field(default_factory=list)
+    cart_events: list[CartEvent] = Field(default_factory=list)
+    started_at: str
+    ended_at: str | None = None
+    time_on_site_sec: int = Field(default=0, ge=0)
+    erased: bool = False
+    purpose_meta: PurposeMetadata | None = None
+    valid_from: str
+    ingested_at: str
+    invalidated_at: str | None = None
+    provenance_id: str
+
+
+class DeviceRecord(CamelModel):
+    id: str
+    device_id: str
+    typed_company_name: str | None = None
+    contact_id: str | None = None
+    contact_name: str | None = None
+    email: str | None = None
+    email_domain: str | None = None
+    phone: str | None = None
+    gstin: str | None = None
+    ip_address: str | None = None
+    device_type: Literal["mobile", "desktop", "tablet"] = "desktop"
+    user_agent: str
+    platform: Literal["mobile", "desktop"] = "desktop"
+    last_seen_at: str
+    erased: bool = False
+    purpose_meta: PurposeMetadata | None = None
+    provenance_id: str
+
+
+class ExternalSignalRecord(CamelModel):
+    id: str
+    signal_kind: Literal["import_record", "tender", "hiring", "registry_filing"]
+    title: str
+    summary: str
+    hsn_codes: list[str] = Field(default_factory=list)
+    product_categories: list[str] = Field(default_factory=list)
+    value_inr_lakhs: float | None = Field(default=None, ge=0.0)
+    observed_at: str
+    last_seen_at: str
+    source_label: str
+    source_url: str | None = None
+    source_weight: float = Field(default=0.75, ge=0.0, le=1.0)
+    provenance_id: str
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str
+    invalidated_at: str | None = None
+
+
+class PublicProspectRecord(CamelModel):
+    id: str
+    company_name: str
+    legal_entity: str
+    pan: str | None = None
+    gstin: str | None = None
+    cin: str | None = None
+    industry: str
+    address: PostalAddress
+    product_categories: list[str] = Field(default_factory=list)
+    hsn_codes: list[str] = Field(default_factory=list)
+    order_count: int = Field(default=0, ge=0)
+    external_signals: list[ExternalSignalRecord] = Field(default_factory=list)
+    provenance: dict[str, ProvenanceRecord] = Field(default_factory=dict)
+    last_seen_at: str
+    tenant_id: str = "tenant-demo"
+    territory: str | None = None
+
+
+class EntityTypeDefinition(CamelModel):
+    type_key: str
+    display_name: str
+    description: str
+    fields_schema: dict[str, CustomFieldType] = Field(default_factory=dict)
+    classification: DataClassification = "business"
+    created_at: str
+
+    @field_validator("type_key")
+    @classmethod
+    def _validate_type_key(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if not re.match(r"^[a-z][a-z0-9_]{1,62}$", cleaned):
+            raise ValueError(
+                f"type_key must match ^[a-z][a-z0-9_]{{1,62}}$, got {value!r}"
+            )
+        return cleaned
+
+
+class CustomEntityRecord(CamelModel):
+    entity_id: str
+    type_key: str
+    account_id: str | None = None
+    label: str
+    attributes: dict[str, Any] = Field(default_factory=dict)
+    provenance_id: str | None = None
+    valid_from: str
+    ingested_at: str
+
+
+class CorroborationSummary(CamelModel):
+    fact_key: str
+    sources: list[str] = Field(default_factory=list)
+    independent_source_count: int = Field(default=0, ge=0)
+    base_confidence: float = Field(ge=0.0, le=1.0)
+    corroborated_confidence: float = Field(ge=0.0, le=1.0)
+    has_disagreement: bool = False
+    degraded_by_missing_source: bool = False
+    last_seen_at: str
+    uncertainty_label: UncertaintyLabel
+
+
+class SourceHealthEntry(CamelModel):
+    source_system: str
+    status: SourceHealthStatus = "healthy"
+    penalty: float = Field(default=0.0, ge=0.0, le=1.0)
+    last_checked_at: str
+    error_detail: str | None = None
+
+
 class AccountRecord(CamelModel):
     id: str
     name: str
@@ -422,6 +650,17 @@ class AccountRecord(CamelModel):
     source_documents: dict[str, SourceDocumentRecord] = Field(default_factory=dict)
     diff_summary: BiTemporalDiffSummary | None = None
     milestones: list[TimelineMilestone] = Field(default_factory=list)
+    email_domains: list[str] = Field(default_factory=list)
+    phones: list[str] = Field(default_factory=list)
+    addresses: list[PostalAddress] = Field(default_factory=list)
+    product_categories: list[str] = Field(default_factory=list)
+    orders: list[OrderRecord] = Field(default_factory=list)
+    web_sessions: list[WebSessionRecord] = Field(default_factory=list)
+    devices: list[DeviceRecord] = Field(default_factory=list)
+    external_signals: list[ExternalSignalRecord] = Field(default_factory=list)
+    corroborations: dict[str, CorroborationSummary] = Field(default_factory=dict)
+    buying_stage: str | None = None
+    likely_next_needs: list[str] = Field(default_factory=list)
 
 
 class BiTemporalAssertion(CamelModel):
@@ -618,6 +857,26 @@ class GraphRepository(Protocol):
         note: str | None = None,
     ) -> EvidenceReviewRecord: ...
     def save_source_document(self, doc: SourceDocumentRecord, auth: AuthContext) -> SourceDocumentRecord: ...
+    def list_prospects(self, auth: AuthContext) -> list[PublicProspectRecord]: ...
+    def upsert_prospect(self, prospect: PublicProspectRecord, auth: AuthContext) -> PublicProspectRecord: ...
+    def list_entity_types(self, auth: AuthContext) -> list[EntityTypeDefinition]: ...
+    def register_entity_type(self, defn: EntityTypeDefinition, auth: AuthContext) -> EntityTypeDefinition: ...
+    def list_custom_entities(
+        self,
+        auth: AuthContext,
+        *,
+        type_key: str | None = None,
+        account_id: str | None = None,
+    ) -> list[CustomEntityRecord]: ...
+    def upsert_custom_entity(self, entity: CustomEntityRecord, auth: AuthContext) -> CustomEntityRecord: ...
+    def list_source_health(self, auth: AuthContext) -> list[SourceHealthEntry]: ...
+    def set_source_health(self, entry: SourceHealthEntry, auth: AuthContext) -> SourceHealthEntry: ...
+    def find_personal_data(
+        self,
+        auth: AuthContext,
+        identifier: str,
+        identifier_type: str,
+    ) -> dict[str, object]: ...
 
 
 def apply_match_decision_to_account(

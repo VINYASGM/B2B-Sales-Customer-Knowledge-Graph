@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 36"
-location: "L314"
+community: "Community 18"
+location: "L315"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # require_scopes()
@@ -16,4 +16,4 @@ tags:
 - [[_dependency()_1]] - `indirect_call` [INFERRED]
 - [[coreauth.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_18

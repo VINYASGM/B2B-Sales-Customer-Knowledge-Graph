@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/compliance/page.tsx"
 type: "code"
-community: "Community 75"
-location: "L71"
+community: "Community 65"
+location: "L74"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_75
+  - community/Community_65
 ---
 
 # IDENTIFIER_TYPE_LABELS
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[compliancepage.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_75
+#graphify/code #graphify/EXTRACTED #community/Community_65

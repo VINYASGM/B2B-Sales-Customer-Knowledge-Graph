@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 13"
-location: "L45"
+community: "Community 6"
+location: "L97"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # _seed_accounts()
 
 ## Connections
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[AccountRecord_1]] - `calls` [EXTRACTED]
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[CheckCoverageState]] - `uses` [INFERRED]
+- [[CheckCoverageState_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `calls` [EXTRACTED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
 - [[CoverageCheck]] - `calls` [EXTRACTED]
@@ -30,4 +30,4 @@ tags:
 - [[TimelineEvent_1]] - `calls` [EXTRACTED]
 - [[seed.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

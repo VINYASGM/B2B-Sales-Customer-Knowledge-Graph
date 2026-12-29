@@ -1,8 +1,8 @@
 ---
-source_file: "apps/api/app/workflows/account_brief.py"
+source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
 community: "Community 1"
-location: "L61"
+location: "L120"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,10 +12,19 @@ tags:
 # .__init__()
 
 ## Connections
-- [[AccountBriefWorkflow]] - `method` [EXTRACTED]
-- [[LlmRouter]] - `references` [EXTRACTED]
+- [[dot-__init__()_35]] - `calls` [EXTRACTED]
+- [[dot-_ensure_runtime_tables()]] - `calls` [EXTRACTED]
+- [[PostgresGraphRepository]] - `method` [EXTRACTED]
+- [[Settings]] - `references` [EXTRACTED]
+- [[TeiEmbeddingClient]] - `references` [EXTRACTED]
+- [[_make_mocked_pg_repo()]] - `calls` [EXTRACTED]
 - [[create_app()]] - `calls` [EXTRACTED]
-- [[test_account_brief_uses_llm_router_and_falls_back_on_spend_cap_or_timeout()]] - `calls` [EXTRACTED]
-- [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [EXTRACTED]
+- [[get_settings()]] - `calls` [EXTRACTED]
+- [[test_postgres_persistence_across_repo_restart()]] - `calls` [EXTRACTED]
+- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - `calls` [EXTRACTED]
+- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - `calls` [EXTRACTED]
+- [[test_postgres_rls_two_tenant_isolation_all_runtime_tables()]] - `calls` [EXTRACTED]
+- [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - `calls` [EXTRACTED]
+- [[test_postgres_runtime_tables_have_rls_enabled_and_forced()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_1

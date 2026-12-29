@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_compliance_and_rls.py"
 type: "code"
-community: "Community 41"
-location: "L151"
+community: "Community 46"
+location: "L152"
 tags:
   - graphify/code
-  - graphify/INFERRED
-  - community/Community_41
+  - graphify/EXTRACTED
+  - community/Community_46
 ---
 
 # test_scim_sync_and_offboarding_revokes_territories()
@@ -21,4 +21,4 @@ tags:
 - [[SCIMUserPayload]] - `calls` [EXTRACTED]
 - [[test_compliance_and_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_41
+#graphify/code #graphify/EXTRACTED #community/Community_46

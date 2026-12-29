@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/package.json"
 type: "code"
-community: "Community 12"
+community: "Community 16"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_16
 ---
 
 # web/package.json
@@ -30,7 +30,7 @@ tags:
 - [[eslint]] - `imports` [EXTRACTED]
 - [[eslint-config-next]] - `imports` [EXTRACTED]
 - [[lucide-react]] - `imports` [EXTRACTED]
-- [[name]] - `contains` [EXTRACTED]
+- [[name_5]] - `contains` [EXTRACTED]
 - [[next]] - `imports` [EXTRACTED]
 - [[private]] - `contains` [EXTRACTED]
 - [[react]] - `imports` [EXTRACTED]
@@ -39,6 +39,6 @@ tags:
 - [[tailwindcss]] - `imports` [EXTRACTED]
 - [[tsx]] - `imports` [EXTRACTED]
 - [[typescript]] - `imports` [EXTRACTED]
-- [[version]] - `contains` [EXTRACTED]
+- [[version_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_16

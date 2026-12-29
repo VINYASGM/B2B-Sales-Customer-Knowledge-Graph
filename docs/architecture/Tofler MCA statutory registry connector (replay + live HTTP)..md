@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 6"
+community: "Community 40"
 location: "L507"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_40
 ---
 
 # Tofler MCA statutory registry connector (replay + live HTTP).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ToflerConnector]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_6
+#graphify/rationale #graphify/EXTRACTED #community/Community_40

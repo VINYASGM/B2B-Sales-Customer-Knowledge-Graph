@@ -1,19 +1,18 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 53"
-location: "L390"
+community: "Community 30"
+location: "L112"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_30
 ---
 
 # .list_notices()
 
 ## Connections
-- [[dot-_bind_tenant()_5]] - `calls` [EXTRACTED]
-- [[DPDPNoticeMetadata]] - `calls` [EXTRACTED]
-- [[PostgresDPDPStore]] - `method` [EXTRACTED]
+- [[DPDPNoticeMetadata]] - `references` [EXTRACTED]
+- [[DPDPNoticeRegistry]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_30

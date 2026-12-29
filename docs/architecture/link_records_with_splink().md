@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 18"
-location: "L342"
+community: "Community 56"
+location: "L453"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_56
 ---
 
 # link_records_with_splink()
 
 ## Connections
 - [[dot-test_optional_duckdb_and_splink_fail_loudly_when_not_installed()]] - `calls` [EXTRACTED]
-- [[Any_3]] - `references` [EXTRACTED]
+- [[Any_23]] - `references` [EXTRACTED]
 - [[EntityRecord]] - `uses` [INFERRED]
 - [[OptionalDependencyError]] - `calls` [EXTRACTED]
 - [[Run real Splink (DuckDB backend) Fellegi-Sunter linkage when `splink` is…]] - `rationale_for` [EXTRACTED]
@@ -22,4 +22,4 @@ tags:
 - [[matcher.py]] - `contains` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_56

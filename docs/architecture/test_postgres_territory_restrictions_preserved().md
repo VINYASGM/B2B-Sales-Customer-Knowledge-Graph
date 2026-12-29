@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/integration/test_postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L280"
+community: "Community 1"
+location: "L281"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # test_postgres_territory_restrictions_preserved()
@@ -17,4 +17,4 @@ tags:
 - [[skipif]] - `references` [EXTRACTED]
 - [[test_postgres_repo.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

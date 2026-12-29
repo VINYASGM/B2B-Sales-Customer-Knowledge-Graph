@@ -1,19 +1,23 @@
 ---
-source_file: "apps/api/app/workflows/collaboration.py"
+source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 8"
-location: "L108"
+community: "Community 73"
+location: "L222"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_73
 ---
 
 # .__init__()
 
 ## Connections
-- [[InMemoryCollaborationStore]] - `method` [EXTRACTED]
-- [[_get_collab_store()]] - `calls` [EXTRACTED]
-- [[test_collaboration_snapshots_and_notes_separate_internal_notes()]] - `calls` [EXTRACTED]
+- [[dot-_init_live_http()]] - `calls` [EXTRACTED]
+- [[BaseTransport_1]] - `references` [EXTRACTED]
+- [[ConnectorMode_1]] - `references` [EXTRACTED]
+- [[HubSpotConnector]] - `method` [EXTRACTED]
+- [[Path_16]] - `references` [EXTRACTED]
+- [[build_default_replay_connectors()]] - `calls` [EXTRACTED]
+- [[test_live_connectors_handle_cursor_pagination_and_429_backoff()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_73

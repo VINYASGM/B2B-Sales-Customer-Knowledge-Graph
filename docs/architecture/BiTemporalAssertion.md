@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 46"
-location: "L425"
+community: "Community 49"
+location: "L666"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_46
+  - community/Community_49
 ---
 
 # BiTemporalAssertion
@@ -29,4 +29,4 @@ tags:
 - [[test_step4_epistemic_partition_contradictions_and_90d_staleness()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_46
+#graphify/code #graphify/EXTRACTED #community/Community_49

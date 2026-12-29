@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "code"
-community: "Community 24"
+community: "Community 14"
 location: "L315"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_14
 ---
 
 # sync_connector()
 
 ## Connections
-- [[Any_7]] - `references` [EXTRACTED]
+- [[Any_4]] - `references` [EXTRACTED]
 - [[IngestionPipeline]] - `uses` [INFERRED]
 - [[Run incremental connector sync with replay fallback in air-gapped mode and…]] - `rationale_for` [EXTRACTED]
 - [[_extract_record_timestamp()]] - `calls` [EXTRACTED]
@@ -24,4 +24,4 @@ tags:
 - [[test_phase_g_cursor_store.py]] - `imports` [EXTRACTED]
 - [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_14

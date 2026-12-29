@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/llm_router.py"
 type: "rationale"
-community: "Community 1"
-location: "L376"
+community: "Community 3"
+location: "L377"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # Routes extraction vs synthesis tiers with prompt caching and per-tenant spend…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[LlmRouter]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_1
+#graphify/rationale #graphify/EXTRACTED #community/Community_3

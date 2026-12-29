@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 41"
-location: "L368"
+community: "Community 46"
+location: "L370"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_46
 ---
 
 # .delete_group()
 
 ## Connections
-- [[dot-_bind_tenant()_3]] - `calls` [EXTRACTED]
+- [[dot-_bind_tenant()_7]] - `calls` [EXTRACTED]
 - [[PostgresSCIMStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_41
+#graphify/code #graphify/EXTRACTED #community/Community_46

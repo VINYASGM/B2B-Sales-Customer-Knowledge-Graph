@@ -1,19 +1,19 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "code"
-community: "Community 30"
+community: "Community 32"
 location: "L1884"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_30
+  - community/Community_32
 ---
 
 # _parse_ts()
 
 ## Connections
-- [[datetime_4]] - `references` [EXTRACTED]
-- [[main()_1]] - `calls` [EXTRACTED]
+- [[datetime_7]] - `references` [EXTRACTED]
+- [[main()_3]] - `calls` [EXTRACTED]
 - [[seed-showcase.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_30
+#graphify/code #graphify/EXTRACTED #community/Community_32

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/base.py"
 type: "rationale"
-community: "Community 40"
+community: "Community 21"
 location: "L72"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_40
+  - community/Community_21
 ---
 
 # Fail closed before any outbound HTTP call when AIRGAPPED_MODE=true or live is…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[dot-assert_network_allowed()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_40
+#graphify/rationale #graphify/EXTRACTED #community/Community_21

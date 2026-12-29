@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "rationale"
-community: "Community 24"
+community: "Community 14"
 location: "L212"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_14
 ---
 
 # Invalidate version-bound downstream artifacts after a merge or unmerge/split…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[cascade_unmerge_invalidation()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_24
+#graphify/rationale #graphify/EXTRACTED #community/Community_14

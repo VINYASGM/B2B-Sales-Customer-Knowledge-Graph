@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/compliance.py"
 type: "code"
-community: "Community 47"
-location: "L65"
+community: "Community 29"
+location: "L78"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_29
 ---
 
 # _grievance_dict()
@@ -18,4 +18,4 @@ tags:
 - [[resolve_grievance()]] - `calls` [EXTRACTED]
 - [[submit_grievance()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_29

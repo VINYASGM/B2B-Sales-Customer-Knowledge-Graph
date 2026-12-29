@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Literal
 from uuid import uuid4
 
-IdentifierType = Literal["email", "phone", "pan", "external_id"]
+IdentifierType = Literal["email", "phone", "pan", "external_id", "ip_address", "device_id"]
 SuppressionChannel = Literal["all", "email", "whatsapp", "phone", "linkedin", "lead_discovery"]
 
 MAX_HARD_BOUNCE_RATE = 0.02  # Strictly < 2% (TRD.md §6)
@@ -27,6 +28,16 @@ def normalize_identifier(identifier: str, identifier_type: IdentifierType) -> st
         return f"+{digits}" if digits else raw
     if identifier_type == "pan":
         return raw.upper()
+    if identifier_type == "ip_address":
+        try:
+            addr = ipaddress.ip_address(raw)
+            if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:
+                return str(addr.ipv4_mapped)
+            return str(addr)
+        except ValueError:
+            return raw.lower()
+    if identifier_type == "device_id":
+        return raw.lower()
     return raw
 
 

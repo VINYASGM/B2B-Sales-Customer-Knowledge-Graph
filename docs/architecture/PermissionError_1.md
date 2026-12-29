@@ -11,7 +11,6 @@ tags:
 # PermissionError
 
 ## Connections
-- [[InsufficientScopeError]] - `inherits` [EXTRACTED]
-- [[InvalidTokenError]] - `inherits` [EXTRACTED]
+- [[SegregationOfDutiesError]] - `inherits` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_26

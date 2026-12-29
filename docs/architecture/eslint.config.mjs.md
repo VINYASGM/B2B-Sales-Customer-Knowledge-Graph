@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/eslint.config.mjs"
 type: "code"
-community: "Community 100"
+community: "Community 53"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_100
+  - community/Community_53
 ---
 
 # eslint.config.mjs
@@ -20,4 +20,4 @@ tags:
 - [[ref_path]] - `imports_from` [EXTRACTED]
 - [[ref_url]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_100
+#graphify/code #graphify/EXTRACTED #community/Community_53

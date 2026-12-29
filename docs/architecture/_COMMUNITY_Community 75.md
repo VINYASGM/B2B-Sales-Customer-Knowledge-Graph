@@ -1,30 +1,29 @@
 ---
 type: community
-cohesion: 0.17
-members: 15
+cohesion: 0.18
+members: 14
 ---
 
 # Community 75
 
-**Cohesion:** 0.17 - loosely connected
-**Members:** 15 nodes
+**Cohesion:** 0.18 - loosely connected
+**Members:** 14 nodes
 
 ## Members
-- [[CHANNEL_LABELS]] - code - apps/web/src/app/compliance/page.tsx
-- [[ComplianceAdminPage()]] - code - apps/web/src/app/compliance/page.tsx
-- [[ERASURE_STATUS_LABELS]] - code - apps/web/src/app/compliance/page.tsx
-- [[ErrorBanner()]] - code - apps/web/src/app/compliance/page.tsx
-- [[GRIEVANCE_STATUS_LABELS]] - code - apps/web/src/app/compliance/page.tsx
-- [[IDENTIFIER_TYPES]] - code - apps/web/src/app/compliance/page.tsx
-- [[IDENTIFIER_TYPE_LABELS]] - code - apps/web/src/app/compliance/page.tsx
-- [[REQUEST_TYPE_LABELS]] - code - apps/web/src/app/compliance/page.tsx
-- [[SCHEDULED_LANGUAGES]] - code - apps/web/src/app/compliance/page.tsx
-- [[SUPPRESSION_CHANNELS]] - code - apps/web/src/app/compliance/page.tsx
-- [[SkeletonRows()]] - code - apps/web/src/app/compliance/page.tsx
-- [[SuppressionChannel]] - code - apps/web/src/types/domain.ts
-- [[compliancepage.tsx]] - code - apps/web/src/app/compliance/page.tsx
-- [[daysUntil()]] - code - apps/web/src/app/compliance/page.tsx
-- [[formatDate()]] - code - apps/web/src/app/compliance/page.tsx
+- [[Phase A1 RED tests health liveness, ready dependency probe, and migrate.sh…]] - rationale - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[_db_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[_db_ok()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[_ok()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[_tei_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[_tei_ok()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[asyncio_12]] - code
+- [[test_health_remains_lightweight_liveness_when_dependencies_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[test_migrate_script_and_compose_service_contract()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[test_readiness_and_migrations.py]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[test_ready_returns_200_only_when_postgres_and_tei_are_healthy()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[test_ready_returns_503_with_diagnostics_when_postgres_unreachable()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[test_ready_returns_503_with_diagnostics_when_tei_unreachable()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -34,11 +33,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 0]]
-- 7 edges to [[_COMMUNITY_Community 2]]
-- 1 edge to [[_COMMUNITY_Community 12]]
+- 6 edges to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 51]]
+- 1 edge to [[_COMMUNITY_Community 55]]
 
 ## Top bridge nodes
-- [[compliancepage.tsx]] - degree 25, connects to 3 communities
-- [[ComplianceAdminPage()]] - degree 6, connects to 1 community
-- [[SuppressionChannel]] - degree 4, connects to 1 community
+- [[test_readiness_and_migrations.py]] - degree 11, connects to 4 communities
+- [[test_ready_returns_503_with_diagnostics_when_postgres_unreachable()]] - degree 5, connects to 1 community
+- [[test_ready_returns_503_with_diagnostics_when_tei_unreachable()]] - degree 5, connects to 1 community
+- [[test_health_remains_lightweight_liveness_when_dependencies_fail()]] - degree 4, connects to 1 community
+- [[test_ready_returns_200_only_when_postgres_and_tei_are_healthy()]] - degree 4, connects to 1 community

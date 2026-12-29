@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/auth.py"
 type: "rationale"
-community: "Community 26"
+community: "Community 13"
 location: "L9"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_13
 ---
 
 # Raised when an OAuth 2.1 bearer token is missing or invalid (HTTP 401).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[InvalidTokenError]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_26
+#graphify/rationale #graphify/EXTRACTED #community/Community_13

@@ -1,30 +1,30 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 32"
-location: "L481"
+community: "Community 11"
+location: "L722"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_11
 ---
 
 # PossibleMatchCase
 
 ## Connections
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[dot-_is_match_allowed()]] - `references` [EXTRACTED]
-- [[dot-adjudicate_match()_1]] - `references` [EXTRACTED]
 - [[dot-adjudicate_match()]] - `references` [EXTRACTED]
+- [[dot-adjudicate_match()_1]] - `references` [EXTRACTED]
 - [[dot-adjudicate_match()_2]] - `references` [EXTRACTED]
-- [[dot-list_matches()_1]] - `references` [EXTRACTED]
 - [[dot-list_matches()]] - `references` [EXTRACTED]
+- [[dot-list_matches()_1]] - `references` [EXTRACTED]
 - [[dot-list_matches()_2]] - `references` [EXTRACTED]
-- [[dot-rollback_match()_1]] - `references` [EXTRACTED]
 - [[dot-rollback_match()]] - `references` [EXTRACTED]
+- [[dot-rollback_match()_1]] - `references` [EXTRACTED]
 - [[dot-rollback_match()_2]] - `references` [EXTRACTED]
-- [[dot-upsert_match()_1]] - `references` [EXTRACTED]
 - [[dot-upsert_match()]] - `references` [EXTRACTED]
+- [[dot-upsert_match()_1]] - `references` [EXTRACTED]
 - [[dot-upsert_match()_2]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
@@ -49,4 +49,4 @@ tags:
 - [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_11

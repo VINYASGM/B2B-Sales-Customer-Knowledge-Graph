@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py"
 type: "code"
-community: "Community 10"
+community: "Community 95"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_95
 ---
 
 # test_phase7a_migrations_and_runtime_ddl.py
@@ -33,4 +33,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[unittest_mock]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_95

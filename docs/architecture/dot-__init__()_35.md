@@ -1,21 +1,22 @@
 ---
-source_file: "apps/api/app/compliance/dpdp.py"
+source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 51"
-location: "L317"
+community: "Community 4"
+location: "L56"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_51
+  - community/Community_4
 ---
 
 # .__init__()
 
 ## Connections
-- [[PostgresDPDPStore]] - `method` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
-- [[get_settings()]] - `calls` [EXTRACTED]
-- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [EXTRACTED]
-- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [EXTRACTED]
+- [[dot-__init__()]] - `calls` [EXTRACTED]
+- [[AsyncBaseTransport_1]] - `references` [EXTRACTED]
+- [[TeiEmbeddingClient]] - `method` [EXTRACTED]
+- [[_validate_host()]] - `calls` [EXTRACTED]
+- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `calls` [EXTRACTED]
+- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_51
+#graphify/code #graphify/EXTRACTED #community/Community_4

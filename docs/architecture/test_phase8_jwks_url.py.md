@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase8_jwks_url.py"
 type: "code"
-community: "Community 17"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_18
 ---
 
 # test_phase8_jwks_url.py
@@ -25,4 +25,4 @@ tags:
 - [[test_validate_jwks_url_rejects_untrusted_or_malformed_urls()]] - `contains` [EXTRACTED]
 - [[validate_jwks_url()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -1,24 +1,25 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 51"
-location: "L560"
+community: "Community 30"
+location: "L421"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_51
+  - community/Community_30
 ---
 
 # .execute_erasure()
 
 ## Connections
-- [[dot-_bind_tenant()_5]] - `calls` [EXTRACTED]
+- [[dot-add_tombstone()_1]] - `calls` [INFERRED]
 - [[ComplianceViolationError]] - `calls` [EXTRACTED]
-- [[ErasureJob_1]] - `calls` [EXTRACTED]
-- [[PostgresDPDPStore]] - `method` [EXTRACTED]
-- [[datetime_7]] - `references` [EXTRACTED]
+- [[ErasureJob_1]] - `references` [EXTRACTED]
+- [[ErasureWorkflow]] - `method` [EXTRACTED]
+- [[UnifiedSuppressionStore]] - `references` [EXTRACTED]
+- [[datetime_4]] - `references` [EXTRACTED]
 - [[hash_identifier()]] - `calls` [EXTRACTED]
-- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [INFERRED]
-- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [INFERRED]
+- [[scrub_account_personal_data()]] - `calls` [EXTRACTED]
+- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_51
+#graphify/code #graphify/EXTRACTED #community/Community_30

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 52"
+community: "Community 4"
 location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_4
 ---
 
 # .embed_query()
@@ -18,4 +18,4 @@ tags:
 - [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `calls` [INFERRED]
 - [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_4

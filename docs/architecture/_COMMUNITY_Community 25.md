@@ -1,53 +1,46 @@
 ---
 type: community
-cohesion: 0.06
-members: 38
+cohesion: 0.13
+members: 31
 ---
 
 # Community 25
 
-**Cohesion:** 0.06 - loosely connected
-**Members:** 38 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 31 nodes
 
 ## Members
-- [[dot-test_base_connector_enforces_airgapped_mode_and_live_gate()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[0001_initial_schema_and_rls.py]] - code - apps/api/alembic/versions/0001_initial_schema_and_rls.py
-- [[0002_audit_partition_helper.py]] - code - apps/api/alembic/versions/0002_audit_partition_helper.py
-- [[0002_runtime_projection_rls.py]] - code - apps/api/alembic/versions/0002_runtime_projection_rls.py
-- [[0003_runtime_territory_rls.py]] - code - apps/api/alembic/versions/0003_runtime_territory_rls.py
-- [[0004_merge_heads.py]] - code - apps/api/alembic/versions/0004_merge_heads.py
-- [[0005_match_snapshots.py]] - code - apps/api/alembic/versions/0005_match_snapshots.py
-- [[0006_compliance_and_scim_tables.py]] - code - apps/api/alembic/versions/0006_compliance_and_scim_tables.py
-- [[0007_writebacks_and_phase6_rls.py]] - code - apps/api/alembic/versions/0007_writebacks_and_phase6_rls.py
-- [[0008_evidence_reviews_and_source_docs.py]] - code - apps/api/alembic/versions/0008_evidence_reviews_and_source_docs.py
-- [[ABC]] - code
-- [[Abstract BaseConnector enforcing AIRGAPPED_MODE=true and connector staleness…]] - rationale - apps/api/app/ingestion/base.py
-- [[Air-gap-safe replay and live HTTP connector adapters for Indian B2B sources.]] - rationale - apps/api/app/ingestion/connectors.py
-- [[Resolve AIRGAPPED_MODE failing closed to True when config is unavailable.…]] - rationale - apps/api/app/ingestion/base.py
-- [[base.py]] - code - apps/api/app/ingestion/base.py
-- [[collections_abc]] - concept
-- [[connectors.py]] - code - apps/api/app/ingestion/connectors.py
-- [[downgrade()]] - code - apps/api/alembic/versions/0001_initial_schema_and_rls.py
-- [[downgrade()_1]] - code - apps/api/alembic/versions/0002_audit_partition_helper.py
-- [[downgrade()_2]] - code - apps/api/alembic/versions/0002_runtime_projection_rls.py
-- [[downgrade()_3]] - code - apps/api/alembic/versions/0003_runtime_territory_rls.py
-- [[downgrade()_4]] - code - apps/api/alembic/versions/0004_merge_heads.py
-- [[downgrade()_5]] - code - apps/api/alembic/versions/0005_match_snapshots.py
-- [[downgrade()_6]] - code - apps/api/alembic/versions/0006_compliance_and_scim_tables.py
-- [[downgrade()_7]] - code - apps/api/alembic/versions/0007_writebacks_and_phase6_rls.py
-- [[downgrade()_8]] - code - apps/api/alembic/versions/0008_evidence_reviews_and_source_docs.py
-- [[os_1]] - concept
-- [[pathlib]] - concept
-- [[resolve_airgapped_mode()]] - code - apps/api/app/ingestion/base.py
-- [[upgrade()]] - code - apps/api/alembic/versions/0001_initial_schema_and_rls.py
-- [[upgrade()_1]] - code - apps/api/alembic/versions/0002_audit_partition_helper.py
-- [[upgrade()_2]] - code - apps/api/alembic/versions/0002_runtime_projection_rls.py
-- [[upgrade()_3]] - code - apps/api/alembic/versions/0003_runtime_territory_rls.py
-- [[upgrade()_4]] - code - apps/api/alembic/versions/0004_merge_heads.py
-- [[upgrade()_5]] - code - apps/api/alembic/versions/0005_match_snapshots.py
-- [[upgrade()_6]] - code - apps/api/alembic/versions/0006_compliance_and_scim_tables.py
-- [[upgrade()_7]] - code - apps/api/alembic/versions/0007_writebacks_and_phase6_rls.py
-- [[upgrade()_8]] - code - apps/api/alembic/versions/0008_evidence_reviews_and_source_docs.py
+- [[dot-__init__()_24]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-__init__()_25]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
+- [[dot-_bind_tenant()_3]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-execute_erasure()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-find_personal_data_for_principal()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_erasures()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_for_tenant()_3]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_for_tenant()_4]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_grievances()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_notices()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_overdue()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-register_notice()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-resolve()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-resolve_grievance()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-schedule_erasure()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-submit()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-submit_grievance()]] - code - apps/api/app/compliance/dpdp.py
+- [[Enforces DPDP 90-day maximum grievance redressal SLA.]] - rationale - apps/api/app/compliance/dpdp.py
+- [[ErasureJob_1]] - code - apps/api/app/compliance/dpdp.py
+- [[GrievanceTicket_1]] - code - apps/api/app/compliance/dpdp.py
+- [[GrievanceWorkflow]] - code - apps/api/app/compliance/dpdp.py
+- [[IdentifierType_1]] - code
+- [[Locate matching personal data across account projections while counting…]] - rationale - apps/api/app/compliance/dpdp.py
+- [[PostgreSQL 17 RLS-scoped store for DPDP notices, grievances, and erasure jobs.]] - rationale - apps/api/app/compliance/dpdp.py
+- [[PostgresDPDPStore]] - code - apps/api/app/compliance/dpdp.py
+- [[Scrub matching PII from account projection dict while retaining business…]] - rationale - apps/api/app/compliance/dpdp.py
+- [[datetime_4]] - code
+- [[find_personal_data_in_account_payloads()]] - code - apps/api/app/compliance/dpdp.py
+- [[scrub_account_personal_data()]] - code - apps/api/app/compliance/dpdp.py
+- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -57,44 +50,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 14 edges to [[_COMMUNITY_Community 6]]
-- 10 edges to [[_COMMUNITY_Community 10]]
-- 7 edges to [[_COMMUNITY_Community 27]]
-- 6 edges to [[_COMMUNITY_Community 40]]
-- 6 edges to [[_COMMUNITY_Community 4]]
-- 5 edges to [[_COMMUNITY_Community 23]]
-- 5 edges to [[_COMMUNITY_Community 24]]
-- 5 edges to [[_COMMUNITY_Community 3]]
-- 3 edges to [[_COMMUNITY_Community 16]]
-- 3 edges to [[_COMMUNITY_Community 34]]
-- 3 edges to [[_COMMUNITY_Community 35]]
-- 3 edges to [[_COMMUNITY_Community 45]]
-- 3 edges to [[_COMMUNITY_Community 5]]
-- 3 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 30]]
-- 2 edges to [[_COMMUNITY_Community 1]]
-- 2 edges to [[_COMMUNITY_Community 39]]
-- 2 edges to [[_COMMUNITY_Community 54]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 2 edges to [[_COMMUNITY_Community 73]]
-- 1 edge to [[_COMMUNITY_Community 96]]
+- 23 edges to [[_COMMUNITY_Community 30]]
+- 14 edges to [[_COMMUNITY_Community 29]]
+- 12 edges to [[_COMMUNITY_Community 35]]
+- 5 edges to [[_COMMUNITY_Community 8]]
+- 4 edges to [[_COMMUNITY_Community 69]]
+- 2 edges to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 1]]
 - 1 edge to [[_COMMUNITY_Community 11]]
-- 1 edge to [[_COMMUNITY_Community 13]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 19]]
-- 1 edge to [[_COMMUNITY_Community 22]]
-- 1 edge to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 56]]
-- 1 edge to [[_COMMUNITY_Community 58]]
-- 1 edge to [[_COMMUNITY_Community 63]]
-- 1 edge to [[_COMMUNITY_Community 65]]
-- 1 edge to [[_COMMUNITY_Community 69]]
-- 1 edge to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 10]]
 
 ## Top bridge nodes
-- [[collections_abc]] - degree 40, connects to 22 communities
-- [[pathlib]] - degree 20, connects to 11 communities
-- [[connectors.py]] - degree 29, connects to 8 communities
-- [[os_1]] - degree 13, connects to 7 communities
-- [[base.py]] - degree 21, connects to 6 communities
+- [[find_personal_data_in_account_payloads()]] - degree 9, connects to 6 communities
+- [[PostgresDPDPStore]] - degree 29, connects to 5 communities
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - degree 9, connects to 4 communities
+- [[GrievanceTicket_1]] - degree 10, connects to 2 communities
+- [[GrievanceWorkflow]] - degree 10, connects to 2 communities

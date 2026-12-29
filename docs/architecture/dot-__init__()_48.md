@@ -1,19 +1,21 @@
 ---
-source_file: "apps/api/app/main.py"
+source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 68"
-location: "L71"
+community: "Community 73"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_68
+  - community/Community_73
 ---
 
 # .__init__()
 
 ## Connections
-- [[ASGIApp]] - `references` [EXTRACTED]
-- [[MetricsRegistry]] - `references` [EXTRACTED]
-- [[_SecurityMiddleware]] - `method` [EXTRACTED]
+- [[dot-_init_live_http()]] - `calls` [EXTRACTED]
+- [[BaseTransport_1]] - `references` [EXTRACTED]
+- [[ConnectorMode_1]] - `references` [EXTRACTED]
+- [[Path_16]] - `references` [EXTRACTED]
+- [[_CursorLiveConnector]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_68
+#graphify/code #graphify/EXTRACTED #community/Community_73

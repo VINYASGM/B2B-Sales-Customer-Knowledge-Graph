@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/__init__.py"
 type: "code"
-community: "Community 63"
-location: "L95"
+community: "Community 81"
+location: "L96"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_81
 ---
 
 # _dependency()
@@ -18,4 +18,4 @@ tags:
 - [[_verify_request_token()]] - `calls` [EXTRACTED]
 - [[require_rest_auth()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_81

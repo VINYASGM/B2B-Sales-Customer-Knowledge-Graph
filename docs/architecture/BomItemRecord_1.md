@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 22"
+community: "Community 7"
 location: "L240"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # BomItemRecord
@@ -19,4 +19,4 @@ tags:
 - [[customer_service.py]] - `imports` [EXTRACTED]
 - [[test_account_record_rich_collections_and_bundle_models()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

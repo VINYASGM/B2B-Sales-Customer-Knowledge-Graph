@@ -1,12 +1,12 @@
 ---
-source_file: "apps/api/app/graph/seed.py"
+source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 20"
-location: "L787"
+community: "Community 1"
+location: "L953"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_1
 ---
 
 # .get_account_at_time()
@@ -15,7 +15,7 @@ tags:
 - [[dot-get_account()_1]] - `calls` [EXTRACTED]
 - [[AccountRecord_1]] - `references` [EXTRACTED]
 - [[AuthContext]] - `references` [EXTRACTED]
-- [[InMemoryGraphRepository]] - `method` [EXTRACTED]
+- [[PostgresGraphRepository]] - `method` [EXTRACTED]
 - [[filter_account_bitemporal()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_1

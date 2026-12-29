@@ -1,22 +1,20 @@
 ---
-source_file: "apps/api/app/graph/tei.py"
+source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 52"
-location: "L56"
+community: "Community 63"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_63
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__init__()_12]] - `calls` [EXTRACTED]
-- [[AsyncBaseTransport_1]] - `references` [EXTRACTED]
-- [[TeiEmbeddingClient]] - `method` [EXTRACTED]
-- [[_validate_host()]] - `calls` [EXTRACTED]
-- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `calls` [EXTRACTED]
-- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `calls` [EXTRACTED]
+- [[dot-__init__()_41]] - `calls` [EXTRACTED]
+- [[dot-test_ghost_erasure_batch_and_record_quarantine()]] - `calls` [EXTRACTED]
+- [[dot-test_ghost_erasure_blocks_slow_baseline_poisoning_and_small_all_null_batch()]] - `calls` [EXTRACTED]
+- [[GhostErasureGuard]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_63

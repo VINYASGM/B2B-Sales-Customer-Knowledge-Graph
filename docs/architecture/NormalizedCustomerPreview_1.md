@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 22"
-location: "L68"
+community: "Community 7"
+location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # NormalizedCustomerPreview
@@ -17,4 +17,4 @@ tags:
 - [[customer_service.py]] - `contains` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

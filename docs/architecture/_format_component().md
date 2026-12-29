@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/main.py"
 type: "code"
-community: "Community 3"
-location: "L221"
+community: "Community 8"
+location: "L232"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_8
 ---
 
 # _format_component()
@@ -15,4 +15,4 @@ tags:
 - [[main.py]] - `contains` [EXTRACTED]
 - [[ready()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_8

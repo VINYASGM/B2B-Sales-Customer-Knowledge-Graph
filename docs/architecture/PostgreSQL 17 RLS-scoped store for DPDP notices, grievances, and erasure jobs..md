@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "rationale"
-community: "Community 53"
-location: "L315"
+community: "Community 25"
+location: "L527"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_25
 ---
 
 # PostgreSQL 17 RLS-scoped store for DPDP notices, grievances, and erasure jobs.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[PostgresDPDPStore]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_53
+#graphify/rationale #graphify/EXTRACTED #community/Community_25

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_whitespace_matrix.py"
 type: "code"
-community: "Community 15"
+community: "Community 8"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_8
 ---
 
 # test_whitespace_matrix.py
@@ -35,4 +35,4 @@ tags:
 - [[test_whitespace_matrix_handles_empty_input()]] - `contains` [EXTRACTED]
 - [[whitespace.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_8

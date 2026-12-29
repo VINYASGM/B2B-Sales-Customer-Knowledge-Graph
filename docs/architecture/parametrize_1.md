@@ -1,17 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 17"
+community: "Community 18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_18
 ---
 
 # parametrize
 
 ## Connections
-- [[test_non_development_environments_reject_dev_stub()]] - `references` [EXTRACTED]
-- [[test_production_rejects_placeholder_audit_hmac_secret()]] - `references` [EXTRACTED]
+- [[test_validate_jwks_url_accepts_trusted_urls()]] - `references` [EXTRACTED]
+- [[test_validate_jwks_url_rejects_untrusted_or_malformed_urls()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_18

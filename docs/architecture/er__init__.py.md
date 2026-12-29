@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/__init__.py"
 type: "code"
-community: "Community 18"
+community: "Community 12"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_12
 ---
 
 # er/__init__.py
@@ -54,4 +54,4 @@ tags:
 - [[validate_gstin()]] - `imports` [EXTRACTED]
 - [[validate_pan()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_12

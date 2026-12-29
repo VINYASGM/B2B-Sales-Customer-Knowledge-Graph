@@ -1,22 +1,20 @@
 ---
 source_file: ".github/workflows/ci.yml"
 type: "code"
-community: "Community 83"
-location: "L90"
+community: "Community 86"
+location: "L62"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_86
 ---
 
 # env
 
 ## Connections
-- [[CKG_APP_PASSWORD_1]] - `contains` [EXTRACTED]
-- [[CKG_APP_USER_1]] - `contains` [EXTRACTED]
-- [[PGPASSWORD]] - `contains` [EXTRACTED]
 - [[POSTGRES_DB_1]] - `contains` [EXTRACTED]
+- [[POSTGRES_PASSWORD_1]] - `contains` [EXTRACTED]
 - [[POSTGRES_USER_1]] - `contains` [EXTRACTED]
-- [[steps_3]] - `contains` [EXTRACTED]
+- [[postgres_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_86

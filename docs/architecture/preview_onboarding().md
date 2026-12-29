@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "code"
-community: "Community 64"
-location: "L92"
+community: "Community 7"
+location: "L237"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_7
 ---
 
 # preview_onboarding()
@@ -17,6 +17,6 @@ tags:
 - [[Request_9]] - `references` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
 - [[onboarding.py]] - `contains` [EXTRACTED]
-- [[post_6]] - `references` [EXTRACTED]
+- [[post_7]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_7

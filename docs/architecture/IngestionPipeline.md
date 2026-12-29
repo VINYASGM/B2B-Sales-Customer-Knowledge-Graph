@@ -12,7 +12,7 @@ tags:
 # IngestionPipeline
 
 ## Connections
-- [[dot-__init__()_54]] - `method` [EXTRACTED]
+- [[dot-__init__()_41]] - `method` [EXTRACTED]
 - [[dot-_is_blocked_by_tombstone()]] - `method` [EXTRACTED]
 - [[dot-_iter_identifiers()]] - `method` [EXTRACTED]
 - [[dot-get_connector_health()]] - `method` [EXTRACTED]

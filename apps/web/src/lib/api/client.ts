@@ -6,6 +6,9 @@ import {
   SIGNALS,
 } from "../../data/fixtures";
 import type {
+  AccountBriefPayload,
+  AccountLookupHit,
+  AccountNeedInference,
   AccountNote,
   AccountRecord,
   AuditEvent,
@@ -13,10 +16,13 @@ import type {
   ComplianceIdentifierType,
   ComplianceNotice,
   ConnectorStatus,
+  CustomEntityRecord,
   CustomerIngestionSummary,
   DataHealthGauge,
   DecisionLogEntry,
   DecisionOutcome,
+  DsrLookupResult,
+  EntityTypeDefinition,
   ErasureJob,
   EvidenceInspectorBundle,
   EvidenceReviewAction,
@@ -29,16 +35,20 @@ import type {
   HardwareDesignInReport,
   OnboardingPreviewResult,
   PossibleMatchCase,
+  PublicLeadDiscoveryResult,
   ReadinessCoachResponse,
   SemanticSearchResponse,
   SignalAnalyticsResponse,
   SignalCalibrationResponse,
   SignalItem,
+  SourceHealthEntry,
+  SourceHealthStatus,
   SuppressionChannel,
   SuppressionEntry,
   TerritoryChip,
   TerritoryQueryResult,
   TerritorySimulationResponse,
+  TerritoryStructuredFilters,
   WarmIntroResponse,
   WhitespaceMatrixResponse,
   WriteBackFieldDiff,
@@ -538,7 +548,7 @@ export class CkgApiClient {
   }
 
   async queryTerritory(
-    req: { query: string; chips?: TerritoryChip[]; hops: 1 | 2 },
+    req: { query: string; chips?: TerritoryChip[]; filters?: TerritoryStructuredFilters; hops: 1 | 2 },
     signal?: AbortSignal
   ): Promise<TerritoryQueryResult> {
     return this.request<TerritoryQueryResult>("/api/territory/query", {
@@ -631,6 +641,7 @@ export class CkgApiClient {
     payload: {
       principalIdentifier: string;
       identifierType: ComplianceIdentifierType;
+      noticeSentAt?: string;
     },
     signal?: AbortSignal
   ): Promise<ErasureJob> {
@@ -986,5 +997,192 @@ export class CkgApiClient {
       body: JSON.stringify(payload),
       signal,
     });
+  }
+
+  async lookupAccounts(q: string, signal?: AbortSignal): Promise<AccountLookupHit[]> {
+    const qs = q.trim() ? `?q=${encodeURIComponent(q.trim())}` : "";
+    return this.request<AccountLookupHit[]>(
+      `/api/accounts/lookup${qs}`,
+      { method: "GET", signal },
+      () => {
+        const needle = q.trim().toLowerCase();
+        return ACCOUNTS.filter(
+          (a) =>
+            !needle ||
+            a.name.toLowerCase().includes(needle) ||
+            a.hierarchy.gstin.toLowerCase().includes(needle) ||
+            a.hierarchy.pan.toLowerCase().includes(needle) ||
+            a.region.toLowerCase().includes(needle)
+        ).map((a) => ({
+          accountId: a.id,
+          accountName: a.name,
+          matchedBy: a.hierarchy.gstin.toLowerCase().includes(needle) && needle.length >= 6 ? "gstin" : "name",
+          matchedValue: a.name,
+          score: 0.9,
+          region: a.region,
+          gstin: a.hierarchy.gstin,
+          activeFire: a.activeFire.hasFire,
+          orderCount: a.orders?.length ?? 0,
+          totalOrderValueInr: (a.orders ?? []).reduce((s, o) => s + o.totalValueInr, 0),
+          buyingStage: a.buyingStage ?? null,
+        }));
+      }
+    );
+  }
+
+  async getAccountBrief(
+    accountId: string,
+    opts?: { asOf?: string | null; systemAsOf?: string | null; maxHops?: 1 | 2 },
+    signal?: AbortSignal
+  ): Promise<AccountBriefPayload> {
+    const params = new URLSearchParams();
+    if (opts?.asOf) params.set("as_of", opts.asOf);
+    if (opts?.systemAsOf) params.set("system_as_of", opts.systemAsOf);
+    if (opts?.maxHops) params.set("max_hops", String(opts.maxHops));
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return this.request<AccountBriefPayload>(
+      `/api/accounts/${encodeURIComponent(accountId)}/brief${qs}`,
+      { method: "GET", signal }
+    );
+  }
+
+  async discoverPublicLeads(
+    opts?: { topK?: number; industry?: string; pinPrefix?: string; minSimilarity?: number },
+    signal?: AbortSignal
+  ): Promise<PublicLeadDiscoveryResult> {
+    const params = new URLSearchParams();
+    if (opts?.topK) params.set("top_k", String(opts.topK));
+    if (opts?.industry) params.set("industry", opts.industry);
+    if (opts?.pinPrefix) params.set("pin_prefix", opts.pinPrefix);
+    if (opts?.minSimilarity !== undefined) params.set("min_similarity", String(opts.minSimilarity));
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return this.request<PublicLeadDiscoveryResult>(
+      `/api/leads/discover${qs}`,
+      { method: "GET", signal },
+      () => ({ leads: [], totalProspectsEvaluated: 0, excludedExistingOrOrdered: 0 })
+    );
+  }
+
+  async getAccountNextNeeds(accountId: string, signal?: AbortSignal): Promise<AccountNeedInference> {
+    return this.request<AccountNeedInference>(
+      `/api/accounts/${encodeURIComponent(accountId)}/next-needs`,
+      { method: "GET", signal }
+    );
+  }
+
+  async listInferredSignals(signal?: AbortSignal): Promise<AccountNeedInference[]> {
+    return this.request<AccountNeedInference[]>(
+      "/api/signals/inferred",
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async lookupPersonalData(
+    payload: { identifier: string; identifierType: ComplianceIdentifierType },
+    signal?: AbortSignal
+  ): Promise<DsrLookupResult> {
+    return this.request<DsrLookupResult>("/api/compliance/dsr/lookup", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async listEntityTypes(signal?: AbortSignal): Promise<EntityTypeDefinition[]> {
+    return this.request<EntityTypeDefinition[]>(
+      "/api/graph/schema/types",
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async registerEntityType(
+    payload: {
+      typeKey: string;
+      displayName: string;
+      description: string;
+      fieldsSchema: Record<string, "string" | "number" | "boolean" | "date" | "string_list">;
+      classification?: "business" | "personal";
+    },
+    signal?: AbortSignal
+  ): Promise<EntityTypeDefinition> {
+    return this.request<EntityTypeDefinition>("/api/graph/schema/types", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async createCustomEntity(
+    payload: {
+      typeKey: string;
+      accountId?: string | null;
+      label: string;
+      attributes: Record<string, unknown>;
+      validFrom?: string;
+    },
+    signal?: AbortSignal
+  ): Promise<CustomEntityRecord> {
+    return this.request<CustomEntityRecord>("/api/graph/entities", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    });
+  }
+
+  async ingestEvent(
+    events: Array<{
+      eventKind: "order" | "web_session" | "device" | "external_signal" | "custom_entity";
+      accountId?: string | null;
+      payload: Record<string, unknown>;
+    }>,
+    signal?: AbortSignal
+  ): Promise<{ accepted: number; ingested: Array<Record<string, unknown>> }> {
+    return this.request<{ accepted: number; ingested: Array<Record<string, unknown>> }>(
+      "/api/onboarding/events",
+      {
+        method: "POST",
+        body: JSON.stringify({ events }),
+        signal,
+      }
+    );
+  }
+
+  async getSourceHealth(signal?: AbortSignal): Promise<SourceHealthEntry[]> {
+    return this.request<SourceHealthEntry[]>(
+      "/api/compliance/source-health",
+      { method: "GET", signal },
+      () => []
+    );
+  }
+
+  async setSourceHealth(
+    sourceSystem: string,
+    payload: { status: SourceHealthStatus; penalty?: number; errorDetail?: string | null },
+    signal?: AbortSignal
+  ): Promise<SourceHealthEntry> {
+    return this.request<SourceHealthEntry>(
+      `/api/compliance/source-health/${encodeURIComponent(sourceSystem)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(payload),
+        signal,
+      }
+    );
+  }
+
+  async downloadSyntheticBundle(signal?: AbortSignal): Promise<string> {
+    const token = this.getToken ? await this.getToken() : null;
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
+    const res = await fetch(`${this.baseUrl}/api/onboarding/samples/synthetic-bundle`, {
+      method: "GET",
+      headers,
+      signal,
+    });
+    if (!res.ok) {
+      throw new Error(`Could not download synthetic bundle (${res.status}).`);
+    }
+    return res.text();
   }
 }

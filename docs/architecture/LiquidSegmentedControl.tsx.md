@@ -21,7 +21,6 @@ tags:
 - [[SegmentedOption]] - `contains` [EXTRACTED]
 - [[apppage.tsx]] - `imports_from` [EXTRACTED]
 - [[graphpage.tsx]] - `imports_from` [EXTRACTED]
-- [[onboardingpage.tsx]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[signalspage.tsx]] - `imports_from` [EXTRACTED]
 - [[territorypage.tsx]] - `imports_from` [EXTRACTED]

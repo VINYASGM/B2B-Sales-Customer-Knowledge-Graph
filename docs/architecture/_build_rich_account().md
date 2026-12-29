@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "code"
-community: "Community 22"
+community: "Community 7"
 location: "L209"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # _build_rich_account()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[ActiveFireInfo]] - `uses` [INFERRED]
-- [[Any_10]] - `references` [EXTRACTED]
+- [[Any_14]] - `references` [EXTRACTED]
 - [[BomItemRecord_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `uses` [INFERRED]
 - [[CommunicationRecord_1]] - `uses` [INFERRED]
@@ -42,4 +42,4 @@ tags:
 - [[sha()]] - `calls` [EXTRACTED]
 - [[u()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_22
+#graphify/code #graphify/INFERRED #community/Community_7

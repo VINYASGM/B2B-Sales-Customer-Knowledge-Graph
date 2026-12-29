@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 19"
-location: "L202"
+community: "Community 12"
+location: "L203"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # validate_gstin()
@@ -30,5 +30,7 @@ tags:
 - [[re]] - `calls` [EXTRACTED]
 - [[stewardship.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
+- [[test_phase12_synthetic_data.py]] - `imports` [EXTRACTED]
+- [[test_synthetic_bundle_counts_and_field_completeness()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_12

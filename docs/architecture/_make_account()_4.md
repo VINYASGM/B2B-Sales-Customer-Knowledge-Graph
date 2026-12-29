@@ -1,12 +1,12 @@
 ---
-source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
+source_file: "apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py"
 type: "code"
-community: "Community 42"
-location: "L31"
+community: "Community 6"
+location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_6
 ---
 
 # _make_account()
@@ -16,19 +16,8 @@ tags:
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
 - [[DraftOutreach]] - `calls` [EXTRACTED]
-- [[GraphNodeData_1]] - `calls` [EXTRACTED]
 - [[HierarchyInfo]] - `calls` [EXTRACTED]
-- [[HierarchyTier_1]] - `uses` [INFERRED]
-- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - `calls` [EXTRACTED]
-- [[test_cross_territory_admin_rollback_and_tenant_isolation_mocked()]] - `calls` [EXTRACTED]
-- [[test_cross_territory_merge_authorized_and_unauthorized_rollback_mocked()]] - `calls` [EXTRACTED]
-- [[test_legacy_match_without_snapshot_rejected_without_state_change_mocked()]] - `calls` [EXTRACTED]
-- [[test_postgres_cross_tenant_and_territory_rollback_rejected_mocked()]] - `calls` [EXTRACTED]
-- [[test_postgres_merge_and_complete_rollback_restores_all_records_mocked()]] - `calls` [EXTRACTED]
-- [[test_postgres_repeated_rollback_is_idempotent_mocked()]] - `calls` [EXTRACTED]
-- [[test_postgres_rollback_transaction_atomicity_on_failure_mocked()]] - `calls` [EXTRACTED]
-- [[test_same_territory_merge_and_rollback_mocked()]] - `calls` [EXTRACTED]
-- [[test_stage3b1_rollback_safety.py]] - `imports` [EXTRACTED]
-- [[test_stage3b_reversible_rollback.py]] - `contains` [EXTRACTED]
+- [[_setup_app()]] - `calls` [EXTRACTED]
+- [[test_stage2d_prod_claims_and_draft_scope.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_6

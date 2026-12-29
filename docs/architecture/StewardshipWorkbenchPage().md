@@ -2,7 +2,7 @@
 source_file: "apps/web/src/app/stewardship/page.tsx"
 type: "code"
 community: "Community 2"
-location: "L8"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED

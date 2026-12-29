@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 36"
+community: "Community 18"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # fastapi_security
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[coreauth.py]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_36
+#graphify/concept #graphify/EXTRACTED #community/Community_18

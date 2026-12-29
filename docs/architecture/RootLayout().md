@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/layout.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # RootLayout()
@@ -16,4 +16,4 @@ tags:
 - [[AppStoreProvider()]] - `calls` [EXTRACTED]
 - [[layout.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/observability.py"
 type: "code"
-community: "Community 3"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_72
 ---
 
 # observability.py
@@ -25,4 +25,4 @@ tags:
 - [[threading]] - `imports` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_72

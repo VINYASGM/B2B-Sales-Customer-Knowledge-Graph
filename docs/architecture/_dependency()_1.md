@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 36"
-location: "L317"
+community: "Community 18"
+location: "L318"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # _dependency()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[require_scopes()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_36
+#graphify/code #graphify/INFERRED #community/Community_18

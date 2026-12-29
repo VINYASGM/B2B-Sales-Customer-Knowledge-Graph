@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/workflows/lead_discovery.py"
 type: "code"
-community: "Community 28"
-location: "L54"
+community: "Community 20"
+location: "L262"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_20
 ---
 
 # LeadDiscoveryWorkflow
 
 ## Connections
-- [[dot-__init__()_24]] - `method` [EXTRACTED]
+- [[dot-__init__()_20]] - `method` [EXTRACTED]
 - [[dot-discover()]] - `method` [EXTRACTED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[BounceGateResult]] - `uses` [INFERRED]
@@ -29,4 +29,4 @@ tags:
 - [[test_suppression_persistence.py]] - `imports` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_20

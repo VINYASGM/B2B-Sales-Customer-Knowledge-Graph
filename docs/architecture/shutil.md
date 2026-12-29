@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 4"
+community: "Community 82"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_82
 ---
 
 # shutil
@@ -14,4 +14,4 @@ tags:
 - [[compose()]] - `calls` [EXTRACTED]
 - [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_4
+#graphify/concept #graphify/EXTRACTED #community/Community_82

@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Sun,
   UploadCloud,
+  UserPlus,
   X,
 } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Accounts", icon: Building2 },
   { href: "/graph", label: "Knowledge Graph", icon: Network },
   { href: "/territory", label: "Regions", icon: Compass },
+  { href: "/leads", label: "Find leads", icon: UserPlus },
   { href: "/whitespace", label: "Sales gaps", icon: LayoutGrid },
   { href: "/signals", label: "Alerts", icon: Activity },
   { href: "/stewardship", label: "Fix data", icon: ShieldCheck },
@@ -278,6 +280,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Network className="w-4 h-4" strokeWidth={1.5} />
           </Link>
           <Link
+            href="/leads"
+            aria-label="Find leads"
+            className="w-9 h-9 rounded-lg btn-secondary inline-flex items-center justify-center"
+          >
+            <UserPlus className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
+          <Link
             href="/whitespace"
             aria-label="Sales gaps"
             className="w-9 h-9 rounded-lg btn-secondary inline-flex items-center justify-center"
@@ -333,7 +342,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <span className="inline-flex items-center gap-2 truncate">
                 <Search className="w-4 h-4 shrink-0" strokeWidth={1.6} />
-                <span className="truncate">Find account or PAN…</span>
+                <span className="truncate">Find name, GSTIN, domain, phone…</span>
               </span>
               <kbd className="text-xs font-mono px-1.5 py-0.5 rounded border border-[var(--color-border-frosted)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)]">
                 ⌘K
@@ -442,7 +451,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Dialog.Close>
             </div>
             <label htmlFor="global-quick-search" className="sr-only">
-              Find by name, PAN, GSTIN, or city
+              Find by name, GSTIN, PAN, email domain, or phone
             </label>
             <input
               id="global-quick-search"
@@ -450,7 +459,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               autoFocus
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="Type a name, PAN, GSTIN, or city…"
+              placeholder="Name, GSTIN, email domain, or phone…"
               className="mt-3 w-full min-h-[42px] px-3.5 glass-input text-sm"
             />
             <ul className="mt-3 max-h-64 overflow-y-auto divide-y divide-[var(--color-border-subtle)]">

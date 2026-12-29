@@ -1,18 +1,19 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/api/app/mcp/auth.py"
 type: "code"
-community: "Community 26"
-location: "L529"
+community: "Community 13"
+location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_13
 ---
 
 # .record()
 
 ## Connections
 - [[AuditEvent_1]] - `references` [EXTRACTED]
-- [[AuditLogger]] - `method` [EXTRACTED]
+- [[InMemoryAuditLogger]] - `method` [EXTRACTED]
+- [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_13

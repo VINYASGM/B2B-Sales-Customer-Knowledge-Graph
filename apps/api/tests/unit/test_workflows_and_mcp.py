@@ -1327,7 +1327,15 @@ def test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit() 
     )
     assert list_resp.status_code == 200
     tool_names = [t["name"] for t in list_resp.json()["result"]["tools"]]
-    assert set(tool_names) == {"get_account_brief", "query_territory", "list_signals", "discover_leads"}
+    assert set(tool_names) == {
+        "get_account_brief",
+        "query_territory",
+        "list_signals",
+        "discover_leads",
+        "lookup_account",
+        "discover_public_leads",
+        "get_next_need_inference",
+    }
 
     # Authorized call returns MH-27 brief
     call_ok = client.post(

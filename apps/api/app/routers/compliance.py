@@ -15,7 +15,8 @@ from app.compliance.dpdp import (
     PostgresDPDPStore,
 )
 from app.compliance.suppression import IdentifierType, SuppressionChannel
-from app.graph.contracts import AuthContext, CamelModel
+from app.core.config import get_settings
+from app.graph.contracts import AuthContext, CamelModel, SourceHealthEntry, SourceHealthStatus
 from app.routers import STEWARD_ROLES, record_audit_event, require_rest_auth
 
 router = APIRouter(prefix="/api/compliance", tags=["compliance"])
@@ -49,6 +50,17 @@ class CreateSuppressionRequest(CamelModel):
     identifier_type: IdentifierType = "email"
     channel: SuppressionChannel = "all"
     source: str = "user_opt_out"
+
+
+class DsrLookupRequest(CamelModel):
+    identifier: str = Field(min_length=1)
+    identifier_type: IdentifierType = "email"
+
+
+class UpdateSourceHealthRequest(CamelModel):
+    status: SourceHealthStatus
+    penalty: float | None = Field(default=None, ge=0.0, le=1.0)
+    error_detail: str | None = None
 
 
 def _notice_dict(n: DPDPNoticeMetadata) -> dict[str, object]:
@@ -231,20 +243,27 @@ async def schedule_erasure(
     request: Request,
     auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
 ) -> dict[str, object]:
+    settings = get_settings()
+    effective_notice_sent = body.notice_sent_at
+    if effective_notice_sent is not None and settings.environment in {"staging", "production"}:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Explicit notice_sent_at override is forbidden in staging and production (48h DPDP hold enforced).",
+        )
     dpdp_store = getattr(request.app.state, "dpdp_store", None)
     if isinstance(dpdp_store, PostgresDPDPStore):
         job = dpdp_store.schedule_erasure(
             tenant_id=auth.tenant_id,
             principal_identifier=body.principal_identifier,
             identifier_type=body.identifier_type,
-            notice_sent_at=body.notice_sent_at,
+            notice_sent_at=effective_notice_sent,
         )
     else:
         job = request.app.state.erasure_workflow.schedule_erasure(
             tenant_id=auth.tenant_id,
             principal_identifier=body.principal_identifier,
             identifier_type=body.identifier_type,
-            notice_sent_at=body.notice_sent_at,
+            notice_sent_at=effective_notice_sent,
         )
     record_audit_event(
         request,
@@ -278,12 +297,20 @@ async def execute_erasure(
             if existing is None or existing.tenant_id != auth.tenant_id:
                 job = None
             else:
+                from app.graph.contracts import AccountRecord
+
+                repo = request.app.state.repo
+                accs = repo.list_accounts(auth)
+                payload_pairs = [(a.id, a.model_dump(by_alias=True)) for a in accs]
                 job = wf.execute_erasure(
                     job_id,
                     principal_identifier=body.principal_identifier,
                     suppression_store=suppression_store,
                     active_contacts={},
+                    account_payloads=payload_pairs,
                 )
+                for _acc_id, updated_payload in payload_pairs:
+                    repo.upsert_account(AccountRecord.model_validate(updated_payload), auth)
     except ComplianceViolationError as exc:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -298,6 +325,93 @@ async def execute_erasure(
         metadata={"status": job.status},
     )
     return _erasure_dict(job)
+
+
+@router.post("/dsr/lookup")
+async def dsr_lookup(
+    body: DsrLookupRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
+) -> dict[str, object]:
+    dpdp_store = getattr(request.app.state, "dpdp_store", None)
+    if isinstance(dpdp_store, PostgresDPDPStore):
+        result = dpdp_store.find_personal_data_for_principal(
+            tenant_id=auth.tenant_id,
+            identifier=body.identifier,
+            identifier_type=body.identifier_type,
+        )
+    else:
+        from app.compliance.suppression import hash_identifier
+
+        result = request.app.state.repo.find_personal_data(
+            auth,
+            body.identifier,
+            body.identifier_type,
+        )
+        tombstoned = request.app.state.suppression_store.is_tombstoned(
+            tenant_id=auth.tenant_id,
+            identifier=body.identifier,
+            identifier_type=body.identifier_type,
+        )
+        id_hash = hash_identifier(body.identifier, body.identifier_type)
+        jobs = [
+            {
+                "erasureJobId": j.erasure_job_id,
+                "status": j.status,
+                "executeAfter": j.execute_after.isoformat(),
+                "completedAt": j.completed_at.isoformat() if j.completed_at else None,
+            }
+            for j in request.app.state.erasure_workflow.list_for_tenant(auth.tenant_id)
+            if j.principal_hash == id_hash and j.identifier_type == body.identifier_type
+        ]
+        result["tombstoned"] = tombstoned
+        result["erasureJobs"] = jobs
+
+    record_audit_event(
+        request,
+        action="compliance.dsr.lookup",
+        resource=f"dsr:{body.identifier_type}",
+        metadata={
+            "identifierType": body.identifier_type,
+            "totalPersonalHits": int(result.get("totalPersonalHits", 0)),  # type: ignore[arg-type]
+            "businessRecordsRetained": int(result.get("businessRecordsRetained", 0)),  # type: ignore[arg-type]
+        },
+    )
+    return result
+
+
+@router.get("/source-health")
+async def get_source_health(
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth("ckg:read")),
+) -> list[dict[str, object]]:
+    entries = request.app.state.repo.list_source_health(auth)
+    return [e.model_dump(by_alias=True) for e in entries]
+
+
+@router.put("/source-health/{source_system}")
+async def update_source_health(
+    source_system: str,
+    body: UpdateSourceHealthRequest,
+    request: Request,
+    auth: AuthContext = Depends(require_rest_auth(required_roles=STEWARD_ROLES)),
+) -> dict[str, object]:
+    default_penalty = 0.0 if body.status == "healthy" else (0.20 if body.status == "degraded" else 0.35)
+    entry = SourceHealthEntry(
+        source_system=source_system.strip().lower(),
+        status=body.status,
+        penalty=default_penalty if body.penalty is None else body.penalty,
+        last_checked_at=datetime.now(UTC).isoformat(),
+        error_detail=body.error_detail,
+    )
+    saved = request.app.state.repo.set_source_health(entry, auth)
+    record_audit_event(
+        request,
+        action="compliance.source_health.update",
+        resource=f"source_health:{saved.source_system}",
+        metadata={"status": saved.status, "penalty": str(saved.penalty)},
+    )
+    return saved.model_dump(by_alias=True)
 
 
 @router.post("/suppressions", status_code=status.HTTP_201_CREATED)

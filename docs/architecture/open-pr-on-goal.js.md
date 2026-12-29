@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/open-pr-on-goal.js"
 type: "code"
-community: "Community 91"
+community: "Community 23"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_23
 ---
 
 # open-pr-on-goal.js
@@ -21,10 +21,10 @@ tags:
 - [[getLatestCommitMessage()]] - `indirect_call` [INFERRED]
 - [[hasUnpushedCommits()]] - `indirect_call` [INFERRED]
 - [[isProtectedBranch()]] - `imports` [EXTRACTED]
-- [[main()_14]] - `contains` [EXTRACTED]
-- [[path_19]] - `contains` [EXTRACTED]
+- [[main()_2]] - `contains` [EXTRACTED]
+- [[path_7]] - `contains` [EXTRACTED]
 - [[ref_child_process]] - `imports_from` [EXTRACTED]
 - [[ref_path]] - `imports_from` [EXTRACTED]
-- [[{ execFileSync }_1]] - `contains` [EXTRACTED]
+- [[{ execFileSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_23

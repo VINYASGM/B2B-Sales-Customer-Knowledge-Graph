@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/ingestion/base.py"
 type: "code"
-community: "Community 40"
+community: "Community 21"
 location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_40
+  - community/Community_21
 ---
 
 # BaseConnector
 
 ## Connections
-- [[dot-__init__()_31]] - `method` [EXTRACTED]
-- [[dot-_fetch_live()]] - `method` [EXTRACTED]
+- [[dot-__init__()_21]] - `method` [EXTRACTED]
+- [[dot-_fetch_live()_1]] - `method` [EXTRACTED]
 - [[dot-_filter_since()]] - `method` [EXTRACTED]
 - [[dot-_load_fixture_file()]] - `method` [EXTRACTED]
 - [[dot-assert_network_allowed()]] - `method` [EXTRACTED]
@@ -22,10 +22,10 @@ tags:
 - [[dot-health()]] - `method` [EXTRACTED]
 - [[dot-ingest_connector()]] - `references` [EXTRACTED]
 - [[dot-ingest_episodes()]] - `references` [EXTRACTED]
-- [[dot-live_endpoint_hint()]] - `method` [EXTRACTED]
+- [[dot-live_endpoint_hint()_1]] - `method` [EXTRACTED]
 - [[dot-normalize_source_id()]] - `method` [EXTRACTED]
 - [[dot-record_sync_result()]] - `method` [EXTRACTED]
-- [[dot-replay_records()]] - `method` [EXTRACTED]
+- [[dot-replay_records()_1]] - `method` [EXTRACTED]
 - [[ABC]] - `inherits` [EXTRACTED]
 - [[AirgappedViolationError]] - `uses` [INFERRED]
 - [[ConnectorHealth]] - `uses` [INFERRED]
@@ -44,4 +44,4 @@ tags:
 - [[pipeline.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_40
+#graphify/code #graphify/EXTRACTED #community/Community_21

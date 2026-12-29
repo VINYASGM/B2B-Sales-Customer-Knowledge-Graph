@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 52"
+community: "Community 4"
 location: "L105"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_4
 ---
 
 # .embed_documents()
@@ -17,4 +17,4 @@ tags:
 - [[TeiEmbeddingClient]] - `method` [EXTRACTED]
 - [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_4

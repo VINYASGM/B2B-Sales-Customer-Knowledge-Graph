@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/pipeline.py"
 type: "code"
-community: "Community 34"
+community: "Community 50"
 location: "L105"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_50
 ---
 
 # .insert_if_absent()
@@ -18,4 +18,4 @@ tags:
 - [[PostgresEpisodeRepository]] - `method` [EXTRACTED]
 - [[RawEpisode]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_50

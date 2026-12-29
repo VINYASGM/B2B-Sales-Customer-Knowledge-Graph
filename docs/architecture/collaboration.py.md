@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # collaboration.py
@@ -23,7 +23,7 @@ tags:
 - [[contracts.py]] - `imports_from` [EXTRACTED]
 - [[create_account_note()]] - `contains` [EXTRACTED]
 - [[create_brief_snapshot()]] - `contains` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
 - [[hashlib]] - `imports` [EXTRACTED]
 - [[json]] - `imports` [EXTRACTED]
 - [[pydantic]] - `imports_from` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[uuid]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

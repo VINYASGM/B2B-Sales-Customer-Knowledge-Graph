@@ -1,21 +1,21 @@
 ---
-source_file: "apps/api/app/workflows/lead_discovery.py"
+source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 28"
-location: "L57"
+community: "Community 25"
+location: "L529"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_25
 ---
 
 # .__init__()
 
 ## Connections
-- [[LeadDiscoveryWorkflow]] - `method` [EXTRACTED]
-- [[SuppressionChecker_1]] - `references` [EXTRACTED]
+- [[PostgresDPDPStore]] - `method` [EXTRACTED]
 - [[create_app()]] - `calls` [EXTRACTED]
-- [[test_lead_discovery_enforces_hard_bounce_gate_under_2_percent()]] - `calls` [EXTRACTED]
-- [[test_step9_lead_discovery_dpdp_suppression_minor_exclusion_and_epistemic_labels()]] - `calls` [EXTRACTED]
+- [[get_settings()]] - `calls` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_25

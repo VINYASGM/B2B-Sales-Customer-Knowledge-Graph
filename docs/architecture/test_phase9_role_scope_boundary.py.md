@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase9_role_scope_boundary.py"
 type: "code"
-community: "Community 36"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_10
 ---
 
 # test_phase9_role_scope_boundary.py
@@ -32,4 +32,4 @@ tags:
 - [[test_viewer_cannot_exercise_privileged_scopes_even_when_token_contains_them()]] - `contains` [EXTRACTED]
 - [[time]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_10

@@ -1,19 +1,18 @@
 ---
-source_file: "apps/api/app/workflows/decision_logs.py"
+source_file: "apps/api/app/core/observability.py"
 type: "code"
-community: "Community 65"
-location: "L109"
+community: "Community 72"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_65
+  - community/Community_72
 ---
 
 # .__init__()
 
 ## Connections
-- [[InMemoryDecisionLogStore]] - `method` [EXTRACTED]
-- [[_get_decision_store()]] - `calls` [EXTRACTED]
-- [[test_decision_logs_and_signal_calibration_eu_ai_act_safe()]] - `calls` [EXTRACTED]
+- [[MetricsRegistry]] - `method` [EXTRACTED]
+- [[create_app()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_65
+#graphify/code #graphify/EXTRACTED #community/Community_72

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/field-capture/page.tsx"
 type: "code"
-community: "Community 55"
+community: "Community 5"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_5
 ---
 
 # FieldCapturePage()
@@ -19,4 +19,4 @@ tags:
 - [[listFieldCaptures()]] - `calls` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_5

@@ -15,7 +15,7 @@ tags:
 - [[dot-_is_blocked_by_tombstone()]] - `calls` [EXTRACTED]
 - [[dot-_iter_identifiers()]] - `calls` [EXTRACTED]
 - [[Any_12]] - `references` [EXTRACTED]
-- [[IdentifierType_1]] - `references` [EXTRACTED]
+- [[IdentifierType_2]] - `references` [EXTRACTED]
 - [[IngestionPipeline]] - `method` [EXTRACTED]
 - [[Recursively extract identifiers from nested dictslists and GSTIN-embedded PANs.]] - `rationale_for` [EXTRACTED]
 

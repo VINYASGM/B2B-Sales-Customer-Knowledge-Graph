@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/onboarding/page.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 76"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_76
 ---
 
 # onboarding/page.tsx
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[CustomerIngestionSummary]] - `imports` [EXTRACTED]
-- [[LiquidSegmentedControl()]] - `imports` [EXTRACTED]
-- [[LiquidSegmentedControl.tsx]] - `imports_from` [EXTRACTED]
+- [[OnboardingExtensionsPanel()]] - `imports` [EXTRACTED]
+- [[OnboardingExtensionsPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[OnboardingPreviewResult]] - `imports` [EXTRACTED]
 - [[SAMPLE_JSON]] - `contains` [EXTRACTED]
 - [[ShadowOnboardingPage()]] - `contains` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[triggerBrowserDownload()]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_76

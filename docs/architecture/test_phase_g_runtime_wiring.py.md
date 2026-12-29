@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase_g_runtime_wiring.py"
 type: "code"
-community: "Community 1"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # test_phase_g_runtime_wiring.py
@@ -35,4 +35,4 @@ tags:
 - [[test_llm_router_invokes_on_spend_only_after_ledger_write()]] - `contains` [EXTRACTED]
 - [[unittest_mock]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_3

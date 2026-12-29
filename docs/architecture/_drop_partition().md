@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "code"
-community: "Community 24"
+community: "Community 14"
 location: "L471"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_14
 ---
 
 # _drop_partition()
@@ -15,4 +15,4 @@ tags:
 - [[_validate_audit_partition_name()]] - `calls` [EXTRACTED]
 - [[build_postgres_audit_partition_callbacks()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_14

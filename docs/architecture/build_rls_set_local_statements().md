@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/db.py"
 type: "code"
-community: "Community 21"
-location: "L134"
+community: "Community 17"
+location: "L135"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_17
 ---
 
 # build_rls_set_local_statements()
@@ -19,4 +19,4 @@ tags:
 - [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
 - [[test_rls_context_set_local_and_steward_bypass()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_17

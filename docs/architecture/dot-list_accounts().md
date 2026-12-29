@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L480"
+community: "Community 1"
+location: "L561"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # .list_accounts()
@@ -20,4 +20,4 @@ tags:
 - [[test_postgres_rls_two_tenant_isolation_all_runtime_tables()]] - `calls` [INFERRED]
 - [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

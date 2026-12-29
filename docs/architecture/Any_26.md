@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 8"
+community: "Community 80"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_80
 ---
 
 # Any
 
 ## Connections
-- [[format_sse_event()]] - `references` [EXTRACTED]
+- [[dot-_send_json()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_80

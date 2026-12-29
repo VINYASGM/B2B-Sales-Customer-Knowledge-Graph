@@ -1,18 +1,21 @@
 ---
-source_file: ".antigravity/scripts/shell-sandbox.js"
+source_file: "scripts/score-skill-benchmark.js"
 type: "code"
-community: "Community 84"
-location: "L128"
+community: "Community 68"
+location: "L252"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_84
+  - community/Community_68
 ---
 
 # main()
 
 ## Connections
-- [[evaluateCommand()]] - `calls` [EXTRACTED]
-- [[shell-sandbox.js]] - `contains` [EXTRACTED]
+- [[extractTranscriptForJudge()]] - `calls` [EXTRACTED]
+- [[runSelfTest()]] - `calls` [EXTRACTED]
+- [[score-skill-benchmark.js]] - `contains` [EXTRACTED]
+- [[scoreResults()]] - `calls` [EXTRACTED]
+- [[validateBenchmark()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_84
+#graphify/code #graphify/EXTRACTED #community/Community_68

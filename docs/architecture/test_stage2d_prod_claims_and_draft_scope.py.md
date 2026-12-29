@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py"
 type: "code"
-community: "Community 36"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # test_stage2d_prod_claims_and_draft_scope.py
@@ -24,14 +24,14 @@ tags:
 - [[OIDCTokenVerifierAdapter]] - `imports` [EXTRACTED]
 - [[Settings]] - `imports` [EXTRACTED]
 - [[Stage 2D tests fail-closed production territory claims and ckgdraftapprove…]] - `rationale_for` [EXTRACTED]
-- [[_make_account()_3]] - `contains` [EXTRACTED]
+- [[_make_account()_4]] - `contains` [EXTRACTED]
 - [[_setup_app()]] - `contains` [EXTRACTED]
 - [[build_protected_resource_metadata()]] - `imports` [EXTRACTED]
 - [[config.py]] - `imports_from` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
 - [[coreauth.py]] - `imports_from` [EXTRACTED]
 - [[create_app()]] - `imports` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
 - [[fastapi_testclient]] - `imports_from` [EXTRACTED]
 - [[jwt]] - `imports` [EXTRACTED]
 - [[main.py]] - `imports_from` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[test_local_dev_verifier_preserves_unrestricted_behavior()]] - `contains` [EXTRACTED]
 - [[test_production_oidc_missing_empty_and_whitespace_territories_fail_closed()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_18

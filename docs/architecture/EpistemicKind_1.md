@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 28"
+community: "Community 6"
 location: "L24"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_28
+  - community/Community_6
 ---
 
 # EpistemicKind
@@ -19,6 +19,8 @@ tags:
 - [[HardwareDesignInReport_1]] - `uses` [INFERRED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
 - [[LeadDiscoveryWorkflow]] - `uses` [INFERRED]
+- [[LookalikeLeadCandidate_1]] - `uses` [INFERRED]
+- [[NextNeedItem_1]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
 - [[ReadinessCoachResponse_1]] - `uses` [INFERRED]
 - [[StrEnum_1]] - `inherits` [EXTRACTED]
@@ -28,6 +30,7 @@ tags:
 - [[_account()]] - `uses` [INFERRED]
 - [[_build_account_from_normalized()]] - `uses` [INFERRED]
 - [[_build_rich_account()]] - `uses` [INFERRED]
+- [[_ensure_four_tier_hierarchy()]] - `uses` [INFERRED]
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
 - [[_item_prov()]] - `uses` [INFERRED]
 - [[_make_signal()]] - `uses` [INFERRED]
@@ -47,8 +50,10 @@ tags:
 - [[graph.py]] - `imports` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
 - [[hardware_design_in.py]] - `imports` [EXTRACTED]
+- [[infer_account_next_needs()]] - `uses` [INFERRED]
 - [[ingest_customer_content()]] - `uses` [INFERRED]
 - [[lead_discovery.py]] - `imports` [EXTRACTED]
+- [[next_need_signals.py]] - `imports` [EXTRACTED]
 - [[objection_coach.py]] - `imports` [EXTRACTED]
 - [[partition_by_epistemic_tier()]] - `uses` [INFERRED]
 - [[postgres_repo.py]] - `imports` [EXTRACTED]
@@ -73,4 +78,4 @@ tags:
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 - [[whitespace.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_28
+#graphify/code #graphify/INFERRED #community/Community_6

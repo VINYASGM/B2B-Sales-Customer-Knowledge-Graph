@@ -1,21 +1,20 @@
 ---
-source_file: "apps/api/app/ingestion/connectors.py"
+source_file: "apps/api/app/ingestion/base.py"
 type: "code"
-community: "Community 6"
-location: "L104"
+community: "Community 21"
+location: "L140"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_21
 ---
 
 # ._fetch_live()
 
 ## Connections
-- [[dot-_get_json_with_backoff()]] - `calls` [EXTRACTED]
-- [[dot-live_endpoint_hint()_1]] - `calls` [EXTRACTED]
-- [[Any_22]] - `references` [EXTRACTED]
-- [[_CursorLiveConnector]] - `method` [EXTRACTED]
-- [[datetime_8]] - `references` [EXTRACTED]
+- [[dot-fetch_raw_records()]] - `calls` [EXTRACTED]
+- [[Any_8]] - `references` [EXTRACTED]
+- [[BaseConnector]] - `method` [EXTRACTED]
+- [[datetime_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_21

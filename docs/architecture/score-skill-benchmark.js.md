@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/score-skill-benchmark.js"
 type: "code"
-community: "Community 72"
+community: "Community 68"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_68
 ---
 
 # score-skill-benchmark.js
@@ -16,8 +16,8 @@ tags:
 - [[DEFAULT_RESULTS]] - `contains` [EXTRACTED]
 - [[ROOT]] - `contains` [EXTRACTED]
 - [[extractTranscriptForJudge()]] - `indirect_call` [INFERRED]
-- [[fs_6]] - `contains` [EXTRACTED]
-- [[main()_10]] - `contains` [EXTRACTED]
+- [[fs_7]] - `contains` [EXTRACTED]
+- [[main()_12]] - `contains` [EXTRACTED]
 - [[mean()]] - `contains` [EXTRACTED]
 - [[path_15]] - `contains` [EXTRACTED]
 - [[pct()]] - `contains` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[test-hooks.js]] - `imports_from` [EXTRACTED]
 - [[validateBenchmark()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_68

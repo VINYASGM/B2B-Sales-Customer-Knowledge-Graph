@@ -2,7 +2,7 @@
 source_file: "apps/web/src/app/signals/page.tsx"
 type: "code"
 community: "Community 2"
-location: "L13"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -15,6 +15,7 @@ tags:
 - [[DecisionCalibrationPanel()]] - `calls` [EXTRACTED]
 - [[EpistemicBadge()]] - `calls` [EXTRACTED]
 - [[LiquidSegmentedControl()]] - `calls` [EXTRACTED]
+- [[isSignalApproved()]] - `contains` [EXTRACTED]
 - [[signalspage.tsx]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/graph/confidence.ts"
 type: "code"
-community: "Community 14"
+community: "Community 15"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_15
 ---
 
 # confidence.ts
@@ -15,7 +15,7 @@ tags:
 - [[AccountRecord]] - `imports` [EXTRACTED]
 - [[BUCKET_META]] - `contains` [EXTRACTED]
 - [[BucketMeta]] - `contains` [EXTRACTED]
-- [[CheckCoverageState_1]] - `imports` [EXTRACTED]
+- [[CheckCoverageState]] - `imports` [EXTRACTED]
 - [[ConfidenceBucket]] - `imports` [EXTRACTED]
 - [[ConfidenceFilterBucket]] - `imports` [EXTRACTED]
 - [[ConfidenceHeatmap.tsx]] - `imports_from` [EXTRACTED]
@@ -30,6 +30,7 @@ tags:
 - [[HeatmapColumn]] - `imports` [EXTRACTED]
 - [[HeatmapModel]] - `imports` [EXTRACTED]
 - [[HeatmapRow]] - `imports` [EXTRACTED]
+- [[HierarchyMatrixHeatmap.tsx]] - `imports_from` [EXTRACTED]
 - [[NodeQuickInspector.tsx]] - `imports_from` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
 - [[TIER_COLUMNS]] - `contains` [EXTRACTED]
@@ -59,4 +60,4 @@ tags:
 - [[summarizeGraphConfidence()]] - `contains` [EXTRACTED]
 - [[summarizeRowCells()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_15

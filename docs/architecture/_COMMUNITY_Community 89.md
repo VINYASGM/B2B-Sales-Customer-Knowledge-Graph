@@ -1,26 +1,27 @@
 ---
 type: community
-cohesion: 0.18
-members: 11
+cohesion: 0.30
+members: 12
 ---
 
 # Community 89
 
-**Cohesion:** 0.18 - loosely connected
-**Members:** 11 nodes
+**Cohesion:** 0.30 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[API_INTERNAL_URL]] - code - deploy/docker-compose.yml
-- [[HOSTNAME]] - code - deploy/docker-compose.yml
-- [[NEXT_PUBLIC_DEMO_FIXTURES]] - code - deploy/docker-compose.yml
-- [[NODE_ENV]] - code - deploy/docker-compose.yml
-- [[PORT]] - code - deploy/docker-compose.yml
-- [[container_name_7]] - code - deploy/docker-compose.yml
-- [[deploy_8]] - code - deploy/docker-compose.yml
-- [[environment_9]] - code - deploy/docker-compose.yml
-- [[networks_8]] - code - deploy/docker-compose.yml
-- [[restart_7]] - code - deploy/docker-compose.yml
-- [[web_2]] - code - deploy/docker-compose.yml
+- [[CreateCustomEntityRequest]] - code - apps/api/app/routers/graph.py
+- [[Full-canvas global Knowledge Graph REST endpoint with dual bi-temporal…]] - rationale - apps/api/app/routers/graph.py
+- [[RegisterEntityTypeRequest]] - code - apps/api/app/routers/graph.py
+- [[Request_11]] - code
+- [[create_custom_entity()]] - code - apps/api/app/routers/graph.py
+- [[get_8]] - code
+- [[get_global_graph()]] - code - apps/api/app/routers/graph.py
+- [[graph.py]] - code - apps/api/app/routers/graph.py
+- [[list_custom_entities()]] - code - apps/api/app/routers/graph.py
+- [[list_entity_types()]] - code - apps/api/app/routers/graph.py
+- [[post_8]] - code
+- [[register_entity_type()]] - code - apps/api/app/routers/graph.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,11 +31,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 81]]
-- 1 edge to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 88]]
+- 8 edges to [[_COMMUNITY_Community 1]]
+- 5 edges to [[_COMMUNITY_Community 7]]
+- 3 edges to [[_COMMUNITY_Community 31]]
+- 3 edges to [[_COMMUNITY_Community 81]]
+- 2 edges to [[_COMMUNITY_Community 39]]
+- 2 edges to [[_COMMUNITY_Community 6]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 32]]
 
 ## Top bridge nodes
-- [[web_2]] - degree 8, connects to 3 communities
-- [[deploy_8]] - degree 2, connects to 1 community
+- [[graph.py]] - degree 23, connects to 9 communities
+- [[create_custom_entity()]] - degree 7, connects to 3 communities
+- [[register_entity_type()]] - degree 7, connects to 2 communities
+- [[get_global_graph()]] - degree 5, connects to 2 communities
+- [[list_custom_entities()]] - degree 4, connects to 1 community

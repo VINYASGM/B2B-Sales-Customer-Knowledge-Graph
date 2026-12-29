@@ -1,44 +1,42 @@
 ---
 type: community
-cohesion: 0.15
-members: 29
+cohesion: 0.17
+members: 27
 ---
 
 # Community 35
 
-**Cohesion:** 0.15 - loosely connected
-**Members:** 29 nodes
+**Cohesion:** 0.17 - loosely connected
+**Members:** 27 nodes
 
 ## Members
-- [[dot-test_shadow_parser_csv_json_ndjson_bom_and_malformed_lines()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[Any_13]] - code
-- [[EpisodeFormat_2]] - code
-- [[Infer episode file format from extension.]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[IngestionValidationError]] - code - apps/api/app/ingestion/models.py
-- [[Output of Shadow-Mode parsing before suppressionghost-erasure guards.]] - rationale - apps/api/app/ingestion/models.py
-- [[Parse CSVJSONNDJSON text into deduplicated, immutable, SHA-256 RawEpisode…]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[ParseError]] - code - apps/api/app/ingestion/models.py
-- [[ParsedBatch]] - code - apps/api/app/ingestion/models.py
-- [[Path_3]] - code
-- [[Raised when an incoming episode or batch violates structural or security…]] - rationale - apps/api/app/ingestion/models.py
-- [[Read and parse a local Shadow-Mode CSV, JSON, or NDJSON file.]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[Reject NaNInfinity-Infinity because PostgreSQL JSONB strictly forbids them.]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[Shadow-Mode CSV  JSON  NDJSON parser emitting immutable SHA-256 RawEpisode…]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[Structured parse diagnostic for malformed CSVJSONNDJSON input rows.]] - rationale - apps/api/app/ingestion/models.py
-- [[ValueError_1]] - code
-- [[_decode_csv_records()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_decode_json_records()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_decode_ndjson_records()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_extract_source_id()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_normalize_csv_row()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_reject_non_standard_json_constant()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[csv]] - concept
-- [[datetime_5]] - code
-- [[infer_format()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[io]] - concept
-- [[parse_shadow_content()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[parse_shadow_file()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[shadow_parser.py]] - code - apps/api/app/ingestion/shadow_parser.py
+- [[dot-_bind_tenant()_5]] - code - apps/api/app/compliance/suppression.py
+- [[dot-add_tombstone()]] - code - apps/api/app/compliance/suppression.py
+- [[dot-add_tombstone()_1]] - code - apps/api/app/compliance/suppression.py
+- [[dot-evaluate_pre_send_bounce_gate()]] - code - apps/api/app/compliance/suppression.py
+- [[dot-evaluate_pre_send_bounce_gate()_1]] - code - apps/api/app/compliance/suppression.py
+- [[dot-is_suppressed()_2]] - code - apps/api/app/compliance/suppression.py
+- [[dot-is_suppressed()_3]] - code - apps/api/app/compliance/suppression.py
+- [[dot-is_tombstoned()_1]] - code - apps/api/app/compliance/suppression.py
+- [[dot-is_tombstoned()_2]] - code - apps/api/app/compliance/suppression.py
+- [[dot-list_suppressions()]] - code - apps/api/app/compliance/suppression.py
+- [[dot-list_suppressions()_1]] - code - apps/api/app/compliance/suppression.py
+- [[dot-suppress()]] - code - apps/api/app/compliance/suppression.py
+- [[dot-suppress()_1]] - code - apps/api/app/compliance/suppression.py
+- [[BounceGateResult]] - code - apps/api/app/compliance/suppression.py
+- [[ErasureTombstone]] - code - apps/api/app/compliance/suppression.py
+- [[Filter suppressedtombstoned recipients and enforce the 2% hard-bounce gate.]] - rationale - apps/api/app/compliance/suppression.py
+- [[IdentifierType_3]] - code
+- [[Persist cryptographic tombstone after PII purge to block future re-ingestion.]] - rationale - apps/api/app/compliance/suppression.py
+- [[PostgreSQL 17 RLS-scoped suppression and tombstone registry (00010006 schema).]] - rationale - apps/api/app/compliance/suppression.py
+- [[PostgresSuppressionStore]] - code - apps/api/app/compliance/suppression.py
+- [[Return deterministic SHA-256 hash of normalized identifier for tombstones &…]] - rationale - apps/api/app/compliance/suppression.py
+- [[Single globally synchronized opt-out & tombstone registry across all outreach…]] - rationale - apps/api/app/compliance/suppression.py
+- [[SuppressionChannel_2]] - code
+- [[SuppressionEntry_1]] - code - apps/api/app/compliance/suppression.py
+- [[UnifiedSuppressionStore]] - code - apps/api/app/compliance/suppression.py
+- [[hash_identifier()]] - code - apps/api/app/compliance/suppression.py
+- [[test_unified_suppression_tombstone_and_bounce_gate()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -48,20 +46,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 27]]
-- 9 edges to [[_COMMUNITY_Community 23]]
-- 4 edges to [[_COMMUNITY_Community 34]]
-- 4 edges to [[_COMMUNITY_Community 4]]
-- 3 edges to [[_COMMUNITY_Community 45]]
-- 3 edges to [[_COMMUNITY_Community 22]]
-- 3 edges to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 40]]
-- 1 edge to [[_COMMUNITY_Community 10]]
+- 14 edges to [[_COMMUNITY_Community 30]]
+- 12 edges to [[_COMMUNITY_Community 25]]
+- 8 edges to [[_COMMUNITY_Community 42]]
+- 5 edges to [[_COMMUNITY_Community 8]]
+- 4 edges to [[_COMMUNITY_Community 112]]
+- 3 edges to [[_COMMUNITY_Community 20]]
+- 3 edges to [[_COMMUNITY_Community 6]]
+- 2 edges to [[_COMMUNITY_Community 69]]
+- 2 edges to [[_COMMUNITY_Community 29]]
+- 1 edge to [[_COMMUNITY_Community 32]]
+- 1 edge to [[_COMMUNITY_Community 55]]
 
 ## Top bridge nodes
-- [[parse_shadow_content()]] - degree 26, connects to 8 communities
-- [[shadow_parser.py]] - degree 27, connects to 7 communities
-- [[IngestionValidationError]] - degree 9, connects to 4 communities
-- [[parse_shadow_file()]] - degree 12, connects to 2 communities
-- [[ParseError]] - degree 11, connects to 2 communities
+- [[hash_identifier()]] - degree 33, connects to 9 communities
+- [[UnifiedSuppressionStore]] - degree 21, connects to 7 communities
+- [[PostgresSuppressionStore]] - degree 16, connects to 6 communities
+- [[BounceGateResult]] - degree 5, connects to 2 communities
+- [[IdentifierType_3]] - degree 10, connects to 1 community

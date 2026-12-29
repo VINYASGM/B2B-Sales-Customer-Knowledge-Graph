@@ -11,6 +11,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
+import { OnboardingExtensionsPanel } from "@/components/OnboardingExtensionsPanel";
 import type { CustomerIngestionSummary, OnboardingPreviewResult } from "@/types/domain";
 
 const SAMPLE_JSON = JSON.stringify(
@@ -491,6 +492,8 @@ export default function ShadowOnboardingPage() {
           ) : null}
         </section>
       )}
+
+      <OnboardingExtensionsPanel />
     </div>
   );
 }

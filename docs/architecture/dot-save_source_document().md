@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L1022"
+community: "Community 1"
+location: "L1103"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # .save_source_document()
@@ -17,4 +17,4 @@ tags:
 - [[PostgresGraphRepository]] - `method` [EXTRACTED]
 - [[SourceDocumentRecord_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

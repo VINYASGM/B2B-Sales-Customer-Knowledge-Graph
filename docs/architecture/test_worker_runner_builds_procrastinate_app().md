@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase7b_docker_and_worker.py"
 type: "code"
-community: "Community 10"
+community: "Community 74"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_74
 ---
 
 # test_worker_runner_builds_procrastinate_app()
@@ -17,4 +17,4 @@ tags:
 - [[create_worker_app()]] - `calls` [EXTRACTED]
 - [[test_phase7b_docker_and_worker.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_74

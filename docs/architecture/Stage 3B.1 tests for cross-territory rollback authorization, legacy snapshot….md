@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b1_rollback_safety.py"
 type: "rationale"
-community: "Community 42"
+community: "Community 36"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # Stage 3B.1 tests for cross-territory rollback authorization, legacy snapshot…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_stage3b1_rollback_safety.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_42
+#graphify/rationale #graphify/EXTRACTED #community/Community_36

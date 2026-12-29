@@ -1,34 +1,34 @@
 ---
 source_file: "apps/api/app/main.py"
 type: "code"
-community: "Community 3"
-location: "L227"
+community: "Community 8"
+location: "L238"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_8
 ---
 
 # create_app()
 
 ## Connections
-- [[dot-__init__()_8]] - `calls` [EXTRACTED]
-- [[dot-__init__()_35]] - `calls` [EXTRACTED]
-- [[dot-__init__()_9]] - `calls` [EXTRACTED]
-- [[dot-__init__()_10]] - `calls` [EXTRACTED]
-- [[dot-__init__()_12]] - `calls` [EXTRACTED]
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
-- [[dot-__init__()_20]] - `calls` [EXTRACTED]
-- [[dot-__init__()_21]] - `calls` [EXTRACTED]
-- [[dot-__init__()_14]] - `calls` [EXTRACTED]
-- [[dot-__init__()_25]] - `calls` [EXTRACTED]
-- [[dot-__init__()_2]] - `calls` [EXTRACTED]
 - [[dot-__init__()]] - `calls` [EXTRACTED]
 - [[dot-__init__()_7]] - `calls` [EXTRACTED]
+- [[dot-__init__()_9]] - `calls` [EXTRACTED]
+- [[dot-__init__()_2]] - `calls` [EXTRACTED]
+- [[dot-__init__()_53]] - `calls` [EXTRACTED]
 - [[dot-__init__()_24]] - `calls` [EXTRACTED]
-- [[dot-__init__()_13]] - `calls` [EXTRACTED]
+- [[dot-__init__()_54]] - `calls` [EXTRACTED]
+- [[dot-__init__()_46]] - `calls` [EXTRACTED]
+- [[dot-__init__()_55]] - `calls` [EXTRACTED]
+- [[dot-__init__()_28]] - `calls` [EXTRACTED]
+- [[dot-__init__()_26]] - `calls` [EXTRACTED]
+- [[dot-__init__()_33]] - `calls` [EXTRACTED]
+- [[dot-__init__()_20]] - `calls` [EXTRACTED]
+- [[dot-__init__()_10]] - `calls` [EXTRACTED]
+- [[dot-__init__()_1]] - `calls` [EXTRACTED]
 - [[AccountBriefWorkflow]] - `uses` [INFERRED]
-- [[AuditLogger]] - `uses` [INFERRED]
+- [[AuditLogger_1]] - `uses` [INFERRED]
 - [[Create and configure the FastAPI application with injectable P1P2P3…]] - `rationale_for` [EXTRACTED]
 - [[DPDPNoticeRegistry]] - `calls` [EXTRACTED]
 - [[ErasureWorkflow]] - `calls` [EXTRACTED]
@@ -73,6 +73,8 @@ tags:
 - [[main.py]] - `contains` [EXTRACTED]
 - [[prometheus_metrics()]] - `contains` [EXTRACTED]
 - [[ready()]] - `contains` [EXTRACTED]
+- [[run_proof()]] - `calls` [INFERRED]
+- [[test_account_lookup_all_four_methods_and_brief()]] - `calls` [EXTRACTED]
 - [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - `calls` [EXTRACTED]
 - [[test_bom_rfq_parser.py]] - `imports` [EXTRACTED]
 - [[test_channel_message_endpoint_auth_validation_and_extraction()]] - `calls` [EXTRACTED]
@@ -85,7 +87,10 @@ tags:
 - [[test_create_app_auth_configuration_matrix()]] - `calls` [EXTRACTED]
 - [[test_create_app_dev_memory_stays_zero_network_and_accepts_injected_router()]] - `calls` [EXTRACTED]
 - [[test_create_app_postgres_wires_spend_ledger_llm_router_and_metrics()]] - `calls` [EXTRACTED]
+- [[test_custom_entity_type_registration_and_crud()]] - `calls` [EXTRACTED]
 - [[test_decision_logs_and_calibration_routes()]] - `calls` [EXTRACTED]
+- [[test_dpdp_dsr_lookup_and_erasure_preserves_business_orders()]] - `calls` [EXTRACTED]
+- [[test_dpdp_production_blocks_notice_sent_at_override()]] - `calls` [EXTRACTED]
 - [[test_field_capture_route_parses_trade_show_note()]] - `calls` [EXTRACTED]
 - [[test_hardware_design_in_routes()]] - `calls` [EXTRACTED]
 - [[test_health_remains_lightweight_liveness_when_dependencies_fail()]] - `calls` [EXTRACTED]
@@ -93,9 +98,13 @@ tags:
 - [[test_live_http_api.py]] - `imports` [EXTRACTED]
 - [[test_live_http_health_accounts_and_validation()]] - `calls` [EXTRACTED]
 - [[test_live_http_territory_onboarding_and_stewardship_adjudication()]] - `calls` [EXTRACTED]
+- [[test_next_needs_and_source_health_degradation()]] - `calls` [EXTRACTED]
 - [[test_observability.py]] - `imports` [EXTRACTED]
 - [[test_oversized_onboarding_ingest_returns_413()]] - `calls` [EXTRACTED]
 - [[test_phase11_bitemporal_and_graph_api.py]] - `imports` [EXTRACTED]
+- [[test_phase12_contracts_and_migration.py]] - `imports` [EXTRACTED]
+- [[test_phase12_dpdp_dsr.py]] - `imports` [EXTRACTED]
+- [[test_phase12_workflows.py]] - `imports` [EXTRACTED]
 - [[test_phase5_customer_workflows.py]] - `imports` [EXTRACTED]
 - [[test_phase5_webhook_and_writeback_exec.py]] - `imports` [EXTRACTED]
 - [[test_phase6_routes.py]] - `imports` [EXTRACTED]
@@ -105,6 +114,7 @@ tags:
 - [[test_phase_g_runtime_wiring.py]] - `imports` [EXTRACTED]
 - [[test_postgres_backend_fails_loudly_without_silent_memory_fallback()]] - `calls` [EXTRACTED]
 - [[test_production_environment_rejects_missing_or_invalid_tokens_and_allows_health()]] - `calls` [EXTRACTED]
+- [[test_public_lead_discovery_excludes_existing_and_ordered()]] - `calls` [EXTRACTED]
 - [[test_rate_limit_blocks_excess_requests_with_429()]] - `calls` [EXTRACTED]
 - [[test_readiness_and_migrations.py]] - `imports` [EXTRACTED]
 - [[test_ready_returns_200_only_when_postgres_and_tei_are_healthy()]] - `calls` [EXTRACTED]
@@ -133,6 +143,7 @@ tags:
 - [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `calls` [EXTRACTED]
 - [[test_stewardship_writeback_execute_endpoint()]] - `calls` [EXTRACTED]
 - [[test_territory_simulate_route()]] - `calls` [EXTRACTED]
+- [[test_territory_structured_filters_and_rank_order()]] - `calls` [EXTRACTED]
 - [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `calls` [EXTRACTED]
 - [[test_warm_intros_and_readiness_coach_routes()]] - `calls` [EXTRACTED]
 - [[test_webhook_accepts_valid_hmac_and_parses_bom_fire()]] - `calls` [EXTRACTED]
@@ -144,4 +155,4 @@ tags:
 - [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - `calls` [EXTRACTED]
 - [[test_writeback_gate.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_8

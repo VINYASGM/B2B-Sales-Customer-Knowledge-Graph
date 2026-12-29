@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_workflow_llm_integration.py"
 type: "code"
-community: "Community 13"
-location: "L21"
+community: "Community 6"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # _account()
@@ -24,4 +24,4 @@ tags:
 - [[test_territory_query_uses_llm_router_and_preserves_deterministic_counts_on_fallback()]] - `calls` [EXTRACTED]
 - [[test_workflow_llm_integration.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

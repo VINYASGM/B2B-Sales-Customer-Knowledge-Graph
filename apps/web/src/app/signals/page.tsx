@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 import { AlertOctagon, CheckCircle2, Send, ShieldAlert, Trash2 } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
 import { EpistemicBadge } from "@/components/EpistemicBadge";
@@ -13,6 +14,7 @@ type SignalFilter = "all" | "actionable" | "paused";
 
 export default function SignalsTriagePage() {
   const {
+    api,
     signals,
     approvedDraftIds,
     dismissedSignalIds,
@@ -21,6 +23,11 @@ export default function SignalsTriagePage() {
     clearApprovedSignals,
   } = useAppStore();
   const [filter, setFilter] = useState<SignalFilter>("all");
+  const inferredQuery = useQuery({
+    queryKey: ["signals-inferred"],
+    queryFn: ({ signal }) => api.listInferredSignals(signal),
+  });
+  const inferredItems = inferredQuery.data ?? [];
 
   const isSignalApproved = (sig: SignalItem) =>
     approvedDraftIds.includes(sig.id) || approvedDraftIds.includes(sig.accountId);
@@ -196,6 +203,36 @@ export default function SignalsTriagePage() {
           );
         })}
       </div>
+
+      {inferredItems.length > 0 && (
+        <section aria-labelledby="inferred-signals-heading" className="glass-card p-5 space-y-3">
+          <h2 id="inferred-signals-heading" className="text-[16px] font-semibold">
+            Inferred buying stages &amp; next needs
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {inferredItems.slice(0, 6).map((inf) => (
+              <article
+                key={inf.accountId}
+                className="p-3.5 rounded-lg bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] text-xs space-y-1.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Link href={`/accounts/${inf.accountId}`} className="font-semibold text-[13.5px] hover:underline">
+                    {inf.accountName}
+                  </Link>
+                  <span className="px-2 py-0.5 rounded bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] font-mono">
+                    {inf.buyingStage}
+                  </span>
+                </div>
+                <p className="text-[var(--color-text-secondary)]">{inf.projectActivity}</p>
+                <div className="font-mono text-[var(--color-text-secondary)]">
+                  Evidence: {inf.evidencePillarsUsed.join(" + ") || "baseline"}
+                  {inf.degraded ? " · degraded source penalty active" : ""}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <DecisionCalibrationPanel />
     </div>

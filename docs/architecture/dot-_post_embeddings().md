@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 52"
+community: "Community 4"
 location: "L77"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_4
 ---
 
 # ._post_embeddings()
@@ -18,4 +18,4 @@ tags:
 - [[TeiEmbeddingClient]] - `method` [EXTRACTED]
 - [[_l2_normalize()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_4

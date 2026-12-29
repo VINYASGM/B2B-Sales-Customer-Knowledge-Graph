@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/writeback.py"
 type: "rationale"
-community: "Community 5"
+community: "Community 103"
 location: "L223"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_103
 ---
 
 # PostgreSQL 17 RLS-scoped persistence store for ckg_writeback_plans.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[PostgresWriteBackStore]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_5
+#graphify/rationale #graphify/EXTRACTED #community/Community_103

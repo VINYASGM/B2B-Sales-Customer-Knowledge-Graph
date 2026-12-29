@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "rationale"
-community: "Community 69"
-location: "L64"
+community: "Community 56"
+location: "L74"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # Compute Fellegi-Sunter base-e agreement log-likelihood ratio.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_fs_weight()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_69
+#graphify/rationale #graphify/EXTRACTED #community/Community_56

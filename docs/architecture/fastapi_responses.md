@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 26"
+community: "Community 20"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_20
 ---
 
 # fastapi_responses
@@ -17,4 +17,4 @@ tags:
 - [[server.py]] - `imports_from` [EXTRACTED]
 - [[territory.py]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_26
+#graphify/concept #graphify/EXTRACTED #community/Community_20

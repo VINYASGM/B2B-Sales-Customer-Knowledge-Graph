@@ -1,28 +1,23 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 5"
+community: "Community 22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_22
 ---
 
 # Request
 
 ## Connections
-- [[_get_writeback_store()]] - `references` [EXTRACTED]
-- [[adjudicate_match()]] - `references` [EXTRACTED]
-- [[approve_writeback()]] - `references` [EXTRACTED]
-- [[create_flag()]] - `references` [EXTRACTED]
-- [[execute_writeback()]] - `references` [EXTRACTED]
-- [[get_stewardship_health()]] - `references` [EXTRACTED]
-- [[list_audit_events()]] - `references` [EXTRACTED]
-- [[list_flags()]] - `references` [EXTRACTED]
-- [[list_matches()]] - `references` [EXTRACTED]
-- [[list_writeback_plans()]] - `references` [EXTRACTED]
-- [[preview_writeback()]] - `references` [EXTRACTED]
-- [[resolve_flag()]] - `references` [EXTRACTED]
-- [[rollback_match()]] - `references` [EXTRACTED]
+- [[_get_decision_store()]] - `references` [EXTRACTED]
+- [[approve_draft()]] - `references` [EXTRACTED]
+- [[get_signal_analytics()]] - `references` [EXTRACTED]
+- [[get_signal_calibration()]] - `references` [EXTRACTED]
+- [[list_decisions()]] - `references` [EXTRACTED]
+- [[list_inferred_signals()]] - `references` [EXTRACTED]
+- [[list_signals()]] - `references` [EXTRACTED]
+- [[record_decision()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_22

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/champion_graph.py"
 type: "code"
-community: "Community 28"
+community: "Community 90"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_90
 ---
 
 # find_warm_intro_paths()
@@ -22,4 +22,4 @@ tags:
 - [[test_champion_graph_excludes_suppressed_and_minors()]] - `calls` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_90

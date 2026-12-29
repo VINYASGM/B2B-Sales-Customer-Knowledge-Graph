@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L75"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # GraphNodeData
@@ -15,6 +15,8 @@ tags:
 - [[ForceNodeDatum]] - `references` [EXTRACTED]
 - [[GlobalGraphCanvas.tsx]] - `imports` [EXTRACTED]
 - [[GlobalGraphCanvasProps]] - `references` [EXTRACTED]
+- [[HierarchyMatrixHeatmap.tsx]] - `imports` [EXTRACTED]
+- [[HierarchyMatrixHeatmapProps]] - `references` [EXTRACTED]
 - [[NodeQuickInspector.tsx]] - `imports` [EXTRACTED]
 - [[NodeQuickInspectorProps]] - `references` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports` [EXTRACTED]
@@ -28,4 +30,4 @@ tags:
 - [[graphpage.tsx]] - `imports` [EXTRACTED]
 - [[layouts.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_9

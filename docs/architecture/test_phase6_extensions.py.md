@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_extensions.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # test_phase6_extensions.py
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AccountRecord_1]] - `imports` [EXTRACTED]
 - [[ActiveFireInfo]] - `imports` [EXTRACTED]
-- [[CheckCoverageState]] - `imports` [EXTRACTED]
+- [[CheckCoverageState_1]] - `imports` [EXTRACTED]
 - [[ClaimItem_1]] - `imports` [EXTRACTED]
 - [[ContestedClusterInfo]] - `imports` [EXTRACTED]
 - [[CoverageCheck]] - `imports` [EXTRACTED]
@@ -36,7 +36,6 @@ tags:
 - [[create_account_note()]] - `imports` [EXTRACTED]
 - [[create_brief_snapshot()]] - `imports` [EXTRACTED]
 - [[find_warm_intro_paths()]] - `imports` [EXTRACTED]
-- [[pytest]] - `imports` [EXTRACTED]
 - [[simulate_territory_plan()]] - `imports` [EXTRACTED]
 - [[test_champion_graph_excludes_suppressed_and_minors()]] - `contains` [EXTRACTED]
 - [[test_collaboration_snapshots_and_notes_separate_internal_notes()]] - `contains` [EXTRACTED]
@@ -45,4 +44,4 @@ tags:
 - [[test_objection_coach_returns_insufficient_evidence_and_art50_disclosure()]] - `contains` [EXTRACTED]
 - [[test_territory_simulator_models_reassignment_and_overload()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

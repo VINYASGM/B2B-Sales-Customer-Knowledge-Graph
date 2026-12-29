@@ -1,30 +1,29 @@
 ---
 type: community
-cohesion: 0.13
-members: 15
+cohesion: 0.14
+members: 14
 ---
 
 # Community 77
 
-**Cohesion:** 0.13 - loosely connected
-**Members:** 15 nodes
+**Cohesion:** 0.14 - loosely connected
+**Members:** 14 nodes
 
 ## Members
-- [[auditskills]] - code - package.json
-- [[author]] - code - package.json
-- [[bin]] - code - package.json
-- [[description]] - code - package.json
-- [[evalskills]] - code - package.json
-- [[graphify]] - code - package.json
-- [[graphify_1]] - code - package.json
-- [[keywords]] - code - package.json
-- [[license]] - code - package.json
-- [[main]] - code - package.json
-- [[name_7]] - code - package.json
-- [[package.json]] - code - package.json
-- [[scripts_1]] - code - package.json
-- [[test]] - code - package.json
-- [[version_4]] - code - package.json
+- [[HF_HOME]] - code - deploy/docker-compose.yml
+- [[HF_HUB_OFFLINE]] - code - deploy/docker-compose.yml
+- [[MAX_BATCH_TOKENS]] - code - deploy/docker-compose.yml
+- [[MODEL_ID]] - code - deploy/docker-compose.yml
+- [[RAYON_NUM_THREADS]] - code - deploy/docker-compose.yml
+- [[command_2]] - code - deploy/docker-compose.yml
+- [[container_name_5]] - code - deploy/docker-compose.yml
+- [[deploy_3]] - code - deploy/docker-compose.yml
+- [[environment_7]] - code - deploy/docker-compose.yml
+- [[image_3]] - code - deploy/docker-compose.yml
+- [[networks_6]] - code - deploy/docker-compose.yml
+- [[restart_5]] - code - deploy/docker-compose.yml
+- [[tei_1]] - code - deploy/docker-compose.yml
+- [[volumes_5]] - code - deploy/docker-compose.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,3 +31,12 @@ members: 15
 TABLE source_file, type FROM #community/Community_77
 SORT file.name ASC
 ```
+
+## Connections to other communities
+- 1 edge to [[_COMMUNITY_Community 59]]
+- 1 edge to [[_COMMUNITY_Community 98]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+
+## Top bridge nodes
+- [[tei_1]] - degree 10, connects to 2 communities
+- [[deploy_3]] - degree 2, connects to 1 community

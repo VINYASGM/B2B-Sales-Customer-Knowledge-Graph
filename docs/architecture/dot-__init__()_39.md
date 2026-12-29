@@ -1,19 +1,18 @@
 ---
-source_file: "apps/api/tests/unit/test_phase_g_erasure_purge.py"
+source_file: "apps/api/app/workflows/next_need_signals.py"
 type: "code"
-community: "Community 51"
-location: "L78"
+community: "Community 6"
+location: "L305"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_51
+  - community/Community_6
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-begin()_2]] - `calls` [EXTRACTED]
-- [[_FakeErasureEngine]] - `references` [EXTRACTED]
-- [[_FakeTxCtx]] - `method` [EXTRACTED]
+- [[NextNeedSignalWorkflow]] - `method` [EXTRACTED]
+- [[test_step10_next_need_signals_dedupe_burn_budget_and_suppression()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_51
+#graphify/code #graphify/EXTRACTED #community/Community_6

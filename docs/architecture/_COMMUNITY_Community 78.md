@@ -10,20 +10,20 @@ members: 14
 **Members:** 14 nodes
 
 ## Members
-- [[HF_HOME]] - code - deploy/docker-compose.yml
-- [[HF_HUB_OFFLINE]] - code - deploy/docker-compose.yml
-- [[MAX_BATCH_TOKENS]] - code - deploy/docker-compose.yml
-- [[MODEL_ID]] - code - deploy/docker-compose.yml
-- [[RAYON_NUM_THREADS]] - code - deploy/docker-compose.yml
-- [[command_1]] - code - deploy/docker-compose.yml
-- [[container_name_4]] - code - deploy/docker-compose.yml
-- [[deploy_3]] - code - deploy/docker-compose.yml
-- [[environment_6]] - code - deploy/docker-compose.yml
-- [[image_2]] - code - deploy/docker-compose.yml
-- [[networks_5]] - code - deploy/docker-compose.yml
-- [[restart_4]] - code - deploy/docker-compose.yml
-- [[tei_1]] - code - deploy/docker-compose.yml
-- [[volumes_4]] - code - deploy/docker-compose.yml
+- [[evaluation_interval]] - code - deploy/monitoring/prometheus.yml
+- [[global]] - code - deploy/monitoring/prometheus.yml
+- [[job_name]] - code - deploy/monitoring/prometheus.yml
+- [[labels]] - code - deploy/monitoring/prometheus.yml
+- [[metrics_path]] - code - deploy/monitoring/prometheus.yml
+- [[probe]] - code - deploy/monitoring/prometheus.yml
+- [[prometheus.yml]] - code - deploy/monitoring/prometheus.yml
+- [[rule_files]] - code - deploy/monitoring/prometheus.yml
+- [[scrape_configs]] - code - deploy/monitoring/prometheus.yml
+- [[scrape_interval]] - code - deploy/monitoring/prometheus.yml
+- [[scrape_interval_1]] - code - deploy/monitoring/prometheus.yml
+- [[service]] - code - deploy/monitoring/prometheus.yml
+- [[static_configs]] - code - deploy/monitoring/prometheus.yml
+- [[targets]] - code - deploy/monitoring/prometheus.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -31,12 +31,3 @@ members: 14
 TABLE source_file, type FROM #community/Community_78
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 88]]
-- 1 edge to [[_COMMUNITY_Community 81]]
-
-## Top bridge nodes
-- [[tei_1]] - degree 10, connects to 2 communities
-- [[deploy_3]] - degree 2, connects to 1 community

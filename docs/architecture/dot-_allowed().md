@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 20"
-location: "L513"
+community: "Community 11"
+location: "L587"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # ._allowed()
 
 ## Connections
-- [[dot-get_account()_1]] - `calls` [EXTRACTED]
+- [[dot-get_account()_2]] - `calls` [EXTRACTED]
 - [[dot-list_accounts()_1]] - `calls` [EXTRACTED]
 - [[dot-rollback_match()_2]] - `calls` [EXTRACTED]
 - [[dot-upsert_account()_1]] - `calls` [EXTRACTED]
@@ -20,4 +20,4 @@ tags:
 - [[AuthContext]] - `references` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_11

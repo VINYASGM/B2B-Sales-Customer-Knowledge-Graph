@@ -1,21 +1,18 @@
 ---
-source_file: "apps/api/app/workflows/llm_router.py"
+source_file: "apps/api/tests/unit/test_phase_g_cursor_store.py"
 type: "code"
-community: "Community 1"
-location: "L284"
+community: "Community 107"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_107
 ---
 
 # .__init__()
 
 ## Connections
-- [[AsyncBaseTransport]] - `references` [EXTRACTED]
-- [[VllmLlmProvider]] - `method` [EXTRACTED]
-- [[_validate_local_endpoint()]] - `calls` [EXTRACTED]
-- [[build_llm_router_from_settings()]] - `calls` [EXTRACTED]
-- [[test_vllm_provider_openai_compat_and_airgap_blocks_external_host()]] - `calls` [EXTRACTED]
+- [[dot-execute()_1]] - `calls` [EXTRACTED]
+- [[_FakeResult]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_107

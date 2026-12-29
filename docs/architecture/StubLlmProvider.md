@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/workflows/llm_router.py"
 type: "code"
-community: "Community 1"
-location: "L235"
+community: "Community 3"
+location: "L236"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # StubLlmProvider
 
 ## Connections
-- [[dot-__init__()_5]] - `method` [EXTRACTED]
+- [[dot-__init__()_31]] - `method` [EXTRACTED]
 - [[dot-complete()_3]] - `method` [EXTRACTED]
 - [[Deterministic air-gap-safe LLM provider for unit tests and offline previews.]] - `rationale_for` [EXTRACTED]
 - [[llm_router.py]] - `contains` [EXTRACTED]
@@ -28,4 +28,4 @@ tags:
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 - [[workflows__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_3

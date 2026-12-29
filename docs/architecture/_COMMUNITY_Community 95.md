@@ -1,25 +1,26 @@
 ---
 type: community
-cohesion: 0.20
-members: 10
+cohesion: 0.25
+members: 11
 ---
 
 # Community 95
 
-**Cohesion:** 0.20 - loosely connected
-**Members:** 10 nodes
+**Cohesion:** 0.25 - loosely connected
+**Members:** 11 nodes
 
 ## Members
-- [[AIRGAPPED_MODE_1]] - code - .github/workflows/ci.yml
-- [[AUDIT_HMAC_SECRET_1]] - code - .github/workflows/ci.yml
-- [[DATABASE_URL_1]] - code - .github/workflows/ci.yml
-- [[ENVIRONMENT_10]] - code - .github/workflows/ci.yml
-- [[MIGRATION_DATABASE_URL_2]] - code - .github/workflows/ci.yml
-- [[TEST_POSTGRES_URL]] - code - .github/workflows/ci.yml
-- [[env_2]] - code - .github/workflows/ci.yml
-- [[name_13]] - code - .github/workflows/ci.yml
-- [[postgres-integration-and-evals]] - code - .github/workflows/ci.yml
-- [[runs-on_3]] - code - .github/workflows/ci.yml
+- [[MonkeyPatch_8]] - code
+- [[Phase 7A tests single Alembic head, ckg_match_snapshots migration, and no…]] - rationale - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[ScriptDirectory]] - code
+- [[_load_0005_module()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[_script_dir()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[alembic_config]] - concept
+- [[test_0005_downgrade_only_drops_migration_owned_table_and_preserves_adopted()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_0005_upgrade_orders_validation_before_rls_and_marks_fresh_table()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_alembic_has_single_head_and_merges_both_branches()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_phase7a_migrations_and_runtime_ddl.py]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_snapshot_migration_defines_schema_rls_and_grants()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -29,10 +30,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 83]]
-- 1 edge to [[_COMMUNITY_Community 87]]
-- 1 edge to [[_COMMUNITY_Community 94]]
-- 1 edge to [[_COMMUNITY_Community 99]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 119]]
+- 2 edges to [[_COMMUNITY_Community 120]]
+- 2 edges to [[_COMMUNITY_Community 110]]
+- 2 edges to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 115]]
+- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 51]]
+- 1 edge to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 36]]
 
 ## Top bridge nodes
-- [[postgres-integration-and-evals]] - degree 7, connects to 4 communities
+- [[test_phase7a_migrations_and_runtime_ddl.py]] - degree 20, connects to 10 communities
+- [[MonkeyPatch_8]] - degree 4, connects to 2 communities
+- [[alembic_config]] - degree 3, connects to 2 communities

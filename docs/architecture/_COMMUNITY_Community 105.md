@@ -1,20 +1,25 @@
 ---
 type: community
-cohesion: 0.50
-members: 5
+cohesion: 0.29
+members: 10
 ---
 
 # Community 105
 
-**Cohesion:** 0.50 - moderately connected
-**Members:** 5 nodes
+**Cohesion:** 0.29 - loosely connected
+**Members:** 10 nodes
 
 ## Members
-- [[dot-__init__()_11]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-is_suppressed()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-is_tombstoned()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[Test double matching P1's UnifiedSuppressionStore protocol.]] - rationale - apps/api/tests/unit/test_ingestion_and_er.py
-- [[_StubSuppressionChecker]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[compose-check]] - code - .github/workflows/ci.yml
+- [[name]] - code - .github/workflows/ci.yml
+- [[name_1]] - code - .github/workflows/ci.yml
+- [[run]] - code - .github/workflows/ci.yml
+- [[runs-on]] - code - .github/workflows/ci.yml
+- [[steps]] - code - .github/workflows/ci.yml
+- [[steps_1]] - code - .github/workflows/ci.yml
+- [[steps_2]] - code - .github/workflows/ci.yml
+- [[steps_3]] - code - .github/workflows/ci.yml
+- [[uses]] - code - .github/workflows/ci.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,9 +29,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 45]]
-- 1 edge to [[_COMMUNITY_Community 96]]
+- 5 edges to [[_COMMUNITY_Community 108]]
+- 2 edges to [[_COMMUNITY_Community 93]]
+- 1 edge to [[_COMMUNITY_Community 113]]
+- 1 edge to [[_COMMUNITY_Community 106]]
+- 1 edge to [[_COMMUNITY_Community 86]]
 
 ## Top bridge nodes
-- [[_StubSuppressionChecker]] - degree 5, connects to 1 community
-- [[dot-__init__()_11]] - degree 2, connects to 1 community
+- [[steps_2]] - degree 6, connects to 3 communities
+- [[steps]] - degree 4, connects to 2 communities
+- [[steps_3]] - degree 4, connects to 2 communities
+- [[run]] - degree 5, connects to 1 community
+- [[uses]] - degree 5, connects to 1 community

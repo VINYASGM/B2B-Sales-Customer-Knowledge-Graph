@@ -1,22 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 5"
+community: "Community 28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_28
 ---
 
 # post
 
 ## Connections
-- [[adjudicate_match()]] - `references` [EXTRACTED]
-- [[approve_writeback()]] - `references` [EXTRACTED]
-- [[create_flag()]] - `references` [EXTRACTED]
-- [[execute_writeback()]] - `references` [EXTRACTED]
-- [[preview_writeback()]] - `references` [EXTRACTED]
-- [[resolve_flag()]] - `references` [EXTRACTED]
-- [[rollback_match()]] - `references` [EXTRACTED]
+- [[query_territory()]] - `references` [EXTRACTED]
+- [[simulate_territory()]] - `references` [EXTRACTED]
+- [[stream_territory_query()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_28

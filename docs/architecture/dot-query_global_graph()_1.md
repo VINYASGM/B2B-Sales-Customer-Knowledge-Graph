@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 20"
-location: "L760"
+community: "Community 11"
+location: "L834"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # .query_global_graph()
@@ -19,4 +19,4 @@ tags:
 - [[InMemoryGraphRepository]] - `method` [EXTRACTED]
 - [[assemble_global_graph()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_11

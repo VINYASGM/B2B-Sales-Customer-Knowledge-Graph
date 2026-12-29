@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_signal_analytics.py"
 type: "code"
-community: "Community 15"
+community: "Community 117"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_117
 ---
 
 # test_signal_analytics.py
@@ -32,4 +32,4 @@ tags:
 - [[test_compute_signal_analytics_empty_and_populated()]] - `contains` [EXTRACTED]
 - [[test_signals_analytics_endpoint_requires_auth_and_returns_camel_json()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_117

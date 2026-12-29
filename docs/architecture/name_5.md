@@ -1,17 +1,17 @@
 ---
-source_file: ".github/workflows/coderabbit.yml"
+source_file: "apps/web/package.json"
 type: "code"
-community: "Community 59"
-location: "L14"
+community: "Community 16"
+location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/Community_16
 ---
 
 # name
 
 ## Connections
-- [[validate-quality-gate]] - `contains` [EXTRACTED]
+- [[webpackage.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_59
+#graphify/code #graphify/EXTRACTED #community/Community_16

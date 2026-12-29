@@ -1,31 +1,30 @@
 ---
 type: community
-cohesion: 0.12
-members: 16
+cohesion: 0.13
+members: 15
 ---
 
 # Community 70
 
-**Cohesion:** 0.12 - loosely connected
-**Members:** 16 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 15 nodes
 
 ## Members
-- [[CADDY_SITE_ADDRESS]] - code - deploy/docker-compose.yml
-- [[CADDY_TLS_DIRECTIVE]] - code - deploy/docker-compose.yml
-- [[api]] - code - deploy/docker-compose.yml
-- [[caddy]] - code - deploy/docker-compose.yml
-- [[condition]] - code - deploy/docker-compose.yml
-- [[condition_1]] - code - deploy/docker-compose.yml
-- [[container_name_2]] - code - deploy/docker-compose.yml
-- [[depends_on]] - code - deploy/docker-compose.yml
-- [[deploy_1]] - code - deploy/docker-compose.yml
-- [[environment_4]] - code - deploy/docker-compose.yml
-- [[image_1]] - code - deploy/docker-compose.yml
-- [[networks_3]] - code - deploy/docker-compose.yml
-- [[ports]] - code - deploy/docker-compose.yml
-- [[restart_2]] - code - deploy/docker-compose.yml
-- [[volumes_3]] - code - deploy/docker-compose.yml
-- [[web]] - code - deploy/docker-compose.yml
+- [[KC_BOOTSTRAP_ADMIN_PASSWORD]] - code - deploy/docker-compose.yml
+- [[KC_BOOTSTRAP_ADMIN_USERNAME]] - code - deploy/docker-compose.yml
+- [[KC_DB]] - code - deploy/docker-compose.yml
+- [[KC_DB_PASSWORD]] - code - deploy/docker-compose.yml
+- [[KC_DB_URL_DATABASE]] - code - deploy/docker-compose.yml
+- [[KC_DB_URL_HOST]] - code - deploy/docker-compose.yml
+- [[KC_DB_URL_PORT]] - code - deploy/docker-compose.yml
+- [[KC_DB_USERNAME]] - code - deploy/docker-compose.yml
+- [[KC_HEALTH_ENABLED]] - code - deploy/docker-compose.yml
+- [[KC_HOSTNAME]] - code - deploy/docker-compose.yml
+- [[KC_HTTP_ENABLED]] - code - deploy/docker-compose.yml
+- [[KC_LOG_LEVEL]] - code - deploy/docker-compose.yml
+- [[KC_METRICS_ENABLED]] - code - deploy/docker-compose.yml
+- [[KC_PROXY_HEADERS]] - code - deploy/docker-compose.yml
+- [[environment_6]] - code - deploy/docker-compose.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -35,11 +34,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 71]]
-- 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 104]]
 
 ## Top bridge nodes
-- [[caddy]] - degree 10, connects to 1 community
-- [[depends_on]] - degree 4, connects to 1 community
-- [[deploy_1]] - degree 2, connects to 1 community
+- [[environment_6]] - degree 15, connects to 1 community

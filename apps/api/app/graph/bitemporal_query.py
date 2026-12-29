@@ -510,6 +510,22 @@ def filter_account_bitemporal(
         cm for cm in account.communications
         if _keep(cm.valid_from, cm.valid_until, cm.ingested_at, cm.invalidated_at, cm.provenance_id)[0]
     ]
+    orders = [
+        od for od in account.orders
+        if _keep(od.valid_from, od.valid_until, od.ingested_at, od.invalidated_at, od.provenance_id)[0]
+    ]
+    web_sessions = [
+        ws for ws in account.web_sessions
+        if _keep(ws.valid_from, None, ws.ingested_at, ws.invalidated_at, ws.provenance_id)[0]
+    ]
+    external_signals = [
+        es for es in account.external_signals
+        if _keep(es.valid_from, es.valid_until, es.ingested_at, es.invalidated_at, es.provenance_id)[0]
+    ]
+    devices = [
+        dv for dv in account.devices
+        if as_of is None or dv.last_seen_at[:10] <= as_of[:10]
+    ]
 
     # Dynamic point-in-time ARR calculation
     next_arr = account.arr_inr_lakhs
@@ -539,6 +555,10 @@ def filter_account_bitemporal(
             "bom_items": bom_items,
             "tenders": tenders,
             "communications": comms,
+            "orders": orders,
+            "web_sessions": web_sessions,
+            "devices": devices,
+            "external_signals": external_signals,
             "milestones": milestones,
             "diff_summary": BiTemporalDiffSummary(**diff_counts),
         }

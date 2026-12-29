@@ -1,20 +1,20 @@
 ---
 source_file: "deploy/docker-compose.yml"
 type: "code"
-community: "Community 61"
+community: "Community 59"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_61
+  - community/Community_59
 ---
 
 # docker-compose.yml
 
 ## Connections
-- [[name_6]] - `contains` [EXTRACTED]
-- [[networks_1]] - `contains` [EXTRACTED]
+- [[name_11]] - `contains` [EXTRACTED]
+- [[networks_2]] - `contains` [EXTRACTED]
 - [[services]] - `contains` [EXTRACTED]
-- [[volumes_2]] - `contains` [EXTRACTED]
+- [[volumes_3]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_61
+#graphify/code #graphify/EXTRACTED #community/Community_59

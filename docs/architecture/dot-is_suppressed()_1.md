@@ -1,19 +1,17 @@
 ---
-source_file: "apps/api/app/ingestion/models.py"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 27"
-location: "L263"
+community: "Community 20"
+location: "L766"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_20
 ---
 
 # .is_suppressed()
 
 ## Connections
-- [[IdentifierType]] - `references` [EXTRACTED]
-- [[SuppressionChannel_1]] - `references` [EXTRACTED]
-- [[SuppressionChecker]] - `method` [EXTRACTED]
+- [[SuppressionChecker_1]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_20

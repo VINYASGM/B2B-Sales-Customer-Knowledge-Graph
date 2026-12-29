@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 46"
+community: "Community 49"
 location: "L103"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_46
+  - community/Community_49
 ---
 
 # BiTemporalGraphStore
 
 ## Connections
-- [[dot-__init__()_32]] - `method` [EXTRACTED]
+- [[dot-__init__()_38]] - `method` [EXTRACTED]
 - [[dot-apply_override()]] - `method` [EXTRACTED]
 - [[dot-bump_resolution_version()]] - `method` [EXTRACTED]
 - [[dot-consolidate_pending()]] - `method` [EXTRACTED]
@@ -27,4 +27,4 @@ tags:
 - [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - `uses` [INFERRED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_46
+#graphify/code #graphify/EXTRACTED #community/Community_49

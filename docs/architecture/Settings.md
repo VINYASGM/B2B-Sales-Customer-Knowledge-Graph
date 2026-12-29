@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/app/core/config.py"
 type: "code"
-community: "Community 17"
+community: "Community 10"
 location: "L28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_10
 ---
 
 # Settings
 
 ## Connections
-- [[dot-__init__()_13]] - `references` [EXTRACTED]
-- [[dot-__init__()_18]] - `references` [EXTRACTED]
-- [[dot-__init__()_14]] - `references` [EXTRACTED]
-- [[dot-__init__()_20]] - `references` [EXTRACTED]
-- [[dot-__init__()_12]] - `references` [EXTRACTED]
+- [[dot-__init__()_1]] - `references` [EXTRACTED]
+- [[dot-__init__()_15]] - `references` [EXTRACTED]
+- [[dot-__init__()_2]] - `references` [EXTRACTED]
+- [[dot-__init__()_9]] - `references` [EXTRACTED]
+- [[dot-__init__()]] - `references` [EXTRACTED]
 - [[dot-validate_data_residency_and_security()]] - `method` [EXTRACTED]
 - [[Application settings loaded from environment variables.]] - `rationale_for` [EXTRACTED]
 - [[BaseSettings]] - `inherits` [EXTRACTED]
@@ -46,6 +46,7 @@ tags:
 - [[test_channel_message_endpoint_auth_validation_and_extraction()]] - `calls` [EXTRACTED]
 - [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
 - [[test_dev_stub_defaults_off()]] - `calls` [EXTRACTED]
+- [[test_dpdp_production_blocks_notice_sent_at_override()]] - `calls` [EXTRACTED]
 - [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - `calls` [EXTRACTED]
 - [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - `calls` [EXTRACTED]
 - [[test_jwt_rejects_expired_wrong_aud_wrong_iss_and_alg_none()]] - `calls` [EXTRACTED]
@@ -57,6 +58,7 @@ tags:
 - [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `calls` [EXTRACTED]
 - [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
 - [[test_phase11_bitemporal_and_graph_api.py]] - `imports` [EXTRACTED]
+- [[test_phase12_dpdp_dsr.py]] - `imports` [EXTRACTED]
 - [[test_phase6_stage1_rest_auth.py]] - `imports` [EXTRACTED]
 - [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports` [EXTRACTED]
 - [[test_phase7b_docker_and_worker.py]] - `imports` [EXTRACTED]
@@ -83,4 +85,4 @@ tags:
 - [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - `calls` [EXTRACTED]
 - [[test_writeback_gate.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_10

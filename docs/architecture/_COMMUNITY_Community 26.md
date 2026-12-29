@@ -1,53 +1,46 @@
 ---
 type: community
-cohesion: 0.10
-members: 38
+cohesion: 0.12
+members: 31
 ---
 
 # Community 26
 
-**Cohesion:** 0.10 - loosely connected
-**Members:** 38 nodes
+**Cohesion:** 0.12 - loosely connected
+**Members:** 31 nodes
 
 ## Members
-- [[dot-__init__()_23]] - code - apps/api/tests/unit/test_scim_router.py
-- [[dot-record()_4]] - code - apps/api/app/graph/contracts.py
-- [[dot-verify_bearer()_2]] - code - apps/api/tests/unit/test_scim_router.py
-- [[Any_8]] - code
-- [[AuditLogger]] - code - apps/api/app/graph/contracts.py
-- [[InsufficientScopeError]] - code - apps/api/app/mcp/auth.py
-- [[InvalidTokenError]] - code - apps/api/app/mcp/auth.py
-- [[JSONResponse]] - code
+- [[dot-_has_pending_match()]] - code - apps/api/app/er/resolution.py
+- [[dot-_refresh_contested_flag()]] - code - apps/api/app/er/resolution.py
+- [[dot-_resolve_live_cluster_pair()]] - code - apps/api/app/er/resolution.py
+- [[dot-adjudicate_match()_3]] - code - apps/api/app/er/resolution.py
+- [[dot-contested_banner()]] - code - apps/api/app/er/resolution.py
+- [[dot-enqueue_possible_match()]] - code - apps/api/app/er/resolution.py
+- [[dot-flag_contested()]] - code - apps/api/app/er/resolution.py
+- [[dot-list_pending_matches()]] - code - apps/api/app/er/resolution.py
+- [[dot-merge_clusters()]] - code - apps/api/app/er/resolution.py
+- [[dot-split_last_merge()]] - code - apps/api/app/er/resolution.py
+- [[Any_11]] - code
+- [[ClusterSnapshot]] - code - apps/api/app/er/resolution.py
+- [[EntityCluster]] - code - apps/api/app/er/resolution.py
+- [[FieldConflict]] - code - apps/api/app/er/resolution.py
+- [[InvalidationEvent]] - code - apps/api/app/er/resolution.py
+- [[Manages clusters, possible_match queue, contested banners, and reversible…]] - rationale - apps/api/app/er/resolution.py
+- [[MatchScore]] - code - apps/api/app/er/matcher.py
+- [[MergeRecord]] - code - apps/api/app/er/resolution.py
 - [[PermissionError_1]] - code
-- [[Phase B3 RED tests SCIM 2.0 router, ckgadmin gate, and territory stripping on…]] - rationale - apps/api/tests/unit/test_scim_router.py
-- [[Raised when RFC 8707 audience or scope requirements are not met (HTTP 403).]] - rationale - apps/api/app/mcp/auth.py
-- [[Raised when an OAuth 2.1 bearer token is missing or invalid (HTTP 401).]] - rationale - apps/api/app/mcp/auth.py
-- [[Record pseudonymous metadata only (never raw tokens, emails, or PII).]] - rationale - apps/api/app/mcp/server.py
-- [[Request_1]] - code
-- [[Response]] - code
-- [[Stateless Streamable-HTTP MCP server mounted at mcp (read-only default tools).]] - rationale - apps/api/app/mcp/server.py
-- [[Stateless Streamable-HTTP MCP server with OAuth 2.1 delegation and pseudonymous…]] - rationale - apps/api/app/mcp/__init__.py
-- [[_ScopedTokenVerifier]] - code - apps/api/tests/unit/test_scim_router.py
-- [[_emit_audit()]] - code - apps/api/app/mcp/server.py
-- [[_extract_bearer()]] - code - apps/api/app/mcp/server.py
-- [[_handle_tool_call()]] - code - apps/api/app/mcp/server.py
-- [[_jsonrpc_error()]] - code - apps/api/app/mcp/server.py
-- [[_jsonrpc_result()]] - code - apps/api/app/mcp/server.py
-- [[asyncio_8]] - code
-- [[fastapi_responses]] - concept
-- [[get]] - code
-- [[list_events()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[mcp__init__.py]] - code - apps/api/app/mcp/__init__.py
-- [[mcp_endpoint()]] - code - apps/api/app/mcp/server.py
-- [[mcp_get_not_allowed()]] - code - apps/api/app/mcp/server.py
-- [[post]] - code
-- [[record()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[server.py]] - code - apps/api/app/mcp/server.py
-- [[test_scim_router.py]] - code - apps/api/tests/unit/test_scim_router.py
-- [[test_scim_router_requires_ckg_admin_scope()]] - code - apps/api/tests/unit/test_scim_router.py
-- [[test_scim_users_and_groups_crud_and_deprovision_strips_territories()]] - code - apps/api/tests/unit/test_scim_router.py
-- [[test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[verify_bearer()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
+- [[PossibleMatchItem]] - code - apps/api/app/er/resolution.py
+- [[Raised when an unauthorized role attempts a high-impact parent split.]] - rationale - apps/api/app/er/resolution.py
+- [[ResolutionRegistry]] - code - apps/api/app/er/resolution.py
+- [[Resolve current live cluster IDs through immutable xref lineage (survives prior…]] - rationale - apps/api/app/er/resolution.py
+- [[Resolved canonical cluster preserving immutable xref lineage and resolution…]] - rationale - apps/api/app/er/resolution.py
+- [[Reverse the most recent merge, bump resolution_version, and blacklist shared…]] - rationale - apps/api/app/er/resolution.py
+- [[Reversible entity resolution, survivorship precedence, possible_match queue,…]] - rationale - apps/api/app/er/resolution.py
+- [[SegregationOfDutiesError]] - code - apps/api/app/er/resolution.py
+- [[Select winning canonical values by source authority, epistemic rank, and…]] - rationale - apps/api/app/er/resolution.py
+- [[Version-bound invalidation event emitted on mergesplit (FR-M3, EC-5).]] - rationale - apps/api/app/er/resolution.py
+- [[resolution.py]] - code - apps/api/app/er/resolution.py
+- [[resolve_survivorship()]] - code - apps/api/app/er/resolution.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -57,30 +50,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 21]]
-- 9 edges to [[_COMMUNITY_Community 3]]
-- 8 edges to [[_COMMUNITY_Community 32]]
-- 6 edges to [[_COMMUNITY_Community 63]]
-- 5 edges to [[_COMMUNITY_Community 28]]
-- 5 edges to [[_COMMUNITY_Community 42]]
-- 5 edges to [[_COMMUNITY_Community 54]]
-- 4 edges to [[_COMMUNITY_Community 13]]
-- 4 edges to [[_COMMUNITY_Community 56]]
-- 3 edges to [[_COMMUNITY_Community 22]]
-- 2 edges to [[_COMMUNITY_Community 20]]
-- 2 edges to [[_COMMUNITY_Community 4]]
-- 2 edges to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 36]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 8]]
+- 24 edges to [[_COMMUNITY_Community 19]]
+- 12 edges to [[_COMMUNITY_Community 12]]
+- 7 edges to [[_COMMUNITY_Community 43]]
+- 3 edges to [[_COMMUNITY_Community 14]]
+- 3 edges to [[_COMMUNITY_Community 7]]
+- 3 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 1 edge to [[_COMMUNITY_Community 33]]
+- 1 edge to [[_COMMUNITY_Community 32]]
 
 ## Top bridge nodes
-- [[server.py]] - degree 29, connects to 12 communities
-- [[_handle_tool_call()]] - degree 17, connects to 5 communities
-- [[AuditLogger]] - degree 11, connects to 5 communities
-- [[test_scim_router.py]] - degree 11, connects to 5 communities
-- [[InsufficientScopeError]] - degree 17, connects to 4 communities
+- [[resolution.py]] - degree 24, connects to 9 communities
+- [[ResolutionRegistry]] - degree 20, connects to 4 communities
+- [[resolve_survivorship()]] - degree 13, connects to 4 communities
+- [[InvalidationEvent]] - degree 10, connects to 4 communities
+- [[MatchScore]] - degree 8, connects to 3 communities

@@ -1,8 +1,8 @@
 ---
-source_file: "apps/api/app/ingestion/models.py"
+source_file: "apps/api/app/ingestion/pipeline.py"
 type: "code"
 community: "Community 27"
-location: "L289"
+location: "L75"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,7 @@ tags:
 # .list_by_source()
 
 ## Connections
-- [[EpisodeStore]] - `method` [EXTRACTED]
+- [[InMemoryEpisodeStore]] - `method` [EXTRACTED]
 - [[RawEpisode]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_27

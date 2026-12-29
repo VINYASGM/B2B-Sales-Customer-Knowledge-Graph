@@ -6,12 +6,20 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from app.er.blocking import EntityRecord, SharedEmailBlacklist, generate_candidate_pairs
+from app.er.blocking import (
+    EntityRecord,
+    SharedEmailBlacklist,
+    SharedIpRegistry,
+    generate_candidate_pairs,
+)
 from app.er.normalizer import (
     canonicalize_company_name,
     extract_email_domain,
+    normalize_address,
     normalize_email,
     normalize_indian_phone,
+    normalize_indian_pin,
+    normalize_ip,
     parse_cin,
     validate_gstin,
     validate_pan,
@@ -43,6 +51,8 @@ class MatchScore:
     warnings: tuple[str, ...]
     shared_email_blocked: str | None
     features: tuple[FeatureContribution, ...]
+    shared_ip_blocked: str | None = None
+    weak_signal_only: bool = False
 
 
 def _name_similarity(left_core: str, right_core: str) -> float:
@@ -100,12 +110,14 @@ class EntityMatcher:
         self,
         *,
         blacklist: SharedEmailBlacklist | None = None,
+        shared_ip_registry: SharedIpRegistry | None = None,
         prior_match_prob: float = 0.05,
         auto_merge_threshold: float = 0.90,
         possible_match_threshold: float = 0.55,
         verify_gstin_checksum: bool = True,
     ) -> None:
         self.blacklist = blacklist or SharedEmailBlacklist()
+        self.shared_ip_registry = shared_ip_registry or SharedIpRegistry()
         self.prior_log_odds = math.log(prior_match_prob / (1.0 - prior_match_prob))
         self.auto_merge_threshold = auto_merge_threshold
         self.possible_match_threshold = possible_match_threshold
@@ -132,6 +144,8 @@ class EntityMatcher:
         deterministic_anchor = False
         hard_conflict = False
         shared_email_blocked: str | None = None
+        shared_ip_blocked: str | None = None
+        weak_signal_only = False
 
         # 1. CIN / LLPIN (statutory corporate anchor)
         cin_l = parse_cin(left.cin) if left.cin else None
@@ -232,12 +246,84 @@ class EntityMatcher:
             log_odds += w
             features.append(FeatureContribution("city", "match", round(w, 3), left.city.strip()))
 
+        # 8. Multiple Shipping Addresses / Indian 6-digit PIN codes
+        addr_l = {normalize_address(a, left.city) for a in left.shipping_addresses if a and a.strip()}
+        addr_r = {normalize_address(a, right.city) for a in right.shipping_addresses if a and a.strip()}
+        street_pin_match = next((a for a in (addr_l & addr_r) if "|" in a), None)
+        pin_l = {normalize_indian_pin(p) for p in left.pin_codes}
+        pin_r = {normalize_indian_pin(p) for p in right.pin_codes}
+        pin_l.discard(None)
+        pin_r.discard(None)
+        shared_pins = sorted(p for p in (pin_l & pin_r) if p)
+        if street_pin_match:
+            w = _fs_weight(0.65, 0.01)
+            log_odds += w
+            reasons.append(f"exact_shipping_address:{street_pin_match}")
+            features.append(FeatureContribution("shipping_address", "match", round(w, 3), street_pin_match))
+        elif shared_pins:
+            # PIN-only match is weak (handles multi-tenant MIDC/GIDC industrial estates)
+            w = _fs_weight(0.40, 0.10)
+            log_odds += w
+            weak_signal_only = True
+            reasons.append(f"pin_only_match:{shared_pins[0]}")
+            features.append(FeatureContribution("pin_code", "partial", round(w, 3), f"pin_only:{shared_pins[0]}"))
+
+        # 9. Shared IP / NAT Supernode guard
+        ips_l = {normalize_ip(ip) for ip in left.ip_addresses}
+        ips_r = {normalize_ip(ip) for ip in right.ip_addresses}
+        ips_l.discard(None)
+        ips_r.discard(None)
+        common_ips = sorted(ip for ip in (ips_l & ips_r) if ip)
+        if common_ips:
+            blocked_ip = next(
+                (ip for ip in common_ips if self.shared_ip_registry.is_shared_ip(ip)[0]),
+                None,
+            )
+            if blocked_ip is not None:
+                shared_ip_blocked = blocked_ip
+                warnings.append(f"shared_ip_supernode_ignored:{blocked_ip}")
+                features.append(
+                    FeatureContribution("ip_address", "blocked", 0.0, f"shared_ip_supernode:{blocked_ip}")
+                )
+            else:
+                w = _fs_weight(0.35, 0.08)
+                log_odds += w
+                weak_signal_only = True
+                reasons.append(f"weak_ip_match:{common_ips[0]}")
+                features.append(
+                    FeatureContribution("ip_address", "partial", round(w, 3), f"weak_ip:{common_ips[0]}")
+                )
+
+        # 10. Device ID (weak signal unless corroborated by statutory/corporate anchor)
+        devs_l = {d.strip().lower() for d in left.device_ids if d and d.strip()}
+        devs_r = {d.strip().lower() for d in right.device_ids if d and d.strip()}
+        common_devs = sorted(devs_l & devs_r)
+        if common_devs:
+            w = _fs_weight(0.42, 0.06)
+            log_odds += w
+            weak_signal_only = True
+            reasons.append(f"weak_device_match:{common_devs[0]}")
+            features.append(
+                FeatureContribution("device_id", "partial", round(w, 3), f"device:{common_devs[0]}")
+            )
+
         prob = round(_sigmoid(log_odds), 4)
 
-        # Decision gating: never auto-merge on blocked shared/webmail emails alone or legal conflicts
-        has_non_blocked_anchor = deterministic_anchor or any(
-            f.field_name in {"domain", "email", "phone"} and f.status == "match" for f in features
+        # Decision gating: never auto-merge on blocked emails, shared IPs, PIN-only, or weak signals alone
+        has_strong_business_anchor = deterministic_anchor or any(
+            f.field_name in {"domain", "email"} and f.status == "match" for f in features
         )
+        has_email_name_anchor = (
+            any(f.field_name == "email" and f.status == "match" for f in features)
+            and sim >= 0.78
+        )
+        has_non_blocked_anchor = has_strong_business_anchor or has_email_name_anchor or any(
+            f.field_name == "phone" and f.status == "match" for f in features
+        )
+        only_weak_signals = (
+            weak_signal_only and not has_strong_business_anchor and not has_email_name_anchor
+        )
+        has_phone_match = any(f.field_name == "phone" and f.status == "match" for f in features)
         if hard_conflict:
             decision: MatchDecision = (
                 "POSSIBLE_MATCH" if (sim >= 0.80 or shared_email_blocked) else "NO_MATCH"
@@ -246,6 +332,18 @@ class EntityMatcher:
         elif shared_email_blocked and not has_non_blocked_anchor:
             decision = "POSSIBLE_MATCH" if sim >= 0.65 else "NO_MATCH"
             reasons.append("auto_merge_blocked_by_shared_email_guard")
+        elif shared_ip_blocked and not has_non_blocked_anchor:
+            decision = "POSSIBLE_MATCH" if sim >= 0.78 else "NO_MATCH"
+            reasons.append("auto_merge_blocked_by_shared_ip_guard")
+        elif only_weak_signals:
+            if prob >= self.auto_merge_threshold or prob >= self.possible_match_threshold:
+                decision = "POSSIBLE_MATCH"
+                reasons.append("capped_possible_match_weak_signal_only")
+            else:
+                decision = "NO_MATCH"
+        elif has_phone_match and not has_strong_business_anchor and not has_email_name_anchor:
+            decision = "POSSIBLE_MATCH" if prob >= self.possible_match_threshold else "NO_MATCH"
+            reasons.append("capped_possible_match_phone_only_without_statutory_anchor")
         elif deterministic_anchor or prob >= self.auto_merge_threshold:
             decision = "AUTO_MERGE"
         elif prob >= self.possible_match_threshold:
@@ -263,6 +361,8 @@ class EntityMatcher:
             warnings=tuple(dict.fromkeys(warnings)),
             shared_email_blocked=shared_email_blocked,
             features=tuple(features),
+            shared_ip_blocked=shared_ip_blocked,
+            weak_signal_only=only_weak_signals,
         )
 
     def match_records(
@@ -272,18 +372,29 @@ class EntityMatcher:
         max_block_size: int = 50,
     ) -> tuple[list[MatchScore], Any]:
         """Run smart blocking + supernode isolation followed by hybrid pairwise scoring."""
-        blocking = generate_candidate_pairs(
+        active_ip_reg = SharedIpRegistry.from_records(
             records,
-            blacklist=self.blacklist,
-            max_block_size=max_block_size,
-            verify_gstin_checksum=self.verify_gstin_checksum,
+            known_nat_ips=tuple(self.shared_ip_registry._explicit_shared),
+            min_distinct_orgs=self.shared_ip_registry.min_distinct_orgs,
         )
-        by_id = {r.xref_id: r for r in records}
-        scores = [
-            self.score_pair(by_id[left_id], by_id[right_id])
-            for left_id, right_id in blocking.candidate_pairs
-        ]
-        return scores, blocking
+        prev_reg = self.shared_ip_registry
+        self.shared_ip_registry = active_ip_reg
+        try:
+            blocking = generate_candidate_pairs(
+                records,
+                blacklist=self.blacklist,
+                shared_ip_registry=active_ip_reg,
+                max_block_size=max_block_size,
+                verify_gstin_checksum=self.verify_gstin_checksum,
+            )
+            by_id = {r.xref_id: r for r in records}
+            scores = [
+                self.score_pair(by_id[left_id], by_id[right_id])
+                for left_id, right_id in blocking.candidate_pairs
+            ]
+            return scores, blocking
+        finally:
+            self.shared_ip_registry = prev_reg
 
 
 def generate_candidate_pairs_duckdb(

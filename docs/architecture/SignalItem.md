@@ -2,7 +2,7 @@
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
 community: "Community 0"
-location: "L474"
+location: "L834"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -18,5 +18,6 @@ tags:
 - [[client.ts]] - `imports` [EXTRACTED]
 - [[domain.ts]] - `contains` [EXTRACTED]
 - [[fixtures.ts]] - `imports` [EXTRACTED]
+- [[signalspage.tsx]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_0

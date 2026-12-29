@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "rationale"
-community: "Community 74"
-location: "L265"
+community: "Community 18"
+location: "L266"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_18
 ---
 
 # Deterministic RBAC/ABAC + Segregation of Duties + Field-Level PII/Pricing…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[PolicyEvaluator]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_74
+#graphify/rationale #graphify/EXTRACTED #community/Community_18

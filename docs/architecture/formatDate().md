@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/compliance/page.tsx"
 type: "code"
-community: "Community 75"
-location: "L95"
+community: "Community 65"
+location: "L100"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_75
+  - community/Community_65
 ---
 
 # formatDate()
@@ -15,4 +15,4 @@ tags:
 - [[ComplianceAdminPage()]] - `calls` [EXTRACTED]
 - [[compliancepage.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_75
+#graphify/code #graphify/EXTRACTED #community/Community_65

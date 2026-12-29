@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 17"
-location: "L174"
+community: "Community 18"
+location: "L175"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_17
+  - community/Community_18
 ---
 
 # .verify_bearer()
@@ -20,4 +20,4 @@ tags:
 - [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - `calls` [INFERRED]
 - [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_17
+#graphify/code #graphify/INFERRED #community/Community_18

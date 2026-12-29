@@ -1,12 +1,12 @@
 ---
 source_file: "evals/test_gold_evals.py"
 type: "code"
-community: "Community 4"
+community: "Community 96"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_96
 ---
 
 # extract_pan_from_gstin()
@@ -16,4 +16,4 @@ tags:
 - [[test_gold_evals.py]] - `contains` [EXTRACTED]
 - [[test_statutory_pan_linkage_and_legacy_codes()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_96
