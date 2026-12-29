@@ -133,10 +133,30 @@ flowchart TD
 ---
 
 ### 3. Workspace Engineering & Guardrail Architecture (Active Baseline)
-- **Antigravity Lifecycle Hooks** (`.antigravity/hooks.json`): `branch-guard`, `shell-sandbox`, `lint-enforcer`, `knowledge-injector`, `goal-pr-creator`.
-- **Codebase Memory Substrate**: `.antigravity/graph.json`, Obsidian ADRs (`docs/adr/`, `ADR-0001`–`ADR-0010`), and `docs/architecture/`.
-- **Behavioral Skills Suite** (`.agents/skills/`): `to-prd`, `design-an-interface`, `tdd`, `git-guardrails`, `think-first`, `simplify`, `surgical-edits`, `goal-driven-dev`, `coderabbit-remediate`.
+- **Antigravity Lifecycle Hooks** (`.antigravity/hooks.json`): `branch-guard`, `shell-sandbox`, `lint-enforcer`, `knowledge-injector`, `goal-pr-creator`, `security-guard`.
+- **Codebase Memory Substrate**: `.antigravity/graph.json`, Obsidian ADRs (`docs/adr/`, `ADR-0001`–`ADR-0017`), and `docs/architecture/`.
+- **Behavioral Skills Suite** (`.agents/skills/`): 61 skills covering engineering, UI/UX, architecture, and cybersecurity (`ADR-0011`–`ADR-0014`).
 - **Review Gates**: `.coderabbit.yaml`, `.github/workflows/coderabbit.yml`, `.antigravity/scripts/parse-coderabbit-review.js`.
+
+### 3.1 Deployed Container Topology (C4 Level 2 — `deploy/docker-compose.yml`)
+
+```mermaid
+flowchart LR
+    User["Sales / RevOps / DPO<br/>Browser or MCP Client"] -->|"HTTPS 80/443"| Caddy["Caddy 2.9<br/>TLS Proxy (flush_interval -1)"]
+    Caddy -->|"/*"| Web["Next.js 15 (web:3000)<br/>Standalone UI + PWA"]
+    Caddy -->|"/api/*, /mcp, /scim/v2/*,<br/>/health, /ready"| API["FastAPI (api:8000)<br/>REST, SSE, MCP, RBAC"]
+    Caddy -->|"/realms/*, /resources/*, /js/*"| KC["Keycloak 26 (keycloak:8080)<br/>OIDC / PKCE IdP"]
+    Web -->|"API_INTERNAL_URL /api/*"| API
+    API -->|"psycopg 3 (ckg_app, RLS)"| PG[("PostgreSQL 17<br/>pgvector + pg_trgm + btree_gist")]
+    API -->|"POST /embed (offline)"| TEI["HuggingFace TEI (tei:8080)<br/>Qwen3-Embedding-0.6B"]
+    API -->|"JWKS"| KC
+    Worker["Procrastinate Worker<br/>app.workers.runner"] -->|"procrastinate schema"| PG
+    Worker -->|"POST /embed"| TEI
+    Migrate["One-shot Migrate<br/>Alembic 0001..0009"] -->|"ckg_owner"| PG
+    KC -->|"JDBC"| KCDB[("Keycloak DB<br/>PostgreSQL 17")]
+```
+
+*Legend: Solid arrows represent internal `ckg_internal` network or public HTTPS traffic. `/admin` (Keycloak) and `/metrics` (Prometheus) are intentionally omitted from `deploy/Caddyfile`.*
 
 ---
 

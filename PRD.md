@@ -267,3 +267,10 @@ Sellers operate in high-interruption workflows (pings every ~2 minutes / 275 pin
 - **Harder Adversarial ER Benchmark**: 128-pair labelled messy fixture across 8 adversarial categories (`Match Rate >= 92%`, `False-Merge Rate <= 2%`, `0%` supernode/PIN-only false merges) plus reproducible p50/p95 latency harness.
 - **Plain-English Explanations & Explicit `"unknown"` State**: Every inferred object (`AI_INFERENCE` claims, `CorroborationSummary`, `NextNeedItem`, `AccountNeedInference`, `LookalikeLeadCandidate`, `ReadinessCoachResponse`) carries a non-empty plain-English `explanation`. Thin-evidence accounts explicitly output `"unknown"` instead of guessing `"Awareness"` at `0.65`.
 - **One-Screen Mobile Call Prep**: `100dvh`-fitted single-screen mobile brief mode with `>= 44px` tap targets, DPDP-filtered primary contact, status pill (fire/contested/`unknown`), top pitch with explanation, 1-tap `See proof`, and `Phone 1-screen` / `Full brief` toggle.
+
+---
+
+### 16. Implemented Surface Summary & Documentation Links (`ADR-0015`–`ADR-0017`)
+- **Full-Canvas Explorer & Bi-Temporal Time Travel (`ADR-0015`)**: Added dedicated `/graph` explorer (`d3-force`, `Company Tree`, `Focus`, `Graph | Heatmap | Split`), dual `as_of` + `system_as_of` time travel, per-account evidence reviews (`ckg_evidence_reviews`, `ckg_source_documents`), downloadable onboarding sample packs, and `scripts/seed-showcase.py`.
+- **Commerce, Sessions, Prospects, Corroboration & DPDP DSR (`ADR-0016`)**: Added extensible custom entity registry (`ckg_entity_types`, `ckg_custom_entities`), public lookalike prospects (`ckg_public_prospects`, `order_count = 0`), `ckg_source_health`, `SharedIpRegistry` NAT/supernode guard, `Noisy-OR` independence-weighted corroboration, and DPDP DSR lookup/erasure covering `ip_address` and `device_id`.
+- **Operator & User Docs**: Quickstart and repo-user guide live in [README.md](README.md), role workflows in [docs/user-guide.md](docs/user-guide.md), API/MCP reference in [docs/api-reference.md](docs/api-reference.md), and release history in [CHANGELOG.md](CHANGELOG.md).

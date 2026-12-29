@@ -90,3 +90,12 @@
 - [x] Verification passed: `evals/` `7/7`, API unit `282/282` non-docker + `5/5` deploy contract = `287/287`, web tests `34/34`, `typecheck`/`lint`/`build` exit `0` (`14/14` static pages), `graphify` refreshed (`2860` nodes, `7055` edges)
 - [x] Run interactive live browser QA on `MobileOneScreenBrief` (375px viewport) and `AccountBriefSections` `Why:`/fire-paused UI (verified via browser subagent; fixed duplicate hero `<header>` in `Phone 1-screen` mode, `top: 736px → 188px`)
 - [ ] Optional polish: tighten `MobileOneScreenBrief` vertical padding so bottom `See proof`/`Full brief` CTAs sit above fixed `"Phone menu"` without scroll on `375×812`, promote card title to `<h1>` when in `Phone 1-screen` mode, add `favicon.ico`, and fix pre-existing `AppShell.tsx` 375px header truncation (`ThinkGra...`) / `"Knowledge Graph"` wrap
+
+## Phase 14: User Documentation & Citation-Backed Doc Sync [COMPLETED — Follow-Up Fixes Noted]
+- [x] Author root [README.md](README.md) (Path A local dev + Path B Docker Compose quickstart, 12-route UI guide, sample/ingestion flows, 7-tool MCP examples, config table, test/eval commands, doc index)
+- [x] Author [docs/user-guide.md](docs/user-guide.md) (Diátaxis How-To Guide across sign-in/roles, Shadow Mode import, call prep, `/graph` + bi-temporal travel, territory/leads/whitespace/signals, stewardship/write-backs, offline notes, DPDP DSR, MCP)
+- [x] Author [docs/api-reference.md](docs/api-reference.md) (code-verified REST, SSE, MCP, connector env vars, Procrastinate tasks, Alembic `0001`–`0009`) and [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog 2.0.0 `[Unreleased]`)
+- [x] Sync `PRD.md`, `TRD.md`, `Architecture.md` (C4 Level-2 container diagram), `docs/ia-spec.md` (12 real routes + `AppShell.tsx` labels), `deploy/RUNBOOK.md` (Alembic `0009`, Keycloak user provisioning, showcase seed), `State.md`, and `context.md` (fixed stale repo path and branch)
+- [ ] Wire `GET /.well-known/oauth-protected-resource` in `apps/api/app/main.py` calling existing `build_protected_resource_metadata()` (`apps/api/app/core/auth.py:44`)
+- [ ] Pass `CKG_WEBHOOK_SECRET` through `api.environment` in `deploy/docker-compose.yml` when enabling signed webhooks
+- [ ] Note minor typo in immutable `docs/adr/0017-pre-evals-and-bonus-features.md:58` (`workflows/explanations.py` -> actual path is `apps/api/app/graph/explanations.py`)

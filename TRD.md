@@ -186,3 +186,14 @@
 - **Pre-Eval Benchmarks & Latency Harness**: `evals/fixtures/hard_messy_er_benchmark.json` (128 pairs, 8 categories), `evals/run_er_benchmark.py`, `evals/test_hard_er_benchmark.py`, and `scripts/benchmark_latency.py`.
 - **Explainability & Explicit `"unknown"` Contracts** (`contracts.py`, `apps/api/app/graph/explanations.py`, `corroboration.py`, `next_need_signals.py`, `account_brief.py`, `lead_discovery.py`, `objection_coach.py`, `apps/web/src/types/domain.ts`): `"unknown"` added to `UncertaintyLabel`; `explanation: str | None = None` on `ClaimItem`, `CorroborationSummary`, `NextNeedItem`, `LookalikeLeadCandidate`, `ObjectionPrompt`, and `ReadinessCoachResponse`; `uncertainty_label`, `stage_explanation`, and `industry_explanation` on `AccountNeedInference` and `what_to_pitch` (`status: "ready" | "suppressed_by_fire" | "unknown"`).
 - **Single-Screen Mobile Brief** (`apps/web/src/components/MobileOneScreenBrief.tsx`): `100dvh` safe-area layout, `>= 44px` tap targets, DPDP-filtered contact, `See proof` trigger opening `EvidenceDrawer`, and `Phone 1-screen` / `Full brief` toggle in `apps/web/src/app/accounts/[id]/page.tsx`.
+
+---
+
+### 12. Phase 11–12 Technical Contracts & Known Contract Gaps (`ADR-0015`, `ADR-0016`)
+- **Database Schema Head**: Alembic head is `0009_commerce_er_prospects_dpdp.py` (extends `0008_evidence_reviews_and_source_docs.py` with `ckg_entity_types`, `ckg_custom_entities`, `ckg_public_prospects` enforcing `order_count = 0`, `ckg_source_health`, and widened `identifier_type` CHECKs for `ip_address` and `device_id` — all `ENABLE` + `FORCE ROW LEVEL SECURITY`).
+- **Corroboration & Shared-IP ER Guards**: `Noisy-OR` independence-weighted corroboration deduplicates mirror families (e.g., `probe42` / `mca_mirror`), applies `0.70` staleness decay (`>90d`) and `0.65` unreachable penalty, and discounts leader confidence on conflicting independent values (`1 - 0.55 * p(runner_up)`). `SharedIpRegistry` blocks NAT/gateway IPs seen across `>= 3` distinct legal names/PANs from producing `AUTO_MERGE`.
+- **MCP Surface (`apps/api/app/mcp/server.py`)**: Exposes **7** read-only JSON-RPC tools at `POST /mcp` (`get_account_brief`, `query_territory`, `list_signals`, `discover_leads`, `lookup_account`, `discover_public_leads`, `get_next_need_inference`). `GET /mcp` returns `405`.
+- **Known Live Contract Gaps (Doc-Audit Verified 2026-12-29)**:
+  1. `build_protected_resource_metadata()` exists in `apps/api/app/core/auth.py` and `401` challenges reference `/.well-known/oauth-protected-resource`, but that route is not currently mounted in `apps/api/app/main.py`.
+  2. `POST /api/onboarding/webhooks/{channel}` reads `CKG_WEBHOOK_SECRET` (`503` when unset), but `deploy/docker-compose.yml` does not yet forward `CKG_WEBHOOK_SECRET` into the `api` container.
+  3. Full endpoint, connector env var, migration, and worker task reference lives in [docs/api-reference.md](docs/api-reference.md).

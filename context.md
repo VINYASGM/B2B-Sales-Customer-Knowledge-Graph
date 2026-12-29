@@ -49,15 +49,16 @@
 ## Environment Specifications
 - **Operating System**: Windows 11 (AMD64)
 - **Shell**: PowerShell / cmd.exe (Hooks dispatched via `cmd /c` on Windows)
-- **Project Root**: `c:\Users\Vinyas G M\OneDrive\Desktop\Customer Knowledge Graph for B2B Sales`
+- **Project Root**: `c:\Users\Vinyas G M\OneDrive\Desktop\B2B-Sales-Customer-Knowledge-Graph`
 - **Antigravity Customization Root**: `.antigravity/` (and `.agents/`)
 - **Node.js**: v22.20.0
 - **Python**: 3.13.7
 - **Git**: 2.52.0.windows.1
 
 ## Active Workspace Infrastructure
-- **Skills**: [.agents/skills/](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/.agents/skills/) (`to-prd`, `design-an-interface`, `tdd`, `git-guardrails`, `think-first`, `simplify`, `surgical-edits`, `goal-driven-dev`, `coderabbit-remediate`)
-- **Hooks & Settings**: [.antigravity/hooks.json](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/.antigravity/hooks.json), [.antigravity/settings.json](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/.antigravity/settings.json)
-- **Memory Substrate**: [.antigravity/graph.json](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/.antigravity/graph.json), [docs/adr/](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/docs/adr/) (`ADR-0001`–`ADR-0017`), [docs/architecture/](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/docs/architecture/)
+- **User Documentation**: [README.md](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/README.md), [docs/user-guide.md](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/docs/user-guide.md), [docs/api-reference.md](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/docs/api-reference.md), [deploy/RUNBOOK.md](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/deploy/RUNBOOK.md), [CHANGELOG.md](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/CHANGELOG.md)
+- **Skills**: [.agents/skills/](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/.agents/skills/) (61 active skills)
+- **Hooks & Settings**: [.antigravity/hooks.json](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/.antigravity/hooks.json), [.antigravity/settings.json](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/.antigravity/settings.json)
+- **Memory Substrate**: [.antigravity/graph.json](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/.antigravity/graph.json), [docs/adr/](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/docs/adr/) (`ADR-0001`–`ADR-0017`), [docs/architecture/](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/docs/architecture/)
 - **Phase 13 Pre-Evals & Bonus Features (`ADR-0017`)**: Indian transliteration/abbreviation ER + core-brand conflict guard + role-email domain exclusion, resilient PIN-to-district 1-digit typo repair, 128-pair adversarial ER benchmark (`evals/run_er_benchmark.py`), p50/p95 latency harness (`scripts/benchmark_latency.py`), centralized plain-English explanations (`apps/api/app/graph/explanations.py`) + explicit `"unknown"` state, and `100dvh` `MobileOneScreenBrief.tsx` (`>=44px` tap targets).
-- **Review Gates**: [.coderabbit.yaml](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/.coderabbit.yaml), [.github/workflows/coderabbit.yml](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/Customer%20Knowledge%20Graph%20for%20B2B%20Sales/.github/workflows/coderabbit.yml)
+- **Review Gates**: [.coderabbit.yaml](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/.coderabbit.yaml), [.github/workflows/coderabbit.yml](file:///c:/Users/Vinyas%20G%20M/OneDrive/Desktop/B2B-Sales-Customer-Knowledge-Graph/.github/workflows/coderabbit.yml)
