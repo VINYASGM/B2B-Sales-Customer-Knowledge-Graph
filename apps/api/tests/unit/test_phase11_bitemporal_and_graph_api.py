@@ -5,8 +5,8 @@ from fastapi.testclient import TestClient
 
 from app.core.auth import LocalOIDCDevStub, RoleType
 from app.core.config import Settings
-from app.graph.contracts import EpistemicKind
-from app.graph.postgres_repo import OIDCTokenVerifierAdapter
+from app.graph.contracts import AuthContext, EpistemicKind
+from app.graph.postgres_repo import OIDCTokenVerifierAdapter, PostgresGraphRepository
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 
@@ -135,6 +135,45 @@ def test_evidence_bundle_separates_direct_and_inherited_and_edge_provenance() ->
     eb = edge_ev.json()
     assert eb["subjectKind"] == "edge"
     assert eb["sources"][0]["id"] == "prov-bpr-node-gst-ka"
+
+
+def test_global_graph_marks_recorded_data_added_milestones_and_four_tiers() -> None:
+    client, headers = _make_auth_headers(role="admin", subject_id="admin-1")
+    resp = client.get("/api/graph?entity_kind=company", headers=headers)
+    assert resp.status_code == 200
+    data = resp.json()
+
+    recorded = [m for m in data["milestones"] if m.get("kind") == "recorded"]
+    assert recorded, "Expected recorded/data-added milestone markers from ingested_at dates"
+    assert all(m.get("count", 0) >= 1 for m in recorded)
+
+    tiers = {n["tier"] for n in data["nodes"]}
+    assert {"COMMERCIAL_GROUP", "LEGAL_ENTITY", "TAX_UNIT", "SITE_OR_LAB"}.issubset(tiers)
+    assert all(n["entityKind"] == "company" for n in data["nodes"])
+
+    # Historical system_as_of before bulk seed ingestion must NOT fabricate ghost tier-group nodes
+    early = client.get("/api/graph?entity_kind=company&system_as_of=2025-10-10", headers=headers).json()
+    assert not any("-tier-group" in n["id"] for n in early["nodes"])
+
+    # Upsert timestamp guard fills missing ingested_at / valid_from on nodes & edges
+    sample_acc = InMemoryGraphRepository(seed=True).list_accounts(
+        AuthContext(subject_id="u", tenant_id="tenant-demo", is_admin=True)
+    )[0]
+    stripped = sample_acc.model_copy(
+        update={
+            "graph_nodes": [
+                sample_acc.graph_nodes[0].model_copy(update={"ingested_at": None, "valid_from": None})
+            ],
+            "graph_edges": [
+                sample_acc.graph_edges[0].model_copy(update={"ingested_at": None, "valid_from": None})
+            ],
+        }
+    )
+    stamped = PostgresGraphRepository._ensure_ingested_timestamps(stripped)
+    assert stamped.graph_nodes[0].ingested_at is not None
+    assert stamped.graph_nodes[0].valid_from is not None
+    assert stamped.graph_edges[0].ingested_at is not None
+    assert stamped.graph_edges[0].valid_from is not None
 
 
 def test_evidence_review_persistence_rbac_and_tenant_isolation() -> None:

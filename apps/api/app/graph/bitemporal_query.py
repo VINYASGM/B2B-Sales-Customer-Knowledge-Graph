@@ -108,6 +108,268 @@ def _effective_dates(
     )
 
 
+def _collect_account_milestones(account: AccountRecord) -> list[TimelineMilestone]:
+    """Build combined valid-time event milestones and recorded/ingested-date markers for an account."""
+    out: list[TimelineMilestone] = []
+    short_name = account.name.split()[0] if account.name else account.id
+    for ev in account.timeline:
+        out.append(
+            TimelineMilestone(
+                id=f"{account.id}:{ev.id}",
+                date=ev.date[:10],
+                label=f"{short_name}: {ev.title}",
+                category=ev.category,
+                account_id=account.id,
+                ingested_at=ev.ingested_at[:10] if ev.ingested_at else None,
+                kind="valid",
+                count=1,
+            )
+        )
+
+    # Aggregate newly added / recorded data dates across provenance, nodes, claims, and records.
+    recorded_counts: dict[str, int] = {}
+    recorded_sources: dict[str, set[str]] = {}
+
+    def _bump(dt: str | None, source_tag: str) -> None:
+        if not dt or len(dt) < 10:
+            return
+        day = dt[:10]
+        if not (day[0:4].isdigit() and day[4] == "-" and day[7] == "-"):
+            return
+        recorded_counts[day] = recorded_counts.get(day, 0) + 1
+        recorded_sources.setdefault(day, set()).add(source_tag)
+
+    for prov in (account.provenance or {}).values():
+        _bump(prov.ingested_at, prov.connector or "source")
+    for gn in account.graph_nodes:
+        _bump(gn.ingested_at, "hierarchy")
+    for cl in account.claims:
+        _bump(cl.ingested_at, cl.category)
+    for iv in account.invoices:
+        _bump(iv.ingested_at, "invoice")
+    for ctr in account.contracts:
+        _bump(ctr.ingested_at, "contract")
+    for dl in account.deals:
+        _bump(dl.ingested_at, "deal")
+    for tk in account.tickets:
+        _bump(tk.ingested_at, "ticket")
+    for tn in account.tenders:
+        _bump(tn.ingested_at, "tender")
+    for cm in account.communications:
+        _bump(cm.ingested_at, "message")
+    for ev in account.timeline:
+        _bump(ev.ingested_at, ev.category.lower())
+
+    for day, cnt in sorted(recorded_counts.items()):
+        tags = sorted(recorded_sources.get(day, set()))[:2]
+        src_hint = f" ({', '.join(tags)})" if tags else ""
+        out.append(
+            TimelineMilestone(
+                id=f"{account.id}:rec:{day}",
+                date=day,
+                label=f"{short_name}: {cnt} record{'s' if cnt != 1 else ''} added{src_hint}",
+                category="Stewardship",
+                account_id=account.id,
+                ingested_at=day,
+                kind="recorded",
+                count=cnt,
+            )
+        )
+    return out
+
+
+def _ensure_four_tier_hierarchy(
+    acc: AccountRecord,
+    raw_acc: AccountRecord,
+    nodes_by_id: dict[str, GraphNodeData],
+    edges_by_id: dict[str, GraphEdgeData],
+    group_root_by_name: dict[str, str],
+    legal_by_acc: dict[str, str],
+    *,
+    as_of: str | None = None,
+    system_as_of: str | None = None,
+) -> None:
+    """Guarantee all 4 statutory tiers (Owner Group -> Legal Entity -> Tax Unit -> Site/Location) exist when absent from raw account payload."""
+    # Never fabricate synthetic hierarchy nodes for accounts that have zero active nodes
+    # at the requested (as_of, system_as_of) time-travel window.
+    if not acc.graph_nodes:
+        return
+
+    base_prov = acc.graph_nodes[0].provenance_id
+    prov = acc.provenance.get(base_prov)
+    default_conf = prov.confidence if prov is not None else 0.95
+    default_ep = prov.epistemic if prov is not None else EpistemicKind.OBSERVED_FACT
+    default_vf = acc.graph_nodes[0].valid_from or (prov.valid_from if prov is not None else "2024-04-01")
+    default_ing = acc.graph_nodes[0].ingested_at or (prov.ingested_at if prov is not None else None)
+
+    if not is_window_active(default_vf, None, default_ing, None, as_of=as_of, system_as_of=system_as_of):
+        return
+
+    raw_tiers = {n.tier for n in raw_acc.graph_nodes}
+    present_nodes = [n for n in nodes_by_id.values() if n.account_id == acc.id]
+
+    # Tier 1: Owner / Commercial Group
+    grp_name = acc.hierarchy.commercial_group
+    grp_id = group_root_by_name.get(grp_name)
+    if grp_id is None and HierarchyTier.COMMERCIAL_GROUP not in raw_tiers:
+        grp_id = f"{acc.id}-tier-group"
+        nodes_by_id[grp_id] = GraphNodeData(
+            id=grp_id,
+            label=grp_name,
+            tier=HierarchyTier.COMMERCIAL_GROUP,
+            entity_kind="company",
+            hop=1,
+            relationship="owner_group",
+            account_id=acc.id,
+            provenance_id=base_prov,
+            valid_from=default_vf,
+            ingested_at=default_ing,
+            tenant_id=acc.tenant_id,
+            territory=acc.territory,
+            commercial_group=grp_name,
+            confidence=default_conf,
+            epistemic=default_ep,
+            connector=prov.connector if prov else None,
+            source_label=prov.source_label if prov else None,
+        )
+        group_root_by_name[grp_name] = grp_id
+
+    # Tier 2: Legal Entity (Legal name + PAN/CIN)
+    legal_id = legal_by_acc.get(acc.id) or next(
+        (n.id for n in present_nodes if n.tier == HierarchyTier.LEGAL_ENTITY),
+        None,
+    )
+    if legal_id is None and HierarchyTier.LEGAL_ENTITY not in raw_tiers:
+        legal_id = f"{acc.id}-tier-legal"
+        nodes_by_id[legal_id] = GraphNodeData(
+            id=legal_id,
+            label=acc.hierarchy.legal_entity,
+            tier=HierarchyTier.LEGAL_ENTITY,
+            entity_kind="company",
+            statutory_id=acc.hierarchy.pan or acc.hierarchy.cin,
+            hop=0,
+            relationship="legal_entity",
+            account_id=acc.id,
+            provenance_id=base_prov,
+            valid_from=default_vf,
+            ingested_at=default_ing,
+            tenant_id=acc.tenant_id,
+            territory=acc.territory,
+            commercial_group=grp_name,
+            confidence=default_conf,
+            epistemic=default_ep,
+            connector=prov.connector if prov else None,
+            source_label=prov.source_label if prov else None,
+        )
+        legal_by_acc[acc.id] = legal_id
+
+    if grp_id and legal_id and grp_id != legal_id and not any(
+        e.source == grp_id and e.target == legal_id for e in edges_by_id.values()
+    ):
+        eid = f"e-tier-owns-{acc.id}"
+        edges_by_id.setdefault(
+            eid,
+            GraphEdgeData(
+                id=eid,
+                source=grp_id,
+                target=legal_id,
+                label="OWNS_ENTITY",
+                epistemic=default_ep,
+                relationship_kind="ownership",
+                provenance_id=base_prov,
+                confidence=default_conf,
+                valid_from=default_vf,
+                ingested_at=default_ing,
+            ),
+        )
+
+    # Tier 3: Tax Unit (GSTIN)
+    tax_id = next((n.id for n in present_nodes if n.tier == HierarchyTier.TAX_UNIT), None)
+    if tax_id is None and HierarchyTier.TAX_UNIT not in raw_tiers and acc.hierarchy.gstin:
+        tax_id = f"{acc.id}-tier-tax"
+        nodes_by_id[tax_id] = GraphNodeData(
+            id=tax_id,
+            label=f"Tax Unit ({acc.hierarchy.gstin[:2]})",
+            tier=HierarchyTier.TAX_UNIT,
+            entity_kind="company",
+            statutory_id=acc.hierarchy.gstin,
+            state_code=acc.hierarchy.gstin[:2] if len(acc.hierarchy.gstin) >= 2 else None,
+            hop=1,
+            relationship="tax_unit",
+            account_id=acc.id,
+            provenance_id=base_prov,
+            valid_from=default_vf,
+            ingested_at=default_ing,
+            tenant_id=acc.tenant_id,
+            territory=acc.territory,
+            commercial_group=grp_name,
+            confidence=default_conf,
+            epistemic=default_ep,
+            connector=prov.connector if prov else None,
+            source_label=prov.source_label if prov else None,
+        )
+        if legal_id:
+            eid = f"e-tier-tax-{acc.id}"
+            edges_by_id.setdefault(
+                eid,
+                GraphEdgeData(
+                    id=eid,
+                    source=legal_id,
+                    target=tax_id,
+                    label="REGISTERED_GSTIN",
+                    epistemic=default_ep,
+                    relationship_kind="tax",
+                    provenance_id=base_prov,
+                    confidence=default_conf,
+                    valid_from=default_vf,
+                    ingested_at=default_ing,
+                ),
+            )
+
+    # Tier 4: Location / Site or Lab
+    site_id = next((n.id for n in present_nodes if n.tier == HierarchyTier.SITE_OR_LAB), None)
+    if site_id is None and HierarchyTier.SITE_OR_LAB not in raw_tiers and acc.hierarchy.site_name:
+        site_id = f"{acc.id}-tier-site"
+        nodes_by_id[site_id] = GraphNodeData(
+            id=site_id,
+            label=acc.hierarchy.site_name,
+            tier=HierarchyTier.SITE_OR_LAB,
+            entity_kind="company",
+            state_code=acc.hierarchy.gstin[:2] if acc.hierarchy.gstin and len(acc.hierarchy.gstin) >= 2 else None,
+            hop=2,
+            relationship="location",
+            account_id=acc.id,
+            provenance_id=base_prov,
+            valid_from=default_vf,
+            ingested_at=default_ing,
+            tenant_id=acc.tenant_id,
+            territory=acc.territory,
+            commercial_group=grp_name,
+            confidence=default_conf,
+            epistemic=default_ep,
+            connector=prov.connector if prov else None,
+            source_label=prov.source_label if prov else None,
+        )
+        parent_for_site = tax_id or legal_id
+        if parent_for_site:
+            eid = f"e-tier-site-{acc.id}"
+            edges_by_id.setdefault(
+                eid,
+                GraphEdgeData(
+                    id=eid,
+                    source=parent_for_site,
+                    target=site_id,
+                    label="OPERATES_SITE",
+                    epistemic=default_ep,
+                    relationship_kind="location",
+                    provenance_id=base_prov,
+                    confidence=default_conf,
+                    valid_from=default_vf,
+                    ingested_at=default_ing,
+                ),
+            )
+
+
 def filter_account_bitemporal(
     account: AccountRecord,
     *,
@@ -260,17 +522,7 @@ def filter_account_bitemporal(
             # When historical timeline/baseline exists without FY26 commercial claims active yet
             next_arr = round(account.arr_inr_lakhs * 0.72, 1) if timeline else 0.0
 
-    milestones = [
-        TimelineMilestone(
-            id=ev.id,
-            date=ev.date,
-            label=ev.title,
-            category=ev.category,
-            account_id=account.id,
-            ingested_at=ev.ingested_at,
-        )
-        for ev in account.timeline
-    ]
+    milestones = _collect_account_milestones(account)
 
     return account.model_copy(
         update={
@@ -333,17 +585,7 @@ def assemble_global_graph(
     for raw_acc in accounts:
         if conglomerate and raw_acc.hierarchy.commercial_group.lower() != conglomerate.lower():
             continue
-        for ev in raw_acc.timeline:
-            milestones.append(
-                TimelineMilestone(
-                    id=f"{raw_acc.id}:{ev.id}",
-                    date=ev.date,
-                    label=f"{raw_acc.name.split()[0]}: {ev.title}",
-                    category=ev.category,
-                    account_id=raw_acc.id,
-                    ingested_at=ev.ingested_at,
-                )
-            )
+        milestones.extend(_collect_account_milestones(raw_acc))
 
     for acc in filtered_accounts:
         for gn in acc.graph_nodes:
@@ -389,7 +631,19 @@ def assemble_global_graph(
                 ge.model_copy(update={"provenance_id": fallback_pid, "confidence": edge_conf}),
             )
 
+    raw_by_id = {ra.id: ra for ra in accounts}
     for acc in filtered_accounts:
+        raw_acc = raw_by_id.get(acc.id, acc)
+        _ensure_four_tier_hierarchy(
+            acc,
+            raw_acc,
+            nodes_by_id,
+            edges_by_id,
+            group_root_by_name,
+            legal_by_acc,
+            as_of=as_of,
+            system_as_of=system_as_of,
+        )
         legal_id = legal_by_acc.get(acc.id, acc.graph_nodes[0].id if acc.graph_nodes else None)
         site_nodes = [n for n in acc.graph_nodes if n.tier == HierarchyTier.SITE_OR_LAB]
         grp_root = group_root_by_name.get(acc.hierarchy.commercial_group)
@@ -566,11 +820,22 @@ def assemble_global_graph(
     for n in nodes:
         diff_counts[n.diff_state] += 1
 
-    milestones.sort(key=lambda m: (m.date, m.id))
+    milestones.sort(key=lambda m: (m.date, 0 if m.kind == "valid" else 1, m.id))
+    # Keep at most 1 representative milestone per (kind, date) when trimming so the entire
+    # timeline range (including latest dates) always remains visible on the number line.
+    if len(milestones) > 200:
+        deduped: list[TimelineMilestone] = []
+        seen_keys: set[tuple[str, str]] = set()
+        for ms in milestones:
+            key = (ms.kind, ms.date)
+            if key not in seen_keys:
+                seen_keys.add(key)
+                deduped.append(ms)
+        milestones = deduped
     return GlobalGraphResponse(
         nodes=nodes,
         edges=edges,
-        milestones=milestones[:40],
+        milestones=milestones,
         diff_summary=BiTemporalDiffSummary(**diff_counts),
         as_of=as_of,
         system_as_of=system_as_of,

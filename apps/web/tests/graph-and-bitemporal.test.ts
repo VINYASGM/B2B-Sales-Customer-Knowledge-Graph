@@ -134,8 +134,8 @@ test("globals.css defines distinct dark and light theme token blocks", () => {
 
   assert.ok(css.includes(".light") || css.includes(":root"), "Missing light theme selector");
   assert.ok(css.includes(".dark"), "Missing dark theme selector");
-  assert.ok(css.includes("#f4f6fa"), "Missing light theme --color-canvas-bg (#f4f6fa)");
-  assert.ok(css.includes("#0b0a16"), "Missing dark theme --color-canvas-bg (#0b0a16)");
+  assert.ok(css.includes("#f7f8fa"), "Missing light theme --color-canvas-bg (#f7f8fa)");
+  assert.ok(css.includes("#0d1420"), "Missing dark theme --color-canvas-bg (#0d1420)");
   assert.ok(css.includes("--color-edge-label-bg"), "Missing --color-edge-label-bg token");
   assert.ok(css.includes("--xy-minimap-background-color"), "Missing --xy-minimap-background-color override");
   assert.ok(css.includes("--xy-minimap-mask-background-color"), "Missing --xy-minimap-mask-background-color override");

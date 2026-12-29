@@ -76,7 +76,11 @@ export function ConfidenceHeatmap({
   }, []);
 
   const sortedRows = useMemo(() => {
-    const base = [...model.rows];
+    // Hide completely empty / non-visible rows so only active records appear
+    const visibleOnly = model.rows.filter((r) =>
+      Object.values(r.cells).some((c) => c.itemCount > 0 || c.score !== null)
+    );
+    const base = visibleOnly.length > 0 ? [...visibleOnly] : [...model.rows];
     base.sort((a, b) => {
       if (sortBy === "name") return a.label.localeCompare(b.label);
       if (sortBy === "conflicts") {
@@ -165,7 +169,7 @@ export function ConfidenceHeatmap({
               aria-label="Sort heatmap rows"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="min-h-[40px] px-3 glass-input text-xs"
+              className="min-h-[40px] px-3 glass-input text-[13.5px]"
             >
               <option value="lowest">Lowest confidence first</option>
               <option value="conflicts">Most conflicts &amp; fires</option>
@@ -177,7 +181,7 @@ export function ConfidenceHeatmap({
               type="button"
               aria-pressed={mobileCards}
               onClick={() => setMobileCards((v) => !v)}
-              className="sm:hidden min-h-[40px] px-3 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+              className="sm:hidden min-h-[40px] px-3 glass-pill inline-flex items-center gap-1.5 text-[13.5px] font-medium"
             >
               {mobileCards ? (
                 <>
@@ -197,7 +201,7 @@ export function ConfidenceHeatmap({
 
       {/* Compact Legend Strip */}
       {!compact && (
-        <div className="px-4 py-2 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--color-text-secondary)]">
+        <div className="px-4 py-2 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--color-text-secondary)]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {(
               [
@@ -217,7 +221,7 @@ export function ConfidenceHeatmap({
                 <span key={b} className="inline-flex items-center gap-1">
                   <span
                     aria-hidden="true"
-                    className={`w-3.5 h-3 rounded border inline-flex items-center justify-center text-[9px] font-mono ${m.patternClass ?? ""}`}
+                    className={`w-3.5 h-3 rounded border inline-flex items-center justify-center text-xs font-mono ${m.patternClass ?? ""}`}
                     style={{
                       backgroundColor: m.bgVar,
                       borderColor: m.borderVar,
@@ -251,14 +255,14 @@ export function ConfidenceHeatmap({
             >
               <div className="flex items-start justify-between gap-2 min-w-0">
                 <div className="min-w-0">
-                  <div className="text-xs font-medium truncate">{row.label}</div>
+                  <div className="text-[13.5px] font-medium truncate">{row.label}</div>
                   {row.subLabel && (
-                    <div className="text-[11px] text-[var(--color-text-muted)] truncate">
+                    <div className="text-[13px] text-[var(--color-text-muted)] truncate">
                       {row.subLabel}
                     </div>
                   )}
                 </div>
-                <span className="font-mono text-xs font-semibold tabular-nums shrink-0">
+                <span className="font-mono text-[13.5px] font-semibold tabular-nums shrink-0">
                   {formatPct(row.overallScore)}
                 </span>
               </div>
@@ -280,8 +284,8 @@ export function ConfidenceHeatmap({
                           selectedCellKey === cell.key ? "var(--color-action-primary)" : meta.borderVar,
                       }}
                     >
-                      <span className="text-[10px] opacity-85 truncate">{col.shortLabel}</span>
-                      <span className="text-xs font-mono font-semibold tabular-nums">
+                      <span className="text-[13px] opacity-85 truncate">{col.shortLabel}</span>
+                      <span className="text-[13.5px] font-mono font-semibold tabular-nums">
                         {meta.glyph} {cell.score !== null ? formatPct(cell.score) : meta.shortLabel}
                       </span>
                     </button>
@@ -294,14 +298,14 @@ export function ConfidenceHeatmap({
       ) : null}
 
       {/* Primary Semantic Table Heatmap Matrix */}
-      <div className={`overflow-x-auto ${mobileCards ? "hidden sm:block" : ""}`}>
+      <div className={`overflow-x-auto lg:overflow-x-visible ${mobileCards ? "hidden sm:block" : ""}`}>
         <table
           role="grid"
           aria-label="Account confidence matrix"
-          className="w-full text-left border-collapse min-w-[680px]"
+          className="w-full text-left border-collapse"
         >
           <thead>
-            <tr className="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs">
+            <tr className="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[13.5px]">
               <th
                 scope="col"
                 className="sticky left-0 z-20 bg-[var(--color-surface-elevated)] px-3.5 py-3 font-medium min-w-[200px] max-w-[260px] border-r border-[var(--color-border-subtle)]"
@@ -359,11 +363,11 @@ export function ConfidenceHeatmap({
                         </button>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className={`truncate ${depth > 0 ? "text-xs" : "text-xs font-medium"} text-[var(--color-text-primary)]`}>
+                        <div className={`truncate ${depth > 0 ? "text-[13.5px]" : "text-[13.5px] font-medium"} text-[var(--color-text-primary)]`}>
                           {row.label}
                         </div>
                         {row.subLabel && (
-                          <div className="text-[11px] text-[var(--color-text-muted)] truncate">
+                          <div className="text-[13px] text-[var(--color-text-muted)] truncate">
                             {row.subLabel}
                             {typeof row.arrInrLakhs === "number" && depth === 0 && (
                               <span className="font-mono tabular-nums"> · INR {row.arrInrLakhs.toFixed(1)}L</span>
@@ -376,7 +380,7 @@ export function ConfidenceHeatmap({
 
                   <td className="px-2 py-1.5 text-center border-r border-[var(--color-border-subtle)]">
                     <div
-                      className="mx-auto w-[62px] py-1 px-1.5 rounded-lg border text-[11px] font-mono font-semibold tabular-nums"
+                      className="mx-auto w-[62px] py-1 px-1.5 rounded-lg border text-[13px] font-mono font-semibold tabular-nums"
                       style={{
                         color: overallMeta.inkVar,
                         backgroundColor: overallMeta.bgVar,
@@ -446,7 +450,7 @@ export function ConfidenceHeatmap({
                           }}
                           className={`relative w-full ${
                             compact ? "min-h-[44px]" : "min-h-[50px]"
-                          } px-2 py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-[var(--color-action-primary)] focus-visible:outline-offset-1 ${
+                          } px-2 py-1.5 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors duration-120 focus-visible:outline-2 focus-visible:outline-[var(--color-border-focus)] focus-visible:outline-offset-1 ${
                             meta.patternClass ?? ""
                           }`}
                           style={{
@@ -460,7 +464,7 @@ export function ConfidenceHeatmap({
                               : undefined,
                           }}
                         >
-                          <div className="flex items-center gap-1 text-xs font-mono font-semibold tabular-nums leading-none">
+                          <div className="flex items-center gap-1 text-[13.5px] font-mono font-semibold tabular-nums leading-none">
                             {cell.bucket === "fire" ? (
                               <Flame className="w-3 h-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                             ) : cell.bucket === "conflict" ? (
@@ -484,13 +488,13 @@ export function ConfidenceHeatmap({
                               )}
                             </div>
                           ) : (
-                            <span className="text-[10px] leading-none opacity-85">
+                            <span className="text-[13px] leading-none opacity-85">
                               {cell.coverageState === "CHECKED_NONE_FOUND" ? "None found" : "Not checked"}
                             </span>
                           )}
 
                           {showDeltas && typeof cell.delta === "number" && cell.delta !== 0 && (
-                            <span className="absolute top-0.5 right-1 text-[9px] font-mono tabular-nums font-semibold">
+                            <span className="absolute top-0.5 right-1 text-[13px] font-mono tabular-nums font-semibold">
                               {cell.delta > 0 ? `+${cell.delta}` : cell.delta}
                             </span>
                           )}
@@ -509,14 +513,14 @@ export function ConfidenceHeatmap({
       <div
         role="tooltip"
         aria-live="polite"
-        className="px-4 py-2.5 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] text-xs flex flex-wrap items-center justify-between gap-2 min-h-[40px]"
+        className="px-4 py-2.5 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] text-[13.5px] flex flex-wrap items-center justify-between gap-2 min-h-[40px]"
       >
         {hoveredCell ? (
           <>
             <span className="font-medium text-[var(--color-text-primary)] truncate">
               {hoveredCell.label}
             </span>
-            <span className="font-mono text-[11px] text-[var(--color-text-secondary)] tabular-nums flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+            <span className="font-mono text-[13px] text-[var(--color-text-secondary)] tabular-nums flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
               <span>Score: {formatPct(hoveredCell.score)}</span>
               <span>Items: {hoveredCell.itemCount}</span>
               {hoveredCell.aiCount > 0 && <span>AI: {hoveredCell.aiCount}</span>}

@@ -44,16 +44,18 @@ export function ConfidenceSummaryStrip({
   return (
     <section
       aria-label="Graph confidence summary"
-      className="glass-card p-4 space-y-3.5"
+      className="glass-card px-4 py-3 space-y-2.5"
     >
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-3 rounded-2xl bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] min-w-0">
-          <div className="text-xs text-[var(--color-text-secondary)]">Average confidence</div>
-          <div className="mt-1 text-2xl kpi-number text-[var(--color-text-primary)]">
-            {summary.totalScored > 0 ? formatPct(summary.avgConfidence) : "—"}
+      <div className="grid grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2.5">
+        <div className="px-3.5 py-2.5 rounded-lg bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] min-w-0 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-medium text-[var(--color-text-secondary)]">Average confidence</div>
+            <div className="text-xs font-mono text-[var(--color-text-muted)] tabular-nums">
+              {visibleNodes} of {totalNodes} shown
+            </div>
           </div>
-          <div className="text-[11px] font-mono text-[var(--color-text-muted)] tabular-nums">
-            {visibleNodes} of {totalNodes} nodes shown
+          <div className="text-[24px] leading-none kpi-number text-[var(--color-text-primary)] shrink-0">
+            {summary.totalScored > 0 ? formatPct(summary.avgConfidence) : "—"}
           </div>
         </div>
 
@@ -61,35 +63,39 @@ export function ConfidenceSummaryStrip({
           type="button"
           aria-pressed={activeBucket === "low"}
           onClick={() => toggle("low")}
-          className={`p-3 rounded-2xl border text-left min-w-0 transition-colors ${
+          className={`px-3.5 py-2.5 rounded-lg border text-left min-w-0 flex items-center justify-between gap-2 transition-colors ${
             activeBucket === "low"
               ? "border-[var(--color-heat-1-border)] bg-[var(--color-heat-1-bg)] text-[var(--color-heat-1-ink)]"
               : "bg-[var(--color-surface-recessed)] border-[var(--color-border-subtle)] hover:border-[var(--color-border-strong)]"
           }`}
         >
-          <div className="text-xs opacity-90">Needs attention (&lt;75%)</div>
-          <div className="mt-1 text-2xl kpi-number">{lowTotal}</div>
-          <div className="text-[11px] font-mono opacity-80 tabular-nums">
-            {summary.veryLowCount} critical · {summary.lowCount} low
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-medium opacity-90">Needs attention</div>
+            <div className="text-xs font-mono opacity-85 tabular-nums">
+              {summary.veryLowCount} crit · {summary.lowCount} low
+            </div>
           </div>
+          <div className="text-[24px] leading-none kpi-number shrink-0">{lowTotal}</div>
         </button>
 
         <button
           type="button"
           aria-pressed={activeBucket === "conflict" || activeBucket === "fire"}
           onClick={() => toggle("conflict")}
-          className={`p-3 rounded-2xl border text-left min-w-0 transition-colors ${
+          className={`px-3.5 py-2.5 rounded-lg border text-left min-w-0 flex items-center justify-between gap-2 transition-colors ${
             activeBucket === "conflict"
               ? "border-[var(--color-heat-conflict-border)] bg-[var(--color-heat-conflict-bg)] text-[var(--color-heat-conflict-ink)]"
               : "bg-[var(--color-surface-recessed)] border-[var(--color-border-subtle)] hover:border-[var(--color-border-strong)]"
           }`}
         >
-          <div className="text-xs opacity-90">Conflicts &amp; P1 fires</div>
-          <div className="mt-1 text-2xl kpi-number">
-            {summary.conflictCount + summary.fireCount}
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-medium opacity-90">Conflicts &amp; fires</div>
+            <div className="text-xs font-mono opacity-85 tabular-nums">
+              {summary.conflictCount} conf · {summary.fireCount} fire
+            </div>
           </div>
-          <div className="text-[11px] font-mono opacity-80 tabular-nums">
-            {summary.conflictCount} conflict · {summary.fireCount} fire
+          <div className="text-[24px] leading-none kpi-number shrink-0">
+            {summary.conflictCount + summary.fireCount}
           </div>
         </button>
 
@@ -97,26 +103,28 @@ export function ConfidenceSummaryStrip({
           type="button"
           aria-pressed={activeBucket === "ai"}
           onClick={() => toggle("ai")}
-          className={`p-3 rounded-2xl border text-left min-w-0 transition-colors ${
+          className={`px-3.5 py-2.5 rounded-lg border text-left min-w-0 flex items-center justify-between gap-2 transition-colors ${
             activeBucket === "ai"
               ? "border-[var(--color-heat-2-border)] bg-[var(--color-heat-2-bg)] text-[var(--color-heat-2-ink)]"
               : "bg-[var(--color-surface-recessed)] border-[var(--color-border-subtle)] hover:border-[var(--color-border-strong)]"
           }`}
         >
-          <div className="text-xs opacity-90">AI guesses &amp; stale</div>
-          <div className="mt-1 text-2xl kpi-number">{aiTotal}</div>
-          <div className="text-[11px] font-mono opacity-80 tabular-nums">
-            {summary.staleCount} stale (&gt;90d)
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-medium opacity-90">AI guesses</div>
+            <div className="text-xs font-mono opacity-85 tabular-nums">
+              {summary.staleCount} stale (&gt;90d)
+            </div>
           </div>
+          <div className="text-[24px] leading-none kpi-number shrink-0">{aiTotal}</div>
         </button>
       </div>
 
-      {/* Interactive 5-Bucket Confidence Distribution Bar */}
-      <div className="space-y-2">
+      {/* Interactive 5-Bucket Confidence Distribution Bar + Compact Band Chips */}
+      <div className="flex flex-col xl:flex-row xl:items-center gap-2.5">
         <div
           role="group"
           aria-label="Filter by confidence band"
-          className="flex h-3 w-full rounded-full overflow-hidden border border-[var(--color-border-frosted)] bg-[var(--color-surface-recessed)]"
+          className="flex h-2.5 xl:w-56 shrink-0 rounded-full overflow-hidden border border-[var(--color-border-frosted)] bg-[var(--color-surface-recessed)]"
         >
           {segments.map((seg) => {
             if (seg.count === 0) return null;
@@ -142,7 +150,7 @@ export function ConfidenceSummaryStrip({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex-1 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
@@ -184,10 +192,10 @@ export function ConfidenceSummaryStrip({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onBucketChange(active && chip.id !== "all" ? "all" : chip.id)}
-                  className={`min-h-[34px] px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11px] font-medium border tabular-nums ${
+                  className={`min-h-[32px] px-3 rounded-md inline-flex items-center gap-1.5 text-[13px] font-medium border tabular-nums ${
                     active
                       ? "bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] border-[var(--color-action-primary)]"
-                      : "glass-pill text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                      : "bg-[var(--color-surface-subtle)] border-[var(--color-border-frosted)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)]"
                   }`}
                 >
                   {chip.icon}
@@ -201,9 +209,9 @@ export function ConfidenceSummaryStrip({
             <button
               type="button"
               onClick={() => onBucketChange("all")}
-              className="text-[11px] font-medium underline text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+              className="text-xs font-medium underline text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
             >
-              Clear band filter
+              Clear band
             </button>
           )}
         </div>

@@ -393,6 +393,8 @@ export interface TimelineMilestone {
   category: "Commercial" | "Support" | "Statutory" | "Stewardship";
   accountId: string;
   ingestedAt?: string | null;
+  kind?: "valid" | "recorded" | "both";
+  count?: number;
 }
 
 export interface GlobalGraphResponse {

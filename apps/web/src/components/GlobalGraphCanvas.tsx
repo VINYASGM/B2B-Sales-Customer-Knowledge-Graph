@@ -217,9 +217,9 @@ function GlobalGraphInner({
       data: {
         isHull: true,
         label: (
-          <div className="px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] flex items-center justify-between gap-2">
+          <div className="px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] flex items-center justify-between gap-2">
             <span className="truncate">{b.label}</span>
-            <span className="font-mono text-[10px] text-[var(--color-text-muted)] tabular-nums shrink-0">
+            <span className="font-mono text-xs text-[var(--color-text-muted)] tabular-nums shrink-0">
               {b.count}
             </span>
           </div>
@@ -228,7 +228,7 @@ function GlobalGraphInner({
       style: {
         width: b.width,
         height: b.height,
-        borderRadius: 24,
+        borderRadius: 14,
         background: "var(--color-cluster-hull-bg)",
         border: "1px dashed var(--color-cluster-hull-border)",
         pointerEvents: "none",
@@ -290,7 +290,7 @@ function GlobalGraphInner({
                 </span>
                 <div className="min-w-0 flex-1">
                   <div
-                    className="text-[11px] flex items-center justify-between gap-1.5"
+                    className="text-xs flex items-center justify-between gap-1.5"
                     style={{
                       color: confStyle ? confStyle.color : "var(--color-text-muted)",
                     }}
@@ -312,7 +312,7 @@ function GlobalGraphInner({
                   </div>
                   {(n.statutoryId || n.role) && (
                     <div
-                      className="text-[11px] font-mono truncate opacity-85"
+                      className="text-xs font-mono truncate opacity-85"
                       style={{
                         color: confStyle ? confStyle.color : "var(--color-text-secondary)",
                       }}
@@ -347,7 +347,7 @@ function GlobalGraphInner({
           width: nodeWidth,
           minHeight: nodeHeight,
           padding: "8px 10px",
-          borderRadius: isPerson ? 24 : n.tier === "COMMERCIAL_GROUP" ? 18 : 14,
+          borderRadius: isPerson ? 12 : n.tier === "COMMERCIAL_GROUP" ? 12 : 10,
           background: confStyle
             ? confStyle.background
             : isSelected
@@ -441,7 +441,7 @@ function GlobalGraphInner({
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      void fitView({ padding: 0.14, duration: 220 });
+      void fitView({ padding: 0.08, maxZoom: 1.0, duration: 220 });
     }, 60);
     return () => window.clearTimeout(timer);
   }, [layoutMode, egoHops, graphFingerprint, fitView]);
@@ -484,7 +484,7 @@ function GlobalGraphInner({
           const m = getBucketMeta(b);
           return (
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono tabular-nums border"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono tabular-nums border"
               style={{
                 color: m.inkVar,
                 backgroundColor: m.bgVar,
@@ -517,9 +517,9 @@ function GlobalGraphInner({
   });
 
   return (
-    <div className="space-y-3">
-      {/* Toolbar */}
-      <div className="glass-card p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+    <div className="glass-card overflow-hidden flex flex-col">
+      {/* Integrated Graph Toolbar */}
+      <div className="px-3.5 py-2.5 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-raised)] flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <LiquidSegmentedControl
             ariaLabel="Graph layout mode"
@@ -561,7 +561,7 @@ function GlobalGraphInner({
             aria-label="Filter node level"
             value={tierFilter}
             onChange={(e) => setTierFilter(e.target.value)}
-            className="min-h-[40px] px-3 glass-input text-xs"
+            className="h-[34px] px-2.5 glass-input text-[13px]"
           >
             <option value="all">All levels</option>
             <option value="COMMERCIAL_GROUP">Groups</option>
@@ -572,10 +572,10 @@ function GlobalGraphInner({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <div className="relative">
             <Search
-              className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
+              className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
               aria-hidden="true"
             />
             <input
@@ -584,7 +584,7 @@ function GlobalGraphInner({
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Search node, PAN, role…"
-              className="min-h-[40px] pl-8 pr-3 w-44 sm:w-52 glass-input text-xs"
+              className="h-[34px] pl-8 pr-2.5 w-40 sm:w-48 glass-input text-[13px]"
             />
           </div>
 
@@ -592,10 +592,10 @@ function GlobalGraphInner({
             type="button"
             aria-pressed={showAllEdgeLabels}
             onClick={() => setShowAllEdgeLabels((v) => !v)}
-            className={`min-h-[40px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-medium border ${
+            className={`h-[34px] px-2.5 rounded-lg inline-flex items-center gap-1.5 text-[13px] font-medium border ${
               showAllEdgeLabels
-                ? "bg-[var(--color-surface-interactive)] border-[var(--color-border-active)]"
-                : "glass-pill"
+                ? "bg-[var(--color-surface-interactive)] border-[var(--color-border-active)] text-[var(--color-text-primary)]"
+                : "btn-secondary"
             }`}
           >
             <Tag className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -605,7 +605,7 @@ function GlobalGraphInner({
           <button
             type="button"
             onClick={() => void fitView({ padding: 0.14, duration: 220 })}
-            className="min-h-[40px] px-3 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+            className="h-[34px] px-2.5 btn-secondary inline-flex items-center gap-1.5 text-[13px]"
           >
             <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
             <span>Fit</span>
@@ -615,7 +615,7 @@ function GlobalGraphInner({
             type="button"
             aria-pressed={showMiniMap}
             onClick={() => setShowMiniMap((prev) => !prev)}
-            className="min-h-[40px] px-3 glass-pill inline-flex items-center gap-1.5 text-xs font-medium"
+            className="h-[34px] px-2.5 btn-secondary inline-flex items-center gap-1.5 text-[13px]"
           >
             <span>{showMiniMap ? "Hide map" : "Show map"}</span>
           </button>
@@ -624,10 +624,10 @@ function GlobalGraphInner({
             type="button"
             aria-pressed={showTable}
             onClick={() => setShowTable((prev) => !prev)}
-            className={`min-h-[40px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-medium border ${
+            className={`h-[34px] px-2.5 rounded-lg inline-flex items-center gap-1.5 text-[13px] font-medium border ${
               showTable
                 ? "bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] border-[var(--color-action-primary)]"
-                : "glass-pill"
+                : "btn-secondary"
             }`}
           >
             <TableIcon className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -636,65 +636,16 @@ function GlobalGraphInner({
         </div>
       </div>
 
-      {/* Live Status + Legend */}
-      <div className="glass-panel rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
-        {colorBy === "confidence" ? (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            {(["very_low", "low", "moderate", "high", "verified", "conflict", "fire"] as const).map(
-              (b) => {
-                const m = getBucketMeta(b);
-                return (
-                  <span key={b} className="inline-flex items-center gap-1.5">
-                    <span
-                      aria-hidden="true"
-                      className={`w-3.5 h-3 rounded border ${m.patternClass ?? ""}`}
-                      style={{
-                        backgroundColor: m.bgVar,
-                        borderColor: m.borderVar,
-                        borderStyle: b === "conflict" ? "dashed" : "solid",
-                      }}
-                    />
-                    <span>{m.shortLabel}</span>
-                  </span>
-                );
-              }
-            )}
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-0.5 bg-[var(--color-status-observed)]" aria-hidden="true" />
-              <span>Observed link</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-0.5 border-b border-dashed border-[var(--color-status-inference)]" aria-hidden="true" />
-              <span>AI guess</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--color-status-danger)]" aria-hidden="true" />
-              <span>Urgent fire</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-[var(--color-status-warning)]" aria-hidden="true" />
-              <span>Conflict</span>
-            </span>
-          </div>
-        )}
-        <span aria-live="polite" className="font-mono text-[11px] tabular-nums">
-          {visibleNodesData.length} nodes · {visibleEdgesData.length} links
-        </span>
-      </div>
-
       {/* Canvas + Non-Blocking Docked Quick Inspector */}
       <div
-        className={`grid grid-cols-1 gap-3 ${
+        className={`grid grid-cols-1 ${
           selectedNode ? "xl:grid-cols-[minmax(0,1fr)_320px]" : ""
         }`}
       >
         <div
           className={`${
-            compactHeight ? "h-[52svh] min-h-[380px]" : "h-[62svh] min-h-[420px]"
-          } glass-card overflow-hidden relative bg-[var(--color-canvas-bg)]`}
+            compactHeight ? "h-[58svh] min-h-[420px]" : "h-[calc(100svh-310px)] min-h-[460px]"
+          } overflow-hidden relative bg-[var(--color-canvas-bg)]`}
           aria-label="Full knowledge graph canvas"
         >
           {visibleNodesData.length === 0 ? (
@@ -707,9 +658,10 @@ function GlobalGraphInner({
               colorMode={theme}
               nodes={flowNodes}
               edges={flowEdges}
-              minZoom={0.16}
+              minZoom={0.08}
               maxZoom={2.2}
               fitView
+              fitViewOptions={{ padding: 0.08, maxZoom: 1.0 }}
               onNodeMouseEnter={(_, node) => {
                 if (!(node.data as { isHull?: boolean })?.isHull) setHoveredNodeId(node.id);
               }}
@@ -733,13 +685,13 @@ function GlobalGraphInner({
                   pannable
                   zoomable
                   ariaLabel="Graph overview map"
-                  bgColor={theme === "dark" ? "#141326" : "#ffffff"}
-                  maskColor={theme === "dark" ? "rgba(11, 10, 22, 0.72)" : "rgba(228, 233, 242, 0.68)"}
-                  maskStrokeColor={theme === "dark" ? "#8b70ff" : "#5b3fe8"}
+                  bgColor={theme === "dark" ? "#121c2c" : "#ffffff"}
+                  maskColor={theme === "dark" ? "rgba(13, 20, 32, 0.68)" : "rgba(23, 35, 56, 0.08)"}
+                  maskStrokeColor={theme === "dark" ? "#3cb4ac" : "#147d78"}
                   maskStrokeWidth={2}
-                  nodeBorderRadius={4}
+                  nodeBorderRadius={3}
                   nodeStrokeColor="transparent"
-                  style={{ width: 196, height: 132, marginBottom: 26, borderRadius: 12 }}
+                  style={{ width: 184, height: 122, marginBottom: 18, borderRadius: 8 }}
                   nodeColor={(n) => {
                     if ((n.data as { isHull?: boolean })?.isHull) return "transparent";
                     const raw = n.data?.raw as GraphNodeData | undefined;
@@ -752,27 +704,78 @@ function GlobalGraphInner({
         </div>
 
         {selectedNode && (
-          <NodeQuickInspector
-            node={selectedNode}
-            edges={graph.edges}
-            allNodes={graph.nodes}
-            onClose={() => onSelectNode(null)}
-            onFocusNode={zoomToNode}
-            onFocusEgo={(id) => {
-              onSelectNode(id);
-              onLayoutModeChange("ego");
-              setEgoHops(1);
-            }}
-            onOpenProof={onInspectNode}
-          />
+          <div className="border-t xl:border-t-0 xl:border-l border-[var(--color-border-subtle)] bg-[var(--color-surface-raised)]">
+            <NodeQuickInspector
+              node={selectedNode}
+              edges={graph.edges}
+              allNodes={graph.nodes}
+              onClose={() => onSelectNode(null)}
+              onFocusNode={zoomToNode}
+              onFocusEgo={(id) => {
+                onSelectNode(id);
+                onLayoutModeChange("ego");
+                setEgoHops(1);
+              }}
+              onOpenProof={onInspectNode}
+            />
+          </div>
         )}
+      </div>
+
+      {/* Integrated Legend & Live Status Footer */}
+      <div className="px-4 py-2 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
+        {colorBy === "confidence" ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            {(["very_low", "low", "moderate", "high", "verified", "conflict", "fire"] as const).map(
+              (b) => {
+                const m = getBucketMeta(b);
+                return (
+                  <span key={b} className="inline-flex items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className={`w-3 h-2.5 rounded-[3px] border ${m.patternClass ?? ""}`}
+                      style={{
+                        backgroundColor: m.bgVar,
+                        borderColor: m.borderVar,
+                        borderStyle: b === "conflict" ? "dashed" : "solid",
+                      }}
+                    />
+                    <span>{m.shortLabel}</span>
+                  </span>
+                );
+              }
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3.5 h-0.5 bg-[var(--color-status-observed)]" aria-hidden="true" />
+              <span>Observed link</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3.5 h-0.5 border-b border-dashed border-[var(--color-status-inference)]" aria-hidden="true" />
+              <span>AI guess</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--color-status-danger)]" aria-hidden="true" />
+              <span>Urgent fire</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-[var(--color-status-warning)]" aria-hidden="true" />
+              <span>Conflict</span>
+            </span>
+          </div>
+        )}
+        <span aria-live="polite" className="font-mono text-xs tabular-nums">
+          {visibleNodesData.length} nodes · {visibleEdgesData.length} links
+        </span>
       </div>
 
       {/* Keyboard-Navigable Synchronized Table */}
       {showTable && (
         <section
           aria-label="Accessible graph nodes table"
-          className="glass-card overflow-x-auto max-h-[360px] overflow-y-auto"
+          className="border-t border-[var(--color-border-subtle)] overflow-x-auto lg:overflow-x-visible"
         >
           <table className="w-full text-left border-collapse text-sm">
             <thead className="sticky top-0 bg-[var(--color-surface-elevated)] border-b border-[var(--color-border-subtle)] text-xs z-10">

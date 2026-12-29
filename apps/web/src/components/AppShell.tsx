@@ -42,6 +42,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     signals,
     matches,
     flags,
+    approvedDraftIds,
+    dismissedSignalIds,
+    dismissedMatchIds,
+    dismissedFlagIds,
     theme,
     toggleTheme,
     searchOpen,
@@ -57,9 +61,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [quickQuery, setQuickQuery] = useState("");
 
   const pendingStewardship =
-    matches.filter((m) => m.status === "pending").length +
-    flags.filter((f) => f.status === "open").length;
-  const actionableSignals = signals.filter((s) => s.actionable).length;
+    matches.filter((m) => m.status === "pending" && !dismissedMatchIds.includes(m.id)).length +
+    flags.filter((f) => f.status === "open" && !dismissedFlagIds.includes(f.id)).length;
+  const actionableSignals = signals.filter(
+    (s) =>
+      !dismissedSignalIds.includes(s.id) &&
+      s.actionable &&
+      !approvedDraftIds.includes(s.id) &&
+      !approvedDraftIds.includes(s.accountId)
+  ).length;
 
   const filteredAccounts = useMemo(() => {
     const q = quickQuery.trim().toLowerCase();
@@ -95,86 +105,72 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setNavPill({ top: el.offsetTop, height: el.offsetHeight, ready: true });
   }, [isActive]);
 
+  const activeNavLabel = useMemo(() => {
+    const match = NAV_ITEMS.find((item) => isActive(item.href));
+    if (pathname.startsWith("/accounts/")) return "Account Brief";
+    return match?.label ?? "Workspace";
+  }, [isActive, pathname]);
+
   return (
     <div className="min-h-[100svh] flex flex-col lg:flex-row text-[var(--color-text-primary)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--color-action-primary)] focus:text-[var(--color-text-on-action)] focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--color-action-primary)] focus:text-[var(--color-text-on-action)] focus:font-medium"
       >
         Skip to main area
       </a>
 
-      {/* Desktop Left Frosted Glass Rail */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 lg:m-4 lg:mr-0 glass-card bg-[var(--color-surface-sidebar)] overflow-hidden">
-        <div className="p-5 border-b border-[var(--color-border-subtle)]">
-          <div className="flex items-center justify-between gap-2">
-            <Link href="/" className="flex items-center gap-2.5 font-medium text-sm tracking-tight min-w-0">
-              <span
-                aria-hidden="true"
-                className="w-2.5 h-2.5 rounded-full shrink-0"
-                style={{ backgroundColor: "var(--color-brand-spot)" }}
-              />
-              <span className="truncate">Customer Hub</span>
-            </Link>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "light" ? "Use dark mode" : "Use light mode"}
-              className="w-9 h-9 rounded-full inline-flex items-center justify-center bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] hover:opacity-90 shrink-0"
-            >
-              {theme === "light" ? (
-                <Moon className="w-4 h-4" strokeWidth={1.5} />
-              ) : (
-                <Sun className="w-4 h-4" strokeWidth={1.5} />
-              )}
-            </button>
-          </div>
-          <p className="mt-1.5 text-xs text-[var(--color-text-secondary)]">
-            Safe mode · Works offline
-          </p>
-          {principal ? (
-            <div className="mt-2 pt-2 border-t border-[var(--color-border-subtle)] flex items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
-              <span className="truncate" title={`${principal.tenantId}:${principal.userId}`}>
-                {principal.userId} ({principal.tenantId})
-              </span>
-              <button
-                type="button"
-                onClick={() => void logoutAndPurge()}
-                className="underline hover:text-[var(--color-text-primary)] shrink-0"
-              >
-                Sign out
-              </button>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="p-4">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="w-full min-h-[42px] px-3.5 flex items-center justify-between gap-2 glass-input text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)]"
+      {/* Desktop Left Enterprise Navy Rail */}
+      <aside
+        className="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 lg:sticky lg:top-0 lg:h-[100svh] border-r"
+        style={{
+          backgroundColor: "var(--color-surface-sidebar)",
+          borderColor: "var(--color-sidebar-border)",
+          color: "var(--color-sidebar-text)",
+        }}
+      >
+        <div
+          className="h-14 px-5 border-b flex items-center justify-between gap-2 shrink-0"
+          style={{ borderColor: "var(--color-sidebar-border)" }}
+        >
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 font-semibold text-[16px] tracking-tight min-w-0"
+            style={{ color: "var(--color-sidebar-text)" }}
           >
-            <span className="inline-flex items-center gap-2 truncate">
-              <Search className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              <span className="truncate">Find account or PAN…</span>
-            </span>
-            <kbd className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)]">
-              ⌘K
-            </kbd>
-          </button>
+            <span
+              aria-hidden="true"
+              className="w-2.5 h-2.5 rounded-[3px] shrink-0"
+              style={{ backgroundColor: "var(--color-sidebar-accent)" }}
+            />
+            <span className="truncate">ThinkGraph</span>
+          </Link>
+          <span
+            className="text-xs font-mono px-2 py-0.5 rounded border shrink-0"
+            style={{
+              backgroundColor: "var(--color-sidebar-input-bg)",
+              borderColor: "var(--color-sidebar-input-border)",
+              color: "var(--color-sidebar-text-muted)",
+            }}
+          >
+            Offline
+          </span>
         </div>
 
-        <nav aria-label="Main menu" className="relative flex-1 px-3 py-1 space-y-1">
+        <nav aria-label="Main menu" className="relative flex-1 px-3 py-2.5 space-y-0.5">
           {navPill.ready && (
             <span
               aria-hidden="true"
-              className="liquid-glass-nav-pill pointer-events-none absolute left-3 right-3 top-0 rounded-full"
+              className="liquid-glass-nav-pill pointer-events-none absolute left-3 right-3 top-0 rounded-lg"
               style={{
                 height: `${navPill.height}px`,
                 transform: `translate3d(0, ${navPill.top}px, 0)`,
               }}
             >
-              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 w-1 h-4 rounded-full bg-[var(--color-action-primary)]" />
+              <span
+                className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r"
+                style={{ backgroundColor: "var(--color-sidebar-accent)" }}
+              />
             </span>
           )}
           {NAV_ITEMS.map((item) => {
@@ -195,18 +191,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative z-10 min-h-[44px] px-4 rounded-full flex items-center justify-between text-sm transition-colors ${
-                  active
-                    ? "font-medium text-[var(--color-text-primary)]"
-                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-interactive)] hover:text-[var(--color-text-primary)]"
+                className={`relative z-10 min-h-[38px] px-3 rounded-lg flex items-center justify-between text-[14.5px] transition-colors ${
+                  active ? "font-medium" : "hover:bg-white/5"
                 }`}
+                style={{
+                  color: active ? "var(--color-sidebar-text)" : "var(--color-sidebar-text-muted)",
+                }}
               >
-                <span className="inline-flex items-center gap-2.5 pl-2">
-                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                <span className="inline-flex items-center gap-2.5 pl-1">
+                  <Icon
+                    className="w-4 h-4 shrink-0"
+                    strokeWidth={1.6}
+                    style={active ? { color: "var(--color-sidebar-accent)" } : undefined}
+                  />
                   <span>{item.label}</span>
                 </span>
                 {badge > 0 && (
-                  <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)]">
+                  <span
+                    className="text-xs font-mono font-medium tabular-nums px-2 py-0.5 rounded-full"
+                    style={{
+                      backgroundColor: "var(--color-accent-teal)",
+                      color: "#ffffff",
+                    }}
+                  >
                     {badge}
                   </span>
                 )}
@@ -215,43 +222,72 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="p-4 m-3 rounded-2xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-subtle)] text-xs">
-          <div className="font-medium text-[var(--color-text-primary)]">Rohan Deshmukh</div>
-          <div className="text-[var(--color-text-secondary)] mt-0.5">
-            Sales · West & South India
+        <div
+          className="p-3.5 border-t space-y-2.5 shrink-0"
+          style={{ borderColor: "var(--color-sidebar-border)" }}
+        >
+          {principal ? (
+            <div
+              className="px-2.5 py-2 rounded-lg border flex items-center justify-between gap-2 text-xs"
+              style={{
+                backgroundColor: "var(--color-sidebar-input-bg)",
+                borderColor: "var(--color-sidebar-border)",
+                color: "var(--color-sidebar-text-muted)",
+              }}
+            >
+              <span className="truncate" title={`${principal.tenantId}:${principal.userId}`}>
+                {principal.userId} ({principal.tenantId})
+              </span>
+              <button
+                type="button"
+                onClick={() => void logoutAndPurge()}
+                className="underline shrink-0 font-medium"
+                style={{ color: "var(--color-sidebar-text)" }}
+              >
+                Sign out
+              </button>
+            </div>
+          ) : null}
+          <div className="px-2.5 text-xs">
+            <div className="font-medium" style={{ color: "var(--color-sidebar-text)" }}>
+              Rohan Deshmukh
+            </div>
+            <div className="mt-0.5" style={{ color: "var(--color-sidebar-text-muted)" }}>
+              Sales · West &amp; South India
+            </div>
           </div>
         </div>
       </aside>
 
-      {/* Mobile Sticky Frosted Header */}
-      <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between gap-2 glass-panel border-b border-[var(--color-border-frosted)]">
-        <Link href="/" className="flex items-center gap-2 font-medium text-sm truncate min-w-0">
+      {/* Mobile Sticky Header */}
+      <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between gap-2 bg-[var(--color-surface-raised)] border-b border-[var(--color-border-frosted)]">
+        <Link href="/" className="flex items-center gap-2 font-semibold text-sm truncate min-w-0">
           <span
             aria-hidden="true"
-            className="w-2.5 h-2.5 rounded-full shrink-0"
+            className="w-2.5 h-2.5 rounded-[3px] shrink-0"
             style={{ backgroundColor: "var(--color-brand-spot)" }}
           />
-          <span className="truncate">Knowledge Graph</span>
+          <span className="truncate">ThinkGraph</span>
         </Link>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <Link
             href="/graph"
             aria-label="Knowledge Graph"
-            className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
+            className="w-9 h-9 rounded-lg btn-secondary inline-flex items-center justify-center"
           >
             <Network className="w-4 h-4" strokeWidth={1.5} />
           </Link>
           <Link
             href="/whitespace"
             aria-label="Sales gaps"
-            className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
+            className="w-9 h-9 rounded-lg btn-secondary inline-flex items-center justify-center"
           >
             <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
           </Link>
           <Link
             href="/onboarding"
             aria-label="Import data"
-            className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
+            className="w-9 h-9 rounded-lg btn-secondary inline-flex items-center justify-center"
           >
             <UploadCloud className="w-4 h-4" strokeWidth={1.5} />
           </Link>
@@ -259,7 +295,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Find accounts"
-            className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
+            className="w-9 h-9 rounded-lg btn-secondary inline-flex items-center justify-center"
           >
             <Search className="w-4 h-4" strokeWidth={1.5} />
           </button>
@@ -267,7 +303,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Use dark mode" : "Use light mode"}
-            className="w-10 h-10 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] inline-flex items-center justify-center"
+            className="w-9 h-9 rounded-lg btn-primary inline-flex items-center justify-center"
           >
             {theme === "light" ? (
               <Moon className="w-4 h-4" strokeWidth={1.5} />
@@ -278,50 +314,91 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main
-        id="main-content"
-        className="flex-1 min-w-0 pb-24 lg:pb-10 px-4 py-5 sm:px-6 lg:px-8 max-w-[1360px] w-full mx-auto"
-      >
-        {!isDemoMode && authStatus === "unauthenticated" && !pathname.startsWith("/auth/") ? (
-          <div className="glass-card p-6 max-w-lg mx-auto mt-12 space-y-4">
-            <h1 className="text-lg font-medium text-[var(--color-text-primary)]">Sign in to Customer Hub</h1>
-            <p className="text-xs text-[var(--color-text-secondary)]">
-              Sign in with your work account to see your company’s customers.
-            </p>
-            {authError ? (
-              <p role="alert" className="text-xs text-[var(--color-status-danger)]">
-                {authError}
+      {/* Right Column: Desktop Utility Top Bar + Main Content */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="hidden lg:flex sticky top-0 z-20 h-14 px-8 items-center justify-between gap-4 bg-[var(--color-surface-raised)] border-b border-[var(--color-border-frosted)] shrink-0">
+          <div className="flex items-center gap-2 text-[15px] min-w-0">
+            <span className="text-[var(--color-text-secondary)]">Customer Hub</span>
+            <span className="text-[var(--color-text-disabled)]" aria-hidden="true">/</span>
+            <span className="font-semibold text-[var(--color-text-primary)] truncate">
+              {activeNavLabel}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="h-9 px-3.5 w-72 btn-secondary flex items-center justify-between gap-2 text-[14px] text-[var(--color-text-secondary)] font-normal"
+            >
+              <span className="inline-flex items-center gap-2 truncate">
+                <Search className="w-4 h-4 shrink-0" strokeWidth={1.6} />
+                <span className="truncate">Find account or PAN…</span>
+              </span>
+              <kbd className="text-xs font-mono px-1.5 py-0.5 rounded border border-[var(--color-border-frosted)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)]">
+                ⌘K
+              </kbd>
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "Use dark mode" : "Use light mode"}
+              title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              className="w-9 h-9 btn-secondary inline-flex items-center justify-center shrink-0"
+            >
+              {theme === "light" ? (
+                <Moon className="w-4 h-4" strokeWidth={1.5} />
+              ) : (
+                <Sun className="w-4 h-4" strokeWidth={1.5} />
+              )}
+            </button>
+          </div>
+        </header>
+
+        <main
+          id="main-content"
+          className="flex-1 min-w-0 pb-24 lg:pb-10 px-4 py-5 sm:px-6 lg:px-8 lg:py-6 max-w-[1520px] w-full mx-auto"
+        >
+          {!isDemoMode && authStatus === "unauthenticated" && !pathname.startsWith("/auth/") ? (
+            <div className="glass-card p-7 max-w-lg mx-auto mt-14 space-y-4">
+              <h1 className="text-[22px] font-semibold text-[var(--color-text-primary)]">Sign in to Customer Hub</h1>
+              <p className="text-sm text-[var(--color-text-secondary)]">
+                Sign in with your work account to see your company’s customers.
               </p>
-            ) : null}
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => void login()}
-                className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
-              >
-                Sign in with work email
-              </button>
-              {isDevStubAuthEnabled() ? (
+              {authError ? (
+                <p role="alert" className="text-sm text-[var(--color-status-danger)]">
+                  {authError}
+                </p>
+              ) : null}
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 <button
                   type="button"
-                  onClick={() => void loginWithDevStub()}
-                  className="min-h-[44px] px-5 rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] text-sm font-medium hover:bg-[var(--color-surface-elevated)]"
+                  onClick={() => void login()}
+                  className="min-h-[42px] px-5 btn-primary text-sm"
                 >
-                  Test sign-in (local)
+                  Sign in with work email
                 </button>
-              ) : null}
+                {isDevStubAuthEnabled() ? (
+                  <button
+                    type="button"
+                    onClick={() => void loginWithDevStub()}
+                    className="min-h-[42px] px-5 btn-secondary text-sm"
+                  >
+                    Test sign-in (local)
+                  </button>
+                ) : null}
+              </div>
             </div>
-          </div>
-        ) : (
-          children
-        )}
-      </main>
+          ) : (
+            children
+          )}
+        </main>
+      </div>
 
-      {/* Mobile Bottom Frosted Tab Bar */}
+      {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Phone menu"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-[var(--color-border-frosted)] grid grid-cols-4"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--color-surface-raised)] border-t border-[var(--color-border-frosted)] grid grid-cols-4"
         style={{ paddingBottom: "max(0.25rem, env(safe-area-inset-bottom))" }}
       >
         {NAV_ITEMS.slice(0, 4).map((item) => {
@@ -332,9 +409,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+              className={`min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-xs font-medium ${
                 active
-                  ? "text-[var(--color-action-primary)]"
+                  ? "text-[var(--color-accent-teal)]"
                   : "text-[var(--color-text-secondary)]"
               }`}
             >
@@ -348,17 +425,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Global Quick Search Dialog */}
       <Dialog.Root open={searchOpen} onOpenChange={setSearchOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0B0A16]/70 backdrop-blur-sm" />
-          <Dialog.Content className="fixed z-50 top-[12%] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-lg glass-card p-5">
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)]" />
+          <Dialog.Content className="fixed z-50 top-[12%] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-lg glass-card p-5" style={{ boxShadow: "var(--shadow-popover)" }}>
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--color-border-subtle)]">
-              <Dialog.Title className="text-sm font-medium">
+              <Dialog.Title className="text-[15px] font-semibold">
                 Jump to an Account
               </Dialog.Title>
               <Dialog.Close asChild>
                 <button
                   type="button"
                   aria-label="Close search"
-                  className="w-9 h-9 rounded-full glass-pill inline-flex items-center justify-center hover:bg-[var(--color-surface-raised)]"
+                  className="w-8 h-8 rounded-lg btn-secondary inline-flex items-center justify-center"
                 >
                   <X className="w-4 h-4" strokeWidth={1.5} />
                 </button>
@@ -374,7 +451,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
               placeholder="Type a name, PAN, GSTIN, or city…"
-              className="mt-3 w-full min-h-[44px] px-3.5 glass-input text-sm"
+              className="mt-3 w-full min-h-[42px] px-3.5 glass-input text-sm"
             />
             <ul className="mt-3 max-h-64 overflow-y-auto divide-y divide-[var(--color-border-subtle)]">
               {filteredAccounts.map((acc) => (
@@ -386,7 +463,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       setQuickQuery("");
                       router.push(`/accounts/${acc.id}`);
                     }}
-                    className="w-full text-left py-2.5 px-2.5 rounded-xl hover:bg-[var(--color-surface-subtle)] flex items-center justify-between gap-3 min-h-[44px]"
+                    className="w-full text-left py-2.5 px-2.5 rounded-lg hover:bg-[var(--color-surface-subtle)] flex items-center justify-between gap-3 min-h-[44px]"
                   >
                     <div className="min-w-0">
                       <div className="text-sm font-medium truncate">{acc.name}</div>
@@ -395,7 +472,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       </div>
                     </div>
                     {acc.activeFire.hasFire && (
-                      <span className="shrink-0 text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
+                      <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-md bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
                         Urgent issue
                       </span>
                     )}

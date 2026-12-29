@@ -35,9 +35,9 @@ export function MonochromeTrendCard() {
   }, [accounts, matches]);
 
   const width = 320;
-  const height = 110;
-  const padX = 16;
-  const padY = 14;
+  const height = 74;
+  const padX = 18;
+  const padY = 12;
   const maxVal = 100;
 
   const coords = points.map((pt, i) => {
@@ -46,7 +46,7 @@ export function MonochromeTrendCard() {
       points.length === 1
         ? width / 2
         : padX + (i / denom) * (width - padX * 2);
-    const y = height - padY - (pt.value / maxVal) * (height - padY * 2);
+    const y = height - 18 - (pt.value / maxVal) * (height - padY - 18);
     return { ...pt, x, y };
   });
 
@@ -57,52 +57,34 @@ export function MonochromeTrendCard() {
   const areaPath =
     coords.length > 1
       ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${
-          height - padY
-        } L ${coords[0].x.toFixed(1)} ${height - padY} Z`
+          height - 18
+        } L ${coords[0].x.toFixed(1)} ${height - 18} Z`
       : "";
 
   return (
-    <div className="glass-card p-5 relative space-y-3">
+    <div className="glass-card p-4 flex flex-col justify-between gap-2">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="text-xs font-medium text-[var(--color-text-secondary)]">
+          <div className="text-[14px] font-medium text-[var(--color-text-secondary)]">
             Checked accounts
           </div>
-          <div className="text-3xl kpi-number mt-0.5">
+          <div className="text-[30px] leading-tight kpi-number mt-0.5">
             {accounts.length === 0 ? "—" : `${coveragePct.toFixed(1)}%`}
           </div>
         </div>
-        <span className="glass-pill px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]">
-          {accounts.length} {accounts.length === 1 ? "Account" : "Accounts"}
+        <span className="text-[13px] px-2.5 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] font-medium text-[var(--color-text-secondary)]">
+          {accounts.length} {accounts.length === 1 ? "account" : "accounts"}
         </span>
       </div>
 
-      {showCallout && accounts.length > 0 && (
-        <div className="glass-panel rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-          <span className="text-[var(--color-text-primary)]">
-            {pendingCount > 0
-              ? `${pendingCount} possible duplicate${pendingCount === 1 ? "" : "s"} waiting for review.`
-              : "All accounts look clean. No duplicates waiting."}
-          </span>
-          <button
-            type="button"
-            onClick={() => setShowCallout(false)}
-            aria-label="Hide note"
-            className="w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-[var(--color-surface-recessed)] shrink-0"
-          >
-            <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </button>
-        </div>
-      )}
-
       {coords.length === 0 ? (
-        <div className="h-28 flex items-center justify-center text-xs text-[var(--color-text-secondary)]">
+        <div className="h-[68px] flex items-center justify-center text-xs text-[var(--color-text-secondary)]">
           No accounts added yet.
         </div>
       ) : (
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-28 overflow-visible"
+          className="w-full h-[68px] overflow-visible"
           role="img"
           aria-label={`Checked accounts at ${coveragePct.toFixed(1)}%`}
         >
@@ -119,8 +101,8 @@ export function MonochromeTrendCard() {
                 y1="0"
                 x2="0"
                 y2="6"
-                stroke="var(--color-action-primary)"
-                strokeOpacity="0.18"
+                stroke="var(--color-accent-teal)"
+                strokeOpacity="0.14"
                 strokeWidth="1.5"
               />
             </pattern>
@@ -141,16 +123,16 @@ export function MonochromeTrendCard() {
               <circle
                 cx={c.x}
                 cy={c.y}
-                r="3.5"
+                r="3.2"
                 fill="var(--color-surface-raised)"
                 stroke="var(--color-accent-mint)"
                 strokeWidth="2"
               />
               <text
                 x={c.x}
-                y={height - 1}
+                y={height - 2}
                 textAnchor="middle"
-                fontSize="9"
+                fontSize="12"
                 fill="var(--color-text-muted)"
               >
                 {c.label}
@@ -158,6 +140,24 @@ export function MonochromeTrendCard() {
             </g>
           ))}
         </svg>
+      )}
+
+      {showCallout && accounts.length > 0 && (
+        <div className="pt-2 border-t border-[var(--color-border-subtle)] flex items-center justify-between gap-2 text-[13px]">
+          <span className="text-[var(--color-text-secondary)]">
+            {pendingCount > 0
+              ? `${pendingCount} possible duplicate${pendingCount === 1 ? "" : "s"} waiting.`
+              : "All accounts look clean."}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowCallout(false)}
+            aria-label="Hide note"
+            className="w-5 h-5 rounded inline-flex items-center justify-center hover:bg-[var(--color-surface-subtle)] shrink-0"
+          >
+            <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+          </button>
+        </div>
       )}
     </div>
   );
@@ -199,40 +199,44 @@ export function MonochromeBarCard() {
   }, [accounts]);
 
   return (
-    <div className="glass-card p-5 space-y-3">
+    <div className="glass-card p-4 flex flex-col justify-between gap-2">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="text-xs font-medium text-[var(--color-text-secondary)]">
+          <div className="text-[14px] font-medium text-[var(--color-text-secondary)]">
             GSTIN branches
           </div>
-          <div className="text-3xl kpi-number mt-0.5">{totalUnits}</div>
+          <div className="text-[30px] leading-tight kpi-number mt-0.5">{totalUnits}</div>
         </div>
-        <span className="glass-pill px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]">
-          {stateBars.length} {stateBars.length === 1 ? "State" : "States"}
+        <span className="text-[13px] px-2.5 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] font-medium text-[var(--color-text-secondary)]">
+          {stateBars.length} {stateBars.length === 1 ? "state" : "states"}
         </span>
       </div>
 
       {stateBars.length === 0 ? (
-        <div className="h-28 flex items-center justify-center text-xs text-[var(--color-text-secondary)]">
+        <div className="h-[68px] flex items-center justify-center text-xs text-[var(--color-text-secondary)]">
           No GSTIN branches added yet.
         </div>
       ) : (
-        <div className="pt-2 grid grid-cols-4 gap-4 items-end h-28">
+        <div className="grid grid-cols-4 gap-3 items-end h-[68px]">
           {stateBars.map((item) => (
-            <div key={item.label} className="flex flex-col items-center gap-2 h-full justify-end">
-              <div className="w-2.5 h-20 rounded-full bg-[var(--color-surface-recessed)] flex items-end overflow-hidden">
+            <div key={item.label} className="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div className="w-3 h-11 rounded-sm bg-[var(--color-surface-subtle)] flex items-end overflow-hidden">
                 <div
-                  className="w-full rounded-full bg-gradient-to-t from-[var(--color-action-primary)] to-[var(--color-accent-cyan)]"
+                  className="w-full rounded-sm bg-[var(--color-accent-teal)]"
                   style={{ height: `${item.pct}%` }}
                 />
               </div>
-              <span className="text-[10px] font-mono text-[var(--color-text-muted)]">
+              <span className="text-xs font-mono text-[var(--color-text-muted)] tabular-nums">
                 {item.label} ({item.count})
               </span>
             </div>
           ))}
         </div>
       )}
+
+      <div className="pt-2 border-t border-[var(--color-border-subtle)] text-[13px] text-[var(--color-text-secondary)]">
+        Distinct state registrations
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { use, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -80,28 +80,6 @@ export default function AccountBriefPage({
     [account]
   );
 
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [tabPill, setTabPill] = useState<{ left: number; width: number; ready: boolean }>({
-    left: 0,
-    width: 0,
-    ready: false,
-  });
-
-  const measureTab = useCallback(() => {
-    const el = tabRefs.current[activeTab];
-    if (!el) return;
-    setTabPill({ left: el.offsetLeft, width: el.offsetWidth, ready: true });
-  }, [activeTab]);
-
-  useLayoutEffect(() => {
-    measureTab();
-  }, [measureTab]);
-
-  useEffect(() => {
-    window.addEventListener("resize", measureTab);
-    return () => window.removeEventListener("resize", measureTab);
-  }, [measureTab]);
-
   if (!account) {
     return (
       <div className="glass-card p-8 text-center space-y-3">
@@ -167,11 +145,11 @@ export default function AccountBriefPage({
     bundle?.sources[0] ?? (selectedProvId ? account.provenance[selectedProvId] ?? null : null);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="text-xs text-[var(--color-text-secondary)] flex flex-wrap items-center gap-1.5">
+      <nav aria-label="Breadcrumb" className="text-[13px] text-[var(--color-text-secondary)] flex flex-wrap items-center gap-1.5">
         <Link href="/" className="hover:text-[var(--color-text-primary)] hover:underline inline-flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.6} />
           <span>Accounts</span>
         </Link>
         <span>/</span>
@@ -180,31 +158,32 @@ export default function AccountBriefPage({
         <span className="text-[var(--color-text-primary)] font-medium">{account.name}</span>
       </nav>
 
-      {/* Layer 1: 5-Second Scan Header */}
-      <header className="glass-card p-6 space-y-4">
+      {/* Layer 1: Crisp Customer Identity Header */}
+      <header className="glass-card p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-          <div className="space-y-2 min-w-0">
-            <h1>{account.name}</h1>
-            <div className="text-xs text-[var(--color-text-secondary)] flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="space-y-2.5 min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h1>{account.name}</h1>
+              <span className="text-sm font-mono tabular-nums font-medium text-[var(--color-accent-teal)]">
+                INR {account.arrInrLakhs.toFixed(1)}L / yr
+              </span>
+            </div>
+            <div className="text-[13.5px] text-[var(--color-text-secondary)] flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>{account.industry}</span>
               <span>·</span>
               <span>{account.region}</span>
               <span>·</span>
               <span>Owner: {account.owner}</span>
-              <span>·</span>
-              <span className="font-mono tabular-nums font-medium text-[var(--color-text-primary)]">
-                Yearly sales: INR {account.arrInrLakhs.toFixed(1)}L
-              </span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="glass-pill text-xs font-mono px-2.5 py-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)]">
                 PAN {account.hierarchy.pan}
               </span>
-              <span className="glass-pill text-xs font-mono px-2.5 py-0.5">
+              <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)]">
                 GSTIN {account.hierarchy.gstin}
               </span>
               {account.hierarchy.cin && (
-                <span className="glass-pill text-xs font-mono px-2.5 py-0.5">
+                <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)]">
                   CIN {account.hierarchy.cin}
                 </span>
               )}
@@ -221,7 +200,7 @@ export default function AccountBriefPage({
                   focalNode?.id
                 )
               }
-              className="min-h-[44px] px-4 glass-pill inline-flex items-center gap-1.5 text-sm font-medium"
+              className="min-h-[40px] px-4 btn-secondary inline-flex items-center gap-1.5 text-[13.5px]"
             >
               <Flag className="w-4 h-4" strokeWidth={1.5} />
               <span>Report issue</span>
@@ -229,57 +208,60 @@ export default function AccountBriefPage({
           </div>
         </div>
 
-        {/* Circuit Breaker 1: Active Operational Fire */}
-        {account.activeFire.hasFire && (
-          <div
-            role="alert"
-            className="p-4 rounded-2xl border border-[var(--color-status-danger)] bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <div className="flex items-start gap-2.5">
-              <AlertOctagon className="w-5 h-5 shrink-0 mt-0.5" strokeWidth={1.5} />
-              <div className="text-sm">
-                <div className="font-medium">
-                  Urgent issue ({account.activeFire.ticketId} · {account.activeFire.severity})
+        {/* Circuit Breakers grouped calmly inside identity header */}
+        {(account.activeFire.hasFire || account.contestedCluster.isContested) && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+            {account.activeFire.hasFire && (
+              <div
+                role="alert"
+                className="p-3.5 rounded-lg border border-[var(--color-status-danger)]/40 bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="flex items-start gap-2.5">
+                  <AlertOctagon className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.6} />
+                  <div className="text-[13px]">
+                    <div className="font-semibold">
+                      Urgent issue ({account.activeFire.ticketId} · {account.activeFire.severity})
+                    </div>
+                    <p className="text-xs mt-0.5">{account.activeFire.summary}</p>
+                  </div>
                 </div>
-                <p className="text-xs mt-0.5">{account.activeFire.summary}</p>
+                <button
+                  type="button"
+                  onClick={() => setFireAcknowledged((v) => !v)}
+                  className="min-h-[34px] px-3.5 btn-primary text-xs shrink-0"
+                >
+                  {fireAcknowledged ? "Unblocked — noted" : "I saw this"}
+                </button>
               </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setFireAcknowledged((v) => !v)}
-              className="min-h-[40px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium shrink-0 hover:opacity-90"
-            >
-              {fireAcknowledged ? "Unblocked — noted" : "I saw this"}
-            </button>
-          </div>
-        )}
+            )}
 
-        {/* Circuit Breaker 2: Contested Cluster */}
-        {account.contestedCluster.isContested && (
-          <div
-            role="status"
-            className="p-4 rounded-2xl border border-[var(--color-status-warning)] bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <div className="flex items-start gap-2.5">
-              <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" strokeWidth={1.5} />
-              <div className="text-sm">
-                <div className="font-medium">
-                  Needs review — totals may change (v{account.contestedCluster.resolutionVersion})
+            {account.contestedCluster.isContested && (
+              <div
+                role="status"
+                className="p-3.5 rounded-lg border border-[var(--color-status-warning)]/40 bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.6} />
+                  <div className="text-[13px]">
+                    <div className="font-semibold">
+                      Needs review — totals may change (v{account.contestedCluster.resolutionVersion})
+                    </div>
+                    <p className="text-xs mt-0.5">{account.contestedCluster.reason}</p>
+                  </div>
                 </div>
-                <p className="text-xs mt-0.5">{account.contestedCluster.reason}</p>
+                <Link
+                  href="/stewardship"
+                  className="min-h-[34px] px-3.5 btn-secondary inline-flex items-center justify-center text-xs shrink-0"
+                >
+                  Review in Fix data
+                </Link>
               </div>
-            </div>
-            <Link
-              href="/stewardship"
-              className="min-h-[40px] px-4 inline-flex items-center justify-center rounded-full glass-pill text-[var(--color-text-primary)] text-xs font-medium shrink-0"
-            >
-              Review in Fix data
-            </Link>
+            )}
           </div>
         )}
       </header>
 
-      {/* Shared Dual Bi-Temporal Bar driving KPIs, claims, mini-graph, history, and activity together */}
+      {/* Shared Slim Dual Bi-Temporal Bar */}
       <BiTemporalControlBar
         asOf={asOf}
         systemAsOf={systemAsOf}
@@ -290,22 +272,12 @@ export default function AccountBriefPage({
         compact
       />
 
-      {/* Layer 2: Structured Tabs */}
-      <Tabs.Root value={activeTab} onValueChange={setTab} className="space-y-4">
+      {/* Layer 2: Crisp Enterprise Underline Tabs (fixes white-on-white active label bug) */}
+      <Tabs.Root value={activeTab} onValueChange={setTab} className="space-y-5">
         <Tabs.List
           aria-label="Account sections"
-          className="liquid-glass-track relative inline-flex items-center gap-1 p-1.5 rounded-full overflow-x-auto max-w-full"
+          className="flex flex-wrap items-center gap-x-2 gap-y-0 border-b border-[var(--color-border-frosted)] max-w-full"
         >
-          {tabPill.ready && (
-            <span
-              aria-hidden="true"
-              className="liquid-glass-thumb pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full"
-              style={{
-                width: `${tabPill.width}px`,
-                transform: `translate3d(${tabPill.left}px, 0, 0)`,
-              }}
-            />
-          )}
           {[
             { id: "brief", label: "Summary & people" },
             { id: "graph", label: "Company tree" },
@@ -316,83 +288,90 @@ export default function AccountBriefPage({
           ].map((tab) => (
             <Tabs.Trigger
               key={tab.id}
-              ref={(el) => {
-                tabRefs.current[tab.id] = el;
-              }}
               value={tab.id}
-              className="relative z-10 min-h-[38px] px-4 rounded-full text-sm font-medium data-[state=active]:text-[var(--color-text-on-action)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] whitespace-nowrap transition-colors duration-150"
+              className="tg-tab-trigger"
             >
               {tab.label}
             </Tabs.Trigger>
           ))}
         </Tabs.List>
 
-        <Tabs.Content value="brief" className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <section className="lg:col-span-2 space-y-3" aria-labelledby="claims-heading">
-              <h2 id="claims-heading">Key facts</h2>
-              <div className="grid grid-cols-1 gap-3">
-                {account.claims.map((claim) => (
-                  <div
-                    key={claim.id}
-                    className="glass-card p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
-                  >
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">
-                          {claim.label}
-                        </span>
-                        <EpistemicBadge kind={claim.epistemic} />
-                        {claim.diffState && claim.diffState !== "unchanged" && (
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)]">
-                            {claim.diffState}
-                          </span>
-                        )}
-                        {claim.staleOver90d && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
-                            <Clock className="w-3 h-3" strokeWidth={1.5} />
-                            <span>Over 90 days old</span>
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm font-medium">{claim.value}</p>
-                      <p className="text-xs font-mono text-[var(--color-text-secondary)]">
-                        Last checked: {claim.lastVerifiedAt}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => openEvidence(claim.provenanceId, claim.label)}
-                      className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium shrink-0"
-                    >
-                      <FileSearch className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      <span>See proof</span>
-                    </button>
-                  </div>
-                ))}
-                {account.claims.length === 0 && (
-                  <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-                    No facts recorded on or before the selected time-travel date.
-                  </div>
-                )}
+        <Tabs.Content value="brief" className="space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+            {/* Primary Left Column: Key Facts as clean hairline rows inside 1 card */}
+            <section className="lg:col-span-2 glass-card overflow-hidden" aria-labelledby="claims-heading">
+              <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between gap-2">
+                <h2 id="claims-heading" className="text-[16px] font-semibold">Key facts</h2>
+                <span className="text-xs text-[var(--color-text-secondary)] tabular-nums">
+                  {account.claims.length} verified records
+                </span>
               </div>
+              {account.claims.length === 0 ? (
+                <div className="p-6 text-sm text-[var(--color-text-secondary)]">
+                  No facts recorded on or before the selected time-travel date.
+                </div>
+              ) : (
+                <ul className="divide-y divide-[var(--color-border-subtle)]">
+                  {account.claims.map((claim) => (
+                    <li
+                      key={claim.id}
+                      className="px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 hover:bg-[var(--color-surface-recessed)]/60"
+                    >
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">
+                            {claim.label}
+                          </span>
+                          <EpistemicBadge kind={claim.epistemic} />
+                          {claim.diffState && claim.diffState !== "unchanged" && (
+                            <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)]">
+                              {claim.diffState}
+                            </span>
+                          )}
+                          {claim.staleOver90d && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
+                              <Clock className="w-3 h-3" strokeWidth={1.5} />
+                              <span>Over 90 days old</span>
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[15.5px] font-medium text-[var(--color-text-primary)]">{claim.value}</p>
+                        <p className="text-[13px] font-mono text-[var(--color-text-secondary)]">
+                          Last checked: {claim.lastVerifiedAt}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openEvidence(claim.provenanceId, claim.label)}
+                        className="min-h-[34px] px-3 btn-secondary inline-flex items-center gap-1.5 text-[13px] shrink-0"
+                      >
+                        <FileSearch className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span>See proof</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
 
-            <div className="space-y-5">
-              <section aria-labelledby="coverage-heading" className="glass-card p-5 space-y-3">
-                <h2 id="coverage-heading" className="text-sm font-medium">
-                  Sources checked
-                </h2>
-                <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+            {/* Right Supporting Rail: Sources Checked + Draft Email */}
+            <div className="space-y-4 lg:sticky lg:top-20">
+              <section aria-labelledby="coverage-heading" className="glass-card overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)]">
+                  <h2 id="coverage-heading" className="text-[15px] font-semibold">
+                    Sources checked
+                  </h2>
+                </div>
+                <ul className="divide-y divide-[var(--color-border-subtle)] text-[14px]">
                   {account.coverageChecks.map((chk) => (
-                    <li key={chk.source} className="py-2.5 flex items-center justify-between gap-2">
-                      <span className="font-medium">{chk.source}</span>
+                    <li key={chk.source} className="px-5 py-2.5 flex items-center justify-between gap-2">
+                      <span className="font-medium text-[var(--color-text-primary)]">{chk.source}</span>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] ${
+                        className={`px-2 py-0.5 rounded-md font-mono text-xs shrink-0 ${
                           chk.state === "VERIFIED"
                             ? "bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)]"
                             : chk.state === "CHECKED_NONE_FOUND"
-                              ? "glass-pill text-[var(--color-text-secondary)]"
+                              ? "bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] text-[var(--color-text-secondary)]"
                               : "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]"
                         }`}
                       >
@@ -409,21 +388,21 @@ export default function AccountBriefPage({
 
               <section aria-labelledby="draft-heading" className="glass-card p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 id="draft-heading" className="text-sm font-medium">
-                    Draft email (needs your OK)
+                  <h2 id="draft-heading" className="text-[15px] font-semibold">
+                    Draft email
                   </h2>
                   <EpistemicBadge kind="AI_INFERENCE" />
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] text-xs space-y-1.5">
-                  <div className="font-medium">{account.draftOutreach.subject}</div>
+                <div className="p-3.5 rounded-lg bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] text-[14px] space-y-1.5">
+                  <div className="font-medium text-[var(--color-text-primary)]">{account.draftOutreach.subject}</div>
                   <p className="text-[var(--color-text-secondary)] leading-relaxed">
                     {account.draftOutreach.body}
                   </p>
                 </div>
 
                 {isDraftApproved ? (
-                  <div className="p-3 rounded-2xl bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)] text-xs font-medium flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                  <div className="p-3 rounded-lg bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)] text-[13px] font-medium flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.6} />
                     <span>Approved by {account.owner}. Ready for you to send.</span>
                   </div>
                 ) : (
@@ -431,10 +410,10 @@ export default function AccountBriefPage({
                     type="button"
                     disabled={outreachBlocked}
                     onClick={() => approveDraft(account.id)}
-                    className={`min-h-[44px] w-full px-5 inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium ${
+                    className={`min-h-[40px] w-full px-4 inline-flex items-center justify-center gap-2 text-sm ${
                       outreachBlocked
-                        ? "glass-pill text-[var(--color-text-secondary)] cursor-not-allowed"
-                        : "bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] hover:opacity-90"
+                        ? "btn-secondary text-[var(--color-text-secondary)] cursor-not-allowed"
+                        : "btn-primary"
                     }`}
                   >
                     <Send className="w-4 h-4" strokeWidth={1.5} />
@@ -447,51 +426,56 @@ export default function AccountBriefPage({
             </div>
           </div>
 
-          <section aria-labelledby="committee-heading" className="space-y-3">
-            <h2 id="committee-heading">Key people & contact rules</h2>
-            <div className="glass-card overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
-                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-xs">
+          <section aria-labelledby="committee-heading" className="glass-card overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between gap-2">
+              <h2 id="committee-heading" className="text-[16px] font-semibold">Key people &amp; contact rules</h2>
+              <span className="text-xs text-[var(--color-text-secondary)] tabular-nums">
+                {account.stakeholders.length} contacts
+              </span>
+            </div>
+            <div className="overflow-x-auto lg:overflow-x-visible">
+              <table className="w-full text-left border-collapse text-[14.5px]">
+                <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-[13px] text-[var(--color-text-secondary)]">
                   <tr>
-                    <th scope="col" className="px-4 py-3 font-medium">Name</th>
+                    <th scope="col" className="px-5 py-3 font-medium">Name</th>
                     <th scope="col" className="px-4 py-3 font-medium">Role</th>
                     <th scope="col" className="px-4 py-3 font-medium">Email</th>
                     <th scope="col" className="px-4 py-3 font-medium">Contact status</th>
-                    <th scope="col" className="px-4 py-3 font-medium text-right">Proof</th>
+                    <th scope="col" className="px-5 py-3 font-medium text-right">Proof</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-subtle)]">
                   {account.stakeholders.map((stk) => (
                     <tr key={stk.id} className="hover:bg-[var(--color-surface-recessed)]">
-                      <td className="px-4 py-3 font-medium">{stk.name}</td>
-                      <td className="px-4 py-3 text-xs text-[var(--color-text-secondary)]">
+                      <td className="px-5 py-3 font-medium text-[var(--color-text-primary)]">{stk.name}</td>
+                      <td className="px-4 py-3 text-[13px] text-[var(--color-text-secondary)]">
                         {stk.role} · {stk.department}
                       </td>
                       <td className="px-4 py-3 font-mono text-xs">{stk.email}</td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap items-center gap-1.5">
                           {stk.suppressed ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
                               <ShieldAlert className="w-3.5 h-3.5" strokeWidth={1.5} />
                               <span>Do not contact ({stk.suppressionReason})</span>
                             </span>
                           ) : (
-                            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)]">
+                            <span className="text-xs px-2 py-0.5 rounded-md bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)]">
                               {stk.consentTag}
                             </span>
                           )}
                           {stk.staleOver90d && (
-                            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
+                            <span className="text-xs px-2 py-0.5 rounded-md bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
                               Over 90 days old
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-5 py-3 text-right">
                         <button
                           type="button"
                           onClick={() => openEvidence(stk.provenanceId, stk.name, `person:${stk.id}`)}
-                          className="min-h-[34px] px-3 glass-pill text-xs font-medium"
+                          className="min-h-[32px] px-3 btn-secondary text-xs"
                         >
                           See proof
                         </button>
@@ -535,102 +519,132 @@ export default function AccountBriefPage({
         <Tabs.Content value="activity" className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Invoices */}
-            <section className="glass-card p-5 space-y-3">
-              <h2 className="text-sm font-medium">Invoices ({account.invoices?.length ?? 0})</h2>
-              {(account.invoices ?? []).length === 0 ? (
-                <p className="text-xs text-[var(--color-text-secondary)]">No invoices active at this date.</p>
-              ) : (
-                <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
-                  {(account.invoices ?? []).map((inv) => (
-                    <li key={inv.id} className="py-2.5 flex items-center justify-between gap-3">
-                      <div>
-                        <div className="font-medium font-mono">{inv.number} · INR {inv.amountInrLakhs.toFixed(1)}L</div>
-                        <div className="text-[var(--color-text-secondary)]">{inv.status} · issued {inv.issuedAt}</div>
-                      </div>
-                      <button type="button" onClick={() => openEvidence(inv.provenanceId, `Invoice ${inv.number}`)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <section className="glass-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between">
+                <h2 className="text-[15px] font-semibold">Invoices</h2>
+                <span className="text-xs font-mono text-[var(--color-text-secondary)]">{account.invoices?.length ?? 0}</span>
+              </div>
+              <div className="px-5 py-2">
+                {(account.invoices ?? []).length === 0 ? (
+                  <p className="py-4 text-[13px] text-[var(--color-text-secondary)]">No invoices active at this date.</p>
+                ) : (
+                  <ul className="divide-y divide-[var(--color-border-subtle)] text-[14px]">
+                    {(account.invoices ?? []).map((inv) => (
+                      <li key={inv.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium font-mono">{inv.number} · INR {inv.amountInrLakhs.toFixed(1)}L</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{inv.status} · issued {inv.issuedAt}</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(inv.provenanceId, `Invoice ${inv.number}`)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </section>
 
             {/* Contracts */}
-            <section className="glass-card p-5 space-y-3">
-              <h2 className="text-sm font-medium">Contracts ({account.contracts?.length ?? 0})</h2>
-              {(account.contracts ?? []).length === 0 ? (
-                <p className="text-xs text-[var(--color-text-secondary)]">No contracts active at this date.</p>
-              ) : (
-                <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
-                  {(account.contracts ?? []).map((ctr) => (
-                    <li key={ctr.id} className="py-2.5 flex items-center justify-between gap-3">
-                      <div>
-                        <div className="font-medium">{ctr.title}</div>
-                        <div className="text-[var(--color-text-secondary)]">{ctr.status} · INR {ctr.valueInrLakhs.toFixed(1)}L · {ctr.paymentTerms}</div>
-                      </div>
-                      <button type="button" onClick={() => openEvidence(ctr.provenanceId, ctr.title)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <section className="glass-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between">
+                <h2 className="text-[15px] font-semibold">Contracts</h2>
+                <span className="text-xs font-mono text-[var(--color-text-secondary)]">{account.contracts?.length ?? 0}</span>
+              </div>
+              <div className="px-5 py-2">
+                {(account.contracts ?? []).length === 0 ? (
+                  <p className="py-4 text-[13px] text-[var(--color-text-secondary)]">No contracts active at this date.</p>
+                ) : (
+                  <ul className="divide-y divide-[var(--color-border-subtle)] text-[14px]">
+                    {(account.contracts ?? []).map((ctr) => (
+                      <li key={ctr.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium">{ctr.title}</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{ctr.status} · INR {ctr.valueInrLakhs.toFixed(1)}L · {ctr.paymentTerms}</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(ctr.provenanceId, ctr.title)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </section>
 
             {/* Deals & Tenders */}
-            <section className="glass-card p-5 space-y-3">
-              <h2 className="text-sm font-medium">Deals ({account.deals?.length ?? 0}) & Tenders ({account.tenders?.length ?? 0})</h2>
-              <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
-                {(account.deals ?? []).map((dl) => (
-                  <li key={dl.id} className="py-2.5 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-medium">{dl.title}</div>
-                      <div className="text-[var(--color-text-secondary)]">{dl.stage} · INR {dl.amountInrLakhs.toFixed(1)}L</div>
-                    </div>
-                    <button type="button" onClick={() => openEvidence(dl.provenanceId, dl.title)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                  </li>
-                ))}
-                {(account.tenders ?? []).map((tn) => (
-                  <li key={tn.id} className="py-2.5 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-medium font-mono">{tn.referenceId} ({tn.portal})</div>
-                      <div className="text-[var(--color-text-secondary)]">{tn.title} · INR {tn.valueInrLakhs.toFixed(1)}L</div>
-                    </div>
-                    <button type="button" onClick={() => openEvidence(tn.provenanceId, tn.referenceId)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                  </li>
-                ))}
-              </ul>
+            <section className="glass-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between">
+                <h2 className="text-[15px] font-semibold">Deals &amp; Tenders</h2>
+                <span className="text-xs font-mono text-[var(--color-text-secondary)]">{(account.deals?.length ?? 0) + (account.tenders?.length ?? 0)}</span>
+              </div>
+              <div className="px-5 py-2">
+                {(account.deals?.length ?? 0) + (account.tenders?.length ?? 0) === 0 ? (
+                  <p className="py-4 text-[13px] text-[var(--color-text-secondary)]">No deals or tenders recorded at this date.</p>
+                ) : (
+                  <ul className="divide-y divide-[var(--color-border-subtle)] text-[14px]">
+                    {(account.deals ?? []).map((dl) => (
+                      <li key={dl.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium">{dl.title}</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{dl.stage} · INR {dl.amountInrLakhs.toFixed(1)}L</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(dl.provenanceId, dl.title)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                    {(account.tenders ?? []).map((tn) => (
+                      <li key={tn.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium font-mono">{tn.referenceId} ({tn.portal})</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{tn.title} · INR {tn.valueInrLakhs.toFixed(1)}L</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(tn.provenanceId, tn.referenceId)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </section>
 
             {/* Tickets, BOM & Communications */}
-            <section className="glass-card p-5 space-y-3">
-              <h2 className="text-sm font-medium">Tickets, BOM & Messages</h2>
-              <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
-                {(account.tickets ?? []).map((tk) => (
-                  <li key={tk.id} className="py-2.5 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-medium font-mono">{tk.ticketRef} · {tk.severity} ({tk.status})</div>
-                      <div className="text-[var(--color-text-secondary)]">{tk.summary}</div>
-                    </div>
-                    <button type="button" onClick={() => openEvidence(tk.provenanceId, tk.ticketRef)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                  </li>
-                ))}
-                {(account.bomItems ?? []).map((bm) => (
-                  <li key={bm.id} className="py-2.5 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-medium font-mono">{bm.partNumber} ({bm.lifecycleStatus}) × {bm.quantity}</div>
-                      <div className="text-[var(--color-text-secondary)]">{bm.description}{bm.replacementPart ? ` → ${bm.replacementPart}` : ""}</div>
-                    </div>
-                    <button type="button" onClick={() => openEvidence(bm.provenanceId, bm.partNumber)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                  </li>
-                ))}
-                {(account.communications ?? []).map((cm) => (
-                  <li key={cm.id} className="py-2.5 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-medium">{cm.channel.toUpperCase()} · {cm.subject}</div>
-                      <div className="text-[var(--color-text-secondary)]">{cm.excerpt}</div>
-                    </div>
-                    <button type="button" onClick={() => openEvidence(cm.provenanceId, cm.subject)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
-                  </li>
-                ))}
-              </ul>
+            <section className="glass-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between">
+                <h2 className="text-[15px] font-semibold">Tickets, BOM &amp; Messages</h2>
+                <span className="text-xs font-mono text-[var(--color-text-secondary)]">
+                  {(account.tickets?.length ?? 0) + (account.bomItems?.length ?? 0) + (account.communications?.length ?? 0)}
+                </span>
+              </div>
+              <div className="px-5 py-2">
+                {(account.tickets?.length ?? 0) + (account.bomItems?.length ?? 0) + (account.communications?.length ?? 0) === 0 ? (
+                  <p className="py-4 text-[13px] text-[var(--color-text-secondary)]">No tickets, BOM items, or messages recorded at this date.</p>
+                ) : (
+                  <ul className="divide-y divide-[var(--color-border-subtle)] text-[14px]">
+                    {(account.tickets ?? []).map((tk) => (
+                      <li key={tk.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium font-mono">{tk.ticketRef} · {tk.severity} ({tk.status})</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{tk.summary}</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(tk.provenanceId, tk.ticketRef)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                    {(account.bomItems ?? []).map((bm) => (
+                      <li key={bm.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium font-mono">{bm.partNumber} ({bm.lifecycleStatus}) × {bm.quantity}</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{bm.description}{bm.replacementPart ? ` → ${bm.replacementPart}` : ""}</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(bm.provenanceId, bm.partNumber)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                    {(account.communications ?? []).map((cm) => (
+                      <li key={cm.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-medium">{cm.channel.toUpperCase()} · {cm.subject}</div>
+                          <div className="text-xs text-[var(--color-text-secondary)]">{cm.excerpt}</div>
+                        </div>
+                        <button type="button" onClick={() => openEvidence(cm.provenanceId, cm.subject)} className="min-h-[32px] px-3 btn-secondary text-xs shrink-0">See proof</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </section>
           </div>
         </Tabs.Content>

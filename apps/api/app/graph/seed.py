@@ -72,7 +72,7 @@ def _seed_accounts() -> list[AccountRecord]:
         source_label="MCA Holding Registry",
         sha256_prefix="11a2b3c4",
         valid_from="2024-04-01",
-        ingested_at="2026-12-20T08:00:00Z",
+        ingested_at="2025-07-15T10:00:00Z",
         excerpt="Bajaj Engineering Holdings ultimate parent filing covering robotics subsidiaries.",
         confidence=0.98,
     )
@@ -83,7 +83,7 @@ def _seed_accounts() -> list[AccountRecord]:
         source_label="MCA CIN U29100PN2018PTC176420",
         sha256_prefix="22a2b3c4",
         valid_from="2024-04-01",
-        ingested_at="2026-12-20T08:00:00Z",
+        ingested_at="2025-07-15T10:00:00Z",
         excerpt="Active legal entity incorporated 2018 in Pune, PAN AABCB4821K.",
         confidence=0.99,
     )
@@ -267,7 +267,7 @@ def _seed_accounts() -> list[AccountRecord]:
                     epistemic=EpistemicKind.OBSERVED_FACT,
                     provenance_id="prov-bpr-node-grp",
                     valid_from="2024-04-01",
-                    ingested_at="2026-12-20T08:00:00Z",
+                    ingested_at="2025-07-15T10:00:00Z",
                 ),
                 GraphEdgeData(
                     id="e-bpr-2",

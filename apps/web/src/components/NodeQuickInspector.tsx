@@ -101,7 +101,7 @@ export function NodeQuickInspector({
   return (
     <aside
       aria-label={`Quick inspector for ${node.label}`}
-      className="glass-card p-4 space-y-4 min-w-0"
+      className="p-4 space-y-4 min-w-0"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex items-start gap-2.5">
@@ -109,7 +109,7 @@ export function NodeQuickInspector({
             <TierIcon tier={node.tier} />
           </span>
           <div className="min-w-0">
-            <div className="text-[11px] text-[var(--color-text-muted)] flex flex-wrap items-center gap-1.5">
+            <div className="text-[13px] text-[var(--color-text-muted)] flex flex-wrap items-center gap-1.5">
               <span>{TIER_LABEL[node.tier]}</span>
               {node.commercialGroup && (
                 <>
@@ -122,7 +122,7 @@ export function NodeQuickInspector({
               {node.label}
             </h3>
             {(node.statutoryId || node.role) && (
-              <div className="text-xs font-mono text-[var(--color-text-secondary)] truncate">
+              <div className="text-[13.5px] font-mono text-[var(--color-text-secondary)] truncate">
                 {node.tier === "PERSON" ? node.role : node.statutoryId}
               </div>
             )}
@@ -132,7 +132,7 @@ export function NodeQuickInspector({
           type="button"
           onClick={onClose}
           aria-label="Close quick inspector"
-          className="w-9 h-9 rounded-full glass-pill inline-flex items-center justify-center shrink-0"
+          className="w-8 h-8 rounded-lg btn-secondary inline-flex items-center justify-center shrink-0"
         >
           <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -148,7 +148,7 @@ export function NodeQuickInspector({
           borderStyle: bucket === "conflict" ? "dashed" : bucket === "not_checked" ? "dotted" : "solid",
         }}
       >
-        <div className="flex items-center justify-between gap-2 text-xs">
+        <div className="flex items-center justify-between gap-2 text-[13.5px]">
           <span className="font-medium inline-flex items-center gap-1.5">
             <span aria-hidden="true" className="font-mono font-semibold">{meta.glyph}</span>
             <span>{meta.label}</span>
@@ -170,7 +170,7 @@ export function NodeQuickInspector({
       </div>
 
       {/* Status & Epistemic Badges */}
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+      <div className="flex flex-wrap items-center gap-1.5 text-[13.5px]">
         <EpistemicBadge kind={node.epistemic ?? "OBSERVED_FACT"} />
         {node.activeFire && (
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)] font-medium">
@@ -198,7 +198,7 @@ export function NodeQuickInspector({
       </div>
 
       {/* Source Metadata */}
-      <dl className="divide-y divide-[var(--color-border-subtle)] border border-[var(--color-border-subtle)] rounded-2xl bg-[var(--color-surface-recessed)] text-xs overflow-hidden">
+      <dl className="divide-y divide-[var(--color-border-subtle)] border border-[var(--color-border-subtle)] rounded-2xl bg-[var(--color-surface-recessed)] text-[13.5px] overflow-hidden">
         <div className="px-3 py-2 flex items-center justify-between gap-2">
           <dt className="text-[var(--color-text-secondary)]">Source</dt>
           <dd className="font-medium truncate max-w-[190px]">
@@ -208,21 +208,21 @@ export function NodeQuickInspector({
         {node.sourceLabel && (
           <div className="px-3 py-2 flex items-center justify-between gap-2">
             <dt className="text-[var(--color-text-secondary)]">Record</dt>
-            <dd className="font-mono text-[11px] truncate max-w-[190px]">
+            <dd className="font-mono text-[13px] truncate max-w-[190px]">
               {node.sourceLabel}
             </dd>
           </div>
         )}
         <div className="px-3 py-2 flex items-center justify-between gap-2">
           <dt className="text-[var(--color-text-secondary)]">True date</dt>
-          <dd className="font-mono text-[11px] tabular-nums">
+          <dd className="font-mono text-[13px] tabular-nums">
             {node.validFrom ?? "—"} → {node.validUntil ?? "Now"}
           </dd>
         </div>
         {node.territory && (
           <div className="px-3 py-2 flex items-center justify-between gap-2">
             <dt className="text-[var(--color-text-secondary)]">Territory</dt>
-            <dd className="font-mono text-[11px]">{node.territory}</dd>
+            <dd className="font-mono text-[13px]">{node.territory}</dd>
           </div>
         )}
       </dl>
@@ -230,7 +230,7 @@ export function NodeQuickInspector({
       {/* 1-Hop Neighbors */}
       {neighbors.length > 0 && (
         <div className="space-y-1.5">
-          <div className="text-xs font-medium text-[var(--color-text-secondary)]">
+          <div className="text-[13.5px] font-medium text-[var(--color-text-secondary)]">
             Connected links ({neighbors.length})
           </div>
           <ul className="flex flex-wrap gap-1.5">
@@ -239,11 +239,11 @@ export function NodeQuickInspector({
                 <button
                   type="button"
                   onClick={() => onFocusNode(other.id)}
-                  className="min-h-[30px] px-2.5 py-1 rounded-full border border-[var(--color-border-frosted)] bg-[var(--color-surface-elevated)] text-[11px] text-[var(--color-text-primary)] inline-flex items-center gap-1.5 hover:border-[var(--color-border-active)]"
+                  className="min-h-[30px] px-2.5 py-1 rounded-full border border-[var(--color-border-frosted)] bg-[var(--color-surface-elevated)] text-[13px] text-[var(--color-text-primary)] inline-flex items-center gap-1.5 hover:border-[var(--color-border-active)]"
                   title={`${edge.label.replaceAll("_", " ")} (${formatPct(edge.confidence)})`}
                 >
                   <span className="truncate max-w-[130px]">{other.label}</span>
-                  <span className="font-mono text-[10px] text-[var(--color-text-muted)] tabular-nums">
+                  <span className="font-mono text-[13px] text-[var(--color-text-muted)] tabular-nums">
                     {formatPct(edge.confidence)}
                   </span>
                 </button>
@@ -258,7 +258,7 @@ export function NodeQuickInspector({
         <button
           type="button"
           onClick={() => onOpenProof(node)}
-          className="flex-1 min-h-[42px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium inline-flex items-center justify-center gap-1.5"
+          className="flex-1 min-h-[38px] px-3.5 btn-primary text-[13px] inline-flex items-center justify-center gap-1.5"
         >
           <FileSearch className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
           <span>Open proof</span>
@@ -266,7 +266,7 @@ export function NodeQuickInspector({
         <button
           type="button"
           onClick={() => onFocusEgo(node.id)}
-          className="min-h-[42px] px-3.5 glass-pill text-xs font-medium inline-flex items-center gap-1.5"
+          className="min-h-[38px] px-3 btn-secondary text-[13px] inline-flex items-center gap-1.5"
         >
           <Crosshair className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
           <span>Focus 1-hop</span>

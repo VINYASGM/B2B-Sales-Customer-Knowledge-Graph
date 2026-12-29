@@ -49,20 +49,20 @@ export function LiquidSegmentedControl<T extends string>({
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
-  const heightCls = size === "sm" ? "min-h-[34px] px-3.5 text-xs" : "min-h-[38px] px-4 text-sm";
+  const heightCls = size === "sm" ? "min-h-[36px] px-3.5 text-[14px]" : "min-h-[40px] px-4 text-[14.5px]";
 
   return (
     <div
       ref={containerRef}
       role="group"
       aria-label={ariaLabel}
-      className="liquid-glass-track relative inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full"
+      className="liquid-glass-track relative inline-flex flex-wrap items-center gap-0.5 p-1 rounded-lg"
     >
-      {/* Sliding Liquid Glass Pill */}
+      {/* Sliding Active Segment */}
       {indicator.ready && (
         <span
           aria-hidden="true"
-          className="liquid-glass-thumb pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full"
+          className="liquid-glass-thumb pointer-events-none absolute top-1 bottom-1 left-0 rounded-md"
           style={{
             width: `${indicator.width}px`,
             transform: `translate3d(${indicator.left}px, 0, 0)`,
@@ -81,10 +81,10 @@ export function LiquidSegmentedControl<T extends string>({
             type="button"
             onClick={() => onChange(opt.id)}
             aria-pressed={active}
-            className={`relative z-10 ${heightCls} rounded-full font-medium whitespace-nowrap transition-colors duration-150 ${
+            className={`relative z-10 ${heightCls} rounded-md font-medium whitespace-nowrap transition-colors duration-150 ${
               active
-                ? "text-[var(--color-text-on-action)]"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-white/25 dark:hover:bg-white/10"
+                ? "text-[var(--color-text-primary)]"
+                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
             }`}
           >
             {opt.label}

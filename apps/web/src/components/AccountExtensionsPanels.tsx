@@ -70,15 +70,15 @@ export function DesignInAndCoachPanel({ accountId }: { accountId: string }) {
         </div>
 
         {hwQuery.isLoading ? (
-          <p className="text-xs text-[var(--color-text-secondary)]" role="status">
+          <p className="text-[13.5px] text-[var(--color-text-secondary)]" role="status">
             Loading project stage…
           </p>
         ) : hwQuery.isError ? (
-          <p className="text-xs text-[var(--color-status-danger)]" role="alert">
+          <p className="text-[13.5px] text-[var(--color-status-danger)]" role="alert">
             Could not load project stage.
           </p>
         ) : hw ? (
-          <div className="space-y-3 text-xs">
+          <div className="space-y-3 text-[13.5px]">
             <div className="flex flex-wrap items-center gap-2">
               <span className="glass-pill px-2.5 py-0.5 font-mono">
                 Stage: {hw.currentStage}
@@ -107,13 +107,13 @@ export function DesignInAndCoachPanel({ accountId }: { accountId: string }) {
                   type="text"
                   value={bomText}
                   onChange={(e) => setBomText(e.target.value)}
-                  className="flex-1 min-h-[42px] px-3 glass-input text-xs font-mono"
+                  className="flex-1 min-h-[42px] px-3 glass-input text-[13.5px] font-mono"
                   placeholder="JETSON-AGX-XAVIER x 5, STM32F407VG x 20"
                 />
                 <button
                   type="submit"
                   disabled={bomMutation.isPending}
-                  className="min-h-[42px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium shrink-0"
+                  className="min-h-[38px] px-4 btn-primary text-[13px] shrink-0"
                 >
                   {bomMutation.isPending ? "Checking…" : "Check parts"}
                 </button>
@@ -156,15 +156,15 @@ export function DesignInAndCoachPanel({ accountId }: { accountId: string }) {
         </div>
 
         {coachQuery.isLoading ? (
-          <p className="text-xs text-[var(--color-text-secondary)]" role="status">
+          <p className="text-[13.5px] text-[var(--color-text-secondary)]" role="status">
             Loading call tips…
           </p>
         ) : coachQuery.isError ? (
-          <p className="text-xs text-[var(--color-status-danger)]" role="alert">
+          <p className="text-[13.5px] text-[var(--color-status-danger)]" role="alert">
             Could not load call tips.
           </p>
         ) : coach ? (
-          <div className="space-y-3 text-xs">
+          <div className="space-y-3 text-[13.5px]">
             <p className="text-[var(--color-text-secondary)]">{coach.disclosure}</p>
             {coach.status === "insufficient_evidence" ? (
               <div className="p-3 rounded-2xl bg-[var(--color-surface-recessed)] border border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
@@ -179,7 +179,7 @@ export function DesignInAndCoachPanel({ accountId }: { accountId: string }) {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium text-[var(--color-text-primary)]">{obj.topic}</span>
-                      <span className="font-mono uppercase text-[11px] text-[var(--color-text-secondary)]">
+                      <span className="font-mono text-[13.5px] text-[var(--color-text-secondary)]">
                         {obj.severity}
                       </span>
                     </div>
@@ -239,7 +239,7 @@ export function CollabAndIntrosPanel({ accountId }: { accountId: string }) {
   return (
     <div className="space-y-5">
       {feedbackError && (
-        <div role="alert" className="glass-card p-3 text-xs text-[var(--color-status-danger)]">
+        <div role="alert" className="glass-card p-3 text-[13.5px] text-[var(--color-status-danger)]">
           {feedbackError}
         </div>
       )}
@@ -251,11 +251,11 @@ export function CollabAndIntrosPanel({ accountId }: { accountId: string }) {
               <MessageSquarePlus className="w-4 h-4" strokeWidth={1.5} />
               <span>Team notes</span>
             </h2>
-            <span className="glass-pill px-2.5 py-0.5 text-[11px] font-mono">
+            <span className="glass-pill px-2.5 py-0.5 text-[13px] font-mono">
               Team only
             </span>
           </div>
-          <p className="text-xs text-[var(--color-text-secondary)]">
+          <p className="text-[13.5px] text-[var(--color-text-secondary)]">
             Kept separate from customer facts. Type @name to tag a teammate.
           </p>
           <form
@@ -275,17 +275,17 @@ export function CollabAndIntrosPanel({ accountId }: { accountId: string }) {
               value={noteBody}
               onChange={(e) => setNoteBody(e.target.value)}
               placeholder="@karthik check PCB size before quoting"
-              className="flex-1 min-h-[42px] px-3 glass-input text-xs"
+              className="flex-1 min-h-[42px] px-3 glass-input text-[13.5px]"
             />
             <button
               type="submit"
               disabled={noteMutation.isPending}
-              className="min-h-[42px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium shrink-0"
+              className="min-h-[38px] px-4 btn-primary text-[13px] shrink-0"
             >
               Add note
             </button>
           </form>
-          <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+          <ul className="divide-y divide-[var(--color-border-subtle)] text-[13.5px]">
             {(notesQuery.data ?? []).map((n) => (
               <li key={n.noteId} className="py-2.5 space-y-1">
                 <div className="font-mono text-[var(--color-text-secondary)]">
@@ -323,17 +323,17 @@ export function CollabAndIntrosPanel({ accountId }: { accountId: string }) {
               value={snapSummary}
               onChange={(e) => setSnapSummary(e.target.value)}
               placeholder="Q1 handoff summary"
-              className="flex-1 min-h-[42px] px-3 glass-input text-xs"
+              className="flex-1 min-h-[42px] px-3 glass-input text-[13.5px]"
             />
             <button
               type="submit"
               disabled={snapMutation.isPending}
-              className="min-h-[42px] px-4 glass-pill text-xs font-medium shrink-0 hover:bg-[var(--color-surface-raised)]"
+              className="min-h-[38px] px-4 btn-secondary text-[13px] shrink-0"
             >
               Save summary
             </button>
           </form>
-          <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+          <ul className="divide-y divide-[var(--color-border-subtle)] text-[13.5px]">
             {(snapsQuery.data ?? []).map((s) => (
               <li key={s.snapshotId} className="py-2.5 space-y-0.5">
                 <div className="font-medium">{s.summary}</div>
@@ -356,24 +356,24 @@ export function CollabAndIntrosPanel({ accountId }: { accountId: string }) {
             <span>People who can introduce you</span>
           </h2>
           {introsQuery.data && (
-            <span className="text-xs font-mono text-[var(--color-text-secondary)]">
+            <span className="text-[13.5px] font-mono text-[var(--color-text-secondary)]">
               Left out: {introsQuery.data.excludedSuppressedCount} blocked · {introsQuery.data.excludedMinorCount} student/minor
             </span>
           )}
         </div>
-        <p className="text-xs text-[var(--color-text-secondary)]">
+        <p className="text-[13.5px] text-[var(--color-text-secondary)]">
           {introsQuery.data?.complianceNote ?? "Only uses your company’s own records."}
         </p>
         {introsQuery.isLoading ? (
-          <p className="text-xs text-[var(--color-text-secondary)]" role="status">
+          <p className="text-[13.5px] text-[var(--color-text-secondary)]" role="status">
             Looking for intro paths…
           </p>
         ) : (introsQuery.data?.paths.length ?? 0) === 0 ? (
-          <p className="text-xs text-[var(--color-text-secondary)]">
+          <p className="text-[13.5px] text-[var(--color-text-secondary)]">
             No intro paths found yet.
           </p>
         ) : (
-          <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+          <ul className="divide-y divide-[var(--color-border-subtle)] text-[13.5px]">
             {introsQuery.data?.paths.map((p, idx) => (
               <li key={`${p.sourceAccountId}-${p.contactName}-${idx}`} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div>

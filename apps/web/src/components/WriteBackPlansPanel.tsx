@@ -57,77 +57,87 @@ export function WriteBackPlansPanel() {
   });
 
   return (
-    <section aria-labelledby="writeback-heading" className="space-y-3">
-      <h2 id="writeback-heading">Review updates before sending to CRM / ERP</h2>
+    <section aria-labelledby="writeback-heading" className="glass-card overflow-hidden">
+      <div className="px-5 py-3.5 border-b border-[var(--color-border-subtle)] flex items-center justify-between gap-2">
+        <h2 id="writeback-heading" className="text-[16px] font-semibold">
+          Review updates before sending to CRM / ERP
+        </h2>
+        <span className="text-xs text-[var(--color-text-secondary)] tabular-nums">
+          {(plansQuery.data ?? []).length} plans
+        </span>
+      </div>
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
           previewMutation.mutate();
         }}
-        className="glass-card p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end text-xs"
+        className="p-5 bg-[var(--color-surface-recessed)]/50 border-b border-[var(--color-border-subtle)] space-y-4 text-[14px]"
       >
-        <div className="space-y-1">
-          <label htmlFor="wb-account" className="text-[var(--color-text-secondary)]">Account</label>
-          <select
-            id="wb-account"
-            value={accountId || accounts[0]?.id || ""}
-            onChange={(e) => setAccountId(e.target.value)}
-            className="w-full min-h-[42px] px-3 glass-input"
-          >
-            {accounts.map((a) => (
-              <option key={a.id} value={a.id}>{a.name}</option>
-            ))}
-          </select>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="space-y-1">
+            <label htmlFor="wb-account" className="block font-medium text-[var(--color-text-secondary)]">Account</label>
+            <select
+              id="wb-account"
+              value={accountId || accounts[0]?.id || ""}
+              onChange={(e) => setAccountId(e.target.value)}
+              className="w-full min-h-[40px] px-3 glass-input text-sm"
+            >
+              {accounts.map((a) => (
+                <option key={a.id} value={a.id}>{a.name}</option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="wb-target" className="block font-medium text-[var(--color-text-secondary)]">App</label>
+            <select
+              id="wb-target"
+              value={targetSystem}
+              onChange={(e) => setTargetSystem(e.target.value as WriteBackTarget)}
+              className="w-full min-h-[40px] px-3 glass-input text-sm"
+            >
+              <option value="hubspot">HubSpot</option>
+              <option value="zoho_crm">Zoho CRM</option>
+              <option value="salesforce">Salesforce</option>
+              <option value="tally_prime">Tally Prime</option>
+              <option value="zendesk">Zendesk</option>
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="wb-field" className="block font-medium text-[var(--color-text-secondary)]">Field</label>
+            <input id="wb-field" value={field} onChange={(e) => setField(e.target.value)} className="w-full min-h-[40px] px-3 glass-input text-sm" />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="wb-before" className="block font-medium text-[var(--color-text-secondary)]">Old value</label>
+            <input id="wb-before" value={before} onChange={(e) => setBefore(e.target.value)} className="w-full min-h-[40px] px-3 glass-input text-sm" />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="wb-after" className="block font-medium text-[var(--color-text-secondary)]">New value</label>
+            <input id="wb-after" value={after} onChange={(e) => setAfter(e.target.value)} className="w-full min-h-[40px] px-3 glass-input text-sm" />
+          </div>
+          <div className="flex items-end">
+            <button
+              type="submit"
+              disabled={previewMutation.isPending || accounts.length === 0}
+              className="w-full min-h-[40px] px-4 btn-primary text-sm"
+            >
+              Check change
+            </button>
+          </div>
         </div>
-        <div className="space-y-1">
-          <label htmlFor="wb-target" className="text-[var(--color-text-secondary)]">App</label>
-          <select
-            id="wb-target"
-            value={targetSystem}
-            onChange={(e) => setTargetSystem(e.target.value as WriteBackTarget)}
-            className="w-full min-h-[42px] px-3 glass-input"
-          >
-            <option value="hubspot">HubSpot</option>
-            <option value="zoho_crm">Zoho CRM</option>
-            <option value="salesforce">Salesforce</option>
-            <option value="tally_prime">Tally Prime</option>
-            <option value="zendesk">Zendesk</option>
-          </select>
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="wb-field" className="text-[var(--color-text-secondary)]">Field</label>
-          <input id="wb-field" value={field} onChange={(e) => setField(e.target.value)} className="w-full min-h-[42px] px-3 glass-input" />
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="wb-before" className="text-[var(--color-text-secondary)]">Old value</label>
-          <input id="wb-before" value={before} onChange={(e) => setBefore(e.target.value)} className="w-full min-h-[42px] px-3 glass-input" />
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="wb-after" className="text-[var(--color-text-secondary)]">New value</label>
-          <input id="wb-after" value={after} onChange={(e) => setAfter(e.target.value)} className="w-full min-h-[42px] px-3 glass-input" />
-        </div>
-        <button
-          type="submit"
-          disabled={previewMutation.isPending || accounts.length === 0}
-          className="min-h-[42px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] font-medium"
-        >
-          Check change
-        </button>
+        {error && (
+          <p role="alert" className="text-[13px] text-[var(--color-status-danger)]">{error}</p>
+        )}
       </form>
 
-      {error && (
-        <p role="alert" className="text-xs text-[var(--color-status-danger)]">{error}</p>
-      )}
-
-      <div className="glass-card divide-y divide-[var(--color-border-subtle)] text-xs">
+      <div className="divide-y divide-[var(--color-border-subtle)] text-[14px]">
         {(plansQuery.data ?? []).map((p) => (
-          <div key={p.planId} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div key={p.planId} className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono font-medium">{p.planId}</span>
-                <span className="glass-pill px-2.5 py-0.5">{p.targetSystem}</span>
-                <span className="glass-pill px-2.5 py-0.5 font-mono">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] text-xs">{p.targetSystem}</span>
+                <span className="px-2 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border-frosted)] text-xs font-mono">
                   {p.status === "previewed"
                     ? "Ready to approve"
                     : p.status === "approved"
@@ -138,7 +148,7 @@ export function WriteBackPlansPanel() {
                     ? "Blocked"
                     : p.status}
                 </span>
-                <span className="font-mono text-[var(--color-text-secondary)]">
+                <span className="font-mono text-xs text-[var(--color-text-secondary)]">
                   code {p.planSha256.slice(0, 10)}
                 </span>
               </div>
@@ -160,7 +170,7 @@ export function WriteBackPlansPanel() {
                 <button
                   type="button"
                   onClick={() => approveMutation.mutate({ planId: p.planId, sha: p.planSha256 })}
-                  className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-1.5 font-medium"
+                  className="min-h-[36px] px-3.5 btn-secondary inline-flex items-center gap-1.5 text-[13px]"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>Approve</span>
@@ -170,7 +180,7 @@ export function WriteBackPlansPanel() {
                 <button
                   type="button"
                   onClick={() => executeMutation.mutate(p.planId)}
-                  className="min-h-[40px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] inline-flex items-center gap-1.5 font-medium"
+                  className="min-h-[36px] px-3.5 btn-primary inline-flex items-center gap-1.5 text-[13px]"
                 >
                   <Play className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>Send update</span>
@@ -180,7 +190,7 @@ export function WriteBackPlansPanel() {
           </div>
         ))}
         {(plansQuery.data?.length ?? 0) === 0 && (
-          <div className="p-4 text-[var(--color-text-secondary)]">
+          <div className="px-5 py-5 text-sm text-[var(--color-text-secondary)]">
             No updates planned yet. Check a change first before sending it.
           </div>
         )}
