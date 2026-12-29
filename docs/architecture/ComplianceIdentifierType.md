@@ -2,7 +2,7 @@
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
 community: "Community 0"
-location: "L995"
+location: "L1009"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,10 +12,10 @@ tags:
 # ComplianceIdentifierType
 
 ## Connections
-- [[dot-createSuppression()]] - `references` [EXTRACTED]
-- [[dot-lookupPersonalData()]] - `references` [EXTRACTED]
-- [[dot-scheduleErasure()]] - `references` [EXTRACTED]
-- [[dot-submitGrievance()]] - `references` [EXTRACTED]
+- [[.createSuppression()]] - `references` [EXTRACTED]
+- [[.lookupPersonalData()]] - `references` [EXTRACTED]
+- [[.scheduleErasure()]] - `references` [EXTRACTED]
+- [[.submitGrievance()]] - `references` [EXTRACTED]
 - [[ComplianceDsrPanels.tsx]] - `imports` [EXTRACTED]
 - [[client.ts]] - `imports` [EXTRACTED]
 - [[compliancepage.tsx]] - `imports` [EXTRACTED]

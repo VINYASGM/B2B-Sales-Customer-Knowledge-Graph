@@ -1,58 +1,50 @@
 ---
 type: community
-cohesion: 0.09
-members: 43
+cohesion: 0.13
+members: 35
 ---
 
 # Community 20
 
-**Cohesion:** 0.09 - loosely connected
-**Members:** 43 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 35 nodes
 
 ## Members
-- [[dot-__init__()_20]] - code - apps/api/app/workflows/lead_discovery.py
-- [[dot-discover()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[dot-is_suppressed()_1]] - code - apps/api/app/graph/contracts.py
-- [[Any_7]] - code
-- [[AuditLogger_1]] - code - apps/api/app/graph/contracts.py
-- [[Check DPDP minor exclusion and unified suppression  tombstone gate.]] - rationale - apps/api/app/workflows/lead_discovery.py
-- [[Finds authorized B2B buying-committee candidates while enforcing DPDP…]] - rationale - apps/api/app/workflows/lead_discovery.py
-- [[JSONResponse]] - code
-- [[LeadDiscoveryResult]] - code - apps/api/app/workflows/lead_discovery.py
-- [[LeadDiscoveryWorkflow]] - code - apps/api/app/workflows/lead_discovery.py
-- [[LookalikeEvidenceItem_1]] - code - apps/api/app/workflows/lead_discovery.py
-- [[LookalikeLeadCandidate_1]] - code - apps/api/app/workflows/lead_discovery.py
-- [[Protocol_1]] - code
-- [[PublicLeadDiscoveryResult_1]] - code - apps/api/app/workflows/lead_discovery.py
-- [[Rank never-ordered public-record companies resembling existing customers.]] - rationale - apps/api/app/workflows/lead_discovery.py
-- [[Record pseudonymous metadata only (never raw tokens, emails, or PII).]] - rationale - apps/api/app/mcp/server.py
-- [[Request_1]] - code
-- [[Request_2]] - code
-- [[Response]] - code
-- [[Stateless Streamable-HTTP MCP server mounted at mcp (read-only default tools).]] - rationale - apps/api/app/mcp/server.py
-- [[SuppressionChecker_1]] - code - apps/api/app/graph/contracts.py
-- [[Workflow 3 ICPstakeholder discovery + public-record never-ordered lookalike…]] - rationale - apps/api/app/workflows/lead_discovery.py
-- [[_account_categories()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[_account_hsn_prefixes()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[_emit_audit()]] - code - apps/api/app/mcp/server.py
-- [[_extract_bearer()]] - code - apps/api/app/mcp/server.py
-- [[_handle_tool_call()]] - code - apps/api/app/mcp/server.py
-- [[_jaccard()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[_jsonrpc_error()]] - code - apps/api/app/mcp/server.py
-- [[_jsonrpc_result()]] - code - apps/api/app/mcp/server.py
-- [[_tokens()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[discover_public_leads()]] - code - apps/api/app/routers/leads.py
-- [[discover_public_lookalikes()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[fastapi_responses]] - concept
-- [[get_1]] - code
-- [[get_2]] - code
-- [[is_contact_eligible()]] - code - apps/api/app/workflows/lead_discovery.py
-- [[lead_discovery.py]] - code - apps/api/app/workflows/lead_discovery.py
-- [[mcp_endpoint()]] - code - apps/api/app/mcp/server.py
-- [[mcp_get_not_allowed()]] - code - apps/api/app/mcp/server.py
-- [[post]] - code
-- [[server.py]] - code - apps/api/app/mcp/server.py
-- [[test_lead_discovery_enforces_hard_bounce_gate_under_2_percent()]] - code - apps/api/tests/unit/test_suppression_persistence.py
+- [[.__init__()_31]] - code - apps/api/app/workflows/collaboration.py
+- [[.__init__()_32]] - code - apps/api/app/workflows/collaboration.py
+- [[._bind_tenant()_5]] - code - apps/api/app/workflows/collaboration.py
+- [[.list_notes()]] - code - apps/api/app/workflows/collaboration.py
+- [[.list_notes()_1]] - code - apps/api/app/workflows/collaboration.py
+- [[.list_snapshots()]] - code - apps/api/app/workflows/collaboration.py
+- [[.list_snapshots()_1]] - code - apps/api/app/workflows/collaboration.py
+- [[.save_note()]] - code - apps/api/app/workflows/collaboration.py
+- [[.save_note()_1]] - code - apps/api/app/workflows/collaboration.py
+- [[.save_snapshot()]] - code - apps/api/app/workflows/collaboration.py
+- [[.save_snapshot()_1]] - code - apps/api/app/workflows/collaboration.py
+- [[AccountNote]] - code - apps/api/app/workflows/collaboration.py
+- [[AccountRecord_9]] - code
+- [[Any_22]] - code
+- [[BomCheckPart]] - code - apps/api/app/routers/accounts.py
+- [[BomCheckRequest]] - code - apps/api/app/routers/accounts.py
+- [[BriefSnapshot]] - code - apps/api/app/workflows/collaboration.py
+- [[CreateAccountRequest]] - code - apps/api/app/routers/accounts.py
+- [[CreateNoteRequest]] - code - apps/api/app/routers/accounts.py
+- [[CreateSnapshotRequest]] - code - apps/api/app/routers/accounts.py
+- [[Domain 10 & FR-A6 Live brief snapshots and cross-functional handoff notes.]] - rationale - apps/api/app/workflows/collaboration.py
+- [[EmbeddingDimensionError]] - code - apps/api/app/graph/tei.py
+- [[EvidenceReviewRequest]] - code - apps/api/app/routers/accounts.py
+- [[InMemoryCollaborationStore]] - code - apps/api/app/workflows/collaboration.py
+- [[PostgreSQL 17 RLS-scoped store backed by ckg_brief_snapshots and ckg_account_not]] - rationale - apps/api/app/workflows/collaboration.py
+- [[PostgresCollaborationStore]] - code - apps/api/app/workflows/collaboration.py
+- [[Raised when an embedding vector does not match the pinned 1024 dimensions.]] - rationale - apps/api/app/graph/tei.py
+- [[SemanticSearchHit]] - code - apps/api/app/graph/contracts.py
+- [[SemanticSearchRequest]] - code - apps/api/app/routers/accounts.py
+- [[SemanticSearchResponse]] - code - apps/api/app/routers/accounts.py
+- [[collaboration.py]] - code - apps/api/app/workflows/collaboration.py
+- [[create_account_note()]] - code - apps/api/app/workflows/collaboration.py
+- [[create_brief_snapshot()]] - code - apps/api/app/workflows/collaboration.py
+- [[semantic_search_accounts()]] - code - apps/api/app/routers/accounts.py
+- [[test_collaboration_snapshots_and_notes_separate_internal_notes()]] - code - apps/api/tests/unit/test_phase6_extensions.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -62,27 +54,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 21 edges to [[_COMMUNITY_Community 6]]
-- 13 edges to [[_COMMUNITY_Community 7]]
-- 10 edges to [[_COMMUNITY_Community 13]]
-- 10 edges to [[_COMMUNITY_Community 8]]
-- 7 edges to [[_COMMUNITY_Community 1]]
-- 7 edges to [[_COMMUNITY_Community 39]]
-- 6 edges to [[_COMMUNITY_Community 12]]
-- 5 edges to [[_COMMUNITY_Community 28]]
-- 4 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 81]]
-- 4 edges to [[_COMMUNITY_Community 42]]
-- 3 edges to [[_COMMUNITY_Community 35]]
-- 2 edges to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 31]]
-- 1 edge to [[_COMMUNITY_Community 32]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 4]]
+- 19 edges to [[_COMMUNITY_Community 46]]
+- 14 edges to [[_COMMUNITY_Community 15]]
+- 10 edges to [[_COMMUNITY_Community 16]]
+- 8 edges to [[_COMMUNITY_Community 86]]
+- 5 edges to [[_COMMUNITY_Community 49]]
+- 4 edges to [[_COMMUNITY_Community 8]]
+- 3 edges to [[_COMMUNITY_Community 13]]
+- 2 edges to [[_COMMUNITY_Community 23]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 114]]
+- 1 edge to [[_COMMUNITY_Community 40]]
 
 ## Top bridge nodes
-- [[server.py]] - degree 33, connects to 11 communities
-- [[lead_discovery.py]] - degree 33, connects to 9 communities
-- [[_handle_tool_call()]] - degree 20, connects to 5 communities
-- [[discover_public_lookalikes()]] - degree 18, connects to 5 communities
-- [[AuditLogger_1]] - degree 11, connects to 4 communities
+- [[SemanticSearchHit]] - degree 17, connects to 6 communities
+- [[BomCheckRequest]] - degree 9, connects to 4 communities
+- [[CreateAccountRequest]] - degree 9, connects to 4 communities
+- [[CreateNoteRequest]] - degree 9, connects to 4 communities
+- [[CreateSnapshotRequest]] - degree 9, connects to 4 communities

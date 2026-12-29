@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/pipeline.py"
 type: "rationale"
-community: "Community 42"
+community: "Community 17"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_17
 ---
 
 # Idempotent RawEpisode ingestion pipeline and storage adapters.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[pipeline.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_42
+#graphify/rationale #graphify/EXTRACTED #community/Community_17

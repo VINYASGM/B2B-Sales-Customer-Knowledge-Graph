@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/graph/confidence.ts"
 type: "code"
-community: "Community 15"
+community: "Community 14"
 location: "L725"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_14
 ---
 
 # buildConfidenceHeatmap()
@@ -16,8 +16,8 @@ tags:
 - [[buildConnectorsMatrix()]] - `calls` [EXTRACTED]
 - [[buildDimensionsMatrix()]] - `calls` [EXTRACTED]
 - [[buildTiersMatrix()]] - `calls` [EXTRACTED]
-- [[confidence-heatmap.test.ts]] - `calls` [EXTRACTED]
+- [[confidence-heatmap.test.ts]] - `imports` [EXTRACTED]
 - [[confidence.ts]] - `contains` [EXTRACTED]
 - [[graphpage.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_14

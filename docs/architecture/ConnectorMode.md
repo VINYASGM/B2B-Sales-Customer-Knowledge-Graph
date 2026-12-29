@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 21"
+community: "Community 22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_22
 ---
 
 # ConnectorMode
 
 ## Connections
-- [[dot-__init__()_21]] - `references` [EXTRACTED]
+- [[.__init__()_18]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_22

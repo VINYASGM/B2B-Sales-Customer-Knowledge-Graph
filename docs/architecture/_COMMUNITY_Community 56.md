@@ -1,35 +1,35 @@
 ---
 type: community
-cohesion: 0.13
+cohesion: 0.16
 members: 20
 ---
 
 # Community 56
 
-**Cohesion:** 0.13 - loosely connected
+**Cohesion:** 0.16 - loosely connected
 **Members:** 20 nodes
 
 ## Members
-- [[Any_23]] - code
-- [[Compute Fellegi-Sunter base-e agreement log-likelihood ratio.]] - rationale - apps/api/app/er/matcher.py
-- [[Compute Fellegi-Sunter base-e disagreement log-likelihood ratio.]] - rationale - apps/api/app/er/matcher.py
-- [[FeatureContribution]] - code - apps/api/app/er/matcher.py
-- [[Hybrid deterministic + Fellegi-Sunter + rapidfuzz linkage scorer & real…]] - rationale - apps/api/app/er/matcher.py
-- [[ImportError]] - code
-- [[OptionalDependencyError]] - code - apps/api/app/er/matcher.py
-- [[Raised when an optional heavy runtime (duckdb  splink) is invoked without…]] - rationale - apps/api/app/er/matcher.py
-- [[Return 0.0, 1.0 similarity using rapidfuzz (with clear ImportError if…]] - rationale - apps/api/app/er/matcher.py
-- [[Run in-process DuckDB SQL blocking join over normalized entity identifiers.…]] - rationale - apps/api/app/er/matcher.py
-- [[Run real Splink (DuckDB backend) Fellegi-Sunter linkage when `splink` is…]] - rationale - apps/api/app/er/matcher.py
-- [[_effective_pan()]] - code - apps/api/app/er/matcher.py
-- [[_fs_disagree_weight()]] - code - apps/api/app/er/matcher.py
-- [[_fs_weight()]] - code - apps/api/app/er/matcher.py
-- [[_name_similarity()]] - code - apps/api/app/er/matcher.py
-- [[_sigmoid()]] - code - apps/api/app/er/matcher.py
-- [[generate_candidate_pairs_duckdb()]] - code - apps/api/app/er/matcher.py
-- [[link_records_with_splink()]] - code - apps/api/app/er/matcher.py
-- [[matcher.py]] - code - apps/api/app/er/matcher.py
-- [[math]] - concept
+- [[.territories_csv()]] - code - apps/api/app/core/db.py
+- [[Any_4]] - code
+- [[Async SQLAlchemy 2.0 session management, transaction-scoped RLS, and Procrastina]] - rationale - apps/api/app/core/db.py
+- [[AsyncEngine]] - code
+- [[AsyncSession_1]] - code
+- [[Bind tenant, user, and territory scope to the current Postgres transaction using]] - rationale - apps/api/app/core/db.py
+- [[Enqueue a Procrastinate job atomically inside the active SQLAlchemy AsyncSession]] - rationale - apps/api/app/core/db.py
+- [[RLSContext]] - code - apps/api/app/core/db.py
+- [[Return deterministic (setting_name, value) pairs for testing or inspection.]] - rationale - apps/api/app/core/db.py
+- [[Transaction-scoped Row-Level Security parameters set via SET LOCAL.]] - rationale - apps/api/app/core/db.py
+- [[Yield an AsyncSession inside a transaction with RLS variables applied.]] - rationale - apps/api/app/core/db.py
+- [[apply_rls_context()]] - code - apps/api/app/core/db.py
+- [[async_sessionmaker]] - code
+- [[build_rls_set_local_statements()]] - code - apps/api/app/core/db.py
+- [[build_session_factory()]] - code - apps/api/app/core/db.py
+- [[db.py]] - code - apps/api/app/core/db.py
+- [[defer_procrastinate_job()]] - code - apps/api/app/core/db.py
+- [[get_rls_session()]] - code - apps/api/app/core/db.py
+- [[test_apply_rls_context_rejects_empty_tenant_id()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
+- [[test_rls_context_set_local_and_steward_bypass()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -39,21 +39,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 22 edges to [[_COMMUNITY_Community 12]]
-- 20 edges to [[_COMMUNITY_Community 19]]
-- 3 edges to [[_COMMUNITY_Community 43]]
-- 2 edges to [[_COMMUNITY_Community 26]]
-- 2 edges to [[_COMMUNITY_Community 62]]
-- 2 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 4]]
-- 2 edges to [[_COMMUNITY_Community 42]]
-- 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 37]]
+- 4 edges to [[_COMMUNITY_Community 43]]
+- 2 edges to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+- 1 edge to [[_COMMUNITY_Community 77]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 41]]
+- 1 edge to [[_COMMUNITY_Community 129]]
 
 ## Top bridge nodes
-- [[matcher.py]] - degree 37, connects to 7 communities
-- [[generate_candidate_pairs_duckdb()]] - degree 12, connects to 3 communities
-- [[math]] - degree 10, connects to 3 communities
-- [[link_records_with_splink()]] - degree 9, connects to 3 communities
-- [[OptionalDependencyError]] - degree 7, connects to 2 communities
+- [[RLSContext]] - degree 17, connects to 6 communities
+- [[test_rls_context_set_local_and_steward_bypass()]] - degree 4, connects to 2 communities
+- [[db.py]] - degree 8, connects to 1 community
+- [[build_session_factory()]] - degree 5, connects to 1 community
+- [[test_apply_rls_context_rejects_empty_tenant_id()]] - degree 3, connects to 1 community

@@ -10,25 +10,25 @@ members: 19
 **Members:** 19 nodes
 
 ## Members
-- [[caddy_config]] - code - deploy/docker-compose.yml
-- [[caddy_data]] - code - deploy/docker-compose.yml
-- [[ckg_internal]] - code - deploy/docker-compose.yml
-- [[container_name_2]] - code - deploy/docker-compose.yml
-- [[deploy]] - code - deploy/docker-compose.yml
-- [[docker-compose.yml]] - code - deploy/docker-compose.yml
-- [[driver]] - code - deploy/docker-compose.yml
-- [[image_1]] - code - deploy/docker-compose.yml
-- [[keycloak_db_data]] - code - deploy/docker-compose.yml
-- [[name_11]] - code - deploy/docker-compose.yml
-- [[networks_2]] - code - deploy/docker-compose.yml
-- [[networks_3]] - code - deploy/docker-compose.yml
-- [[postgres]] - code - deploy/docker-compose.yml
-- [[postgres_data]] - code - deploy/docker-compose.yml
-- [[restart_2]] - code - deploy/docker-compose.yml
-- [[services]] - code - deploy/docker-compose.yml
-- [[tei_cache]] - code - deploy/docker-compose.yml
-- [[volumes_2]] - code - deploy/docker-compose.yml
-- [[volumes_3]] - code - deploy/docker-compose.yml
+- [[antigravity]] - concept - package.json
+- [[auditskills]] - code - package.json
+- [[author]] - code - package.json
+- [[bin]] - code - package.json
+- [[description]] - code - package.json
+- [[evalskills]] - code - package.json
+- [[graphify]] - code - package.json
+- [[graphify_1]] - code - package.json
+- [[graphify_2]] - concept - package.json
+- [[guardrails]] - concept - package.json
+- [[keywords]] - code - package.json
+- [[license]] - code - package.json
+- [[main]] - code - package.json
+- [[name_3]] - code - package.json
+- [[obsidian]] - concept - package.json
+- [[package.json]] - code - package.json
+- [[scripts_1]] - code - package.json
+- [[test]] - code - package.json
+- [[version_3]] - code - package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -36,19 +36,3 @@ members: 19
 TABLE source_file, type FROM #community/Community_59
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 84]]
-- 2 edges to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 104]]
-- 1 edge to [[_COMMUNITY_Community 122]]
-- 1 edge to [[_COMMUNITY_Community 77]]
-- 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 99]]
-- 1 edge to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 98]]
-
-## Top bridge nodes
-- [[services]] - degree 10, connects to 8 communities
-- [[postgres]] - degree 9, connects to 2 communities
-- [[deploy]] - degree 2, connects to 1 community

@@ -1,19 +1,17 @@
 ---
-source_file: "apps/api/app/workflows/lead_discovery.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 20"
-location: "L43"
+community: "Community 11"
+location: "L757"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # LookalikeEvidenceItem
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[discover_public_lookalikes()]] - `calls` [EXTRACTED]
-- [[lead_discovery.py]] - `contains` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_11

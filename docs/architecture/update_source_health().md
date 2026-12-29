@@ -1,23 +1,22 @@
 ---
 source_file: "apps/api/app/routers/compliance.py"
 type: "code"
-community: "Community 29"
+community: "Community 27"
 location: "L393"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_27
 ---
 
 # update_source_health()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_5]] - `references` [EXTRACTED]
-- [[SourceHealthEntry_1]] - `calls` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_4]] - `references` [EXTRACTED]
+- [[SourceHealthEntry]] - `calls` [INFERRED]
 - [[UpdateSourceHealthRequest]] - `references` [EXTRACTED]
 - [[compliance.py]] - `contains` [EXTRACTED]
-- [[put]] - `references` [EXTRACTED]
-- [[record_audit_event()]] - `calls` [EXTRACTED]
+- [[record_audit_event()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_27

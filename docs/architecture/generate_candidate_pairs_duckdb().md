@@ -1,28 +1,25 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 56"
-location: "L400"
+community: "Community 39"
+location: "L474"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_39
 ---
 
 # generate_candidate_pairs_duckdb()
 
 ## Connections
-- [[dot-__init__()_16]] - `calls` [EXTRACTED]
-- [[dot-test_optional_duckdb_and_splink_fail_loudly_when_not_installed()]] - `calls` [EXTRACTED]
-- [[EntityRecord]] - `uses` [INFERRED]
+- [[.test_optional_duckdb_and_splink_fail_loudly_when_not_installed()]] - `calls` [INFERRED]
+- [[EntityRecord]] - `references` [EXTRACTED]
 - [[OptionalDependencyError]] - `calls` [EXTRACTED]
-- [[Run in-process DuckDB SQL blocking join over normalized entity identifiers.…]] - `rationale_for` [EXTRACTED]
-- [[SharedEmailBlacklist]] - `uses` [INFERRED]
+- [[Run in-process DuckDB SQL blocking join over normalized entity identifiers.]] - `rationale_for` [EXTRACTED]
+- [[SharedEmailBlacklist]] - `references` [EXTRACTED]
 - [[_effective_pan()]] - `calls` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
-- [[extract_email_domain()]] - `calls` [EXTRACTED]
+- [[extract_email_domain()]] - `calls` [INFERRED]
 - [[matcher.py]] - `contains` [EXTRACTED]
-- [[parse_cin()]] - `calls` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
+- [[parse_cin()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_39

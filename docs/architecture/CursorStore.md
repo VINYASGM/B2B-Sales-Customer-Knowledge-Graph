@@ -1,23 +1,24 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 88"
+community: "Community 124"
 location: "L586"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_88
+  - community/Community_124
 ---
 
 # CursorStore
 
 ## Connections
-- [[dot-get_cursor()_1]] - `method` [EXTRACTED]
-- [[dot-save_cursor()_1]] - `method` [EXTRACTED]
-- [[Protocol_3]] - `inherits` [EXTRACTED]
+- [[.get_cursor()]] - `method` [EXTRACTED]
+- [[.save_cursor()]] - `method` [EXTRACTED]
+- [[BaseConnector]] - `uses` [INFERRED]
+- [[Protocol_1]] - `inherits` [EXTRACTED]
 - [[Protocol for tenant-scoped incremental connector sync cursors.]] - `rationale_for` [EXTRACTED]
+- [[_FakeEngine]] - `uses` [INFERRED]
+- [[_FakeResult_1]] - `uses` [INFERRED]
 - [[connectors.py]] - `contains` [EXTRACTED]
-- [[test_phase_g_cursor_store.py]] - `imports` [EXTRACTED]
-- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_88
+#graphify/code #graphify/EXTRACTED #community/Community_124

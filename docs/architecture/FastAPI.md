@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 81"
+community: "Community 92"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_81
+  - community/Community_92
 ---
 
 # FastAPI
@@ -27,4 +27,4 @@ tags:
 - [[territory.py]] - `imports_from` [EXTRACTED]
 - [[test_compliance_and_rls.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_81
+#graphify/code #graphify/EXTRACTED #community/Community_92

@@ -1,32 +1,28 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 21"
+community: "Community 71"
 location: "L61"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_21
+  - graphify/INFERRED
+  - community/Community_71
 ---
 
 # ensure_utc()
 
 ## Connections
-- [[dot-_filter_since()]] - `calls` [EXTRACTED]
-- [[dot-age_hours()]] - `calls` [EXTRACTED]
-- [[dot-build_episodes()]] - `calls` [EXTRACTED]
-- [[dot-create()]] - `calls` [EXTRACTED]
-- [[dot-evaluate_batch()]] - `calls` [EXTRACTED]
-- [[dot-ingest_episodes()]] - `calls` [EXTRACTED]
-- [[dot-is_stale()]] - `calls` [EXTRACTED]
-- [[dot-record_sync_result()]] - `calls` [EXTRACTED]
+- [[._filter_since()]] - `calls` [INFERRED]
+- [[.age_hours()]] - `calls` [EXTRACTED]
+- [[.build_episodes()]] - `calls` [INFERRED]
+- [[.create()]] - `calls` [EXTRACTED]
+- [[.evaluate_batch()]] - `calls` [INFERRED]
+- [[.ingest_episodes()]] - `calls` [INFERRED]
+- [[.is_stale()]] - `calls` [EXTRACTED]
+- [[.record_sync_result()]] - `calls` [INFERRED]
 - [[Return a timezone-aware UTC datetime.]] - `rationale_for` [EXTRACTED]
-- [[base.py]] - `imports` [EXTRACTED]
-- [[datetime_2]] - `references` [EXTRACTED]
-- [[ghost_erasure.py]] - `imports` [EXTRACTED]
+- [[datetime_5]] - `references` [EXTRACTED]
 - [[models.py]] - `contains` [EXTRACTED]
-- [[parse_shadow_content()]] - `calls` [EXTRACTED]
-- [[pipeline.py]] - `imports` [EXTRACTED]
-- [[shadow_parser.py]] - `imports` [EXTRACTED]
+- [[parse_shadow_content()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/INFERRED #community/Community_71

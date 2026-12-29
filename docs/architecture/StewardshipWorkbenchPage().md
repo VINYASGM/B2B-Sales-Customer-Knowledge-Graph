@@ -12,7 +12,6 @@ tags:
 # StewardshipWorkbenchPage()
 
 ## Connections
-- [[WriteBackPlansPanel()]] - `calls` [EXTRACTED]
 - [[stewardshippage.tsx]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

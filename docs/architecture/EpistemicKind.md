@@ -1,18 +1,16 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: ""
 type: "code"
-community: "Community 2"
-location: "L1"
+community: "Community 12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_12
 ---
 
 # EpistemicKind
 
 ## Connections
-- [[EpistemicBadge.tsx]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[assemble_global_graph()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_12

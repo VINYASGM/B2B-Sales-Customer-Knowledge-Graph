@@ -1,21 +1,22 @@
 ---
 source_file: "apps/api/app/graph/ppr.py"
 type: "code"
-community: "Community 6"
+community: "Community 12"
 location: "L14"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_6
+  - graphify/INFERRED
+  - community/Community_12
 ---
 
 # PprSubgraphResult
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
 - [[GraphEdgeData_1]] - `uses` [INFERRED]
 - [[GraphNodeData_1]] - `uses` [INFERRED]
 - [[ppr.py]] - `contains` [EXTRACTED]
-- [[run_personalized_pagerank()]] - `calls` [EXTRACTED]
+- [[run_personalized_pagerank()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/INFERRED #community/Community_12

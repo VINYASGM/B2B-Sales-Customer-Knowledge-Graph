@@ -1,18 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 16"
+type: "code"
+community: "Community 58"
 location: "L36"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_58
 ---
 
 # typescript
 
 ## Connections
-- [[typescript@5.9.3]] - `declares` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
+- [[typescript_1]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_58

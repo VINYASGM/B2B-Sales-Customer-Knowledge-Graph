@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/tests/unit/test_phase12_corroboration.py"
 type: "code"
-community: "Community 62"
+community: "Community 3"
 location: "L11"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_62
+  - graphify/INFERRED
+  - community/Community_3
 ---
 
 # test_independent_sources_boost_confidence()
 
 ## Connections
-- [[SourceObservation]] - `calls` [EXTRACTED]
-- [[compute_corroboration()]] - `calls` [EXTRACTED]
+- [[SourceObservation]] - `calls` [INFERRED]
+- [[compute_corroboration()]] - `calls` [INFERRED]
 - [[test_phase12_corroboration.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/INFERRED #community/Community_3

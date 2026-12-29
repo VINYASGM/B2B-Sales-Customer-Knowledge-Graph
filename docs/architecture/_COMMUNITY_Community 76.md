@@ -1,29 +1,28 @@
 ---
 type: community
-cohesion: 0.20
-members: 14
+cohesion: 0.15
+members: 13
 ---
 
 # Community 76
 
-**Cohesion:** 0.20 - loosely connected
-**Members:** 14 nodes
+**Cohesion:** 0.15 - loosely connected
+**Members:** 13 nodes
 
 ## Members
-- [[OnboardingExtensionsPanel()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
-- [[OnboardingExtensionsPanel.tsx]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
-- [[OnboardingPreviewResult]] - code - apps/web/src/types/domain.ts
-- [[SAMPLE_JSON]] - code - apps/web/src/app/onboarding/page.tsx
-- [[ShadowOnboardingPage()]] - code - apps/web/src/app/onboarding/page.tsx
-- [[downloadBlob()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
-- [[handleCommit()]] - code - apps/web/src/app/onboarding/page.tsx
-- [[handleDownloadSample()]] - code - apps/web/src/app/onboarding/page.tsx
-- [[handleDownloadSynthetic()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
-- [[handleFileUpload()]] - code - apps/web/src/app/onboarding/page.tsx
-- [[handlePreview()]] - code - apps/web/src/app/onboarding/page.tsx
-- [[onboardingpage.tsx]] - code - apps/web/src/app/onboarding/page.tsx
-- [[triggerBrowserDownload()]] - code - apps/web/src/app/onboarding/page.tsx
-- [[updateContent()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[ADR-0005]] - concept - tests/test-hooks.js
+- [[ADR-0006]] - concept - tests/test-hooks.js
+- [[ADR-0011]] - concept - tests/test-hooks.js
+- [[ADR-0012]] - concept - tests/test-hooks.js
+- [[SCRIPTS_DIR]] - code - tests/test-hooks.js
+- [[WORKSPACE_DIR]] - code - tests/test-hooks.js
+- [[assert()]] - code - tests/test-hooks.js
+- [[fs_8]] - code - tests/test-hooks.js
+- [[path_20]] - code - tests/test-hooks.js
+- [[runHook()]] - code - tests/test-hooks.js
+- [[test-hooks.js]] - code - tests/test-hooks.js
+- [[testTempDir]] - code - tests/test-hooks.js
+- [[{ spawnSync }_1]] - code - tests/test-hooks.js
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,13 +32,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 2]]
-- 5 edges to [[_COMMUNITY_Community 0]]
-- 3 edges to [[_COMMUNITY_Community 5]]
+- 3 edges to [[_COMMUNITY_Community 68]]
+- 2 edges to [[_COMMUNITY_Community 82]]
+- 2 edges to [[_COMMUNITY_Community 89]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 2 edges to [[_COMMUNITY_Community 104]]
+- 1 edge to [[_COMMUNITY_Community 69]]
 
 ## Top bridge nodes
-- [[onboardingpage.tsx]] - degree 13, connects to 3 communities
-- [[OnboardingExtensionsPanel.tsx]] - degree 8, connects to 2 communities
-- [[ShadowOnboardingPage()]] - degree 8, connects to 1 community
-- [[OnboardingExtensionsPanel()]] - degree 5, connects to 1 community
-- [[OnboardingPreviewResult]] - degree 4, connects to 1 community
+- [[test-hooks.js]] - degree 24, connects to 6 communities

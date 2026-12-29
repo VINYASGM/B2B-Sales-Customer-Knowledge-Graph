@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/corroboration.py"
 type: "code"
-community: "Community 62"
-location: "L43"
+community: "Community 3"
+location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_3
 ---
 
 # resolve_source_family()
@@ -15,4 +15,4 @@ tags:
 - [[compute_corroboration()]] - `calls` [EXTRACTED]
 - [[corroboration.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_3

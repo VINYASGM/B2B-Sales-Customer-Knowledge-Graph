@@ -1,24 +1,23 @@
 ---
 type: community
-cohesion: 0.22
-members: 9
+cohesion: 0.29
+members: 8
 ---
 
 # Community 108
 
-**Cohesion:** 0.22 - loosely connected
-**Members:** 9 nodes
+**Cohesion:** 0.29 - loosely connected
+**Members:** 8 nodes
 
 ## Members
-- [[cache]] - code - .github/workflows/ci.yml
-- [[cache-dependency-path]] - code - .github/workflows/ci.yml
-- [[guardrails]] - code - .github/workflows/ci.yml
-- [[name_3]] - code - .github/workflows/ci.yml
-- [[node-version]] - code - .github/workflows/ci.yml
-- [[runs-on_2]] - code - .github/workflows/ci.yml
-- [[steps_4]] - code - .github/workflows/ci.yml
-- [[version]] - code - .github/workflows/ci.yml
-- [[with]] - code - .github/workflows/ci.yml
+- [[MonkeyPatch_1]] - code
+- [[Phase 11 TDD Frozen domain contracts and Alembic migration 0008 tests.]] - rationale - apps/api/tests/unit/test_phase11_contracts_and_migration.py
+- [[_load_0008()]] - code - apps/api/tests/unit/test_phase11_contracts_and_migration.py
+- [[test_account_record_rich_collections_and_bundle_models()]] - code - apps/api/tests/unit/test_phase11_contracts_and_migration.py
+- [[test_graph_edge_data_bitemporal_and_provenance_serialization()]] - code - apps/api/tests/unit/test_phase11_contracts_and_migration.py
+- [[test_graph_node_data_person_and_bitemporal_fields()]] - code - apps/api/tests/unit/test_phase11_contracts_and_migration.py
+- [[test_migration_0008_schema_rls_grants_and_downgrade()]] - code - apps/api/tests/unit/test_phase11_contracts_and_migration.py
+- [[test_phase11_contracts_and_migration.py]] - code - apps/api/tests/unit/test_phase11_contracts_and_migration.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,12 +25,3 @@ members: 9
 TABLE source_file, type FROM #community/Community_108
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 105]]
-- 1 edge to [[_COMMUNITY_Community 93]]
-
-## Top bridge nodes
-- [[with]] - degree 8, connects to 1 community
-- [[steps_4]] - degree 4, connects to 1 community
-- [[guardrails]] - degree 4, connects to 1 community

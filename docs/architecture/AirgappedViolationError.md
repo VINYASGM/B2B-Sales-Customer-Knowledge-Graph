@@ -1,24 +1,22 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 21"
+community: "Community 22"
 location: "L20"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_21
+  - graphify/INFERRED
+  - community/Community_22
 ---
 
 # AirgappedViolationError
 
 ## Connections
-- [[dot-assert_network_allowed()]] - `calls` [EXTRACTED]
+- [[.assert_network_allowed()]] - `calls` [INFERRED]
+- [[.test_base_connector_enforces_airgapped_mode_and_live_gate()]] - `indirect_call` [INFERRED]
 - [[BaseConnector]] - `uses` [INFERRED]
 - [[Raised when outbound network access is attempted while AIRGAPPED_MODE=true.]] - `rationale_for` [EXTRACTED]
 - [[RuntimeError]] - `inherits` [EXTRACTED]
-- [[base.py]] - `imports` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
 - [[models.py]] - `contains` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/INFERRED #community/Community_22

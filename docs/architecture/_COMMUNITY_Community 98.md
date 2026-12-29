@@ -1,26 +1,24 @@
 ---
 type: community
-cohesion: 0.45
-members: 11
+cohesion: 0.36
+members: 9
 ---
 
 # Community 98
 
-**Cohesion:** 0.45 - moderately connected
-**Members:** 11 nodes
+**Cohesion:** 0.36 - loosely connected
+**Members:** 9 nodes
 
 ## Members
-- [[healthcheck]] - code - deploy/docker-compose.yml
-- [[healthcheck_1]] - code - deploy/docker-compose.yml
-- [[healthcheck_2]] - code - deploy/docker-compose.yml
-- [[healthcheck_3]] - code - deploy/docker-compose.yml
-- [[healthcheck_4]] - code - deploy/docker-compose.yml
-- [[healthcheck_5]] - code - deploy/docker-compose.yml
-- [[interval]] - code - deploy/docker-compose.yml
-- [[retries]] - code - deploy/docker-compose.yml
-- [[start_period]] - code - deploy/docker-compose.yml
-- [[test_1]] - code - deploy/docker-compose.yml
-- [[timeout]] - code - deploy/docker-compose.yml
+- [[EpistemicKind_5]] - code
+- [[Full-canvas global Knowledge Graph REST endpoint with dual bi-temporal filtering]] - rationale - apps/api/app/routers/graph.py
+- [[Request_5]] - code
+- [[create_custom_entity()]] - code - apps/api/app/routers/graph.py
+- [[get_global_graph()]] - code - apps/api/app/routers/graph.py
+- [[graph.py]] - code - apps/api/app/routers/graph.py
+- [[list_custom_entities()]] - code - apps/api/app/routers/graph.py
+- [[list_entity_types()]] - code - apps/api/app/routers/graph.py
+- [[register_entity_type()]] - code - apps/api/app/routers/graph.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,16 +28,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 104]]
-- 1 edge to [[_COMMUNITY_Community 59]]
-- 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 77]]
-- 1 edge to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 99]]
+- 6 edges to [[_COMMUNITY_Community 15]]
+- 5 edges to [[_COMMUNITY_Community 16]]
+- 2 edges to [[_COMMUNITY_Community 40]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[healthcheck_2]] - degree 6, connects to 1 community
-- [[healthcheck]] - degree 5, connects to 1 community
-- [[healthcheck_1]] - degree 5, connects to 1 community
-- [[healthcheck_3]] - degree 5, connects to 1 community
-- [[healthcheck_4]] - degree 5, connects to 1 community
+- [[create_custom_entity()]] - degree 7, connects to 3 communities
+- [[register_entity_type()]] - degree 6, connects to 3 communities
+- [[graph.py]] - degree 9, connects to 2 communities
+- [[get_global_graph()]] - degree 4, connects to 1 community
+- [[list_entity_types()]] - degree 4, connects to 1 community

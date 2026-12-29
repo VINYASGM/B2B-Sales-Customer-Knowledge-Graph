@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 28"
+community: "Community 46"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_46
 ---
 
 # StreamingResponse
 
 ## Connections
-- [[stream_territory_query()]] - `references` [EXTRACTED]
+- [[stream_account_brief()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_46

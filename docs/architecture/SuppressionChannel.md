@@ -1,20 +1,20 @@
 ---
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 65"
-location: "L1002"
+community: "Community 55"
+location: "L1016"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_65
+  - community/Community_55
 ---
 
 # SuppressionChannel
 
 ## Connections
-- [[dot-createSuppression()]] - `references` [EXTRACTED]
+- [[.createSuppression()]] - `references` [EXTRACTED]
 - [[client.ts]] - `imports` [EXTRACTED]
 - [[compliancepage.tsx]] - `imports` [EXTRACTED]
 - [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_65
+#graphify/code #graphify/EXTRACTED #community/Community_55

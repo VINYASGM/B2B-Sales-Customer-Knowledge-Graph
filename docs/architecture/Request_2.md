@@ -1,16 +1,20 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 20"
+community: "Community 72"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_72
 ---
 
 # Request
 
 ## Connections
-- [[discover_public_leads()]] - `references` [EXTRACTED]
+- [[_extract_bearer_token()]] - `references` [EXTRACTED]
+- [[_verify_request_token()]] - `references` [EXTRACTED]
+- [[get_request_auth()]] - `references` [EXTRACTED]
+- [[record_audit_event()]] - `references` [EXTRACTED]
+- [[require_rest_auth()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_72

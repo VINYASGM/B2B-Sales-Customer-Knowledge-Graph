@@ -1,24 +1,24 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 27"
+community: "Community 17"
 location: "L237"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_17
 ---
 
 # IngestionBatchResult
 
 ## Connections
-- [[dot-ingest_connector()]] - `references` [EXTRACTED]
-- [[dot-ingest_episodes()]] - `calls` [EXTRACTED]
-- [[dot-ingest_shadow_content()]] - `references` [EXTRACTED]
+- [[.ingest_connector()]] - `references` [EXTRACTED]
+- [[.ingest_episodes()]] - `references` [EXTRACTED]
+- [[.ingest_shadow_content()]] - `references` [EXTRACTED]
+- [[InMemoryEpisodeStore]] - `uses` [INFERRED]
 - [[IngestionPipeline]] - `uses` [INFERRED]
+- [[PostgresEpisodeRepository]] - `uses` [INFERRED]
 - [[Structured outcome returned by `IngestionPipeline.ingest_batch`.]] - `rationale_for` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
 - [[models.py]] - `contains` [EXTRACTED]
-- [[pipeline.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_17

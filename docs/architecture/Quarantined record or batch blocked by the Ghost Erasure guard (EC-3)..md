@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "rationale"
-community: "Community 41"
+community: "Community 34"
 location: "L222"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_34
 ---
 
 # Quarantined record or batch blocked by the Ghost Erasure guard (EC-3).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[QuarantineRecord]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_41
+#graphify/rationale #graphify/EXTRACTED #community/Community_34

@@ -1,19 +1,20 @@
 ---
-source_file: "apps/api/app/workflows/territory_simulator.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 64"
-location: "L22"
+community: "Community 2"
+location: "L1229"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_2
 ---
 
 # TerritorySimulationResponse
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[simulate_territory_plan()]] - `calls` [EXTRACTED]
-- [[territory_simulator.py]] - `contains` [EXTRACTED]
+- [[.simulateTerritory()]] - `references` [EXTRACTED]
+- [[TerritorySimulatorPanel.tsx]] - `imports` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_2

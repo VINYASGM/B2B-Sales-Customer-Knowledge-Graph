@@ -1,17 +1,17 @@
 ---
-source_file: "apps/web/src/lib/offline/sw-policy.ts"
+source_file: "apps/web/public/sw.js"
 type: "code"
-community: "Community 127"
-location: "L6"
+community: "Community 146"
+location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_127
+  - community/Community_146
 ---
 
 # FORBIDDEN_PREFIXES
 
 ## Connections
-- [[sw-policy.ts]] - `contains` [EXTRACTED]
+- [[sw.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_127
+#graphify/code #graphify/EXTRACTED #community/Community_146

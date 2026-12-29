@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "rationale"
-community: "Community 60"
+community: "Community 47"
 location: "L60"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_47
 ---
 
 # Compute SHA-256 chain hash over canonical audit row fields.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[compute_audit_row_hash()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_60
+#graphify/rationale #graphify/EXTRACTED #community/Community_47

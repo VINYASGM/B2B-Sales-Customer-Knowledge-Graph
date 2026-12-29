@@ -1,48 +1,55 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "code"
-community: "Community 19"
-location: "L95"
+community: "Community 63"
+location: "L96"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_63
 ---
 
 # EntityRecord
 
 ## Connections
-- [[dot-from_records()]] - `references` [EXTRACTED]
-- [[dot-match_records()]] - `references` [EXTRACTED]
-- [[dot-register_record()]] - `references` [EXTRACTED]
-- [[dot-score_pair()]] - `references` [EXTRACTED]
+- [[.from_records()]] - `references` [EXTRACTED]
+- [[.match_records()]] - `references` [EXTRACTED]
+- [[.register_record()]] - `references` [EXTRACTED]
+- [[.score_pair()]] - `references` [EXTRACTED]
 - [[ClusterSnapshot]] - `uses` [INFERRED]
+- [[CustomerIngestionSummary]] - `uses` [INFERRED]
 - [[EntityCluster]] - `uses` [INFERRED]
 - [[EntityMatcher]] - `uses` [INFERRED]
+- [[FeatureContribution]] - `uses` [INFERRED]
+- [[FieldConflict]] - `uses` [INFERRED]
+- [[InvalidationEvent]] - `uses` [INFERRED]
+- [[MatchScore]] - `uses` [INFERRED]
+- [[MergeRecord]] - `uses` [INFERRED]
 - [[Normalized candidate entity shard entering blocking, matching, and resolution.]] - `rationale_for` [EXTRACTED]
+- [[NormalizedCustomerPreview]] - `uses` [INFERRED]
+- [[OptionalDependencyError]] - `uses` [INFERRED]
+- [[PossibleMatchItem]] - `uses` [INFERRED]
+- [[RecordValidationError]] - `uses` [INFERRED]
 - [[ResolutionRegistry]] - `uses` [INFERRED]
-- [[_account_to_entity_record()]] - `calls` [EXTRACTED]
-- [[_effective_pan()]] - `uses` [INFERRED]
-- [[_make_record()]] - `calls` [EXTRACTED]
-- [[_to_entity()]] - `calls` [EXTRACTED]
+- [[SegregationOfDutiesError]] - `uses` [INFERRED]
+- [[_account_to_entity_record()]] - `references` [EXTRACTED]
+- [[_effective_pan()]] - `references` [EXTRACTED]
+- [[_load_benchmark_records()]] - `references` [EXTRACTED]
+- [[_make_record()]] - `references` [EXTRACTED]
+- [[_rec()]] - `references` [EXTRACTED]
+- [[_to_entity()]] - `references` [EXTRACTED]
+- [[_to_entity()_1]] - `references` [EXTRACTED]
 - [[blocking.py]] - `contains` [EXTRACTED]
 - [[build_blocking_keys()]] - `references` [EXTRACTED]
-- [[customer_service.py]] - `imports` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
 - [[generate_candidate_pairs()]] - `references` [EXTRACTED]
-- [[generate_candidate_pairs_duckdb()]] - `uses` [INFERRED]
+- [[generate_candidate_pairs_duckdb()]] - `references` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
-- [[link_records_with_splink()]] - `uses` [INFERRED]
-- [[matcher.py]] - `imports` [EXTRACTED]
-- [[resolution.py]] - `imports` [EXTRACTED]
-- [[resolve_survivorship()]] - `uses` [INFERRED]
-- [[run_entity_resolution()]] - `calls` [EXTRACTED]
-- [[run_proof()]] - `uses` [INFERRED]
-- [[tasks.py]] - `imports` [EXTRACTED]
-- [[test_er_address_pin_and_shared_ip_gold_evals()]] - `uses` [INFERRED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
-- [[test_phase12_er_address_ip.py]] - `imports` [EXTRACTED]
+- [[link_records_with_splink()]] - `references` [EXTRACTED]
+- [[resolve_survivorship()]] - `references` [EXTRACTED]
+- [[run_entity_resolution()]] - `calls` [INFERRED]
+- [[run_proof()]] - `calls` [INFERRED]
+- [[test_er_address_pin_and_shared_ip_gold_evals()]] - `calls` [INFERRED]
 - [[test_pin_only_match_never_auto_merges_alone()]] - `calls` [EXTRACTED]
 - [[test_shared_ip_registry_auto_detects_three_distinct_orgs()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_63

@@ -1,25 +1,16 @@
 ---
-source_file: "apps/api/app/compliance/dpdp.py"
+source_file: ""
 type: "code"
-community: "Community 25"
-location: "L181"
+community: "Community 27"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_27
 ---
 
 # ErasureJob
 
 ## Connections
-- [[dot-execute_erasure()]] - `calls` [EXTRACTED]
-- [[dot-execute_erasure()_1]] - `references` [EXTRACTED]
-- [[dot-list_erasures()]] - `calls` [EXTRACTED]
-- [[dot-list_for_tenant()_3]] - `references` [EXTRACTED]
-- [[dot-schedule_erasure()_1]] - `calls` [EXTRACTED]
-- [[dot-schedule_erasure()]] - `calls` [EXTRACTED]
-- [[_erasure_dict()]] - `uses` [INFERRED]
-- [[compliance.py]] - `imports` [EXTRACTED]
-- [[dpdp.py]] - `contains` [EXTRACTED]
+- [[_erasure_dict()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_27

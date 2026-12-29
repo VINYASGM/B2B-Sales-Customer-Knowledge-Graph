@@ -1,18 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py"
+source_file: "apps/api/alembic/versions/0001_initial_schema_and_rls.py"
 type: "code"
-community: "Community 126"
-location: "L54"
+community: "Community 134"
+location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_126
+  - community/Community_134
 ---
 
 # upgrade()
 
 ## Connections
-- [[0009_commerce_er_prospects_dpdp.py]] - `contains` [EXTRACTED]
-- [[_replace_identifier_type_check()]] - `calls` [EXTRACTED]
+- [[0001_initial_schema_and_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_126
+#graphify/code #graphify/EXTRACTED #community/Community_134

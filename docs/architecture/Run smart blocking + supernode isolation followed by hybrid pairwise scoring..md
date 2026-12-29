@@ -1,17 +1,17 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "rationale"
-community: "Community 19"
-location: "L374"
+community: "Community 63"
+location: "L448"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_63
 ---
 
 # Run smart blocking + supernode isolation followed by hybrid pairwise scoring.
 
 ## Connections
-- [[dot-match_records()]] - `rationale_for` [EXTRACTED]
+- [[.match_records()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_19
+#graphify/rationale #graphify/EXTRACTED #community/Community_63

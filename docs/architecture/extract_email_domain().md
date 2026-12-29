@@ -1,37 +1,31 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 12"
-location: "L432"
+community: "Community 48"
+location: "L584"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_12
+  - graphify/INFERRED
+  - community/Community_48
 ---
 
 # extract_email_domain()
 
 ## Connections
-- [[dot-add_hub_domain()]] - `calls` [EXTRACTED]
-- [[dot-is_academic_domain()]] - `calls` [EXTRACTED]
-- [[dot-is_generic_webmail()]] - `calls` [EXTRACTED]
-- [[dot-is_hub_domain()]] - `calls` [EXTRACTED]
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
-- [[dot-test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - `calls` [EXTRACTED]
+- [[.add_hub_domain()]] - `calls` [INFERRED]
+- [[.is_academic_domain()]] - `calls` [INFERRED]
+- [[.is_generic_webmail()]] - `calls` [INFERRED]
+- [[.is_hub_domain()]] - `calls` [INFERRED]
+- [[.score_pair()]] - `calls` [INFERRED]
+- [[.test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - `calls` [INFERRED]
 - [[Extract normalized domain from a valid email or bare domain string.]] - `rationale_for` [EXTRACTED]
-- [[_account_to_entity_record()]] - `calls` [EXTRACTED]
-- [[account_brief.py]] - `imports` [EXTRACTED]
-- [[blocking.py]] - `imports` [EXTRACTED]
-- [[build_blocking_keys()]] - `calls` [EXTRACTED]
-- [[customer_service.py]] - `imports` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
-- [[generate_candidate_pairs()]] - `calls` [EXTRACTED]
-- [[generate_candidate_pairs_duckdb()]] - `calls` [EXTRACTED]
-- [[ingest_customer_content()]] - `calls` [EXTRACTED]
-- [[match_accounts_by_lookup()]] - `calls` [EXTRACTED]
-- [[matcher.py]] - `imports` [EXTRACTED]
+- [[_account_to_entity_record()]] - `calls` [INFERRED]
+- [[build_blocking_keys()]] - `calls` [INFERRED]
+- [[generate_candidate_pairs()]] - `calls` [INFERRED]
+- [[generate_candidate_pairs_duckdb()]] - `calls` [INFERRED]
+- [[ingest_customer_content()]] - `calls` [INFERRED]
+- [[match_accounts_by_lookup()]] - `calls` [INFERRED]
 - [[normalize_email()]] - `calls` [EXTRACTED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/INFERRED #community/Community_48

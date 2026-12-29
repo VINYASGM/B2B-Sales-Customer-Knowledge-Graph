@@ -1,24 +1,24 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 20"
-location: "L765"
+community: "Community 119"
+location: "L252"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_119
 ---
 
 # SuppressionChecker
 
 ## Connections
-- [[dot-__init__()_20]] - `references` [EXTRACTED]
-- [[dot-is_suppressed()_1]] - `method` [EXTRACTED]
-- [[LeadDiscoveryWorkflow]] - `uses` [INFERRED]
-- [[Protocol_1]] - `inherits` [EXTRACTED]
-- [[contracts.py]] - `contains` [EXTRACTED]
-- [[graph__init__.py]] - `imports` [EXTRACTED]
-- [[is_contact_eligible()]] - `uses` [INFERRED]
-- [[lead_discovery.py]] - `imports` [EXTRACTED]
+- [[.is_suppressed()_3]] - `method` [EXTRACTED]
+- [[.is_tombstoned()_2]] - `method` [EXTRACTED]
+- [[InMemoryEpisodeStore]] - `uses` [INFERRED]
+- [[IngestionPipeline]] - `uses` [INFERRED]
+- [[PostgresEpisodeRepository]] - `uses` [INFERRED]
+- [[Protocol_2]] - `inherits` [EXTRACTED]
+- [[Protocol satisfied directly by P1's `app.compliance.suppression.UnifiedSuppressi]] - `rationale_for` [EXTRACTED]
+- [[models.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_119

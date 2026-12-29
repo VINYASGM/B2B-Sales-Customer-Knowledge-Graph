@@ -1,16 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 43"
+community: "Community 4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_4
 ---
 
 # Any
 
 ## Connections
-- [[defer_procrastinate_job()]] - `references` [EXTRACTED]
+- [[_handle_tool_call()]] - `references` [EXTRACTED]
+- [[_jsonrpc_error()]] - `references` [EXTRACTED]
+- [[_jsonrpc_result()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_4

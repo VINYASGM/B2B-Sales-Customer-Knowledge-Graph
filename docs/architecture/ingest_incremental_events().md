@@ -1,28 +1,22 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "code"
-community: "Community 7"
+community: "Community 40"
 location: "L117"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_40
 ---
 
 # ingest_incremental_events()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
-- [[CustomEntityRecord_1]] - `uses` [INFERRED]
-- [[DeviceRecord_1]] - `uses` [INFERRED]
-- [[ExternalSignalRecord_1]] - `uses` [INFERRED]
+- [[AuthContext]] - `references` [EXTRACTED]
 - [[IncrementalEventsRequest]] - `references` [EXTRACTED]
-- [[Incrementally append orders, web sessions, devices, external signals, or custom…]] - `rationale_for` [EXTRACTED]
-- [[OrderRecord_1]] - `uses` [INFERRED]
-- [[Request_9]] - `references` [EXTRACTED]
-- [[WebSessionRecord_1]] - `uses` [INFERRED]
+- [[Incrementally append orders, web sessions, devices, external signals, or custom]] - `rationale_for` [EXTRACTED]
+- [[Request_7]] - `references` [EXTRACTED]
 - [[onboarding.py]] - `contains` [EXTRACTED]
-- [[post_7]] - `references` [EXTRACTED]
-- [[record_audit_event()]] - `calls` [EXTRACTED]
+- [[record_audit_event()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_40

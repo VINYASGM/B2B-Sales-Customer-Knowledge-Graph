@@ -1,17 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0002_audit_partition_helper.py"
+source_file: "apps/api/alembic/versions/0002_runtime_projection_rls.py"
 type: "code"
-community: "Community 33"
-location: "L44"
+community: "Community 136"
+location: "L110"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_136
 ---
 
 # downgrade()
 
 ## Connections
-- [[0002_audit_partition_helper.py]] - `contains` [EXTRACTED]
+- [[0002_runtime_projection_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_136

@@ -1,29 +1,20 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 29"
+community: "Community 98"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_98
 ---
 
 # Request
 
 ## Connections
-- [[create_suppression()]] - `references` [EXTRACTED]
-- [[dsr_lookup()]] - `references` [EXTRACTED]
-- [[execute_erasure()]] - `references` [EXTRACTED]
-- [[get_source_health()]] - `references` [EXTRACTED]
-- [[list_connectors()]] - `references` [EXTRACTED]
-- [[list_erasures()]] - `references` [EXTRACTED]
-- [[list_grievances()]] - `references` [EXTRACTED]
-- [[list_notices()]] - `references` [EXTRACTED]
-- [[list_suppressions()]] - `references` [EXTRACTED]
-- [[register_notice()]] - `references` [EXTRACTED]
-- [[resolve_grievance()]] - `references` [EXTRACTED]
-- [[schedule_erasure()]] - `references` [EXTRACTED]
-- [[submit_grievance()]] - `references` [EXTRACTED]
-- [[update_source_health()]] - `references` [EXTRACTED]
+- [[create_custom_entity()]] - `references` [EXTRACTED]
+- [[get_global_graph()]] - `references` [EXTRACTED]
+- [[list_custom_entities()]] - `references` [EXTRACTED]
+- [[list_entity_types()]] - `references` [EXTRACTED]
+- [[register_entity_type()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_98

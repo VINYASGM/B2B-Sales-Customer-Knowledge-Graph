@@ -1,24 +1,20 @@
 ---
-source_file: "apps/api/app/workflows/collaboration.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 4"
-location: "L19"
+community: "Community 0"
+location: "L1172"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_0
 ---
 
 # BriefSnapshot
 
 ## Connections
-- [[dot-list_snapshots()]] - `references` [EXTRACTED]
-- [[dot-list_snapshots()_1]] - `references` [EXTRACTED]
-- [[dot-save_snapshot()]] - `references` [EXTRACTED]
-- [[dot-save_snapshot()_1]] - `references` [EXTRACTED]
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[collaboration.py]] - `contains` [EXTRACTED]
-- [[create_brief_snapshot()]] - `calls` [EXTRACTED]
-- [[main()_3]] - `uses` [INFERRED]
+- [[.createBriefSnapshot()]] - `references` [EXTRACTED]
+- [[.listBriefSnapshots()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_0

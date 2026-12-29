@@ -1,17 +1,17 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: "package.json"
 type: "code"
-community: "Community 108"
-location: "L13"
+community: "Community 59"
+location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_108
+  - community/Community_59
 ---
 
 # name
 
 ## Connections
-- [[guardrails]] - `contains` [EXTRACTED]
+- [[package.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_108
+#graphify/code #graphify/EXTRACTED #community/Community_59

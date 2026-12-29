@@ -1,23 +1,24 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 26"
+community: "Community 21"
 location: "L62"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_21
 ---
 
 # PossibleMatchItem
 
 ## Connections
-- [[dot-_resolve_live_cluster_pair()]] - `references` [EXTRACTED]
-- [[dot-adjudicate_match()_3]] - `calls` [EXTRACTED]
-- [[dot-enqueue_possible_match()]] - `calls` [EXTRACTED]
-- [[dot-list_pending_matches()]] - `references` [EXTRACTED]
+- [[._resolve_live_cluster_pair()]] - `references` [EXTRACTED]
+- [[.adjudicate_match()]] - `references` [EXTRACTED]
+- [[.enqueue_possible_match()]] - `references` [EXTRACTED]
+- [[.list_pending_matches()]] - `references` [EXTRACTED]
+- [[EntityRecord]] - `uses` [INFERRED]
 - [[MatchScore]] - `uses` [INFERRED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[SharedEmailBlacklist]] - `uses` [INFERRED]
 - [[resolution.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_21

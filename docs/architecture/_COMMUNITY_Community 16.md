@@ -1,65 +1,55 @@
 ---
 type: community
-cohesion: 0.05
-members: 50
+cohesion: 0.09
+members: 40
 ---
 
 # Community 16
 
-**Cohesion:** 0.05 - loosely connected
-**Members:** 50 nodes
+**Cohesion:** 0.09 - loosely connected
+**Members:** 40 nodes
 
 ## Members
-- [[@dagrejsdagre]] - concept - apps/web/package.json
-- [[@dagrejsdagre@1.1.5]] - code - apps/web/package.json
-- [[@radix-uireact-dialog]] - concept - apps/web/package.json
-- [[@radix-uireact-dialog@1.1.15]] - code - apps/web/package.json
-- [[@radix-uireact-tabs]] - concept - apps/web/package.json
-- [[@radix-uireact-tabs@1.1.13]] - code - apps/web/package.json
-- [[@tailwindcsspostcss]] - concept - apps/web/package.json
-- [[@tailwindcsspostcss@4.1.14]] - code - apps/web/package.json
-- [[@tanstackreact-query@5.90.5]] - code - apps/web/package.json
-- [[@tanstackreact-table@8.21.3]] - code - apps/web/package.json
-- [[@typesd3-force]] - concept - apps/web/package.json
-- [[@typesd3-force@3.0.10]] - code - apps/web/package.json
-- [[@typesnode]] - concept - apps/web/package.json
-- [[@typesnode@22.18.0]] - code - apps/web/package.json
-- [[@typesreact]] - concept - apps/web/package.json
-- [[@typesreact-dom]] - concept - apps/web/package.json
-- [[@typesreact-dom@19.1.0]] - code - apps/web/package.json
-- [[@typesreact@19.1.0]] - code - apps/web/package.json
-- [[@xyflowreact@12.9.2]] - code - apps/web/package.json
-- [[build]] - code - apps/web/package.json
-- [[d3-force]] - concept - apps/web/package.json
-- [[d3-force@3.0.1]] - code - apps/web/package.json
-- [[dependencies]] - code - apps/web/package.json
-- [[dev]] - code - apps/web/package.json
-- [[devDependencies]] - code - apps/web/package.json
-- [[dexie]] - concept - apps/web/package.json
-- [[dexie@4.4.7]] - code - apps/web/package.json
-- [[eslint]] - concept - apps/web/package.json
-- [[eslint-config-next]] - concept - apps/web/package.json
-- [[eslint-config-next@15.5.6]] - code - apps/web/package.json
-- [[eslint@9.36.0]] - code - apps/web/package.json
-- [[lint]] - code - apps/web/package.json
-- [[lucide-react@0.548.0]] - code - apps/web/package.json
-- [[name_5]] - code - apps/web/package.json
-- [[next@15.5.6]] - code - apps/web/package.json
-- [[private]] - code - apps/web/package.json
-- [[react-dom]] - concept - apps/web/package.json
-- [[react-dom@19.1.0]] - code - apps/web/package.json
-- [[react@19.1.0]] - code - apps/web/package.json
-- [[scripts]] - code - apps/web/package.json
-- [[start]] - code - apps/web/package.json
-- [[tailwindcss]] - concept - apps/web/package.json
-- [[tailwindcss@4.1.14]] - code - apps/web/package.json
-- [[tsx]] - concept - apps/web/package.json
-- [[tsx@4.23.16]] - code - apps/web/package.json
-- [[typecheck]] - code - apps/web/package.json
-- [[typescript]] - concept - apps/web/package.json
-- [[typescript@5.9.3]] - code - apps/web/package.json
-- [[version_1]] - code - apps/web/package.json
-- [[webpackage.json]] - code - apps/web/package.json
+- [[.adjudicate_match()_1]] - code - apps/api/app/graph/contracts.py
+- [[.approve_draft()]] - code - apps/api/app/graph/contracts.py
+- [[.create_flag()]] - code - apps/api/app/graph/contracts.py
+- [[.find_personal_data()]] - code - apps/api/app/graph/contracts.py
+- [[.get_account()]] - code - apps/api/app/graph/contracts.py
+- [[.get_account_at_time()]] - code - apps/api/app/graph/contracts.py
+- [[.get_evidence_bundle()]] - code - apps/api/app/graph/contracts.py
+- [[.list_accounts()]] - code - apps/api/app/graph/contracts.py
+- [[.list_custom_entities()]] - code - apps/api/app/graph/contracts.py
+- [[.list_custom_entities()_2]] - code - apps/api/app/graph/seed.py
+- [[.list_entity_types()]] - code - apps/api/app/graph/contracts.py
+- [[.list_entity_types()_2]] - code - apps/api/app/graph/seed.py
+- [[.list_flags()]] - code - apps/api/app/graph/contracts.py
+- [[.list_matches()]] - code - apps/api/app/graph/contracts.py
+- [[.list_prospects()]] - code - apps/api/app/graph/contracts.py
+- [[.list_signals()]] - code - apps/api/app/graph/contracts.py
+- [[.list_source_health()]] - code - apps/api/app/graph/contracts.py
+- [[.list_source_health()_2]] - code - apps/api/app/graph/seed.py
+- [[.register_entity_type()]] - code - apps/api/app/graph/contracts.py
+- [[.register_entity_type()_2]] - code - apps/api/app/graph/seed.py
+- [[.resolve_flag()]] - code - apps/api/app/graph/contracts.py
+- [[.review_evidence()]] - code - apps/api/app/graph/contracts.py
+- [[.rollback_match()]] - code - apps/api/app/graph/contracts.py
+- [[.save_source_document()]] - code - apps/api/app/graph/contracts.py
+- [[.save_source_document()_2]] - code - apps/api/app/graph/seed.py
+- [[.semantic_search()]] - code - apps/api/app/graph/contracts.py
+- [[.set_source_health()]] - code - apps/api/app/graph/contracts.py
+- [[.set_source_health()_2]] - code - apps/api/app/graph/seed.py
+- [[.upsert_account()]] - code - apps/api/app/graph/contracts.py
+- [[.upsert_custom_entity()]] - code - apps/api/app/graph/contracts.py
+- [[.upsert_custom_entity()_2]] - code - apps/api/app/graph/seed.py
+- [[.upsert_match()]] - code - apps/api/app/graph/contracts.py
+- [[.upsert_prospect()]] - code - apps/api/app/graph/contracts.py
+- [[.verify_bearer()_2]] - code - apps/api/app/graph/postgres_repo.py
+- [[AuthContext]] - code - apps/api/app/graph/contracts.py
+- [[CustomEntityRecord_2]] - code
+- [[EntityTypeDefinition_2]] - code
+- [[GraphRepository]] - code - apps/api/app/graph/contracts.py
+- [[SourceDocumentRecord_3]] - code
+- [[SourceHealthEntry_2]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -69,14 +59,52 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 2]]
-- 6 edges to [[_COMMUNITY_Community 9]]
-- 4 edges to [[_COMMUNITY_Community 5]]
-- 2 edges to [[_COMMUNITY_Community 65]]
+- 30 edges to [[_COMMUNITY_Community 13]]
+- 22 edges to [[_COMMUNITY_Community 27]]
+- 19 edges to [[_COMMUNITY_Community 15]]
+- 18 edges to [[_COMMUNITY_Community 30]]
+- 18 edges to [[_COMMUNITY_Community 46]]
+- 18 edges to [[_COMMUNITY_Community 7]]
+- 16 edges to [[_COMMUNITY_Community 45]]
+- 15 edges to [[_COMMUNITY_Community 4]]
+- 14 edges to [[_COMMUNITY_Community 9]]
+- 14 edges to [[_COMMUNITY_Community 40]]
+- 10 edges to [[_COMMUNITY_Community 8]]
+- 10 edges to [[_COMMUNITY_Community 20]]
+- 8 edges to [[_COMMUNITY_Community 79]]
+- 6 edges to [[_COMMUNITY_Community 70]]
+- 6 edges to [[_COMMUNITY_Community 96]]
+- 5 edges to [[_COMMUNITY_Community 98]]
+- 5 edges to [[_COMMUNITY_Community 99]]
+- 4 edges to [[_COMMUNITY_Community 12]]
+- 4 edges to [[_COMMUNITY_Community 3]]
+- 4 edges to [[_COMMUNITY_Community 72]]
+- 3 edges to [[_COMMUNITY_Community 118]]
+- 3 edges to [[_COMMUNITY_Community 86]]
+- 2 edges to [[_COMMUNITY_Community 19]]
+- 2 edges to [[_COMMUNITY_Community 129]]
+- 2 edges to [[_COMMUNITY_Community 94]]
+- 2 edges to [[_COMMUNITY_Community 103]]
+- 2 edges to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 143]]
+- 1 edge to [[_COMMUNITY_Community 106]]
+- 1 edge to [[_COMMUNITY_Community 41]]
+- 1 edge to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_Community 121]]
+- 1 edge to [[_COMMUNITY_Community 93]]
+- 1 edge to [[_COMMUNITY_Community 114]]
+- 1 edge to [[_COMMUNITY_Community 122]]
+- 1 edge to [[_COMMUNITY_Community 100]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+- 1 edge to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 117]]
+- 1 edge to [[_COMMUNITY_Community 23]]
+- 1 edge to [[_COMMUNITY_Community 105]]
+- 1 edge to [[_COMMUNITY_Community 97]]
 
 ## Top bridge nodes
-- [[webpackage.json]] - degree 28, connects to 3 communities
-- [[@radix-uireact-dialog]] - degree 5, connects to 3 communities
-- [[@radix-uireact-tabs]] - degree 4, connects to 2 communities
-- [[d3-force]] - degree 3, connects to 1 community
-- [[@dagrejsdagre]] - degree 3, connects to 1 community
+- [[AuthContext]] - degree 267, connects to 40 communities
+- [[GraphRepository]] - degree 38, connects to 6 communities
+- [[.adjudicate_match()_1]] - degree 3, connects to 1 community
+- [[.create_flag()]] - degree 3, connects to 1 community
+- [[.get_account()]] - degree 3, connects to 1 community

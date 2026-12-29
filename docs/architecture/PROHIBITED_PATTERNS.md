@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/security-guard-hook.js"
 type: "code"
-community: "Community 79"
+community: "Community 69"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_79
+  - community/Community_69
 ---
 
 # PROHIBITED_PATTERNS
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[security-guard-hook.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_79
+#graphify/code #graphify/EXTRACTED #community/Community_69

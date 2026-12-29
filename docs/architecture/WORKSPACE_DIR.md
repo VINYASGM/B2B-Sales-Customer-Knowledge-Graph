@@ -1,12 +1,12 @@
 ---
 source_file: "tests/test-hooks.js"
 type: "code"
-community: "Community 34"
+community: "Community 76"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_76
 ---
 
 # WORKSPACE_DIR
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test-hooks.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_76

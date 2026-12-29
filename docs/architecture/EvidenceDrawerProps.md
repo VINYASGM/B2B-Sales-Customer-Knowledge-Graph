@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[EvidenceDrawer.tsx]] - `contains` [EXTRACTED]
-- [[EvidenceInspectorBundle]] - `references` [EXTRACTED]
-- [[ProvenanceRecord]] - `references` [EXTRACTED]
+- [[EvidenceInspectorBundle_4]] - `references` [EXTRACTED]
+- [[ProvenanceRecord_3]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

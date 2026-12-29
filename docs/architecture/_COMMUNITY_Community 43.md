@@ -1,39 +1,38 @@
 ---
 type: community
-cohesion: 0.15
-members: 24
+cohesion: 0.13
+members: 23
 ---
 
 # Community 43
 
-**Cohesion:** 0.15 - loosely connected
-**Members:** 24 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 23 nodes
 
 ## Members
-- [[dot-test_build_procrastinate_app_fails_loudly_without_procrastinate()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_enqueue_delegates_to_p1_defer_procrastinate_job_when_available()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_enqueue_uses_sql_defer_without_commit_or_close()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[Any_18]] - code
-- [[Any_19]] - code
-- [[Defer a Procrastinate job strictly inside the active SQLAlchemy AsyncSession.…]] - rationale - apps/api/app/workers/enqueue.py
-- [[Enqueue `ckg.cascade_unmerge_invalidation` atomically on the active…]] - rationale - apps/api/app/workers/enqueue.py
-- [[Enqueue `ckg.ingest_episode_batch` atomically on the active AsyncSession.]] - rationale - apps/api/app/workers/enqueue.py
-- [[Enqueue `ckg.run_entity_resolution` atomically on the active AsyncSession.]] - rationale - apps/api/app/workers/enqueue.py
-- [[Enqueue a Procrastinate job atomically inside the active SQLAlchemy…]] - rationale - apps/api/app/core/db.py
-- [[Procrastinate transactional workers and SQL-defer enqueue helpers (ADR-0010).]] - rationale - apps/api/app/workers/__init__.py
-- [[TestWorkersAndTransactionalEnqueue]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[Transactional Procrastinate job enqueue helpers over an active SQLAlchemy…]] - rationale - apps/api/app/workers/enqueue.py
-- [[Unit tests for P2 ingestion, Indian statutory normalizer, reversible ER, and…]] - rationale - apps/api/tests/unit/test_ingestion_and_er.py
-- [[defer_job_in_session()]] - code - apps/api/app/workers/enqueue.py
-- [[defer_procrastinate_job()]] - code - apps/api/app/core/db.py
-- [[enqueue.py]] - code - apps/api/app/workers/enqueue.py
-- [[enqueue_cascade_unmerge_invalidation()]] - code - apps/api/app/workers/enqueue.py
-- [[enqueue_entity_resolution()]] - code - apps/api/app/workers/enqueue.py
-- [[enqueue_ingest_episode_batch()]] - code - apps/api/app/workers/enqueue.py
-- [[tempfile]] - concept
-- [[test_ingestion_and_er.py]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[unittest]] - concept
-- [[workers__init__.py]] - code - apps/api/app/workers/__init__.py
+- [[.__init__()_1]] - code - apps/api/app/compliance/dpdp.py
+- [[.__init__()_2]] - code - apps/api/app/compliance/suppression.py
+- [[.__init__()_7]] - code - apps/api/app/core/scim.py
+- [[.__init__()_15]] - code - apps/api/app/graph/postgres_repo.py
+- [[.__init__()_14]] - code - apps/api/app/graph/postgres_repo.py
+- [[.validate_data_residency_and_security()]] - code - apps/api/app/core/config.py
+- [[Application settings loaded from environment variables.]] - rationale - apps/api/app/core/config.py
+- [[BaseSettings]] - code
+- [[Core application configuration and environment invariants.]] - rationale - apps/api/app/core/config.py
+- [[Return cached Settings instance.]] - rationale - apps/api/app/core/config.py
+- [[Settings]] - code - apps/api/app/core/config.py
+- [[Unit tests for Phase 8 Stage 2A production authentication fail-closed configurat]] - rationale - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[_looks_like_placeholder_secret()]] - code - apps/api/app/core/config.py
+- [[build_async_engine()]] - code - apps/api/app/core/db.py
+- [[config.py]] - code - apps/api/app/core/config.py
+- [[get_settings()]] - code - apps/api/app/core/config.py
+- [[test_dev_stub_defaults_off()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[test_non_development_environments_reject_dev_stub()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[test_phase8_prod_auth_config.py]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[test_production_accepts_valid_jwks_and_overridden_secrets()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[test_production_rejects_dev_stub_and_missing_jwks()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[test_production_rejects_placeholder_audit_hmac_secret()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
+- [[test_production_requires_jwks_even_when_airgapped()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -43,30 +42,42 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 13 edges to [[_COMMUNITY_Community 12]]
-- 12 edges to [[_COMMUNITY_Community 19]]
-- 9 edges to [[_COMMUNITY_Community 14]]
-- 7 edges to [[_COMMUNITY_Community 26]]
-- 4 edges to [[_COMMUNITY_Community 24]]
-- 4 edges to [[_COMMUNITY_Community 96]]
-- 4 edges to [[_COMMUNITY_Community 42]]
-- 3 edges to [[_COMMUNITY_Community 27]]
-- 3 edges to [[_COMMUNITY_Community 56]]
-- 3 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 2 edges to [[_COMMUNITY_Community 50]]
-- 2 edges to [[_COMMUNITY_Community 17]]
-- 2 edges to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 124]]
-- 1 edge to [[_COMMUNITY_Community 41]]
-- 1 edge to [[_COMMUNITY_Community 73]]
-- 1 edge to [[_COMMUNITY_Community 33]]
+- 9 edges to [[_COMMUNITY_Community 13]]
+- 7 edges to [[_COMMUNITY_Community 77]]
+- 6 edges to [[_COMMUNITY_Community 37]]
+- 4 edges to [[_COMMUNITY_Community 84]]
+- 4 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 49]]
+- 2 edges to [[_COMMUNITY_Community 81]]
+- 2 edges to [[_COMMUNITY_Community 115]]
+- 1 edge to [[_COMMUNITY_Community 83]]
+- 1 edge to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 44]]
+- 1 edge to [[_COMMUNITY_Community 47]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 32]]
+- 1 edge to [[_COMMUNITY_Community 80]]
+- 1 edge to [[_COMMUNITY_Community 93]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 110]]
+- 1 edge to [[_COMMUNITY_Community 128]]
+- 1 edge to [[_COMMUNITY_Community 114]]
+- 1 edge to [[_COMMUNITY_Community 111]]
+- 1 edge to [[_COMMUNITY_Community 94]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 22]]
+- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 27]]
+- 1 edge to [[_COMMUNITY_Community 107]]
 - 1 edge to [[_COMMUNITY_Community 74]]
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 1 edge to [[_COMMUNITY_Community 23]]
+- 1 edge to [[_COMMUNITY_Community 123]]
+- 1 edge to [[_COMMUNITY_Community 28]]
 
 ## Top bridge nodes
-- [[test_ingestion_and_er.py]] - degree 61, connects to 17 communities
-- [[enqueue.py]] - degree 13, connects to 5 communities
-- [[workers__init__.py]] - degree 13, connects to 3 communities
-- [[dot-test_enqueue_uses_sql_defer_without_commit_or_close()]] - degree 8, connects to 2 communities
-- [[defer_procrastinate_job()]] - degree 7, connects to 2 communities
+- [[Settings]] - degree 51, connects to 19 communities
+- [[get_settings()]] - degree 23, connects to 14 communities
+- [[.__init__()_14]] - degree 5, connects to 2 communities
+- [[.__init__()_15]] - degree 4, connects to 2 communities
+- [[build_async_engine()]] - degree 5, connects to 1 community

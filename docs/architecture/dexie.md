@@ -1,19 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 16"
+type: "code"
+community: "Community 62"
 location: "L20"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_62
 ---
 
 # dexie
 
 ## Connections
-- [[db.ts]] - `imports_from` [EXTRACTED]
-- [[dexie@4.4.7]] - `declares` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[dependencies]] - `contains` [EXTRACTED]
+- [[dexie_1]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_62

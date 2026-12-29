@@ -1,21 +1,18 @@
 ---
-source_file: "scripts/verify-objectives-proof.py"
+source_file: "apps/api/app/workers/runner.py"
 type: "code"
-community: "Community 51"
-location: "L260"
+community: "Community 107"
+location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_51
+  - community/Community_107
 ---
 
 # main()
 
 ## Connections
-- [[argparse]] - `calls` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
-- [[os_1]] - `calls` [EXTRACTED]
-- [[run_proof()]] - `calls` [EXTRACTED]
-- [[verify-objectives-proof.py]] - `contains` [EXTRACTED]
+- [[create_worker_app()]] - `calls` [EXTRACTED]
+- [[runner.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_51
+#graphify/code #graphify/EXTRACTED #community/Community_107

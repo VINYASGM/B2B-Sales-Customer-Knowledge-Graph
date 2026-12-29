@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/graph/confidence.ts"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L127"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # classifyConfidenceBucket()
@@ -21,7 +21,7 @@ tags:
 - [[ScopedGraphInner()]] - `calls` [EXTRACTED]
 - [[TierHeatCell()]] - `calls` [EXTRACTED]
 - [[buildChildNodeRows()]] - `calls` [EXTRACTED]
-- [[confidence-heatmap.test.ts]] - `calls` [EXTRACTED]
+- [[confidence-heatmap.test.ts]] - `imports` [EXTRACTED]
 - [[confidence.ts]] - `contains` [EXTRACTED]
 - [[getConfidenceEdgeStyle()]] - `calls` [EXTRACTED]
 - [[getConfidenceNodeStyle()]] - `calls` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[scoreBucketOnly()]] - `calls` [EXTRACTED]
 - [[summarizeRowCells()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

@@ -10,11 +10,11 @@ members: 5
 **Members:** 5 nodes
 
 ## Members
-- [[Path_2]] - code
-- [[Serve downloadable showcase import sample packs (rich JSON bundle or flat CSV).]] - rationale - apps/api/app/routers/onboarding.py
-- [[_resolve_sample_path()]] - code - apps/api/app/routers/onboarding.py
-- [[download_onboarding_sample()]] - code - apps/api/app/routers/onboarding.py
-- [[get]] - code
+- [[Build Postgres callbacks for monthly audit partition creation, archive (.ndjson.]] - rationale - apps/api/app/workers/tasks.py
+- [[Create a real Procrastinate App with P2 tasks registered on the `procrastinate`]] - rationale - apps/api/app/workers/tasks.py
+- [[Path_12]] - code
+- [[build_postgres_audit_partition_callbacks()]] - code - apps/api/app/workers/tasks.py
+- [[build_procrastinate_app()]] - code - apps/api/app/workers/tasks.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,10 +24,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 96]]
+- 4 edges to [[_COMMUNITY_Community 61]]
+- 2 edges to [[_COMMUNITY_Community 54]]
+- 1 edge to [[_COMMUNITY_Community 107]]
+- 1 edge to [[_COMMUNITY_Community 65]]
+- 1 edge to [[_COMMUNITY_Community 50]]
 
 ## Top bridge nodes
-- [[download_onboarding_sample()]] - degree 6, connects to 3 communities
-- [[_resolve_sample_path()]] - degree 3, connects to 1 community
+- [[build_procrastinate_app()]] - degree 7, connects to 4 communities
+- [[build_postgres_audit_partition_callbacks()]] - degree 6, connects to 2 communities

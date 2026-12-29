@@ -1,18 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 16"
+type: "code"
+community: "Community 58"
 location: "L31"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_58
 ---
 
 # @types/react-dom
 
 ## Connections
-- [[@typesreact-dom@19.1.0]] - `declares` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[@typesreact-dom_1]] - `imports` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_58

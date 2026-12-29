@@ -1,23 +1,21 @@
 ---
 source_file: "apps/api/app/workers/enqueue.py"
 type: "code"
-community: "Community 43"
+community: "Community 65"
 location: "L135"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_65
 ---
 
 # enqueue_entity_resolution()
 
 ## Connections
-- [[dot-test_enqueue_uses_sql_defer_without_commit_or_close()]] - `calls` [EXTRACTED]
-- [[Any_19]] - `references` [EXTRACTED]
+- [[.test_enqueue_uses_sql_defer_without_commit_or_close()]] - `calls` [INFERRED]
+- [[Any_20]] - `references` [EXTRACTED]
 - [[Enqueue `ckg.run_entity_resolution` atomically on the active AsyncSession.]] - `rationale_for` [EXTRACTED]
 - [[defer_job_in_session()]] - `calls` [EXTRACTED]
 - [[enqueue.py]] - `contains` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
-- [[workers__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_65

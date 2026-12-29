@@ -1,24 +1,21 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b1_rollback_safety.py"
 type: "code"
-community: "Community 36"
+community: "Community 4"
 location: "L121"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_36
+  - graphify/INFERRED
+  - community/Community_4
 ---
 
 # test_legacy_match_without_snapshot_rejected_without_state_change_mocked()
 
 ## Connections
-- [[_FakePgStore]] - `calls` [EXTRACTED]
+- [[_FakePgStore]] - `calls` [INFERRED]
 - [[_admin_auth()]] - `calls` [EXTRACTED]
-- [[_make_account()]] - `calls` [EXTRACTED]
-- [[_make_match()]] - `calls` [EXTRACTED]
-- [[_make_mocked_pg_repo()]] - `calls` [EXTRACTED]
-- [[parametrize_2]] - `references` [EXTRACTED]
-- [[pytest]] - `calls` [EXTRACTED]
+- [[_make_match()]] - `calls` [INFERRED]
+- [[_make_mocked_pg_repo()]] - `calls` [INFERRED]
 - [[test_stage3b1_rollback_safety.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/INFERRED #community/Community_4

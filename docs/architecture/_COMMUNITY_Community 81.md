@@ -1,28 +1,27 @@
 ---
 type: community
-cohesion: 0.23
-members: 13
+cohesion: 0.26
+members: 12
 ---
 
 # Community 81
 
-**Cohesion:** 0.23 - loosely connected
-**Members:** 13 nodes
+**Cohesion:** 0.26 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[FastAPI]] - code
-- [[FastAPI REST and SSE routers matching the appsweb contract.]] - rationale - apps/api/app/routers/__init__.py
-- [[FastAPI dependency enforcing bearer-token auth in productionPostgresverifier…]] - rationale - apps/api/app/routers/__init__.py
-- [[Public-record never-ordered lookalike lead discovery router.]] - rationale - apps/api/app/routers/leads.py
-- [[Request_10]] - code
-- [[Return middlewaredependency-attached AuthContext; fail closed when auth is…]] - rationale - apps/api/app/routers/__init__.py
-- [[_dependency()]] - code - apps/api/app/routers/__init__.py
-- [[_enforce_roles()]] - code - apps/api/app/routers/__init__.py
-- [[_extract_bearer_token()]] - code - apps/api/app/routers/__init__.py
-- [[get_request_auth()]] - code - apps/api/app/routers/__init__.py
-- [[leads.py]] - code - apps/api/app/routers/leads.py
-- [[require_rest_auth()]] - code - apps/api/app/routers/__init__.py
-- [[routers__init__.py]] - code - apps/api/app/routers/__init__.py
+- [[MonkeyPatch_5]] - code
+- [[Phase 7A tests single Alembic head, ckg_match_snapshots migration, and no runti]] - rationale - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[ScriptDirectory]] - code
+- [[_load_0005_module()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[_script_dir()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_0005_downgrade_only_drops_migration_owned_table_and_preserves_adopted()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_0005_upgrade_orders_validation_before_rls_and_marks_fresh_table()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_alembic_has_single_head_and_merges_both_branches()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_phase7a_migrations_and_runtime_ddl.py]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[test_snapshot_migration_defines_schema_rls_and_grants()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,29 +31,10 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 31]]
-- 6 edges to [[_COMMUNITY_Community 1]]
-- 5 edges to [[_COMMUNITY_Community 7]]
-- 4 edges to [[_COMMUNITY_Community 13]]
-- 4 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 8]]
-- 4 edges to [[_COMMUNITY_Community 20]]
-- 4 edges to [[_COMMUNITY_Community 4]]
-- 3 edges to [[_COMMUNITY_Community 29]]
-- 3 edges to [[_COMMUNITY_Community 89]]
-- 3 edges to [[_COMMUNITY_Community 45]]
-- 3 edges to [[_COMMUNITY_Community 22]]
-- 3 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 42]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 32]]
+- 2 edges to [[_COMMUNITY_Community 43]]
+- 2 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 50]]
 
 ## Top bridge nodes
-- [[routers__init__.py]] - degree 31, connects to 16 communities
-- [[FastAPI]] - degree 15, connects to 12 communities
-- [[require_rest_auth()]] - degree 14, connects to 9 communities
-- [[leads.py]] - degree 11, connects to 5 communities
-- [[get_request_auth()]] - degree 5, connects to 2 communities
+- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - degree 5, connects to 3 communities
+- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - degree 5, connects to 3 communities

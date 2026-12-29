@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/routers/accounts.py"
 type: "code"
-community: "Community 4"
+community: "Community 46"
 location: "L407"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_46
 ---
 
 # get_hardware_design_in()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_7]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_3]] - `references` [EXTRACTED]
 - [[accounts.py]] - `contains` [EXTRACTED]
-- [[assess_hardware_design_in()]] - `calls` [EXTRACTED]
-- [[get_6]] - `references` [EXTRACTED]
+- [[assess_hardware_design_in()]] - `calls` [INFERRED]
+- [[get_account()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_46

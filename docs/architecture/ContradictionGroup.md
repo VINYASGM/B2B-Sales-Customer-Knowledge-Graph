@@ -1,20 +1,22 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 49"
+community: "Community 18"
 location: "L11"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_49
+  - graphify/INFERRED
+  - community/Community_18
 ---
 
 # ContradictionGroup
 
 ## Connections
 - [[BiTemporalAssertion]] - `uses` [INFERRED]
-- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[Stakeholder_1]] - `uses` [INFERRED]
 - [[bitemporal.py]] - `contains` [EXTRACTED]
-- [[detect_contradictions()]] - `calls` [EXTRACTED]
+- [[detect_contradictions()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/INFERRED #community/Community_18

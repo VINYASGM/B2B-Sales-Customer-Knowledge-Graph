@@ -1,25 +1,27 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 30"
+community: "Community 105"
 location: "L76"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_30
+  - graphify/INFERRED
+  - community/Community_105
 ---
 
 # DPDPNoticeRegistry
 
 ## Connections
-- [[dot-get_notice()]] - `method` [EXTRACTED]
-- [[dot-list_notices()_1]] - `method` [EXTRACTED]
-- [[dot-register_notice()_1]] - `method` [EXTRACTED]
-- [[Manages versioned DPDP notices across English + all 22 scheduled Indian…]] - `rationale_for` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
+- [[.get_notice()]] - `method` [EXTRACTED]
+- [[.list_notices()]] - `method` [EXTRACTED]
+- [[.register_notice()]] - `method` [EXTRACTED]
+- [[Manages versioned DPDP notices across English + all 22 scheduled Indian language]] - `rationale_for` [EXTRACTED]
+- [[PostgresSuppressionStore]] - `uses` [INFERRED]
+- [[UnifiedSuppressionStore]] - `uses` [INFERRED]
+- [[_BodyTooLargeError]] - `uses` [INFERRED]
+- [[_SecurityMiddleware]] - `uses` [INFERRED]
+- [[create_app()]] - `calls` [INFERRED]
 - [[dpdp.py]] - `contains` [EXTRACTED]
-- [[main.py]] - `imports` [EXTRACTED]
-- [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
-- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - `calls` [EXTRACTED]
+- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_30
+#graphify/code #graphify/INFERRED #community/Community_105

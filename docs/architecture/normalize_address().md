@@ -1,26 +1,22 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 12"
-location: "L464"
+community: "Community 38"
+location: "L866"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_12
+  - graphify/INFERRED
+  - community/Community_38
 ---
 
 # normalize_address()
 
 ## Connections
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
+- [[.score_pair()]] - `calls` [INFERRED]
 - [[Normalize an Indian industrial postal address for resilient street+PIN matching.]] - `rationale_for` [EXTRACTED]
-- [[blocking.py]] - `imports` [EXTRACTED]
-- [[build_blocking_keys()]] - `calls` [EXTRACTED]
-- [[matcher.py]] - `imports` [EXTRACTED]
+- [[build_blocking_keys()]] - `calls` [INFERRED]
 - [[normalize_indian_pin()]] - `calls` [EXTRACTED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
-- [[re]] - `calls` [EXTRACTED]
-- [[test_address_pin_and_ip_normalizers()]] - `calls` [EXTRACTED]
-- [[test_phase12_er_address_ip.py]] - `imports` [EXTRACTED]
+- [[test_address_pin_and_ip_normalizers()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/INFERRED #community/Community_38

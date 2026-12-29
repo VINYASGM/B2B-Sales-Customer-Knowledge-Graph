@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
 type: "code"
-community: "Community 36"
+community: "Community 4"
 location: "L270"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_4
 ---
 
 # test_postgres_repeated_rollback_is_idempotent_mocked()
 
 ## Connections
-- [[AuthContext]] - `calls` [EXTRACTED]
+- [[AuthContext]] - `calls` [INFERRED]
 - [[_FakePgStore]] - `calls` [EXTRACTED]
-- [[_make_account()]] - `calls` [EXTRACTED]
+- [[_make_account()_4]] - `calls` [EXTRACTED]
 - [[_make_match()]] - `calls` [EXTRACTED]
 - [[_make_mocked_pg_repo()]] - `calls` [EXTRACTED]
 - [[test_stage3b_reversible_rollback.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_4

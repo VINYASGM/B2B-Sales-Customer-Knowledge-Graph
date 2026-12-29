@@ -1,36 +1,32 @@
 ---
 source_file: "apps/web/tests/confidence-heatmap.test.ts"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # confidence-heatmap.test.ts
 
 ## Connections
 - [[ACCOUNTS]] - `imports` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
-- [[buildAccountConfidenceStrip()]] - `calls` [EXTRACTED]
-- [[buildConfidenceHeatmap()]] - `calls` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
+- [[buildAccountConfidenceStrip()]] - `imports` [EXTRACTED]
+- [[buildConfidenceHeatmap()]] - `imports` [EXTRACTED]
 - [[buildFixtureNodesAndEdges()]] - `contains` [EXTRACTED]
-- [[classifyConfidenceBucket()]] - `calls` [EXTRACTED]
-- [[computeClusterBounds()]] - `calls` [EXTRACTED]
-- [[computeForceLayout()]] - `calls` [EXTRACTED]
-- [[computeLayoutFingerprint()]] - `calls` [EXTRACTED]
+- [[classifyConfidenceBucket()]] - `imports` [EXTRACTED]
+- [[computeClusterBounds()]] - `imports` [EXTRACTED]
+- [[computeForceLayout()]] - `imports` [EXTRACTED]
+- [[computeLayoutFingerprint()]] - `imports` [EXTRACTED]
 - [[confidence.ts]] - `imports_from` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
 - [[fixtures.ts]] - `imports_from` [EXTRACTED]
-- [[getConfidenceNodeStyle()]] - `calls` [EXTRACTED]
+- [[getConfidenceNodeStyle()]] - `imports` [EXTRACTED]
 - [[layouts.ts]] - `imports_from` [EXTRACTED]
-- [[matchesConfidenceFilter()]] - `calls` [EXTRACTED]
-- [[ref_node_assert]] - `imports_from` [EXTRACTED]
-- [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[ref_node_path]] - `imports_from` [EXTRACTED]
-- [[ref_node_test]] - `imports_from` [EXTRACTED]
-- [[summarizeGraphConfidence()]] - `calls` [EXTRACTED]
+- [[matchesConfidenceFilter()]] - `imports` [EXTRACTED]
+- [[summarizeGraphConfidence()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

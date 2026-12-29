@@ -1,17 +1,23 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 0"
-location: "L497"
+community: "Community 86"
+location: "L424"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_86
 ---
 
 # PostalAddress
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[._validate_indian_pin()]] - `method` [EXTRACTED]
+- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[_account()]] - `calls` [INFERRED]
+- [[contracts.py]] - `contains` [EXTRACTED]
+- [[seed.py]] - `imports` [EXTRACTED]
+- [[test_ai_inference_claims_lookalikes_and_coach_expose_plain_english_explanations()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_86

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/alembic/env.py"
 type: "code"
-community: "Community 17"
+community: "Community 83"
 location: "L43"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_83
 ---
 
 # run_migrations_offline()
@@ -16,4 +16,4 @@ tags:
 - [[env.py]] - `contains` [EXTRACTED]
 - [[include_object()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_83

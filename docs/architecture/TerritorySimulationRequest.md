@@ -1,19 +1,23 @@
 ---
 source_file: "apps/api/app/routers/territory.py"
 type: "code"
-community: "Community 28"
+community: "Community 99"
 location: "L27"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_28
+  - graphify/INFERRED
+  - community/Community_99
 ---
 
 # TerritorySimulationRequest
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[TerritoryChip]] - `uses` [INFERRED]
+- [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
+- [[TerritoryStructuredFilters]] - `uses` [INFERRED]
 - [[simulate_territory()]] - `references` [EXTRACTED]
 - [[territory.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/INFERRED #community/Community_99

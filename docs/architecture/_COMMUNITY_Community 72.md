@@ -1,29 +1,28 @@
 ---
 type: community
-cohesion: 0.15
-members: 14
+cohesion: 0.19
+members: 13
 ---
 
 # Community 72
 
-**Cohesion:** 0.15 - loosely connected
-**Members:** 14 nodes
+**Cohesion:** 0.19 - loosely connected
+**Members:** 13 nodes
 
 ## Members
-- [[dot-__init__()_46]] - code - apps/api/app/core/observability.py
-- [[dot-__init__()_47]] - code - apps/api/app/main.py
-- [[dot-record_bounce_gate_block()]] - code - apps/api/app/core/observability.py
-- [[dot-record_http_request()]] - code - apps/api/app/core/observability.py
-- [[dot-record_llm_spend()]] - code - apps/api/app/core/observability.py
-- [[dot-render_prometheus()]] - code - apps/api/app/core/observability.py
-- [[ASGIApp]] - code
-- [[Dependency-free Prometheus exposition registry for HTTP, LLM spend, and bounce-…]] - rationale - apps/api/app/core/observability.py
-- [[MetricsRegistry]] - code - apps/api/app/core/observability.py
-- [[Structured JSON logging with PIIsecret redaction and lightweight Prometheus…]] - rationale - apps/api/app/core/observability.py
-- [[_escape_label()]] - code - apps/api/app/core/observability.py
-- [[logging]] - concept
-- [[observability.py]] - code - apps/api/app/core/observability.py
-- [[threading]] - concept
+- [[Any_19]] - code
+- [[FastAPI REST and SSE routers matching the appsweb contract.]] - rationale - apps/api/app/routers/__init__.py
+- [[FastAPI dependency enforcing bearer-token auth in productionPostgresverifier m]] - rationale - apps/api/app/routers/__init__.py
+- [[Format a single Server-Sent Event frame.]] - rationale - apps/api/app/routers/__init__.py
+- [[Request_2]] - code
+- [[Return middlewaredependency-attached AuthContext; fail closed when auth is requ]] - rationale - apps/api/app/routers/__init__.py
+- [[_enforce_roles()]] - code - apps/api/app/routers/__init__.py
+- [[_extract_bearer_token()]] - code - apps/api/app/routers/__init__.py
+- [[_verify_request_token()]] - code - apps/api/app/routers/__init__.py
+- [[format_sse_event()]] - code - apps/api/app/routers/__init__.py
+- [[get_request_auth()]] - code - apps/api/app/routers/__init__.py
+- [[require_rest_auth()]] - code - apps/api/app/routers/__init__.py
+- [[routers__init__.py]] - code - apps/api/app/routers/__init__.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,18 +32,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 8]]
-- 3 edges to [[_COMMUNITY_Community 80]]
-- 1 edge to [[_COMMUNITY_Community 111]]
-- 1 edge to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 60]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 4 edges to [[_COMMUNITY_Community 16]]
+- 3 edges to [[_COMMUNITY_Community 40]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[observability.py]] - degree 12, connects to 5 communities
-- [[MetricsRegistry]] - degree 11, connects to 2 communities
-- [[logging]] - degree 3, connects to 2 communities
-- [[dot-__init__()_47]] - degree 3, connects to 1 community
-- [[dot-__init__()_46]] - degree 2, connects to 1 community
+- [[routers__init__.py]] - degree 9, connects to 2 communities
+- [[get_request_auth()]] - degree 5, connects to 2 communities
+- [[Request_2]] - degree 5, connects to 1 community
+- [[require_rest_auth()]] - degree 4, connects to 1 community
+- [[_verify_request_token()]] - degree 3, connects to 1 community

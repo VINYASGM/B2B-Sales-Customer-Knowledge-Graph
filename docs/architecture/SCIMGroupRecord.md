@@ -1,23 +1,22 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 46"
+community: "Community 28"
 location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_46
+  - community/Community_28
 ---
 
 # SCIMGroupRecord
 
 ## Connections
-- [[dot-list_groups()]] - `calls` [EXTRACTED]
-- [[dot-list_groups()_1]] - `references` [EXTRACTED]
-- [[dot-upsert_group()]] - `calls` [EXTRACTED]
-- [[dot-upsert_group()_1]] - `calls` [EXTRACTED]
-- [[_group_dict()]] - `uses` [INFERRED]
+- [[.list_groups()_1]] - `references` [EXTRACTED]
+- [[.list_groups()]] - `references` [EXTRACTED]
+- [[.upsert_group()_1]] - `references` [EXTRACTED]
+- [[.upsert_group()]] - `references` [EXTRACTED]
+- [[_group_dict()]] - `references` [EXTRACTED]
 - [[corescim.py]] - `contains` [EXTRACTED]
-- [[routersscim.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_46
+#graphify/code #graphify/EXTRACTED #community/Community_28

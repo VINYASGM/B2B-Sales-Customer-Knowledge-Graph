@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/shadow_parser.py"
 type: "rationale"
-community: "Community 24"
+community: "Community 31"
 location: "L38"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_31
 ---
 
 # Infer episode file format from extension.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[infer_format()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_24
+#graphify/rationale #graphify/EXTRACTED #community/Community_31

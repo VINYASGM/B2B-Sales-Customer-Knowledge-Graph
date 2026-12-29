@@ -12,7 +12,6 @@ tags:
 # AuthCallbackInner()
 
 ## Connections
-- [[AuthCallbackPage()]] - `calls` [EXTRACTED]
 - [[callbackpage.tsx]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

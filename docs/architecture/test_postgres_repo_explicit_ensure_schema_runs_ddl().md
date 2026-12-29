@@ -1,27 +1,21 @@
 ---
 source_file: "apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py"
 type: "code"
-community: "Community 120"
+community: "Community 81"
 location: "L90"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_120
+  - graphify/INFERRED
+  - community/Community_81
 ---
 
 # test_postgres_repo_explicit_ensure_schema_runs_ddl()
 
 ## Connections
-- [[dot-__init__()]] - `calls` [EXTRACTED]
-- [[dot-__init__()_5]] - `calls` [INFERRED]
-- [[MonkeyPatch_8]] - `references` [EXTRACTED]
-- [[PostgresGraphRepository]] - `uses` [INFERRED]
-- [[Settings]] - `calls` [EXTRACTED]
-- [[__enter__()_2]] - `contains` [EXTRACTED]
-- [[__exit__()_2]] - `contains` [EXTRACTED]
-- [[commit()_1]] - `contains` [EXTRACTED]
-- [[connect()_2]] - `contains` [EXTRACTED]
-- [[execute()_1]] - `contains` [EXTRACTED]
+- [[MonkeyPatch_5]] - `references` [EXTRACTED]
+- [[PostgresGraphRepository]] - `indirect_call` [INFERRED]
+- [[Settings]] - `calls` [INFERRED]
+- [[_FakeEngine]] - `calls` [INFERRED]
 - [[test_phase7a_migrations_and_runtime_ddl.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_120
+#graphify/code #graphify/INFERRED #community/Community_81

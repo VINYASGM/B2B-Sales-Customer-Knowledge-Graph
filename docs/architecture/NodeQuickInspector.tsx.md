@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/components/NodeQuickInspector.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # NodeQuickInspector.tsx
@@ -15,8 +15,8 @@ tags:
 - [[EpistemicBadge()]] - `imports` [EXTRACTED]
 - [[EpistemicBadge.tsx]] - `imports_from` [EXTRACTED]
 - [[GlobalGraphCanvas.tsx]] - `imports_from` [EXTRACTED]
-- [[GraphEdgeData]] - `imports` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
+- [[GraphEdgeData_3]] - `imports` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
 - [[NodeQuickInspector()]] - `contains` [EXTRACTED]
 - [[NodeQuickInspectorProps]] - `contains` [EXTRACTED]
 - [[TIER_LABEL_1]] - `contains` [EXTRACTED]
@@ -26,7 +26,5 @@ tags:
 - [[domain.ts]] - `imports_from` [EXTRACTED]
 - [[formatPct()]] - `imports` [EXTRACTED]
 - [[getBucketMeta()]] - `imports` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

@@ -1,23 +1,20 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L257"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # _item_prov()
 
 ## Connections
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[ProvenanceConflict]] - `uses` [INFERRED]
-- [[ProvenanceRecord_1]] - `calls` [EXTRACTED]
-- [[_make_prov()]] - `calls` [EXTRACTED]
-- [[_reg()]] - `calls` [EXTRACTED]
+- [[EpistemicKind_4]] - `references` [EXTRACTED]
+- [[ProvenanceConflict]] - `references` [EXTRACTED]
+- [[ProvenanceRecord_2]] - `references` [EXTRACTED]
 - [[customer_service.py]] - `contains` [EXTRACTED]
-- [[hashlib]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_9

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 73"
+community: "Community 52"
 location: "L714"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_52
 ---
 
 # Instantiate all default air-gap-safe replay connectors.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[build_default_replay_connectors()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_73
+#graphify/rationale #graphify/EXTRACTED #community/Community_52

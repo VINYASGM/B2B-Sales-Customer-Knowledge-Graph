@@ -1,31 +1,39 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 1"
-location: "L553"
+community: "Community 8"
+location: "L555"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_8
 ---
 
 # PublicProspectRecord
 
 ## Connections
-- [[dot-list_prospects()]] - `references` [EXTRACTED]
-- [[dot-list_prospects()_1]] - `references` [EXTRACTED]
-- [[dot-list_prospects()_2]] - `references` [EXTRACTED]
-- [[dot-upsert_prospect()]] - `references` [EXTRACTED]
-- [[dot-upsert_prospect()_1]] - `references` [EXTRACTED]
-- [[dot-upsert_prospect()_2]] - `references` [EXTRACTED]
+- [[.__init__()_16]] - `references` [EXTRACTED]
+- [[.list_prospects()]] - `references` [EXTRACTED]
+- [[.list_prospects()_1]] - `references` [EXTRACTED]
+- [[.list_prospects()_2]] - `references` [EXTRACTED]
+- [[.upsert_prospect()]] - `references` [EXTRACTED]
+- [[.upsert_prospect()_1]] - `references` [EXTRACTED]
+- [[.upsert_prospect()_2]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
+- [[DiscoveryCandidate]] - `uses` [INFERRED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[LeadDiscoveryResult]] - `uses` [INFERRED]
+- [[LeadDiscoveryWorkflow]] - `uses` [INFERRED]
+- [[LookalikeEvidenceItem]] - `uses` [INFERRED]
+- [[LookalikeLeadCandidate]] - `uses` [INFERRED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
+- [[PublicLeadDiscoveryResult]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[discover_public_lookalikes()]] - `uses` [INFERRED]
-- [[lead_discovery.py]] - `imports` [EXTRACTED]
-- [[main()_3]] - `uses` [INFERRED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
+- [[discover_public_lookalikes()]] - `references` [EXTRACTED]
+- [[main()_16]] - `references` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
+- [[test_ai_inference_claims_lookalikes_and_coach_expose_plain_english_explanations()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_8

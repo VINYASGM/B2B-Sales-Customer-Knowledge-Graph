@@ -1,22 +1,20 @@
 ---
 source_file: "apps/api/tests/unit/test_suppression_persistence.py"
 type: "code"
-community: "Community 20"
+community: "Community 8"
 location: "L144"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_20
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # test_lead_discovery_enforces_hard_bounce_gate_under_2_percent()
 
 ## Connections
-- [[dot-__init__()_20]] - `calls` [EXTRACTED]
-- [[dot-discover()]] - `calls` [INFERRED]
-- [[LeadDiscoveryWorkflow]] - `uses` [INFERRED]
-- [[UnifiedSuppressionStore]] - `calls` [EXTRACTED]
+- [[LeadDiscoveryWorkflow]] - `calls` [INFERRED]
+- [[UnifiedSuppressionStore]] - `calls` [INFERRED]
 - [[_sample_account_with_contacts()]] - `calls` [EXTRACTED]
 - [[test_suppression_persistence.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/INFERRED #community/Community_8

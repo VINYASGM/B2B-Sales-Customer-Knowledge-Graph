@@ -1,24 +1,22 @@
 ---
 source_file: "apps/api/app/routers/accounts.py"
 type: "code"
-community: "Community 4"
+community: "Community 46"
 location: "L155"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_46
 ---
 
 # create_account()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
+- [[AuthContext]] - `references` [EXTRACTED]
 - [[CreateAccountRequest]] - `references` [EXTRACTED]
-- [[Request_7]] - `references` [EXTRACTED]
+- [[Request_3]] - `references` [EXTRACTED]
 - [[accounts.py]] - `contains` [EXTRACTED]
-- [[ingest_customer_content()]] - `calls` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
-- [[post_5]] - `references` [EXTRACTED]
-- [[record_audit_event()]] - `calls` [EXTRACTED]
+- [[ingest_customer_content()]] - `calls` [INFERRED]
+- [[record_audit_event()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_46

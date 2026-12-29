@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/components/ConfidenceHeatmap.tsx"
 type: "code"
-community: "Community 15"
+community: "Community 14"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_14
 ---
 
 # ConfidenceHeatmapProps
@@ -17,4 +17,4 @@ tags:
 - [[HeatmapCell]] - `references` [EXTRACTED]
 - [[HeatmapModel]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_14

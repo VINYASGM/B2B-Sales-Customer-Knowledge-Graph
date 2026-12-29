@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "code"
-community: "Community 7"
+community: "Community 23"
 location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_23
 ---
 
 # sha()
@@ -14,8 +14,7 @@ tags:
 ## Connections
 - [[_build_rich_account()]] - `calls` [EXTRACTED]
 - [[_mk_prov()]] - `calls` [EXTRACTED]
-- [[hashlib]] - `calls` [EXTRACTED]
-- [[main()_3]] - `calls` [EXTRACTED]
+- [[main()_16]] - `calls` [EXTRACTED]
 - [[seed-showcase.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_23

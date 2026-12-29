@@ -1,19 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 17"
+community: "Community 47"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_47
 ---
 
 # AsyncSession
 
 ## Connections
-- [[apply_rls_context()]] - `references` [EXTRACTED]
-- [[build_session_factory()]] - `references` [EXTRACTED]
-- [[defer_procrastinate_job()]] - `references` [EXTRACTED]
-- [[get_rls_session()]] - `references` [EXTRACTED]
+- [[.write_event()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_47

@@ -1,19 +1,27 @@
 ---
-source_file: "scripts/graphify-cli.js"
+source_file: "scripts/benchmark_latency.py"
 type: "code"
-community: "Community 53"
-location: "L79"
+community: "Community 117"
+location: "L83"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_53
+  - graphify/INFERRED
+  - community/Community_117
 ---
 
 # main()
 
 ## Connections
-- [[graphify-cli.js]] - `contains` [EXTRACTED]
-- [[parseArgs()]] - `calls` [EXTRACTED]
-- [[runPython()]] - `calls` [EXTRACTED]
+- [[AccountBriefWorkflow]] - `calls` [INFERRED]
+- [[AuthContext]] - `calls` [INFERRED]
+- [[EntityMatcher]] - `calls` [INFERRED]
+- [[InMemoryGraphRepository]] - `calls` [INFERRED]
+- [[SharedIpRegistry]] - `calls` [INFERRED]
+- [[TerritoryQueryWorkflow]] - `calls` [INFERRED]
+- [[TerritoryStructuredFilters]] - `calls` [INFERRED]
+- [[_load_benchmark_records()]] - `calls` [EXTRACTED]
+- [[_measure()]] - `calls` [EXTRACTED]
+- [[benchmark_latency.py]] - `contains` [EXTRACTED]
+- [[match_accounts_by_lookup()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/INFERRED #community/Community_117

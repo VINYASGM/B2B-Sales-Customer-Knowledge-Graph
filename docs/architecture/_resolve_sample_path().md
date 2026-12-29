@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "code"
-community: "Community 125"
+community: "Community 15"
 location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_125
+  - community/Community_15
 ---
 
 # _resolve_sample_path()
 
 ## Connections
-- [[Path_2]] - `references` [EXTRACTED]
+- [[Path_11]] - `references` [EXTRACTED]
 - [[download_onboarding_sample()]] - `calls` [EXTRACTED]
 - [[onboarding.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_125
+#graphify/code #graphify/EXTRACTED #community/Community_15

@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/ui-lint-hook.js"
+source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 109"
-location: "L16"
+community: "Community 6"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_109
+  - community/Community_6
 ---
 
 # path
 
 ## Connections
-- [[ui-lint-hook.js]] - `contains` [EXTRACTED]
+- [[branch-guard.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_109
+#graphify/code #graphify/EXTRACTED #community/Community_6

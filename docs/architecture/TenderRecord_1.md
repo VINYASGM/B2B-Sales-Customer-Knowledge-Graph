@@ -1,22 +1,17 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 7"
-location: "L255"
+community: "Community 11"
+location: "L310"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_11
 ---
 
 # TenderRecord
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[_build_rich_account()]] - `uses` [INFERRED]
-- [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
-- [[contracts.py]] - `contains` [EXTRACTED]
-- [[customer_service.py]] - `imports` [EXTRACTED]
-- [[test_account_record_rich_collections_and_bundle_models()]] - `calls` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_11

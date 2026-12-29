@@ -1,21 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/account_brief.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 39"
-location: "L52"
+community: "Community 0"
+location: "L659"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_0
 ---
 
 # AccountBriefPayload
 
 ## Connections
-- [[dot-build_brief()]] - `calls` [EXTRACTED]
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[ClaimItem_1]] - `uses` [INFERRED]
-- [[GraphNodeData_1]] - `uses` [INFERRED]
-- [[account_brief.py]] - `contains` [EXTRACTED]
+- [[.getAccountBrief()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_0

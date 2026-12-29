@@ -1,42 +1,41 @@
 ---
 type: community
-cohesion: 0.11
-members: 27
+cohesion: 0.15
+members: 26
 ---
 
 # Community 34
 
-**Cohesion:** 0.11 - loosely connected
-**Members:** 27 nodes
+**Cohesion:** 0.15 - loosely connected
+**Members:** 26 nodes
 
 ## Members
-- [[ADR-0005]] - concept - tests/test-hooks.js
-- [[ADR-0006]] - concept - tests/test-hooks.js
-- [[ADR-0011]] - concept - tests/test-hooks.js
-- [[ADR-0012]] - concept - tests/test-hooks.js
-- [[SCRIPTS_DIR]] - code - tests/test-hooks.js
-- [[WORKSPACE_DIR]] - code - tests/test-hooks.js
-- [[assert()]] - code - tests/test-hooks.js
-- [[extractCategory()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[extractSeverity()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[fetchGithubPrComments()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[fs_2]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[fs_3]] - code - tests/test-hooks.js
-- [[getNextRemediationIndex()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[main()_4]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[parse-coderabbit-review.js]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[parseJsonComments()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[parseMarkdownComments()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[parseReviewComments()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[path_9]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[path_10]] - code - tests/test-hooks.js
-- [[ref_child_process]] - concept
-- [[runHook()]] - code - tests/test-hooks.js
-- [[test-hooks.js]] - code - tests/test-hooks.js
-- [[testTempDir]] - code - tests/test-hooks.js
-- [[updatePrdWithRemediations()]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[{ execFileSync }_1]] - code - .antigravity/scripts/parse-coderabbit-review.js
-- [[{ spawnSync }]] - code - tests/test-hooks.js
+- [[.__init__()_25]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[._detect_batch_anomalies()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[._detect_record_wipe()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[.evaluate_batch()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[.get_baseline()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[.non_null_rate()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[.reference_rate()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[.seed_baseline()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[.update()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[Any_12]] - code
+- [[Details of a single field exhibiting sudden nullification.]] - rationale - apps/api/app/ingestion/models.py
+- [[FieldAnomaly]] - code - apps/api/app/ingestion/models.py
+- [[FieldBaseline]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[Ghost Erasure bulk-null anomaly guard (EC-3).  Detects sudden bulk nullificati]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[GhostErasureGuard]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[GhostErasureResult]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[Historical non-null fill statistics (rolling + high-water peak) for a tenantsou]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[Output of Ghost Erasure evaluation for an incoming episode batch.]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[QuarantineRecord]] - code - apps/api/app/ingestion/models.py
+- [[Quarantined record or batch blocked by the Ghost Erasure guard (EC-3).]] - rationale - apps/api/app/ingestion/models.py
+- [[Quarantines unexpected bulk null-overwrites while preserving valid baseline upda]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[Return max of current rolling rate and high-water peak to defeat slow baseline p]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[Treat None, whitespace-only strings, empty containers, and null placeholders as]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[datetime_4]] - code
+- [[ghost_erasure.py]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[is_effectively_null()]] - code - apps/api/app/ingestion/ghost_erasure.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -46,18 +45,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 100]]
-- 2 edges to [[_COMMUNITY_Community 109]]
-- 2 edges to [[_COMMUNITY_Community 68]]
-- 2 edges to [[_COMMUNITY_Community 87]]
-- 2 edges to [[_COMMUNITY_Community 23]]
-- 1 edge to [[_COMMUNITY_Community 79]]
-- 1 edge to [[_COMMUNITY_Community 93]]
-- 1 edge to [[_COMMUNITY_Community 57]]
-- 1 edge to [[_COMMUNITY_Community 48]]
+- 12 edges to [[_COMMUNITY_Community 17]]
+- 3 edges to [[_COMMUNITY_Community 71]]
+- 2 edges to [[_COMMUNITY_Community 24]]
 
 ## Top bridge nodes
-- [[test-hooks.js]] - degree 29, connects to 8 communities
-- [[ref_child_process]] - degree 6, connects to 3 communities
-- [[parse-coderabbit-review.js]] - degree 16, connects to 1 community
+- [[GhostErasureGuard]] - degree 17, connects to 2 communities
+- [[.evaluate_batch()]] - degree 11, connects to 2 communities
+- [[FieldBaseline]] - degree 11, connects to 1 community
+- [[._detect_batch_anomalies()]] - degree 7, connects to 1 community
+- [[FieldAnomaly]] - degree 7, connects to 1 community

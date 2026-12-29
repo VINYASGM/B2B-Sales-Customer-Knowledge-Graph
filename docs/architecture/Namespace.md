@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 52"
+community: "Community 60"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_60
 ---
 
 # Namespace
@@ -16,4 +16,4 @@ tags:
 - [[cmd_skill_bundle()]] - `references` [EXTRACTED]
 - [[cmd_work_packages()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_60

@@ -1,19 +1,18 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 12"
-location: "L113"
+community: "Community 39"
+location: "L230"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_39
 ---
 
 # PANResult
 
 ## Connections
-- [[er__init__.py]] - `imports` [EXTRACTED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
-- [[validate_pan()]] - `calls` [EXTRACTED]
+- [[validate_pan()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_39

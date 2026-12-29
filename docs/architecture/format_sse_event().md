@@ -1,26 +1,19 @@
 ---
 source_file: "apps/api/app/routers/__init__.py"
 type: "code"
-community: "Community 4"
+community: "Community 72"
 location: "L178"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_72
 ---
 
 # format_sse_event()
 
 ## Connections
-- [[Any_15]] - `references` [EXTRACTED]
+- [[Any_19]] - `references` [EXTRACTED]
 - [[Format a single Server-Sent Event frame.]] - `rationale_for` [EXTRACTED]
-- [[accounts.py]] - `imports` [EXTRACTED]
-- [[event_gen()]] - `calls` [EXTRACTED]
-- [[event_gen()_1]] - `calls` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
 - [[routers__init__.py]] - `contains` [EXTRACTED]
-- [[stream_account_brief()]] - `calls` [EXTRACTED]
-- [[stream_territory_query()]] - `calls` [EXTRACTED]
-- [[territory.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_72

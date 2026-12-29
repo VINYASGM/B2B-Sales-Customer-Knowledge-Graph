@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 10"
+community: "Community 75"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_75
 ---
 
 # TestClient
 
 ## Connections
-- [[_make_auth_enforced_client()]] - `references` [EXTRACTED]
+- [[_make_disposable_client()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_75

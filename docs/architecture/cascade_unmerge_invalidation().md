@@ -1,23 +1,20 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "code"
-community: "Community 14"
+community: "Community 61"
 location: "L202"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_14
+  - graphify/INFERRED
+  - community/Community_61
 ---
 
 # cascade_unmerge_invalidation()
 
 ## Connections
-- [[dot-test_task_handlers_execute_end_to_end()]] - `calls` [EXTRACTED]
-- [[Any_4]] - `references` [EXTRACTED]
-- [[Invalidate version-bound downstream artifacts after a merge or unmergesplit…]] - `rationale_for` [EXTRACTED]
-- [[_cascade_task()]] - `calls` [EXTRACTED]
+- [[.test_task_handlers_execute_end_to_end()]] - `calls` [INFERRED]
+- [[Any_21]] - `references` [EXTRACTED]
+- [[Invalidate version-bound downstream artifacts after a merge or unmergesplit (FR]] - `rationale_for` [EXTRACTED]
 - [[tasks.py]] - `indirect_call` [INFERRED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
-- [[workers__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/INFERRED #community/Community_61

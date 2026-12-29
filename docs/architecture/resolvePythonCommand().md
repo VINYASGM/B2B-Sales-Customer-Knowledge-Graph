@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 53"
+community: "Community 113"
 location: "L40"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_53
+  - graphify/INFERRED
+  - community/Community_113
 ---
 
 # resolvePythonCommand()
@@ -15,4 +15,4 @@ tags:
 - [[graphify-cli.js]] - `indirect_call` [INFERRED]
 - [[runPython()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/INFERRED #community/Community_113

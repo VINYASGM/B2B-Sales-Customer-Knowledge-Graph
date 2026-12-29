@@ -1,20 +1,19 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 56"
-location: "L73"
+community: "Community 39"
+location: "L100"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_39
 ---
 
 # _fs_weight()
 
 ## Connections
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
+- [[.score_pair()]] - `calls` [EXTRACTED]
 - [[Compute Fellegi-Sunter base-e agreement log-likelihood ratio.]] - `rationale_for` [EXTRACTED]
 - [[matcher.py]] - `contains` [EXTRACTED]
-- [[math]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_39

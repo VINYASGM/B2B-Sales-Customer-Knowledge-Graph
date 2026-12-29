@@ -1,17 +1,19 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.67
+members: 4
 ---
 
 # Community 133
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.67 - moderately connected
+**Members:** 4 nodes
 
 ## Members
-- [[config]] - code - apps/web/postcss.config.mjs
-- [[postcss.config.mjs]] - code - apps/web/postcss.config.mjs
+- [[Phase 12 PostgreSQL 17 RLS integration tests for ckg_app (rolbypassrls = false).]] - rationale - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[_db_url()]] - code - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[test_phase12_postgres_rls.py]] - code - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[test_phase12_tables_rls_and_widened_constraints()]] - code - apps/api/tests/integration/test_phase12_postgres_rls.py
 
 ## Live Query (requires Dataview plugin)
 

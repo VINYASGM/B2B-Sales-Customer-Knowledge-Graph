@@ -1,25 +1,24 @@
 ---
 source_file: "apps/web/src/lib/graph/layouts.ts"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # layouts.ts
 
 ## Connections
-- [[@dagrejsdagre]] - `imports_from` [EXTRACTED]
 - [[ClusterBound]] - `contains` [EXTRACTED]
 - [[DiffState]] - `imports` [EXTRACTED]
 - [[ForceLinkDatum]] - `contains` [EXTRACTED]
 - [[ForceNodeDatum]] - `contains` [EXTRACTED]
 - [[GlobalGraphCanvas.tsx]] - `imports_from` [EXTRACTED]
-- [[GraphEdgeData]] - `imports` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
+- [[GraphEdgeData_3]] - `imports` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
 - [[LayoutResult]] - `contains` [EXTRACTED]
 - [[NodePosition]] - `contains` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
@@ -31,7 +30,6 @@ tags:
 - [[computeLayoutFingerprint()]] - `contains` [EXTRACTED]
 - [[confidence-heatmap.test.ts]] - `imports_from` [EXTRACTED]
 - [[confidence.ts]] - `imports_from` [EXTRACTED]
-- [[d3-force]] - `imports_from` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
 - [[getBucketMeta()]] - `imports` [EXTRACTED]
 - [[getConfidenceEdgeStyle()]] - `contains` [EXTRACTED]
@@ -47,4 +45,4 @@ tags:
 - [[tierRadius()]] - `contains` [EXTRACTED]
 - [[tierRank()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

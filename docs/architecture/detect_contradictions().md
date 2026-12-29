@@ -1,22 +1,21 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 49"
+community: "Community 18"
 location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_18
 ---
 
 # detect_contradictions()
 
 ## Connections
-- [[BiTemporalAssertion]] - `uses` [INFERRED]
-- [[ContradictionGroup]] - `calls` [EXTRACTED]
+- [[BiTemporalAssertion]] - `references` [EXTRACTED]
+- [[ContradictionGroup]] - `references` [EXTRACTED]
 - [[Flag conflicting active values for the same (subject_id, predicate) pair.]] - `rationale_for` [EXTRACTED]
 - [[bitemporal.py]] - `contains` [EXTRACTED]
-- [[test_step4_epistemic_partition_contradictions_and_90d_staleness()]] - `calls` [EXTRACTED]
-- [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
+- [[test_step4_epistemic_partition_contradictions_and_90d_staleness()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -1,20 +1,19 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 62"
-location: "L602"
+community: "Community 15"
+location: "L604"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_15
 ---
 
 # CorroborationSummary
 
 ## Connections
 - [[CamelModel]] - `inherits` [EXTRACTED]
-- [[compute_corroboration()]] - `calls` [EXTRACTED]
+- [[SourceObservation]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[corroboration.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_15

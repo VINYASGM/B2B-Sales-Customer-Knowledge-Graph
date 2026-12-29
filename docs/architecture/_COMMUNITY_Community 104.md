@@ -1,25 +1,24 @@
 ---
 type: community
-cohesion: 0.20
-members: 10
+cohesion: 0.33
+members: 9
 ---
 
 # Community 104
 
-**Cohesion:** 0.20 - loosely connected
-**Members:** 10 nodes
+**Cohesion:** 0.33 - loosely connected
+**Members:** 9 nodes
 
 ## Members
-- [[command]] - code - deploy/docker-compose.yml
-- [[condition]] - code - deploy/docker-compose.yml
-- [[container_name]] - code - deploy/docker-compose.yml
-- [[depends_on]] - code - deploy/docker-compose.yml
-- [[image]] - code - deploy/docker-compose.yml
-- [[keycloak]] - code - deploy/docker-compose.yml
-- [[keycloak-db]] - code - deploy/docker-compose.yml
-- [[networks]] - code - deploy/docker-compose.yml
-- [[restart]] - code - deploy/docker-compose.yml
-- [[volumes]] - code - deploy/docker-compose.yml
+- [[CHECKS]] - code - scripts/ui-lint-hook.js
+- [[UI_EXTENSIONS]] - code - scripts/ui-lint-hook.js
+- [[fs_7]] - code - scripts/ui-lint-hook.js
+- [[main()_17]] - code - scripts/ui-lint-hook.js
+- [[path_19]] - code - scripts/ui-lint-hook.js
+- [[readHookTargetPath()]] - code - scripts/ui-lint-hook.js
+- [[scanContent()]] - code - scripts/ui-lint-hook.js
+- [[scanFile()]] - code - scripts/ui-lint-hook.js
+- [[ui-lint-hook.js]] - code - scripts/ui-lint-hook.js
 
 ## Live Query (requires Dataview plugin)
 
@@ -29,10 +28,8 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 59]]
-- 1 edge to [[_COMMUNITY_Community 98]]
-- 1 edge to [[_COMMUNITY_Community 84]]
-- 1 edge to [[_COMMUNITY_Community 70]]
+- 2 edges to [[_COMMUNITY_Community 76]]
 
 ## Top bridge nodes
-- [[keycloak]] - degree 11, connects to 4 communities
+- [[ui-lint-hook.js]] - degree 9, connects to 1 community
+- [[scanContent()]] - degree 3, connects to 1 community

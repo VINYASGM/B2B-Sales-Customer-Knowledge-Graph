@@ -1,12 +1,12 @@
 ---
 source_file: "tests/test-hooks.js"
 type: "code"
-community: "Community 34"
+community: "Community 76"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_76
 ---
 
 # test-hooks.js
@@ -20,16 +20,11 @@ tags:
 - [[WORKSPACE_DIR]] - `contains` [EXTRACTED]
 - [[assert()]] - `contains` [EXTRACTED]
 - [[audit-skills.js]] - `imports_from` [EXTRACTED]
-- [[ci.yml]] - `invokes` [INFERRED]
-- [[coderabbit.yml]] - `invokes` [INFERRED]
-- [[fs_3]] - `contains` [EXTRACTED]
+- [[fs_8]] - `contains` [EXTRACTED]
 - [[isPathWithinWorkspace()]] - `imports` [EXTRACTED]
 - [[parse-coderabbit-review.js]] - `imports_from` [EXTRACTED]
 - [[parseReviewComments()]] - `imports` [EXTRACTED]
-- [[path_10]] - `contains` [EXTRACTED]
-- [[ref_child_process]] - `imports_from` [EXTRACTED]
-- [[ref_fs]] - `imports_from` [EXTRACTED]
-- [[ref_path]] - `imports_from` [EXTRACTED]
+- [[path_20]] - `contains` [EXTRACTED]
 - [[runHook()]] - `contains` [EXTRACTED]
 - [[runStaticAudit()]] - `imports` [EXTRACTED]
 - [[scanContent()]] - `imports` [EXTRACTED]
@@ -40,6 +35,6 @@ tags:
 - [[ui-lint-hook.js]] - `imports_from` [EXTRACTED]
 - [[updatePrdWithRemediations()]] - `imports` [EXTRACTED]
 - [[validateBenchmark()]] - `imports` [EXTRACTED]
-- [[{ spawnSync }]] - `contains` [EXTRACTED]
+- [[{ spawnSync }_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_76

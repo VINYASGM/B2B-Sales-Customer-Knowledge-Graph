@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/champion_graph.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 90"
-location: "L23"
+community: "Community 11"
+location: "L1211"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_11
 ---
 
 # WarmIntroResponse
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[champion_graph.py]] - `contains` [EXTRACTED]
-- [[find_warm_intro_paths()]] - `calls` [EXTRACTED]
+- [[.getWarmIntros()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_11

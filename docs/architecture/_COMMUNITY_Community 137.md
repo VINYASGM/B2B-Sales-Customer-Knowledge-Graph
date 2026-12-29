@@ -1,17 +1,18 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.67
+members: 3
 ---
 
 # Community 137
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.67 - moderately connected
+**Members:** 3 nodes
 
 ## Members
-- [[billing-calculator.js]] - code - tests/fixtures/billing-calculator.js
-- [[calculateInvoice()]] - code - tests/fixtures/billing-calculator.js
+- [[0003_runtime_territory_rls.py]] - code - apps/api/alembic/versions/0003_runtime_territory_rls.py
+- [[downgrade()_3]] - code - apps/api/alembic/versions/0003_runtime_territory_rls.py
+- [[upgrade()_3]] - code - apps/api/alembic/versions/0003_runtime_territory_rls.py
 
 ## Live Query (requires Dataview plugin)
 

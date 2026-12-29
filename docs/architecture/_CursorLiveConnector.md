@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 40"
+community: "Community 52"
 location: "L65"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_40
+  - community/Community_52
 ---
 
 # _CursorLiveConnector
 
 ## Connections
-- [[dot-__init__()_48]] - `method` [EXTRACTED]
-- [[dot-_fetch_live()_2]] - `method` [EXTRACTED]
-- [[dot-live_endpoint_hint()_2]] - `method` [EXTRACTED]
-- [[BaseConnector]] - `inherits` [EXTRACTED]
+- [[.__init__()_19]] - `method` [EXTRACTED]
+- [[._fetch_live()_1]] - `method` [EXTRACTED]
+- [[.live_endpoint_hint()_1]] - `method` [EXTRACTED]
+- [[BaseConnector]] - `uses` [INFERRED]
 - [[GemConnector]] - `inherits` [EXTRACTED]
 - [[GstnConnector]] - `inherits` [EXTRACTED]
 - [[Probe42Connector]] - `inherits` [EXTRACTED]
@@ -24,4 +24,4 @@ tags:
 - [[_LiveHttpMixin]] - `inherits` [EXTRACTED]
 - [[connectors.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_40
+#graphify/code #graphify/EXTRACTED #community/Community_52

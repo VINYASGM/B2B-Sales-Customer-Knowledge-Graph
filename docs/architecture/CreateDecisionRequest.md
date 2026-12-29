@@ -1,19 +1,22 @@
 ---
 source_file: "apps/api/app/routers/signals.py"
 type: "code"
-community: "Community 22"
+community: "Community 79"
 location: "L22"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_22
+  - graphify/INFERRED
+  - community/Community_79
 ---
 
 # CreateDecisionRequest
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[InMemoryDecisionLogStore]] - `uses` [INFERRED]
+- [[PostgresDecisionLogStore]] - `uses` [INFERRED]
 - [[record_decision()]] - `references` [EXTRACTED]
 - [[signals.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/INFERRED #community/Community_79

@@ -1,44 +1,42 @@
 ---
 type: community
-cohesion: 0.13
-members: 29
+cohesion: 0.10
+members: 27
 ---
 
 # Community 30
 
-**Cohesion:** 0.13 - loosely connected
-**Members:** 29 nodes
+**Cohesion:** 0.10 - loosely connected
+**Members:** 27 nodes
 
 ## Members
-- [[dot-__init__()_34]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-admit_to_b2b_graph()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-execute_erasure()_1]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-get_notice()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-list_notices()_1]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-register_notice()_1]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-schedule_erasure()_1]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-store_isolated_minor_record()]] - code - apps/api/app/compliance/dpdp.py
-- [[ComplianceViolationError]] - code - apps/api/app/compliance/dpdp.py
-- [[DPDPNoticeMetadata]] - code - apps/api/app/compliance/dpdp.py
-- [[DPDPNoticeRegistry]] - code - apps/api/app/compliance/dpdp.py
-- [[Enforces 48-hour pre-erasure notice and writes hashed suppression tombstones on…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[ErasureWorkflow]] - code - apps/api/app/compliance/dpdp.py
-- [[Exception]] - code
-- [[India DPDP Act 2023  Rules 2025 & GDPR Art. 17 compliance workflows.]] - rationale - apps/api/app/compliance/dpdp.py
-- [[LawfulBasis]] - code
-- [[Manages versioned DPDP notices across English + all 22 scheduled Indian…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[MinorStudentPartitionGuard]] - code - apps/api/app/compliance/dpdp.py
-- [[MinorStudentRecord]] - code - apps/api/app/compliance/dpdp.py
-- [[Raised when an operation violates DPDPGDPR invariants.]] - rationale - apps/api/app/compliance/dpdp.py
-- [[Strictly partitions B2C minorstudent accounts out of B2B profiling graphs…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[Tag DPDP Section 3(c)(ii) exclusion for data made publicly available by the…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[Unit tests for RLS context, Alembic isolation, OIDCSCIM auth, audit chain, and…]] - rationale - apps/api/tests/unit/test_compliance_and_rls.py
-- [[classify_dpdp_basis()]] - code - apps/api/app/compliance/dpdp.py
-- [[dpdp.py]] - code - apps/api/app/compliance/dpdp.py
-- [[include_object()_1]] - code - apps/api/tests/unit/test_compliance_and_rls.py
-- [[test_alembic_excludes_procrastinate_schema()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
-- [[test_compliance_and_rls.py]] - code - apps/api/tests/unit/test_compliance_and_rls.py
-- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[._allowed()]] - code - apps/api/app/graph/seed.py
+- [[._is_match_allowed()]] - code - apps/api/app/graph/seed.py
+- [[.approve_draft()_2]] - code - apps/api/app/graph/seed.py
+- [[.create_flag()_2]] - code - apps/api/app/graph/seed.py
+- [[.get_account()_2]] - code - apps/api/app/graph/seed.py
+- [[.get_account_at_time()_2]] - code - apps/api/app/graph/seed.py
+- [[.get_evidence_bundle()_2]] - code - apps/api/app/graph/seed.py
+- [[.list_accounts()_2]] - code - apps/api/app/graph/seed.py
+- [[.list_flags()_2]] - code - apps/api/app/graph/seed.py
+- [[.list_matches()_2]] - code - apps/api/app/graph/seed.py
+- [[.list_signals()_2]] - code - apps/api/app/graph/seed.py
+- [[.query_global_graph()_2]] - code - apps/api/app/graph/seed.py
+- [[.resolve_flag()_2]] - code - apps/api/app/graph/seed.py
+- [[.review_evidence()_2]] - code - apps/api/app/graph/seed.py
+- [[.rollback_match()_2]] - code - apps/api/app/graph/seed.py
+- [[.semantic_search()_2]] - code - apps/api/app/graph/seed.py
+- [[.upsert_account()_2]] - code - apps/api/app/graph/seed.py
+- [[.upsert_match()_2]] - code - apps/api/app/graph/seed.py
+- [[AccountRecord_3]] - code
+- [[EpistemicKind_3]] - code
+- [[EvidenceInspectorBundle_3]] - code
+- [[EvidenceReviewRecord_3]] - code
+- [[FlaggedIssue_2]] - code
+- [[GlobalGraphResponse_3]] - code
+- [[PossibleMatchCase_2]] - code
+- [[SemanticSearchHit_2]] - code
+- [[SignalItem_2]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -48,27 +46,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 23 edges to [[_COMMUNITY_Community 25]]
-- 14 edges to [[_COMMUNITY_Community 35]]
-- 7 edges to [[_COMMUNITY_Community 17]]
-- 6 edges to [[_COMMUNITY_Community 18]]
-- 6 edges to [[_COMMUNITY_Community 29]]
-- 6 edges to [[_COMMUNITY_Community 42]]
-- 5 edges to [[_COMMUNITY_Community 8]]
-- 4 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 69]]
-- 2 edges to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 55]]
-- 1 edge to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 32]]
-- 1 edge to [[_COMMUNITY_Community 6]]
-- 1 edge to [[_COMMUNITY_Community 81]]
+- 20 edges to [[_COMMUNITY_Community 13]]
+- 18 edges to [[_COMMUNITY_Community 16]]
+- 7 edges to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 9]]
+- 1 edge to [[_COMMUNITY_Community 41]]
 
 ## Top bridge nodes
-- [[dpdp.py]] - degree 31, connects to 11 communities
-- [[test_compliance_and_rls.py]] - degree 40, connects to 10 communities
-- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - degree 19, connects to 3 communities
-- [[ComplianceViolationError]] - degree 16, connects to 3 communities
-- [[ErasureWorkflow]] - degree 10, connects to 3 communities
+- [[.list_accounts()_2]] - degree 14, connects to 3 communities
+- [[.query_global_graph()_2]] - degree 6, connects to 3 communities
+- [[.get_account_at_time()_2]] - degree 5, connects to 3 communities
+- [[.get_evidence_bundle()_2]] - degree 5, connects to 3 communities
+- [[._allowed()]] - degree 7, connects to 2 communities

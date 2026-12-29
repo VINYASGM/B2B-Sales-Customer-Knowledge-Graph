@@ -1,26 +1,24 @@
 ---
 type: community
-cohesion: 0.29
-members: 11
+cohesion: 0.25
+members: 9
 ---
 
 # Community 100
 
-**Cohesion:** 0.29 - loosely connected
-**Members:** 11 nodes
+**Cohesion:** 0.25 - loosely connected
+**Members:** 9 nodes
 
 ## Members
-- [[STALE_PATTERNS]] - code - scripts/audit-skills.js
-- [[audit-skills.js]] - code - scripts/audit-skills.js
-- [[estTokens()]] - code - scripts/audit-skills.js
-- [[extractDescription()]] - code - scripts/audit-skills.js
-- [[extractFrontmatter()]] - code - scripts/audit-skills.js
-- [[fs]] - code - scripts/audit-skills.js
-- [[main()]] - code - scripts/audit-skills.js
-- [[path]] - code - scripts/audit-skills.js
-- [[resolveRef()]] - code - scripts/audit-skills.js
-- [[runStaticAudit()]] - code - scripts/audit-skills.js
-- [[validateRoutingMatrix()]] - code - scripts/audit-skills.js
+- [[Compute deterministic actionability, suppression, and conversion analytics.]] - rationale - apps/api/app/workflows/signal_analytics.py
+- [[Signal-to-Meeting analytics & burn-budget calibration (FR-H7).]] - rationale - apps/api/app/workflows/signal_analytics.py
+- [[SignalItem_4]] - code
+- [[TDD tests for Signal-to-Meeting analytics & burn-budget endpoint.]] - rationale - apps/api/tests/unit/test_signal_analytics.py
+- [[_auth()]] - code - apps/api/tests/unit/test_signal_analytics.py
+- [[compute_signal_analytics()]] - code - apps/api/app/workflows/signal_analytics.py
+- [[signal_analytics.py]] - code - apps/api/app/workflows/signal_analytics.py
+- [[test_compute_signal_analytics_empty_and_populated()]] - code - apps/api/tests/unit/test_signal_analytics.py
+- [[test_signal_analytics.py]] - code - apps/api/tests/unit/test_signal_analytics.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,9 +28,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 34]]
-- 2 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 16]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 79]]
 
 ## Top bridge nodes
-- [[audit-skills.js]] - degree 13, connects to 2 communities
-- [[runStaticAudit()]] - degree 8, connects to 1 community
+- [[compute_signal_analytics()]] - degree 6, connects to 2 communities
+- [[test_signal_analytics.py]] - degree 5, connects to 2 communities
+- [[test_compute_signal_analytics_empty_and_populated()]] - degree 4, connects to 1 community
+- [[signal_analytics.py]] - degree 3, connects to 1 community
+- [[_auth()]] - degree 3, connects to 1 community

@@ -1,17 +1,25 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/lead_discovery.py"
 type: "code"
-community: "Community 0"
-location: "L758"
+community: "Community 8"
+location: "L54"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # LookalikeLeadCandidate
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[BounceGateResult]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[PublicProspectRecord]] - `uses` [INFERRED]
+- [[Stakeholder_1]] - `uses` [INFERRED]
+- [[SuppressionChecker]] - `uses` [INFERRED]
+- [[discover_public_lookalikes()]] - `calls` [EXTRACTED]
+- [[lead_discovery.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_8

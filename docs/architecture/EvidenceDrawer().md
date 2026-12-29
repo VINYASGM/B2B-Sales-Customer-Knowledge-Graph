@@ -12,14 +12,9 @@ tags:
 # EvidenceDrawer()
 
 ## Connections
-- [[AccountBriefPage()]] - `calls` [EXTRACTED]
-- [[EpistemicBadge()]] - `calls` [EXTRACTED]
 - [[EvidenceDrawer.tsx]] - `contains` [EXTRACTED]
-- [[KnowledgeGraphContent()]] - `calls` [EXTRACTED]
 - [[idpage.tsx]] - `imports` [EXTRACTED]
 - [[graphpage.tsx]] - `imports` [EXTRACTED]
-- [[handleFlagSubmit()]] - `contains` [EXTRACTED]
-- [[handleReviewAction()]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

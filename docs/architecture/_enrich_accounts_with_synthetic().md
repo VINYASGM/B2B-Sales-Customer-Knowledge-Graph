@@ -1,25 +1,20 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 7"
+community: "Community 12"
 location: "L68"
 tags:
   - graphify/code
-  - graphify/INFERRED
-  - community/Community_7
+  - graphify/EXTRACTED
+  - community/Community_12
 ---
 
 # _enrich_accounts_with_synthetic()
 
 ## Connections
-- [[dot-__init__()_7]] - `calls` [EXTRACTED]
-- [[AccountRecord_1]] - `uses` [INFERRED]
-- [[DeviceRecord_1]] - `uses` [INFERRED]
-- [[ExternalSignalRecord_1]] - `uses` [INFERRED]
-- [[OrderRecord_1]] - `uses` [INFERRED]
-- [[PostalAddress_1]] - `uses` [INFERRED]
-- [[WebSessionRecord_1]] - `uses` [INFERRED]
+- [[.__init__()_16]] - `calls` [EXTRACTED]
+- [[AccountRecord_3]] - `references` [EXTRACTED]
 - [[load_synthetic_bundle_data()]] - `calls` [EXTRACTED]
 - [[seed.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_12

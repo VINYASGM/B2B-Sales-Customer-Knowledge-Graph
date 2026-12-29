@@ -1,18 +1,17 @@
 ---
 source_file: "apps/web/src/components/ComplianceDsrPanels.tsx"
 type: "code"
-community: "Community 0"
+community: "Community 55"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_55
 ---
 
 # ComplianceDsrPanels.tsx
 
 ## Connections
-- [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[ComplianceDsrPanels()]] - `contains` [EXTRACTED]
 - [[ComplianceIdentifierType]] - `imports` [EXTRACTED]
@@ -22,8 +21,6 @@ tags:
 - [[SourceHealthStatus]] - `imports` [EXTRACTED]
 - [[compliancepage.tsx]] - `imports_from` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_55

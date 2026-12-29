@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/alembic/env.py"
 type: "rationale"
-community: "Community 17"
+community: "Community 83"
 location: "L31"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_83
 ---
 
 # Exclude Procrastinate's dedicated schema from Alembic autogenerate (ADR-0010).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[include_object()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_17
+#graphify/rationale #graphify/EXTRACTED #community/Community_83

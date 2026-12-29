@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 45"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_28
 ---
 
 # core/scim.py
@@ -19,14 +19,5 @@ tags:
 - [[SCIMSyncService]] - `contains` [EXTRACTED]
 - [[SCIMUserPayload]] - `contains` [EXTRACTED]
 - [[SCIMUserRecord]] - `contains` [EXTRACTED]
-- [[coreauth.py]] - `imports_from` [EXTRACTED]
-- [[dataclasses]] - `imports_from` [EXTRACTED]
-- [[datetime_13]] - `imports_from` [EXTRACTED]
-- [[get_settings()]] - `imports` [EXTRACTED]
-- [[main.py]] - `imports_from` [EXTRACTED]
-- [[pydantic]] - `imports_from` [EXTRACTED]
-- [[routersscim.py]] - `imports_from` [EXTRACTED]
-- [[test_compliance_and_rls.py]] - `imports_from` [EXTRACTED]
-- [[uuid]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_28

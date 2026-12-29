@@ -1,24 +1,19 @@
 ---
 source_file: "apps/api/tests/unit/test_phase7c_semantic_search.py"
 type: "code"
-community: "Community 101"
+community: "Community 49"
 location: "L95"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_101
+  - graphify/INFERRED
+  - community/Community_49
 ---
 
 # test_tei_client_validates_1024_dim_and_rejects_bad_dim()
 
 ## Connections
-- [[dot-__init__()_35]] - `calls` [EXTRACTED]
-- [[dot-embed_query()]] - `calls` [INFERRED]
-- [[EmbeddingDimensionError]] - `uses` [INFERRED]
-- [[TeiEmbeddingClient]] - `uses` [INFERRED]
-- [[asyncio]] - `references` [EXTRACTED]
-- [[httpx]] - `calls` [EXTRACTED]
-- [[pytest]] - `calls` [EXTRACTED]
+- [[EmbeddingDimensionError]] - `indirect_call` [INFERRED]
+- [[TeiEmbeddingClient]] - `calls` [INFERRED]
 - [[test_phase7c_semantic_search.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_101
+#graphify/code #graphify/INFERRED #community/Community_49

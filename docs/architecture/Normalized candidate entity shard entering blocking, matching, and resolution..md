@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "rationale"
-community: "Community 19"
-location: "L96"
+community: "Community 63"
+location: "L97"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_63
 ---
 
 # Normalized candidate entity shard entering blocking, matching, and resolution.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[EntityRecord]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_19
+#graphify/rationale #graphify/EXTRACTED #community/Community_63

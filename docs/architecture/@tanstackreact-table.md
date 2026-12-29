@@ -1,20 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 9"
+type: "code"
+community: "Community 160"
 location: "L17"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_160
 ---
 
 # @tanstack/react-table
 
 ## Connections
-- [[@tanstackreact-table@8.21.3]] - `declares` [EXTRACTED]
-- [[GlobalGraphCanvas.tsx]] - `imports_from` [EXTRACTED]
-- [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[@tanstackreact-table_1]] - `imports` [EXTRACTED]
+- [[dependencies]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_160

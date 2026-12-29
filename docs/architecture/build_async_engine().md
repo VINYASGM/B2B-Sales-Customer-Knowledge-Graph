@@ -1,22 +1,21 @@
 ---
 source_file: "apps/api/app/core/db.py"
 type: "code"
-community: "Community 17"
+community: "Community 43"
 location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_43
 ---
 
 # build_async_engine()
 
 ## Connections
-- [[dot-__init__()_9]] - `calls` [EXTRACTED]
+- [[.__init__()_14]] - `calls` [INFERRED]
 - [[AsyncEngine]] - `references` [EXTRACTED]
-- [[Settings]] - `uses` [INFERRED]
+- [[Settings]] - `references` [EXTRACTED]
 - [[db.py]] - `contains` [EXTRACTED]
-- [[get_settings()]] - `calls` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
+- [[get_settings()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_43

@@ -1,21 +1,20 @@
 ---
 source_file: "apps/api/tests/unit/test_phase5_customer_workflows.py"
 type: "code"
-community: "Community 83"
+community: "Community 75"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_75
 ---
 
 # _make_disposable_client()
 
 ## Connections
-- [[dot-__init__()_7]] - `calls` [EXTRACTED]
-- [[InMemoryGraphRepository]] - `uses` [INFERRED]
-- [[TestClient_7]] - `references` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
+- [[InMemoryGraphRepository]] - `calls` [INFERRED]
+- [[TestClient_1]] - `references` [EXTRACTED]
+- [[create_app()]] - `calls` [INFERRED]
 - [[test_bitemporal_as_of_filtering()]] - `calls` [EXTRACTED]
 - [[test_bug1_aether_and_demo_accounts_ingested_and_accessible()]] - `calls` [EXTRACTED]
 - [[test_bug2_onboarding_edited_payload_updates_record_and_rejects_empty()]] - `calls` [EXTRACTED]
@@ -27,4 +26,4 @@ tags:
 - [[test_territory_query_contract_returns_chips_and_results()]] - `calls` [EXTRACTED]
 - [[test_valid_customer_ingestion_normalizes_and_builds_4tier_graph()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_75

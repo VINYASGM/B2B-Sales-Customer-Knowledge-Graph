@@ -13,7 +13,6 @@ tags:
 
 ## Connections
 - [[DecisionCalibrationPanel.tsx]] - `contains` [EXTRACTED]
-- [[SignalsTriagePage()]] - `calls` [EXTRACTED]
 - [[signalspage.tsx]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

@@ -1,18 +1,17 @@
 ---
-source_file: ".antigravity/scripts/shell-sandbox.js"
+source_file: "scripts/seed-demo.py"
 type: "code"
-community: "Community 87"
-location: "L128"
+community: "Community 149"
+location: "L66"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_87
+  - community/Community_149
 ---
 
 # main()
 
 ## Connections
-- [[evaluateCommand()]] - `calls` [EXTRACTED]
-- [[shell-sandbox.js]] - `contains` [EXTRACTED]
+- [[seed-demo.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_87
+#graphify/code #graphify/EXTRACTED #community/Community_149

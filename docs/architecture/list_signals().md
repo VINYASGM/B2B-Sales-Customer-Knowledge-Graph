@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/routers/signals.py"
 type: "code"
-community: "Community 22"
+community: "Community 79"
 location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_79
 ---
 
 # list_signals()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_3]] - `references` [EXTRACTED]
-- [[get_3]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_9]] - `references` [EXTRACTED]
+- [[get_signal_analytics()]] - `calls` [EXTRACTED]
 - [[signals.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_79

@@ -1,26 +1,24 @@
 ---
 type: community
-cohesion: 0.35
-members: 11
+cohesion: 0.31
+members: 9
 ---
 
 # Community 97
 
-**Cohesion:** 0.35 - loosely connected
-**Members:** 11 nodes
+**Cohesion:** 0.31 - loosely connected
+**Members:** 9 nodes
 
 ## Members
-- [[Any_29]] - code
-- [[Keycloak realm import contract tests for the bundled OIDC identity provider.]] - rationale - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[_load_realm()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[_web_client()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_phase10_keycloak_realm_contract.py]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_privileged_scopes_exist_for_delegated_clients_but_never_become_browser_defaults()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_realm_defaults_users_to_viewer_without_seeded_identities()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_standard_oidc_scopes_emit_subject_profile_and_email_claims()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_tenant_claims_are_admin_managed_user_profile_attributes()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_web_client_emits_roles_audience_and_admin_managed_tenant_claims()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
-- [[test_web_client_is_public_pkce_with_exact_redirect_and_no_privileged_scopes()]] - code - apps/api/tests/unit/test_phase10_keycloak_realm_contract.py
+- [[.__call__()]] - code - apps/api/app/main.py
+- [[._is_rate_limited()]] - code - apps/api/app/main.py
+- [[._send_json()]] - code - apps/api/app/main.py
+- [[Any_17]] - code
+- [[Pure-ASGI middleware adding security headers, body-size limits, and rate limitin]] - rationale - apps/api/app/main.py
+- [[Receive]] - code
+- [[Scope]] - code
+- [[Send]] - code
+- [[_SecurityMiddleware]] - code - apps/api/app/main.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,11 +28,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 3 edges to [[_COMMUNITY_Community 13]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 51]]
+- 2 edges to [[_COMMUNITY_Community 28]]
+- 2 edges to [[_COMMUNITY_Community 15]]
+- 2 edges to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 105]]
+- 1 edge to [[_COMMUNITY_Community 41]]
+- 1 edge to [[_COMMUNITY_Community 29]]
+- 1 edge to [[_COMMUNITY_Community 44]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+- 1 edge to [[_COMMUNITY_Community 16]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 86]]
+- 1 edge to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 73]]
+- 1 edge to [[_COMMUNITY_Community 74]]
 
 ## Top bridge nodes
-- [[test_phase10_keycloak_realm_contract.py]] - degree 12, connects to 3 communities
-- [[_load_realm()]] - degree 9, connects to 1 community
-- [[test_tenant_claims_are_admin_managed_user_profile_attributes()]] - degree 3, connects to 1 community
+- [[_SecurityMiddleware]] - degree 30, connects to 19 communities

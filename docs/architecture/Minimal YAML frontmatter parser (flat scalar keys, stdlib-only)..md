@@ -1,12 +1,12 @@
 ---
 source_file: ".agents/skills/system-design-architect/scripts/validate_architecture.py"
 type: "rationale"
-community: "Community 52"
+community: "Community 60"
 location: "L58"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_60
 ---
 
 # Minimal YAML frontmatter parser (flat scalar keys, stdlib-only).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[parse_frontmatter()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_52
+#graphify/rationale #graphify/EXTRACTED #community/Community_60

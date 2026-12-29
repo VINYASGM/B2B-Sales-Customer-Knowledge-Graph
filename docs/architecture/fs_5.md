@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/knowledge-injector.js"
+source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 53"
-location: "L13"
+community: "Community 113"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_113
 ---
 
 # fs
 
 ## Connections
-- [[knowledge-injector.js]] - `contains` [EXTRACTED]
+- [[graphify-cli.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_113

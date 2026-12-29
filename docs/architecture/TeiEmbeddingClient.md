@@ -1,29 +1,28 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "code"
-community: "Community 1"
+community: "Community 49"
 location: "L53"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_49
 ---
 
 # TeiEmbeddingClient
 
 ## Connections
-- [[dot-__init__()]] - `references` [EXTRACTED]
-- [[dot-__init__()_35]] - `method` [EXTRACTED]
-- [[dot-_post_embeddings()]] - `method` [EXTRACTED]
-- [[dot-embed_documents()]] - `method` [EXTRACTED]
-- [[dot-embed_query()]] - `method` [EXTRACTED]
+- [[.__init__()_13]] - `references` [EXTRACTED]
+- [[.__init__()_17]] - `method` [EXTRACTED]
+- [[._post_embeddings()]] - `method` [EXTRACTED]
+- [[.embed_documents()]] - `method` [EXTRACTED]
+- [[.embed_query()]] - `method` [EXTRACTED]
 - [[Async client for HuggingFace Text Embeddings Inference (v1embeddings).]] - `rationale_for` [EXTRACTED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
 - [[tei.py]] - `contains` [EXTRACTED]
-- [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
-- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `uses` [INFERRED]
-- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `uses` [INFERRED]
-- [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
+- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `calls` [INFERRED]
+- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_49

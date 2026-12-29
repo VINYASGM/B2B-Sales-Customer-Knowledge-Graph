@@ -1,24 +1,19 @@
 ---
 source_file: "apps/api/app/routers/__init__.py"
 type: "code"
-community: "Community 36"
+community: "Community 72"
 location: "L61"
 tags:
   - graphify/code
-  - graphify/INFERRED
-  - community/Community_36
+  - graphify/EXTRACTED
+  - community/Community_72
 ---
 
 # _verify_request_token()
 
 ## Connections
-- [[dot-verify_bearer()_4]] - `calls` [INFERRED]
-- [[AuthContext]] - `uses` [INFERRED]
-- [[InsufficientScopeError]] - `uses` [INFERRED]
-- [[InvalidTokenError]] - `uses` [INFERRED]
-- [[Request_10]] - `references` [EXTRACTED]
-- [[TokenVerifier]] - `uses` [INFERRED]
-- [[_dependency()]] - `calls` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_2]] - `references` [EXTRACTED]
 - [[routers__init__.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_72

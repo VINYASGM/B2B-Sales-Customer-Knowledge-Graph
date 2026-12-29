@@ -1,16 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 7"
+community: "Community 31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_31
 ---
 
 # EpisodeFormat
 
 ## Connections
-- [[ingest_customer_content()]] - `references` [EXTRACTED]
+- [[infer_format()]] - `references` [EXTRACTED]
+- [[parse_shadow_content()]] - `references` [EXTRACTED]
+- [[parse_shadow_file()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_31

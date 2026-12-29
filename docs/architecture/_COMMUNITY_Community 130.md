@@ -1,17 +1,20 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.40
+members: 5
 ---
 
 # Community 130
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.40 - moderately connected
+**Members:** 5 nodes
 
 ## Members
-- [[DPDP Act 2023, GDPR Art. 17, and Unified Suppression compliance modules.]] - rationale - apps/api/app/compliance/__init__.py
-- [[compliance__init__.py]] - code - apps/api/app/compliance/__init__.py
+- [[__dirname]] - code - apps/web/eslint.config.mjs
+- [[__filename]] - code - apps/web/eslint.config.mjs
+- [[compat]] - code - apps/web/eslint.config.mjs
+- [[eslint.config.mjs]] - code - apps/web/eslint.config.mjs
+- [[eslintConfig]] - code - apps/web/eslint.config.mjs
 
 ## Live Query (requires Dataview plugin)
 

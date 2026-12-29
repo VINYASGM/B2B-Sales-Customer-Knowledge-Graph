@@ -1,28 +1,27 @@
 ---
 type: community
-cohesion: 0.19
-members: 13
+cohesion: 0.23
+members: 12
 ---
 
 # Community 80
 
-**Cohesion:** 0.19 - loosely connected
-**Members:** 13 nodes
+**Cohesion:** 0.23 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[dot-__call__()]] - code - apps/api/app/main.py
-- [[dot-_is_rate_limited()]] - code - apps/api/app/main.py
-- [[dot-_send_json()]] - code - apps/api/app/main.py
-- [[Any_26]] - code
-- [[Exception_1]] - code
-- [[Pure-ASGI middleware adding security headers, body-size limits, and rate…]] - rationale - apps/api/app/main.py
-- [[Receive]] - code
-- [[Scope]] - code
-- [[Send]] - code
-- [[_BodyTooLargeError]] - code - apps/api/app/main.py
-- [[_SecurityMiddleware]] - code - apps/api/app/main.py
-- [[bounded_receive()]] - code - apps/api/app/main.py
-- [[secured_send()]] - code - apps/api/app/main.py
+- [[Any_25]] - code
+- [[Bundled Keycloak deployment and production auth wiring contract tests.]] - rationale - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[Path_13]] - code
+- [[TempPathFactory]] - code
+- [[_parse_env_file()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[compose()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_api_and_worker_fail_closed_against_internal_keycloak_jwks()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_caddy_routes_keycloak_discovery_and_assets_without_admin_console()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_compose_adds_internal_keycloak_and_database_without_host_ports()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_phase10_deploy_auth_contract.py]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_web_build_args_wire_oidc_and_disable_dev_stub_by_default()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,10 +31,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 72]]
-- 2 edges to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 43]]
 
 ## Top bridge nodes
-- [[_SecurityMiddleware]] - degree 7, connects to 2 communities
-- [[dot-__call__()]] - degree 9, connects to 1 community
-- [[_BodyTooLargeError]] - degree 3, connects to 1 community
+- [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - degree 3, connects to 1 community

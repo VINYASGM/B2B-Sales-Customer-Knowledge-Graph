@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "rationale"
-community: "Community 12"
-location: "L278"
+community: "Community 38"
+location: "L279"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_38
 ---
 
 # Compute typed deterministic & trigram blocking keys, excluding supernode hubs.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[build_blocking_keys()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_12
+#graphify/rationale #graphify/EXTRACTED #community/Community_38

@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 72"
+community: "Community 51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_51
 ---
 
 # ASGIApp
 
 ## Connections
-- [[dot-__init__()_47]] - `references` [EXTRACTED]
+- [[.__init__()_28]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_51

@@ -1,22 +1,20 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 6"
+community: "Community 18"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_18
 ---
 
 # partition_by_epistemic_tier()
 
 ## Connections
-- [[BiTemporalAssertion]] - `uses` [INFERRED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[BiTemporalAssertion]] - `references` [EXTRACTED]
 - [[Strictly separate OBSERVED_FACT assertions from AI_INFERENCE assertions.]] - `rationale_for` [EXTRACTED]
 - [[bitemporal.py]] - `contains` [EXTRACTED]
-- [[test_step4_epistemic_partition_contradictions_and_90d_staleness()]] - `calls` [EXTRACTED]
-- [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
+- [[test_step4_epistemic_partition_contradictions_and_90d_staleness()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -1,86 +1,23 @@
 ---
 source_file: "apps/api/app/main.py"
 type: "code"
-community: "Community 8"
+community: "Community 92"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_92
 ---
 
 # main.py
 
 ## Connections
-- [[AccountBriefWorkflow]] - `imports` [EXTRACTED]
-- [[AuditLogger_1]] - `imports` [EXTRACTED]
-- [[DPDPNoticeRegistry]] - `imports` [EXTRACTED]
-- [[ErasureWorkflow]] - `imports` [EXTRACTED]
 - [[FastAPI]] - `imports_from` [EXTRACTED]
 - [[FastAPI application factory for the B2B Sales Customer Knowledge Graph API.]] - `rationale_for` [EXTRACTED]
-- [[GraphRepository]] - `imports` [EXTRACTED]
-- [[GrievanceWorkflow]] - `imports` [EXTRACTED]
-- [[InMemoryAuditLogger]] - `imports` [EXTRACTED]
-- [[InMemoryGraphRepository]] - `imports` [EXTRACTED]
-- [[InMemorySpendLedger]] - `imports` [EXTRACTED]
-- [[LeadDiscoveryWorkflow]] - `imports` [EXTRACTED]
-- [[LlmRouter]] - `imports` [EXTRACTED]
-- [[LocalDevTokenVerifier]] - `imports` [EXTRACTED]
-- [[LocalOIDCDevStub]] - `imports` [EXTRACTED]
-- [[MetricsRegistry]] - `imports` [EXTRACTED]
-- [[OIDCTokenVerifierAdapter]] - `imports` [EXTRACTED]
-- [[PostgresAuditLogger]] - `imports` [EXTRACTED]
-- [[PostgresDPDPStore]] - `imports` [EXTRACTED]
-- [[PostgresGraphRepository]] - `imports` [EXTRACTED]
-- [[PostgresSCIMStore]] - `imports` [EXTRACTED]
-- [[PostgresSpendLedger]] - `imports` [EXTRACTED]
-- [[PostgresSuppressionStore]] - `imports` [EXTRACTED]
-- [[SCIMSyncService]] - `imports` [EXTRACTED]
-- [[TerritoryQueryWorkflow]] - `imports` [EXTRACTED]
-- [[TokenVerifier]] - `imports` [EXTRACTED]
-- [[UnifiedSuppressionStore]] - `imports` [EXTRACTED]
 - [[_BodyTooLargeError]] - `contains` [EXTRACTED]
 - [[_SecurityMiddleware]] - `contains` [EXTRACTED]
 - [[_format_component()]] - `contains` [EXTRACTED]
-- [[account_brief.py]] - `imports_from` [EXTRACTED]
-- [[accounts.py]] - `imports_from` [EXTRACTED]
-- [[asyncio_16]] - `imports` [EXTRACTED]
-- [[build_llm_router_from_settings()]] - `imports` [EXTRACTED]
-- [[collections]] - `imports_from` [EXTRACTED]
-- [[collections_abc]] - `imports_from` [EXTRACTED]
-- [[compliance.py]] - `imports_from` [EXTRACTED]
-- [[config.py]] - `imports_from` [EXTRACTED]
-- [[configure_observability()]] - `imports` [EXTRACTED]
-- [[contextlib]] - `imports_from` [EXTRACTED]
-- [[contracts.py]] - `imports_from` [EXTRACTED]
-- [[coreauth.py]] - `imports_from` [EXTRACTED]
-- [[corescim.py]] - `imports_from` [EXTRACTED]
 - [[create_app()]] - `contains` [EXTRACTED]
-- [[dpdp.py]] - `imports_from` [EXTRACTED]
-- [[fastapi_responses]] - `imports_from` [EXTRACTED]
-- [[get_settings()]] - `imports` [EXTRACTED]
-- [[graph.py]] - `imports_from` [EXTRACTED]
-- [[httpx]] - `imports` [EXTRACTED]
-- [[json]] - `imports` [EXTRACTED]
-- [[lead_discovery.py]] - `imports_from` [EXTRACTED]
-- [[leads.py]] - `imports_from` [EXTRACTED]
-- [[llm_router.py]] - `imports_from` [EXTRACTED]
-- [[mcp__init__.py]] - `imports_from` [EXTRACTED]
-- [[observability.py]] - `imports_from` [EXTRACTED]
-- [[onboarding.py]] - `imports_from` [EXTRACTED]
-- [[os_1]] - `imports` [EXTRACTED]
-- [[postgres_repo.py]] - `imports_from` [EXTRACTED]
-- [[routers__init__.py]] - `imports_from` [EXTRACTED]
-- [[routersscim.py]] - `imports_from` [EXTRACTED]
-- [[seed.py]] - `imports_from` [EXTRACTED]
-- [[signals.py]] - `imports_from` [EXTRACTED]
-- [[sqlalchemy]] - `imports_from` [EXTRACTED]
-- [[starlette_types]] - `imports_from` [EXTRACTED]
-- [[stewardship.py]] - `imports_from` [EXTRACTED]
-- [[structlog]] - `imports` [EXTRACTED]
-- [[suppression.py]] - `imports_from` [EXTRACTED]
-- [[territory.py]] - `imports_from` [EXTRACTED]
-- [[territory_query.py]] - `imports_from` [EXTRACTED]
 - [[test_compliance_router.py]] - `imports_from` [EXTRACTED]
 - [[test_live_http_api.py]] - `imports_from` [EXTRACTED]
 - [[test_observability.py]] - `imports_from` [EXTRACTED]
@@ -110,8 +47,5 @@ tags:
 - [[test_stage3d_oidc_security_audit.py]] - `imports_from` [EXTRACTED]
 - [[test_whitespace_matrix.py]] - `imports_from` [EXTRACTED]
 - [[test_writeback_gate.py]] - `imports_from` [EXTRACTED]
-- [[time]] - `imports` [EXTRACTED]
-- [[typing]] - `imports_from` [EXTRACTED]
-- [[uuid]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_92

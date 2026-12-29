@@ -1,25 +1,21 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3a_persistent_audit_read.py"
 type: "code"
-community: "Community 13"
+community: "Community 103"
 location: "L150"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_13
+  - graphify/INFERRED
+  - community/Community_103
 ---
 
 # test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()
 
 ## Connections
-- [[dot-__init__()_10]] - `calls` [EXTRACTED]
-- [[dot-__init__()_7]] - `calls` [EXTRACTED]
-- [[dot-record()_4]] - `calls` [INFERRED]
-- [[AuditEvent_1]] - `calls` [EXTRACTED]
-- [[InMemoryAuditLogger]] - `uses` [INFERRED]
-- [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[InMemoryAuditLogger]] - `calls` [INFERRED]
+- [[InMemoryGraphRepository]] - `calls` [INFERRED]
 - [[_TenantTokenVerifier]] - `calls` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
+- [[create_app()]] - `calls` [INFERRED]
 - [[test_stage3a_persistent_audit_read.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/INFERRED #community/Community_103

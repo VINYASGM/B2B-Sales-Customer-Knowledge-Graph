@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/generate_synthetic_b2b_data.py"
 type: "code"
-community: "Community 94"
+community: "Community 90"
 location: "L48"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_94
+  - community/Community_90
 ---
 
 # sha8()
@@ -14,6 +14,5 @@ tags:
 ## Connections
 - [[build_bundle()]] - `calls` [EXTRACTED]
 - [[generate_synthetic_b2b_data.py]] - `contains` [EXTRACTED]
-- [[hashlib]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_94
+#graphify/code #graphify/EXTRACTED #community/Community_90

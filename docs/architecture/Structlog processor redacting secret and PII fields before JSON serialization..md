@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/observability.py"
 type: "rationale"
-community: "Community 111"
+community: "Community 51"
 location: "L33"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_111
+  - community/Community_51
 ---
 
 # Structlog processor redacting secret and PII fields before JSON serialization.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[redact_sensitive_fields()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_111
+#graphify/rationale #graphify/EXTRACTED #community/Community_51

@@ -1,20 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/objection_coach.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 90"
-location: "L17"
+community: "Community 11"
+location: "L1282"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_11
 ---
 
 # ReadinessCoachResponse
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[build_readiness_coach()]] - `calls` [EXTRACTED]
-- [[objection_coach.py]] - `contains` [EXTRACTED]
+- [[.getReadinessCoach()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_11

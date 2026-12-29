@@ -1,17 +1,16 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: ""
 type: "code"
-community: "Community 0"
-location: "L583"
+community: "Community 3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_3
 ---
 
 # CorroborationSummary
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[compute_corroboration()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_3

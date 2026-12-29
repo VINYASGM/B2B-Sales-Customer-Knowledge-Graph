@@ -1,19 +1,18 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 12"
-location: "L155"
+community: "Community 48"
+location: "L272"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_48
 ---
 
 # PhoneResult
 
 ## Connections
-- [[er__init__.py]] - `imports` [EXTRACTED]
-- [[normalize_indian_phone()]] - `calls` [EXTRACTED]
+- [[normalize_indian_phone()]] - `references` [EXTRACTED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_48

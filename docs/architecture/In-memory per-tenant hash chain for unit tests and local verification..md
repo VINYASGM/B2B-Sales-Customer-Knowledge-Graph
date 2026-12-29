@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "rationale"
-community: "Community 60"
+community: "Community 47"
 location: "L96"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_47
 ---
 
 # In-memory per-tenant hash chain for unit tests and local verification.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[InMemoryAuditChain]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_60
+#graphify/rationale #graphify/EXTRACTED #community/Community_47

@@ -1,64 +1,17 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 6"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_18
 ---
 
 # test_workflows_and_mcp.py
 
 ## Connections
-- [[AccountBriefWorkflow]] - `imports` [EXTRACTED]
-- [[AccountRecord_1]] - `imports` [EXTRACTED]
-- [[ActiveFireInfo]] - `imports` [EXTRACTED]
-- [[AirgapViolationError]] - `imports` [EXTRACTED]
-- [[AuditEvent_1]] - `imports` [EXTRACTED]
-- [[AuthContext]] - `imports` [EXTRACTED]
-- [[BiTemporalAssertion]] - `imports` [EXTRACTED]
-- [[BiTemporalGraphStore]] - `imports` [EXTRACTED]
-- [[CheckCoverageState_1]] - `imports` [EXTRACTED]
-- [[ClaimItem_1]] - `imports` [EXTRACTED]
-- [[ContestedClusterInfo]] - `imports` [EXTRACTED]
-- [[CoverageCheck]] - `imports` [EXTRACTED]
-- [[DraftOutreach]] - `imports` [EXTRACTED]
-- [[EmbeddingDimensionError]] - `imports` [EXTRACTED]
-- [[EpistemicKind_1]] - `imports` [EXTRACTED]
-- [[FlaggedIssue_1]] - `imports` [EXTRACTED]
-- [[GraphEdgeData_1]] - `imports` [EXTRACTED]
-- [[GraphNodeData_1]] - `imports` [EXTRACTED]
-- [[HierarchyInfo]] - `imports` [EXTRACTED]
-- [[HierarchyTier_1]] - `imports` [EXTRACTED]
-- [[InsufficientScopeError]] - `imports` [EXTRACTED]
-- [[InvalidTokenError]] - `imports` [EXTRACTED]
-- [[LeadDiscoveryWorkflow]] - `imports` [EXTRACTED]
-- [[LlmRouter]] - `imports` [EXTRACTED]
-- [[LlmRouterConfig]] - `imports` [EXTRACTED]
-- [[ModelTier]] - `imports` [EXTRACTED]
-- [[NextNeedSignalWorkflow]] - `imports` [EXTRACTED]
-- [[PossibleMatchCase_1]] - `imports` [EXTRACTED]
-- [[PossibleMatchSide]] - `imports` [EXTRACTED]
-- [[ProvenanceRecord_1]] - `imports` [EXTRACTED]
-- [[SignalItem_1]] - `imports` [EXTRACTED]
-- [[SpendCapExceededError]] - `imports` [EXTRACTED]
-- [[Stakeholder_1]] - `imports` [EXTRACTED]
-- [[StubLlmProvider]] - `imports` [EXTRACTED]
-- [[TeiEmbeddingClient]] - `imports` [EXTRACTED]
-- [[TerritoryChip_1]] - `imports` [EXTRACTED]
-- [[TerritoryQueryWorkflow]] - `imports` [EXTRACTED]
-- [[TimelineEvent_1]] - `imports` [EXTRACTED]
-- [[create_app()]] - `imports` [EXTRACTED]
-- [[detect_contradictions()]] - `imports` [EXTRACTED]
-- [[partition_by_epistemic_tier()]] - `imports` [EXTRACTED]
-- [[pathlib]] - `imports_from` [EXTRACTED]
-- [[pydantic]] - `imports_from` [EXTRACTED]
-- [[pytest]] - `imports` [EXTRACTED]
-- [[run_personalized_pagerank()]] - `imports` [EXTRACTED]
-- [[sys]] - `imports` [EXTRACTED]
-- [[tag_contact_staleness()]] - `imports` [EXTRACTED]
 - [[test_step10_next_need_signals_dedupe_burn_budget_and_suppression()]] - `contains` [EXTRACTED]
 - [[test_step11_fastapi_rest_and_sse_endpoints_match_frontend_contract()]] - `contains` [EXTRACTED]
 - [[test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit()]] - `contains` [EXTRACTED]
@@ -72,4 +25,4 @@ tags:
 - [[test_step8_territory_query_nl_to_chips_deterministic_counts_and_unmodeled_rejection()]] - `contains` [EXTRACTED]
 - [[test_step9_lead_discovery_dpdp_suppression_minor_exclusion_and_epistemic_labels()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_18

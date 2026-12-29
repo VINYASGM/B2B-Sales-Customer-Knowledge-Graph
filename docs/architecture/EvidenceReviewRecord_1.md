@@ -1,29 +1,25 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 7"
-location: "L302"
+community: "Community 13"
+location: "L303"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_13
 ---
 
 # EvidenceReviewRecord
 
 ## Connections
-- [[dot-get_evidence_bundle()_1]] - `calls` [EXTRACTED]
-- [[dot-review_evidence()_1]] - `calls` [EXTRACTED]
-- [[dot-review_evidence()_2]] - `calls` [EXTRACTED]
-- [[dot-review_evidence()]] - `references` [EXTRACTED]
+- [[.review_evidence()]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
 - [[bitemporal_query.py]] - `imports` [EXTRACTED]
-- [[build_evidence_bundle()]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
-- [[test_account_record_rich_collections_and_bundle_models()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_13

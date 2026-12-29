@@ -1,20 +1,19 @@
 ---
-source_file: ".antigravity/scripts/lint-enforcer.js"
+source_file: ".antigravity/scripts/security-guard-hook.js"
 type: "code"
-community: "Community 48"
-location: "L206"
+community: "Community 69"
+location: "L139"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_48
+  - community/Community_69
 ---
 
 # main()
 
 ## Connections
-- [[handlePostTool()]] - `calls` [EXTRACTED]
-- [[handlePreTool()]] - `calls` [EXTRACTED]
-- [[handleStop()]] - `calls` [EXTRACTED]
-- [[lint-enforcer.js]] - `contains` [EXTRACTED]
+- [[handlePostToolUse()]] - `calls` [EXTRACTED]
+- [[handlePreToolUse()]] - `calls` [EXTRACTED]
+- [[security-guard-hook.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/EXTRACTED #community/Community_69

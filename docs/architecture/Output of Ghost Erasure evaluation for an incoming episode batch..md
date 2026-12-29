@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "rationale"
-community: "Community 41"
+community: "Community 34"
 location: "L63"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_34
 ---
 
 # Output of Ghost Erasure evaluation for an incoming episode batch.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[GhostErasureResult]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_41
+#graphify/rationale #graphify/EXTRACTED #community/Community_34

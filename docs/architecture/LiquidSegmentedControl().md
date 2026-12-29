@@ -12,20 +12,11 @@ tags:
 # LiquidSegmentedControl()
 
 ## Connections
-- [[AccountTimeline()]] - `calls` [EXTRACTED]
 - [[AccountTimeline.tsx]] - `imports` [EXTRACTED]
-- [[AccountsHubContent()]] - `calls` [EXTRACTED]
-- [[ConfidenceHeatmap()]] - `calls` [EXTRACTED]
 - [[ConfidenceHeatmap.tsx]] - `imports` [EXTRACTED]
 - [[GlobalGraphCanvas.tsx]] - `imports` [EXTRACTED]
-- [[GlobalGraphInner()]] - `calls` [EXTRACTED]
-- [[KnowledgeGraphContent()]] - `calls` [EXTRACTED]
 - [[LiquidSegmentedControl.tsx]] - `contains` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports` [EXTRACTED]
-- [[ScopedGraphInner()]] - `calls` [EXTRACTED]
-- [[SignalsTriagePage()]] - `calls` [EXTRACTED]
-- [[TerritoryStudioPage()]] - `calls` [EXTRACTED]
-- [[WhitespaceMatrixPage()]] - `calls` [EXTRACTED]
 - [[apppage.tsx]] - `imports` [EXTRACTED]
 - [[graphpage.tsx]] - `imports` [EXTRACTED]
 - [[signalspage.tsx]] - `imports` [EXTRACTED]

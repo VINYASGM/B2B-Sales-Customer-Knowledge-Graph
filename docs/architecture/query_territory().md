@@ -1,23 +1,20 @@
 ---
 source_file: "apps/api/app/routers/territory.py"
 type: "code"
-community: "Community 28"
+community: "Community 99"
 location: "L35"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_99
 ---
 
 # query_territory()
 
 ## Connections
-- [[dot-execute()]] - `calls` [INFERRED]
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_4]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_11]] - `references` [EXTRACTED]
 - [[TerritoryQueryRequest]] - `references` [EXTRACTED]
-- [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
-- [[post_2]] - `references` [EXTRACTED]
 - [[territory.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_99

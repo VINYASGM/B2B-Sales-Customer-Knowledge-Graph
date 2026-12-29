@@ -1,47 +1,45 @@
 ---
 type: community
-cohesion: 0.14
-members: 32
+cohesion: 0.09
+members: 30
 ---
 
 # Community 24
 
-**Cohesion:** 0.14 - loosely connected
-**Members:** 32 nodes
+**Cohesion:** 0.09 - loosely connected
+**Members:** 30 nodes
 
 ## Members
-- [[Any_10]] - code
-- [[Compute a deterministic SHA-256 hex digest over canonicalized JSON payload…]] - rationale - apps/api/app/ingestion/models.py
-- [[EpisodeFormat]] - code
-- [[Idempotent RawEpisode ingestion, Ghost Erasure guard, and air-gap-safe…]] - rationale - apps/api/app/ingestion/__init__.py
-- [[Infer episode file format from extension.]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[IngestionValidationError]] - code - apps/api/app/ingestion/models.py
-- [[Output of Shadow-Mode parsing before suppressionghost-erasure guards.]] - rationale - apps/api/app/ingestion/models.py
-- [[Parse CSVJSONNDJSON text into deduplicated, immutable, SHA-256 RawEpisode…]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[ParseError]] - code - apps/api/app/ingestion/models.py
-- [[ParsedBatch]] - code - apps/api/app/ingestion/models.py
-- [[Path_8]] - code
-- [[Raised when an incoming episode or batch violates structural or security…]] - rationale - apps/api/app/ingestion/models.py
-- [[Read and parse a local Shadow-Mode CSV, JSON, or NDJSON file.]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[Reject NaNInfinity-Infinity because PostgreSQL JSONB strictly forbids them.]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[Shadow-Mode CSV  JSON  NDJSON parser emitting immutable SHA-256 RawEpisode…]] - rationale - apps/api/app/ingestion/shadow_parser.py
-- [[Structured parse diagnostic for malformed CSVJSONNDJSON input rows.]] - rationale - apps/api/app/ingestion/models.py
-- [[ValueError]] - code
-- [[_decode_csv_records()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_decode_json_records()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_decode_ndjson_records()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_extract_source_id()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_normalize_csv_row()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[_reject_non_standard_json_constant()]] - code - apps/api/app/ingestion/shadow_parser.py
+- [[.__post_init__()]] - code - apps/api/app/ingestion/models.py
+- [[.create()]] - code - apps/api/app/ingestion/models.py
+- [[.test_ghost_erasure_batch_and_record_quarantine()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.test_ghost_erasure_blocks_slow_baseline_poisoning_and_small_all_null_batch()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.test_postgres_episode_repository_uses_on_conflict_without_commit()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.test_raw_episode_is_immutable_and_hash_is_order_independent()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.test_tombstone_blocks_reingestion_of_erased_contact()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.to_db_params()]] - code - apps/api/app/ingestion/models.py
+- [[Any_13]] - code
+- [[ChannelKind]] - code
+- [[ChannelKind_1]] - code
+- [[Compute a deterministic SHA-256 hex digest over canonicalized JSON payload bytes]] - rationale - apps/api/app/ingestion/models.py
+- [[Extract deterministic entities, BOM line items, and active-fire signals into a R]] - rationale - apps/api/app/ingestion/bom_rfq.py
+- [[FR-H2 Deterministic informaloperational channel parser (BOMRFQ, WhatsApp Busi]] - rationale - apps/api/app/ingestion/bom_rfq.py
+- [[Receive signed channel webhooks (HMAC-SHA256 + replay window, fail-closed).]] - rationale - apps/api/app/routers/onboarding.py
+- [[Recursively convert JSON-compatible containers into immutable read-only structur]] - rationale - apps/api/app/ingestion/models.py
+- [[Recursively convert frozen MappingProxyTypetuple structures back into plain dic]] - rationale - apps/api/app/ingestion/models.py
+- [[Return parameter dict aligned with P1's `raw_episodes` table columns.]] - rationale - apps/api/app/ingestion/models.py
+- [[TDD tests for FR-H2 informaloperational channel parser (BOMRFQ, WhatsApp, emai]] - rationale - apps/api/tests/unit/test_bom_rfq_parser.py
+- [[TestIngestion]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[_verify_webhook_hmac()]] - code - apps/api/app/routers/onboarding.py
+- [[bom_rfq.py]] - code - apps/api/app/ingestion/bom_rfq.py
 - [[canonical_payload_hash()]] - code - apps/api/app/ingestion/models.py
-- [[csv]] - concept
-- [[datetime_3]] - code
-- [[infer_format()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[ingestion__init__.py]] - code - apps/api/app/ingestion/__init__.py
-- [[io]] - concept
-- [[parse_shadow_content()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[parse_shadow_file()]] - code - apps/api/app/ingestion/shadow_parser.py
-- [[shadow_parser.py]] - code - apps/api/app/ingestion/shadow_parser.py
+- [[freeze_json()]] - code - apps/api/app/ingestion/models.py
+- [[ingest_signed_webhook()]] - code - apps/api/app/routers/onboarding.py
+- [[parse_channel_message()]] - code - apps/api/app/ingestion/bom_rfq.py
+- [[test_bom_rfq_parser.py]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
+- [[test_parse_bom_rfq_message_extracts_identifiers_parts_and_fire_flag()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
+- [[test_parse_channel_message_handles_routine_rfq_and_rejects_empty()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
+- [[thaw_json()]] - code - apps/api/app/ingestion/models.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -51,28 +49,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 11 edges to [[_COMMUNITY_Community 42]]
-- 10 edges to [[_COMMUNITY_Community 21]]
-- 10 edges to [[_COMMUNITY_Community 27]]
-- 8 edges to [[_COMMUNITY_Community 50]]
-- 7 edges to [[_COMMUNITY_Community 41]]
-- 5 edges to [[_COMMUNITY_Community 96]]
-- 4 edges to [[_COMMUNITY_Community 43]]
-- 4 edges to [[_COMMUNITY_Community 40]]
-- 3 edges to [[_COMMUNITY_Community 54]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 63]]
-- 1 edge to [[_COMMUNITY_Community 114]]
-- 1 edge to [[_COMMUNITY_Community 124]]
-- 1 edge to [[_COMMUNITY_Community 55]]
-- 1 edge to [[_COMMUNITY_Community 73]]
-- 1 edge to [[_COMMUNITY_Community 88]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 51]]
+- 9 edges to [[_COMMUNITY_Community 17]]
+- 5 edges to [[_COMMUNITY_Community 22]]
+- 5 edges to [[_COMMUNITY_Community 40]]
+- 5 edges to [[_COMMUNITY_Community 71]]
+- 4 edges to [[_COMMUNITY_Community 31]]
+- 4 edges to [[_COMMUNITY_Community 87]]
+- 2 edges to [[_COMMUNITY_Community 34]]
+- 2 edges to [[_COMMUNITY_Community 15]]
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 126]]
+- 1 edge to [[_COMMUNITY_Community 53]]
+- 1 edge to [[_COMMUNITY_Community 65]]
 
 ## Top bridge nodes
-- [[ingestion__init__.py]] - degree 43, connects to 13 communities
-- [[parse_shadow_content()]] - degree 26, connects to 8 communities
-- [[shadow_parser.py]] - degree 27, connects to 7 communities
-- [[canonical_payload_hash()]] - degree 12, connects to 5 communities
-- [[IngestionValidationError]] - degree 9, connects to 3 communities
+- [[.create()]] - degree 16, connects to 5 communities
+- [[TestIngestion]] - degree 9, connects to 4 communities
+- [[thaw_json()]] - degree 12, connects to 3 communities
+- [[canonical_payload_hash()]] - degree 7, connects to 3 communities
+- [[.test_ghost_erasure_batch_and_record_quarantine()]] - degree 6, connects to 3 communities

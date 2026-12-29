@@ -1,18 +1,16 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: ""
 type: "code"
-community: "Community 2"
-location: "L977"
+community: "Community 106"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_106
 ---
 
 # SemanticSearchHit
 
 ## Connections
-- [[apppage.tsx]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[.semantic_search()_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_106

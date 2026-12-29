@@ -1,20 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_live_connectors.py"
 type: "code"
-community: "Community 40"
+community: "Community 53"
 location: "L20"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_40
+  - graphify/INFERRED
+  - community/Community_53
 ---
 
 # test_live_connectors_handle_cursor_pagination_and_429_backoff()
 
 ## Connections
-- [[dot-__init__()_49]] - `calls` [EXTRACTED]
-- [[HubSpotConnector]] - `uses` [INFERRED]
-- [[_hs_handler()]] - `indirect_call` [INFERRED]
+- [[HubSpotConnector]] - `calls` [INFERRED]
 - [[test_live_connectors.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_40
+#graphify/code #graphify/INFERRED #community/Community_53

@@ -1,19 +1,18 @@
 ---
 source_file: "apps/api/alembic/versions/0001_initial_schema_and_rls.py"
 type: "code"
-community: "Community 33"
+community: "Community 134"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_134
 ---
 
 # 0001_initial_schema_and_rls.py
 
 ## Connections
-- [[collections_abc]] - `imports_from` [EXTRACTED]
-- [[downgrade()_1]] - `contains` [EXTRACTED]
-- [[upgrade()_1]] - `contains` [EXTRACTED]
+- [[downgrade()]] - `contains` [EXTRACTED]
+- [[upgrade()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_134

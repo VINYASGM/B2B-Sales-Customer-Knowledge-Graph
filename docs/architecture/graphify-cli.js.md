@@ -1,26 +1,23 @@
 ---
 source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 53"
+community: "Community 113"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_113
 ---
 
 # graphify-cli.js
 
 ## Connections
-- [[fs_6]] - `contains` [EXTRACTED]
-- [[main()_11]] - `contains` [EXTRACTED]
+- [[fs_5]] - `contains` [EXTRACTED]
+- [[main()_13]] - `contains` [EXTRACTED]
 - [[parseArgs()]] - `contains` [EXTRACTED]
-- [[path_14]] - `contains` [EXTRACTED]
-- [[ref_child_process]] - `imports_from` [EXTRACTED]
-- [[ref_fs]] - `imports_from` [EXTRACTED]
-- [[ref_path]] - `imports_from` [EXTRACTED]
+- [[path_17]] - `contains` [EXTRACTED]
 - [[resolvePythonCommand()]] - `indirect_call` [INFERRED]
 - [[runPython()]] - `indirect_call` [INFERRED]
-- [[{ spawnSync }_1]] - `contains` [EXTRACTED]
+- [[{ spawnSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_113

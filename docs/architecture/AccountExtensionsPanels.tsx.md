@@ -12,16 +12,12 @@ tags:
 # AccountExtensionsPanels.tsx
 
 ## Connections
-- [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[CollabAndIntrosPanel()]] - `contains` [EXTRACTED]
 - [[DesignInAndCoachPanel()]] - `contains` [EXTRACTED]
 - [[EpistemicBadge()]] - `imports` [EXTRACTED]
 - [[EpistemicBadge.tsx]] - `imports_from` [EXTRACTED]
 - [[idpage.tsx]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[next]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

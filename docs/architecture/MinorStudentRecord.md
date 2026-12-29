@@ -1,18 +1,20 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 30"
-location: "L481"
+community: "Community 41"
+location: "L484"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_30
+  - community/Community_41
 ---
 
 # MinorStudentRecord
 
 ## Connections
-- [[dot-store_isolated_minor_record()]] - `calls` [EXTRACTED]
+- [[.store_isolated_minor_record()]] - `references` [EXTRACTED]
+- [[PostgresSuppressionStore]] - `uses` [INFERRED]
+- [[UnifiedSuppressionStore]] - `uses` [INFERRED]
 - [[dpdp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_30
+#graphify/code #graphify/EXTRACTED #community/Community_41

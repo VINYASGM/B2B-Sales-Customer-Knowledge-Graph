@@ -1,33 +1,29 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 7"
-location: "L287"
+community: "Community 13"
+location: "L288"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_7
+  - graphify/INFERRED
+  - community/Community_13
 ---
 
 # SourceDocumentRecord
 
 ## Connections
-- [[dot-get_evidence_bundle()_1]] - `calls` [EXTRACTED]
-- [[dot-save_source_document()_2]] - `references` [EXTRACTED]
-- [[dot-save_source_document()]] - `references` [EXTRACTED]
-- [[dot-save_source_document()_1]] - `references` [EXTRACTED]
+- [[.save_source_document()]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
+- [[CustomerIngestionSummary]] - `uses` [INFERRED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[NormalizedCustomerPreview]] - `uses` [INFERRED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
-- [[_build_rich_account()]] - `uses` [INFERRED]
-- [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
+- [[RecordValidationError]] - `uses` [INFERRED]
+- [[_ingest_graph_bundle()]] - `calls` [INFERRED]
 - [[bitemporal_query.py]] - `imports` [EXTRACTED]
-- [[build_evidence_bundle()]] - `uses` [INFERRED]
-- [[build_source_documents()]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[customer_service.py]] - `imports` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
-- [[test_account_record_rich_collections_and_bundle_models()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/INFERRED #community/Community_13

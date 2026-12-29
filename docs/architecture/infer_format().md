@@ -1,23 +1,22 @@
 ---
 source_file: "apps/api/app/ingestion/shadow_parser.py"
 type: "code"
-community: "Community 24"
+community: "Community 31"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_31
 ---
 
 # infer_format()
 
 ## Connections
-- [[EpisodeFormat]] - `references` [EXTRACTED]
+- [[EpisodeFormat_2]] - `references` [EXTRACTED]
 - [[Infer episode file format from extension.]] - `rationale_for` [EXTRACTED]
-- [[IngestionValidationError]] - `calls` [EXTRACTED]
-- [[Path_8]] - `references` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
+- [[IngestionValidationError]] - `calls` [INFERRED]
+- [[Path_10]] - `references` [EXTRACTED]
 - [[parse_shadow_file()]] - `calls` [EXTRACTED]
 - [[shadow_parser.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_31

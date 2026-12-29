@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/routers/accounts.py"
 type: "code"
-community: "Community 4"
+community: "Community 46"
 location: "L440"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_46
 ---
 
 # list_brief_snapshots()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_7]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_3]] - `references` [EXTRACTED]
 - [[_get_collab_store()]] - `calls` [EXTRACTED]
 - [[accounts.py]] - `contains` [EXTRACTED]
-- [[get_6]] - `references` [EXTRACTED]
+- [[get_account()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_46

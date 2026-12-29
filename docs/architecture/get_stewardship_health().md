@@ -1,24 +1,24 @@
 ---
 source_file: "apps/api/app/routers/stewardship.py"
 type: "code"
-community: "Community 31"
+community: "Community 7"
 location: "L156"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_7
 ---
 
 # get_stewardship_health()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
+- [[AuthContext]] - `references` [EXTRACTED]
 - [[Compute the 5 continuous Data-Health gauges dynamically from repository state.]] - `rationale_for` [EXTRACTED]
-- [[DataHealthGauge_1]] - `calls` [EXTRACTED]
-- [[Request_6]] - `references` [EXTRACTED]
-- [[get_5]] - `references` [EXTRACTED]
+- [[DataHealthGauge]] - `calls` [INFERRED]
+- [[Request_10]] - `references` [EXTRACTED]
+- [[list_matches()]] - `calls` [EXTRACTED]
 - [[stewardship.py]] - `contains` [EXTRACTED]
-- [[validate_gstin()]] - `calls` [EXTRACTED]
-- [[validate_pan()]] - `calls` [EXTRACTED]
+- [[validate_gstin()]] - `calls` [INFERRED]
+- [[validate_pan()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_7

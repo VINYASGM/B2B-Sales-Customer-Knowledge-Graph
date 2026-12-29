@@ -1,27 +1,27 @@
 ---
 source_file: "apps/api/app/core/observability.py"
 type: "code"
-community: "Community 72"
+community: "Community 51"
 location: "L65"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_51
 ---
 
 # MetricsRegistry
 
 ## Connections
-- [[dot-__init__()_47]] - `references` [EXTRACTED]
-- [[dot-__init__()_46]] - `method` [EXTRACTED]
-- [[dot-record_bounce_gate_block()]] - `method` [EXTRACTED]
-- [[dot-record_http_request()]] - `method` [EXTRACTED]
-- [[dot-record_llm_spend()]] - `method` [EXTRACTED]
-- [[dot-render_prometheus()]] - `method` [EXTRACTED]
-- [[Dependency-free Prometheus exposition registry for HTTP, LLM spend, and bounce-…]] - `rationale_for` [EXTRACTED]
+- [[.__init__()_6]] - `method` [EXTRACTED]
+- [[.__init__()_28]] - `references` [EXTRACTED]
+- [[.record_bounce_gate_block()]] - `method` [EXTRACTED]
+- [[.record_http_request()]] - `method` [EXTRACTED]
+- [[.record_llm_spend()]] - `method` [EXTRACTED]
+- [[.render_prometheus()]] - `method` [EXTRACTED]
+- [[Dependency-free Prometheus exposition registry for HTTP, LLM spend, and bounce-g]] - `rationale_for` [EXTRACTED]
+- [[_BodyTooLargeError]] - `uses` [INFERRED]
 - [[_SecurityMiddleware]] - `uses` [INFERRED]
-- [[create_app()]] - `uses` [INFERRED]
-- [[main.py]] - `imports` [EXTRACTED]
+- [[create_app()]] - `calls` [EXTRACTED]
 - [[observability.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_51

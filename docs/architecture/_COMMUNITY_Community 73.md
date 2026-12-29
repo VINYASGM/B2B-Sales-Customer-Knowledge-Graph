@@ -1,29 +1,28 @@
 ---
 type: community
-cohesion: 0.33
-members: 14
+cohesion: 0.17
+members: 13
 ---
 
 # Community 73
 
-**Cohesion:** 0.33 - loosely connected
-**Members:** 14 nodes
+**Cohesion:** 0.17 - loosely connected
+**Members:** 13 nodes
 
 ## Members
-- [[dot-__init__()_48]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-__init__()_49]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-__init__()_50]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-__init__()_51]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-__init__()_52]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-_init_live_http()]] - code - apps/api/app/ingestion/connectors.py
-- [[BaseTransport_1]] - code
-- [[ConnectorMode_1]] - code
-- [[Instantiate all default air-gap-safe replay connectors.]] - rationale - apps/api/app/ingestion/connectors.py
-- [[Path_16]] - code
-- [[_tally_handler()]] - code - apps/api/tests/unit/test_live_connectors.py
-- [[_zoho_handler()]] - code - apps/api/tests/unit/test_live_connectors.py
-- [[build_default_replay_connectors()]] - code - apps/api/app/ingestion/connectors.py
-- [[test_tally_and_zoho_live_adapters_use_transport_and_block_airgapped()]] - code - apps/api/tests/unit/test_live_connectors.py
+- [[.__init__()_36]] - code - apps/api/app/workflows/llm_router.py
+- [[.__init__()_42]] - code - apps/api/app/workflows/llm_router.py
+- [[.complete()]] - code - apps/api/app/workflows/llm_router.py
+- [[.get_total_spend_inr()_1]] - code - apps/api/app/workflows/llm_router.py
+- [[.get_total_spend_inr()]] - code - apps/api/app/workflows/llm_router.py
+- [[.record_spend()_1]] - code - apps/api/app/workflows/llm_router.py
+- [[.record_spend()]] - code - apps/api/app/workflows/llm_router.py
+- [[In-memory tenant spend ledger suitable for unit tests and dev mode.]] - rationale - apps/api/app/workflows/llm_router.py
+- [[InMemorySpendLedger]] - code - apps/api/app/workflows/llm_router.py
+- [[LlmProvider]] - code - apps/api/app/workflows/llm_router.py
+- [[Protocol_3]] - code
+- [[SpendCallback]] - code
+- [[SpendLedger]] - code - apps/api/app/workflows/llm_router.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,20 +32,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 40]]
-- 6 edges to [[_COMMUNITY_Community 54]]
-- 3 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 124]]
-- 2 edges to [[_COMMUNITY_Community 14]]
-- 2 edges to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 24]]
-- 1 edge to [[_COMMUNITY_Community 43]]
-- 1 edge to [[_COMMUNITY_Community 88]]
+- 6 edges to [[_COMMUNITY_Community 32]]
+- 4 edges to [[_COMMUNITY_Community 25]]
+- 3 edges to [[_COMMUNITY_Community 74]]
+- 1 edge to [[_COMMUNITY_Community 105]]
+- 1 edge to [[_COMMUNITY_Community 97]]
+- 1 edge to [[_COMMUNITY_Community 19]]
 
 ## Top bridge nodes
-- [[build_default_replay_connectors()]] - degree 18, connects to 8 communities
-- [[test_tally_and_zoho_live_adapters_use_transport_and_block_airgapped()]] - degree 7, connects to 3 communities
-- [[dot-__init__()_50]] - degree 9, connects to 2 communities
-- [[dot-__init__()_49]] - degree 7, connects to 2 communities
-- [[dot-_init_live_http()]] - degree 7, connects to 1 community
+- [[InMemorySpendLedger]] - degree 10, connects to 4 communities
+- [[LlmProvider]] - degree 5, connects to 2 communities
+- [[.__init__()_42]] - degree 7, connects to 1 community
+- [[SpendLedger]] - degree 6, connects to 1 community
+- [[.record_spend()_1]] - degree 2, connects to 1 community

@@ -1,21 +1,21 @@
 ---
 type: community
-cohesion: 0.33
+cohesion: 0.40
 members: 6
 ---
 
 # Community 119
 
-**Cohesion:** 0.33 - loosely connected
+**Cohesion:** 0.40 - moderately connected
 **Members:** 6 nodes
 
 ## Members
-- [[__enter__()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[__exit__()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[commit()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[connect()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[execute()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[.is_suppressed()_3]] - code - apps/api/app/ingestion/models.py
+- [[.is_tombstoned()_2]] - code - apps/api/app/ingestion/models.py
+- [[IdentifierType_2]] - code
+- [[Protocol_2]] - code
+- [[Protocol satisfied directly by P1's `app.compliance.suppression.UnifiedSuppressi]] - rationale - apps/api/app/ingestion/models.py
+- [[SuppressionChecker_1]] - code - apps/api/app/ingestion/models.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,10 +25,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 1]]
-- 2 edges to [[_COMMUNITY_Community 95]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 107]]
+- 4 edges to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 71]]
 
 ## Top bridge nodes
-- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - degree 11, connects to 4 communities
+- [[SuppressionChecker_1]] - degree 8, connects to 2 communities
+- [[Protocol_2]] - degree 2, connects to 1 community

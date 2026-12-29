@@ -1,21 +1,19 @@
 ---
 source_file: "apps/api/tests/unit/test_phase9_role_scope_boundary.py"
 type: "code"
-community: "Community 10"
+community: "Community 111"
 location: "L62"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_111
 ---
 
 # test_steward_role_is_sufficient_without_privileged_scope_and_roles_propagate()
 
 ## Connections
-- [[dot-__init__()_2]] - `calls` [EXTRACTED]
-- [[dot-verify_bearer()]] - `calls` [INFERRED]
-- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[OIDCTokenVerifierAdapter]] - `calls` [INFERRED]
 - [[_setup()]] - `calls` [EXTRACTED]
 - [[test_phase9_role_scope_boundary.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_111

@@ -1,37 +1,37 @@
 ---
 type: community
-cohesion: 0.17
+cohesion: 0.13
 members: 22
 ---
 
 # Community 48
 
-**Cohesion:** 0.17 - loosely connected
+**Cohesion:** 0.13 - loosely connected
 **Members:** 22 nodes
 
 ## Members
-- [[CACHE_DIR]] - code - .antigravity/scripts/lint-enforcer.js
-- [[CACHE_FILE]] - code - .antigravity/scripts/lint-enforcer.js
-- [[ensureCacheDir()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[extractGitInvocation()]] - code - .antigravity/scripts/branch-guard.js
-- [[fs_4]] - code - .antigravity/scripts/lint-enforcer.js
-- [[getDelimiterLength()]] - code - .antigravity/scripts/branch-guard.js
-- [[handlePostTool()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[handlePreTool()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[handleStop()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[inspectCommand()]] - code - .antigravity/scripts/branch-guard.js
-- [[lint-enforcer.js]] - code - .antigravity/scripts/lint-enforcer.js
-- [[loadCache()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[main()_5]] - code - .antigravity/scripts/branch-guard.js
-- [[main()_6]] - code - .antigravity/scripts/lint-enforcer.js
-- [[path_11]] - code - .antigravity/scripts/lint-enforcer.js
-- [[runProjectLinter()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[saveCache()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[splitShellCommands()]] - code - .antigravity/scripts/branch-guard.js
-- [[tokenizeArgs()]] - code - .antigravity/scripts/branch-guard.js
-- [[validateFileSyntax()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[validateTrackedFiles()]] - code - .antigravity/scripts/lint-enforcer.js
-- [[{ execSync, execFileSync }_1]] - code - .antigravity/scripts/lint-enforcer.js
+- [[.__init__()_9]] - code - apps/api/app/er/blocking.py
+- [[.__init__()_10]] - code - apps/api/app/er/matcher.py
+- [[.__init__()_11]] - code - apps/api/app/er/resolution.py
+- [[.add_email()]] - code - apps/api/app/er/blocking.py
+- [[.add_hub_domain()]] - code - apps/api/app/er/blocking.py
+- [[.explicit_emails()]] - code - apps/api/app/er/blocking.py
+- [[.is_academic_domain()]] - code - apps/api/app/er/blocking.py
+- [[.is_generic_webmail()]] - code - apps/api/app/er/blocking.py
+- [[.is_non_identifying_email()]] - code - apps/api/app/er/blocking.py
+- [[.test_p4_gold_fixture_structural_pan_compatibility_readonly()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[Extract normalized domain from a valid email or bare domain string.]] - rationale - apps/api/app/er/normalizer.py
+- [[Lowercase and validate basic email syntax; return None when invalid.]] - rationale - apps/api/app/er/normalizer.py
+- [[Normalize Indian mobilelandline numbers into +91 E.164 format.]] - rationale - apps/api/app/er/normalizer.py
+- [[PhoneResult]] - code - apps/api/app/er/normalizer.py
+- [[SharedEmailBlacklist]] - code - apps/api/app/er/blocking.py
+- [[TestIndianStatutoryNormalizer]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[Tracks generic webmail, role addresses, hub distributors, and dynamically blackl]] - rationale - apps/api/app/er/blocking.py
+- [[_validate_and_normalize_row()]] - code - apps/api/app/ingestion/customer_service.py
+- [[extract_email_domain()]] - code - apps/api/app/er/normalizer.py
+- [[normalize_email()]] - code - apps/api/app/er/normalizer.py
+- [[normalize_indian_phone()]] - code - apps/api/app/er/normalizer.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,13 +41,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 23]]
-- 2 edges to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 34]]
+- 13 edges to [[_COMMUNITY_Community 38]]
+- 11 edges to [[_COMMUNITY_Community 39]]
+- 10 edges to [[_COMMUNITY_Community 21]]
+- 9 edges to [[_COMMUNITY_Community 9]]
+- 6 edges to [[_COMMUNITY_Community 26]]
+- 3 edges to [[_COMMUNITY_Community 87]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 85]]
+- 2 edges to [[_COMMUNITY_Community 3]]
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 101]]
 
 ## Top bridge nodes
-- [[lint-enforcer.js]] - degree 21, connects to 3 communities
-- [[extractGitInvocation()]] - degree 5, connects to 1 community
-- [[splitShellCommands()]] - degree 5, connects to 1 community
-- [[inspectCommand()]] - degree 4, connects to 1 community
-- [[getDelimiterLength()]] - degree 2, connects to 1 community
+- [[SharedEmailBlacklist]] - degree 30, connects to 6 communities
+- [[extract_email_domain()]] - degree 15, connects to 5 communities
+- [[_validate_and_normalize_row()]] - degree 12, connects to 4 communities
+- [[normalize_email()]] - degree 10, connects to 4 communities
+- [[normalize_indian_phone()]] - degree 8, connects to 4 communities

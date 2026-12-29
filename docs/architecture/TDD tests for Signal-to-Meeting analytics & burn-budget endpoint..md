@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_signal_analytics.py"
 type: "rationale"
-community: "Community 117"
+community: "Community 100"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_117
+  - community/Community_100
 ---
 
 # TDD tests for Signal-to-Meeting analytics & burn-budget endpoint.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_signal_analytics.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_117
+#graphify/rationale #graphify/EXTRACTED #community/Community_100

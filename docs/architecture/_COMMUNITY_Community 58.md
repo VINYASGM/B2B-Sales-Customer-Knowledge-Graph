@@ -10,25 +10,25 @@ members: 19
 **Members:** 19 nodes
 
 ## Members
-- [[allowJs]] - code - apps/web/tsconfig.json
-- [[compilerOptions]] - code - apps/web/tsconfig.json
-- [[esModuleInterop]] - code - apps/web/tsconfig.json
-- [[exclude]] - code - apps/web/tsconfig.json
-- [[include]] - code - apps/web/tsconfig.json
-- [[incremental]] - code - apps/web/tsconfig.json
-- [[isolatedModules]] - code - apps/web/tsconfig.json
-- [[jsx]] - code - apps/web/tsconfig.json
-- [[lib]] - code - apps/web/tsconfig.json
-- [[module]] - code - apps/web/tsconfig.json
-- [[moduleResolution]] - code - apps/web/tsconfig.json
-- [[noEmit]] - code - apps/web/tsconfig.json
-- [[paths]] - code - apps/web/tsconfig.json
-- [[plugins]] - code - apps/web/tsconfig.json
-- [[resolveJsonModule]] - code - apps/web/tsconfig.json
-- [[skipLibCheck]] - code - apps/web/tsconfig.json
-- [[strict]] - code - apps/web/tsconfig.json
-- [[target]] - code - apps/web/tsconfig.json
-- [[tsconfig.json]] - code - apps/web/tsconfig.json
+- [[@tailwindcsspostcss]] - code - apps/web/package.json
+- [[@tailwindcsspostcss_1]] - concept - apps/web/package.json
+- [[@typesnode]] - code - apps/web/package.json
+- [[@typesnode_1]] - concept - apps/web/package.json
+- [[@typesreact]] - code - apps/web/package.json
+- [[@typesreact_1]] - concept - apps/web/package.json
+- [[@typesreact-dom]] - code - apps/web/package.json
+- [[@typesreact-dom_1]] - concept - apps/web/package.json
+- [[devDependencies]] - code - apps/web/package.json
+- [[eslint]] - code - apps/web/package.json
+- [[eslint_1]] - concept - apps/web/package.json
+- [[eslint-config-next]] - code - apps/web/package.json
+- [[eslint-config-next_1]] - concept - apps/web/package.json
+- [[tailwindcss]] - code - apps/web/package.json
+- [[tailwindcss_1]] - concept - apps/web/package.json
+- [[tsx]] - code - apps/web/package.json
+- [[tsx_1]] - concept - apps/web/package.json
+- [[typescript]] - code - apps/web/package.json
+- [[typescript_1]] - concept - apps/web/package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -36,3 +36,10 @@ members: 19
 TABLE source_file, type FROM #community/Community_58
 SORT file.name ASC
 ```
+
+## Connections to other communities
+- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_Community 161]]
+
+## Top bridge nodes
+- [[devDependencies]] - degree 11, connects to 2 communities

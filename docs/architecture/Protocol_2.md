@@ -1,17 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 3"
+community: "Community 119"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_119
 ---
 
 # Protocol
 
 ## Connections
-- [[LlmProvider]] - `inherits` [EXTRACTED]
-- [[SpendLedger]] - `inherits` [EXTRACTED]
+- [[EpisodeStore]] - `inherits` [EXTRACTED]
+- [[SuppressionChecker_1]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_119

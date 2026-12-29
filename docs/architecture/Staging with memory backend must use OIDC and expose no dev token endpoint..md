@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3d_oidc_security_audit.py"
 type: "rationale"
-community: "Community 11"
+community: "Community 13"
 location: "L20"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_13
 ---
 
 # Staging with memory backend must use OIDC and expose no dev token endpoint.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_11
+#graphify/rationale #graphify/EXTRACTED #community/Community_13

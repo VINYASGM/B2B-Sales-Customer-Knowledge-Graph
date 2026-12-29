@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/workflows/territory_query.py"
 type: "code"
-community: "Community 28"
-location: "L143"
+community: "Community 57"
+location: "L157"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_57
 ---
 
 # _filters_to_chips()
 
 ## Connections
-- [[dot-execute()]] - `calls` [EXTRACTED]
-- [[TerritoryChip_1]] - `calls` [EXTRACTED]
-- [[TerritoryStructuredFilters_1]] - `references` [EXTRACTED]
+- [[.execute()]] - `calls` [EXTRACTED]
+- [[TerritoryChip_1]] - `references` [EXTRACTED]
+- [[TerritoryStructuredFilters]] - `references` [EXTRACTED]
 - [[territory_query.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_57

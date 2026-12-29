@@ -1,19 +1,18 @@
 ---
-source_file: "scripts/ui-lint-hook.js"
+source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 109"
-location: "L74"
+community: "Community 6"
+location: "L381"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_109
+  - community/Community_6
 ---
 
 # main()
 
 ## Connections
-- [[readHookTargetPath()]] - `calls` [EXTRACTED]
-- [[scanFile()]] - `calls` [EXTRACTED]
-- [[ui-lint-hook.js]] - `contains` [EXTRACTED]
+- [[branch-guard.js]] - `contains` [EXTRACTED]
+- [[inspectCommand()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_109
+#graphify/code #graphify/EXTRACTED #community/Community_6

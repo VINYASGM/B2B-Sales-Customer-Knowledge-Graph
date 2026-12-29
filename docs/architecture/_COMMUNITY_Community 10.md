@@ -1,85 +1,68 @@
 ---
 type: community
-cohesion: 0.07
-members: 70
+cohesion: 0.06
+members: 53
 ---
 
 # Community 10
 
-**Cohesion:** 0.07 - loosely connected
-**Members:** 70 nodes
+**Cohesion:** 0.06 - loosely connected
+**Members:** 53 nodes
 
 ## Members
-- [[dot-__init__()_1]] - code - apps/api/app/core/auth.py
-- [[dot-__init__()_2]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-issue_token()]] - code - apps/api/app/core/auth.py
-- [[dot-verify_bearer()]] - code - apps/api/app/graph/postgres_repo.py
-- [[Air-gapped local OIDC token issuerverifier for development and unit tests.]] - rationale - apps/api/app/core/auth.py
-- [[Application settings loaded from environment variables.]] - rationale - apps/api/app/core/config.py
-- [[BaseSettings]] - code
-- [[Bridges P3's TokenVerifier protocol to P1's OIDCResourceServer (JWKS  RFC…]] - rationale - apps/api/app/graph/postgres_repo.py
-- [[LocalOIDCDevStub]] - code - apps/api/app/core/auth.py
-- [[MonkeyPatch]] - code
-- [[OIDCTokenVerifierAdapter]] - code - apps/api/app/graph/postgres_repo.py
-- [[Phase 11 TDD Dual bi-temporal query engine, apigraph & Evidence Review API…]] - rationale - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[Rolescope boundary tests for first-party browser tokens.]] - rationale - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[RoleType]] - code
-- [[RoleType_1]] - code
-- [[Settings]] - code - apps/api/app/core/config.py
-- [[Stage 1 REST Authentication & Scope Enforcement tests.]] - rationale - apps/api/tests/unit/test_phase6_stage1_rest_auth.py
-- [[TDD tests for FR-H2 informaloperational channel parser (BOMRFQ, WhatsApp,…]] - rationale - apps/api/tests/unit/test_bom_rfq_parser.py
-- [[TDD tests for FR-H4 preview-gated connector write-back planner & approval gate.]] - rationale - apps/api/tests/unit/test_writeback_gate.py
-- [[TestClient]] - code
-- [[TestClient_1]] - code
-- [[TestClient_2]] - code
-- [[TestClient_3]] - code
-- [[TestClient_4]] - code
-- [[TestClient_5]] - code
-- [[TestClient_6]] - code
-- [[Unit tests for Phase 8 Stage 2A production authentication fail-closed…]] - rationale - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[Verify exp, aud, iss, and alg=none rejection on LocalOIDCDevStub.]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[_all_auth()]] - code - apps/api/tests/unit/test_writeback_gate.py
-- [[_make_auth_client()]] - code - apps/api/tests/unit/test_stage2b_territory_auth.py
-- [[_make_auth_client()_1]] - code - apps/api/tests/unit/test_stage2c_final_auth.py
-- [[_make_auth_enforced_client()]] - code - apps/api/tests/unit/test_phase6_stage1_rest_auth.py
-- [[_make_auth_headers()]] - code - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[_make_client()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
-- [[_setup()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[_setup_app()]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
-- [[issue_dev_token()]] - code - apps/api/app/main.py
-- [[parametrize]] - code
-- [[pytest]] - concept
-- [[test_bearer_token_scopes_and_tenant_propagation()]] - code - apps/api/tests/unit/test_phase6_stage1_rest_auth.py
-- [[test_bom_rfq_parser.py]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
-- [[test_channel_message_endpoint_auth_validation_and_extraction()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
-- [[test_create_app_auth_configuration_matrix()]] - code - apps/api/tests/unit/test_phase6_stage1_rest_auth.py
-- [[test_dev_stub_defaults_off()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_dual_bitemporal_valid_time_and_system_time_travel()]] - code - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
-- [[test_evidence_bundle_separates_direct_and_inherited_and_edge_provenance()]] - code - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[test_evidence_review_persistence_rbac_and_tenant_isolation()]] - code - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[test_global_graph_endpoint_returns_company_and_person_nodes_with_filters()]] - code - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[test_jwt_rejects_expired_wrong_aud_wrong_iss_and_alg_none()]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[test_non_development_environments_reject_dev_stub()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_parse_channel_message_handles_routine_rfq_and_rejects_empty()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
-- [[test_phase11_bitemporal_and_graph_api.py]] - code - apps/api/tests/unit/test_phase11_bitemporal_and_graph_api.py
-- [[test_phase6_stage1_rest_auth.py]] - code - apps/api/tests/unit/test_phase6_stage1_rest_auth.py
-- [[test_phase8_prod_auth_config.py]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_phase9_role_scope_boundary.py]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_production_accepts_valid_jwks_and_overridden_secrets()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_environment_rejects_missing_or_invalid_tokens_and_allows_health()]] - code - apps/api/tests/unit/test_phase6_stage1_rest_auth.py
-- [[test_production_rejects_dev_stub_and_missing_jwks()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_rejects_placeholder_audit_hmac_secret()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_requires_jwks_even_when_airgapped()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_rep_can_approve_draft_with_read_scope_but_viewer_cannot_even_with_privileged_scope()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_signals_analytics_endpoint_requires_auth_and_returns_camel_json()]] - code - apps/api/tests/unit/test_signal_analytics.py
-- [[test_steward_role_is_sufficient_without_privileged_scope_and_roles_propagate()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_unknown_roles_are_filtered_and_missing_roles_default_to_viewer()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_viewer_cannot_exercise_privileged_scopes_even_when_token_contains_them()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
-- [[test_whitespace_endpoint_respects_auth_and_territory_scope()]] - code - apps/api/tests/unit/test_whitespace_matrix.py
-- [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - code - apps/api/tests/unit/test_writeback_gate.py
-- [[test_writeback_gate.py]] - code - apps/api/tests/unit/test_writeback_gate.py
-- [[time]] - concept
+- [[.__init__()_33]] - code - apps/api/app/workflows/decision_logs.py
+- [[.__init__()_34]] - code - apps/api/app/workflows/decision_logs.py
+- [[._bind_tenant()_6]] - code - apps/api/app/workflows/decision_logs.py
+- [[.list_for_tenant()_3]] - code - apps/api/app/workflows/decision_logs.py
+- [[.list_for_tenant()_4]] - code - apps/api/app/workflows/decision_logs.py
+- [[.record()_3]] - code - apps/api/app/workflows/decision_logs.py
+- [[.record()_4]] - code - apps/api/app/workflows/decision_logs.py
+- [[AccountRecord_6]] - code
+- [[AccountRecord_14]] - code
+- [[AccountRecord_15]] - code
+- [[AccountRecord_20]] - code
+- [[Any_23]] - code
+- [[BucketCalibrationRow]] - code - apps/api/app/workflows/decision_logs.py
+- [[ClaimItem_2]] - code
+- [[Compute deterministic whitespace, buying-committee gaps, and sibling cross-sell]] - rationale - apps/api/app/workflows/whitespace.py
+- [[DecisionLogEntry]] - code - apps/api/app/workflows/decision_logs.py
+- [[Detect prototype-to-production progression and cross-reference NRNDEOL BOM risk]] - rationale - apps/api/app/packs/hardware_design_in.py
+- [[FR-A1 Modular Hardware Design-In Pack (prototype-to-production + NRNDEOL alert]] - rationale - apps/api/app/packs/hardware_design_in.py
+- [[FR-A3 Deterministic read-only What-If Territory & Quota Capacity Simulator.]] - rationale - apps/api/app/workflows/territory_simulator.py
+- [[FR-A5 Outcome-linked decision logs & transparent signal-bucket weight calibrati]] - rationale - apps/api/app/workflows/decision_logs.py
+- [[HardwareDesignInReport]] - code - apps/api/app/packs/hardware_design_in.py
+- [[InMemoryDecisionLogStore]] - code - apps/api/app/workflows/decision_logs.py
+- [[Model territoryquota realignments without mutating persisted assignments.]] - rationale - apps/api/app/workflows/territory_simulator.py
+- [[ObsolescenceAlert]] - code - apps/api/app/packs/hardware_design_in.py
+- [[PostgreSQL 17 RLS-scoped store backed by ckg_decision_logs.]] - rationale - apps/api/app/workflows/decision_logs.py
+- [[PostgresDecisionLogStore]] - code - apps/api/app/workflows/decision_logs.py
+- [[RED tests for Phase 6 backend modules (FR-A1 through FR-A7 + Domain 10).]] - rationale - apps/api/tests/unit/test_phase6_extensions.py
+- [[RepCapacityRow]] - code - apps/api/app/workflows/territory_simulator.py
+- [[SignalCalibrationResponse]] - code - apps/api/app/workflows/decision_logs.py
+- [[Stakeholder_3]] - code
+- [[TDD tests for FR-H6 Whitespace & Cross-Sell Account Landscape Matrix.]] - rationale - apps/api/tests/unit/test_whitespace_matrix.py
+- [[TerritorySimulationResponse]] - code - apps/api/app/workflows/territory_simulator.py
+- [[TimelineEvent_1]] - code
+- [[_acc()]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[_make_auth()]] - code - apps/api/tests/unit/test_whitespace_matrix.py
+- [[_summarize()]] - code - apps/api/app/workflows/territory_simulator.py
+- [[assess_hardware_design_in()]] - code - apps/api/app/packs/hardware_design_in.py
+- [[build_decision_entry()]] - code - apps/api/app/workflows/decision_logs.py
+- [[build_whitespace_matrix()]] - code - apps/api/app/workflows/whitespace.py
+- [[compute_signal_calibration()]] - code - apps/api/app/workflows/decision_logs.py
+- [[decision_logs.py]] - code - apps/api/app/workflows/decision_logs.py
+- [[hardware_design_in.py]] - code - apps/api/app/packs/hardware_design_in.py
+- [[simulate_territory_plan()]] - code - apps/api/app/workflows/territory_simulator.py
+- [[territory_simulator.py]] - code - apps/api/app/workflows/territory_simulator.py
+- [[test_champion_graph_excludes_suppressed_and_minors()]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[test_decision_logs_and_signal_calibration_eu_ai_act_safe()]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[test_hardware_design_in_pack_detects_stage_and_eol_alerts()]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[test_objection_coach_returns_insufficient_evidence_and_art50_disclosure()]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[test_phase6_extensions.py]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[test_territory_simulator_models_reassignment_and_overload()]] - code - apps/api/tests/unit/test_phase6_extensions.py
+- [[test_whitespace_matrix.py]] - code - apps/api/tests/unit/test_whitespace_matrix.py
+- [[test_whitespace_matrix_computes_gaps_siblings_and_fire_gates()]] - code - apps/api/tests/unit/test_whitespace_matrix.py
+- [[test_whitespace_matrix_handles_empty_input()]] - code - apps/api/tests/unit/test_whitespace_matrix.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -89,43 +72,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 61 edges to [[_COMMUNITY_Community 11]]
-- 47 edges to [[_COMMUNITY_Community 8]]
-- 42 edges to [[_COMMUNITY_Community 18]]
-- 20 edges to [[_COMMUNITY_Community 17]]
-- 14 edges to [[_COMMUNITY_Community 1]]
-- 10 edges to [[_COMMUNITY_Community 6]]
-- 9 edges to [[_COMMUNITY_Community 101]]
-- 7 edges to [[_COMMUNITY_Community 3]]
-- 7 edges to [[_COMMUNITY_Community 55]]
-- 6 edges to [[_COMMUNITY_Community 50]]
-- 5 edges to [[_COMMUNITY_Community 82]]
-- 5 edges to [[_COMMUNITY_Community 13]]
-- 5 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 30]]
-- 4 edges to [[_COMMUNITY_Community 117]]
-- 4 edges to [[_COMMUNITY_Community 42]]
-- 4 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 74]]
-- 2 edges to [[_COMMUNITY_Community 95]]
-- 2 edges to [[_COMMUNITY_Community 14]]
-- 2 edges to [[_COMMUNITY_Community 88]]
-- 1 edge to [[_COMMUNITY_Community 120]]
-- 1 edge to [[_COMMUNITY_Community 119]]
-- 1 edge to [[_COMMUNITY_Community 27]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 4]]
-- 1 edge to [[_COMMUNITY_Community 110]]
-- 1 edge to [[_COMMUNITY_Community 111]]
-- 1 edge to [[_COMMUNITY_Community 115]]
-- 1 edge to [[_COMMUNITY_Community 40]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 69]]
-- 1 edge to [[_COMMUNITY_Community 75]]
+- 11 edges to [[_COMMUNITY_Community 8]]
+- 9 edges to [[_COMMUNITY_Community 15]]
+- 7 edges to [[_COMMUNITY_Community 9]]
+- 6 edges to [[_COMMUNITY_Community 79]]
+- 3 edges to [[_COMMUNITY_Community 46]]
+- 2 edges to [[_COMMUNITY_Community 13]]
+- 2 edges to [[_COMMUNITY_Community 20]]
+- 1 edge to [[_COMMUNITY_Community 16]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 99]]
+- 1 edge to [[_COMMUNITY_Community 23]]
 
 ## Top bridge nodes
-- [[pytest]] - degree 67, connects to 26 communities
-- [[Settings]] - degree 72, connects to 15 communities
-- [[test_writeback_gate.py]] - degree 23, connects to 8 communities
-- [[OIDCTokenVerifierAdapter]] - degree 38, connects to 7 communities
-- [[test_phase11_bitemporal_and_graph_api.py]] - degree 22, connects to 7 communities
+- [[_acc()]] - degree 16, connects to 2 communities
+- [[DecisionLogEntry]] - degree 10, connects to 2 communities
+- [[PostgresDecisionLogStore]] - degree 9, connects to 2 communities
+- [[build_whitespace_matrix()]] - degree 9, connects to 2 communities
+- [[InMemoryDecisionLogStore]] - degree 8, connects to 2 communities

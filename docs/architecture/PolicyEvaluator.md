@@ -1,24 +1,24 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 18"
+community: "Community 37"
 location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_37
 ---
 
 # PolicyEvaluator
 
 ## Connections
-- [[dot-can_adjudicate_merge_split()]] - `method` [EXTRACTED]
-- [[dot-can_author_matching_rules()]] - `method` [EXTRACTED]
-- [[dot-can_publish_crm_writeback()]] - `method` [EXTRACTED]
-- [[dot-mask_sensitive_fields()]] - `method` [EXTRACTED]
-- [[Deterministic RBACABAC + Segregation of Duties + Field-Level PIIPricing…]] - `rationale_for` [EXTRACTED]
+- [[.can_adjudicate_merge_split()]] - `method` [EXTRACTED]
+- [[.can_author_matching_rules()]] - `method` [EXTRACTED]
+- [[.can_publish_crm_writeback()]] - `method` [EXTRACTED]
+- [[.mask_sensitive_fields()]] - `method` [EXTRACTED]
+- [[Deterministic RBACABAC + Segregation of Duties + Field-Level PIIPricing Maskin]] - `rationale_for` [EXTRACTED]
+- [[RLSContext]] - `uses` [INFERRED]
+- [[Settings]] - `uses` [INFERRED]
 - [[coreauth.py]] - `contains` [EXTRACTED]
-- [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
-- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_37

@@ -1,18 +1,17 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 7"
-location: "L483"
+community: "Community 11"
+location: "L536"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_11
 ---
 
 # CartEvent
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[contracts.py]] - `contains` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_11

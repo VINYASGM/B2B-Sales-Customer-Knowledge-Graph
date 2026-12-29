@@ -1,19 +1,28 @@
 ---
 source_file: "apps/api/app/routers/compliance.py"
 type: "code"
-community: "Community 29"
+community: "Community 27"
 location: "L32"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_29
+  - graphify/INFERRED
+  - community/Community_27
 ---
 
 # SubmitGrievanceRequest
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[ComplianceViolationError]] - `uses` [INFERRED]
+- [[DPDPNoticeMetadata]] - `uses` [INFERRED]
+- [[ErasureJob]] - `uses` [INFERRED]
+- [[GrievanceTicket]] - `uses` [INFERRED]
+- [[PostgresCursorStore]] - `uses` [INFERRED]
+- [[PostgresDPDPStore]] - `uses` [INFERRED]
+- [[SourceHealthEntry]] - `uses` [INFERRED]
 - [[compliance.py]] - `contains` [EXTRACTED]
 - [[submit_grievance()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/INFERRED #community/Community_27

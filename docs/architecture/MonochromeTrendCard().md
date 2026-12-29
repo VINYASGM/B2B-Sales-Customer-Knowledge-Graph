@@ -12,9 +12,9 @@ tags:
 # MonochromeTrendCard()
 
 ## Connections
-- [[AccountsHubContent()]] - `calls` [EXTRACTED]
 - [[MinimalistCharts.tsx]] - `contains` [EXTRACTED]
 - [[apppage.tsx]] - `imports` [EXTRACTED]
+- [[pct()]] - `indirect_call` [INFERRED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

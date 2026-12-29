@@ -1,30 +1,29 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 21"
+community: "Community 71"
 location: "L183"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_71
 ---
 
 # ConnectorHealth
 
 ## Connections
-- [[dot-__init__()_21]] - `calls` [EXTRACTED]
-- [[dot-age_hours()]] - `method` [EXTRACTED]
-- [[dot-get_connector_health()]] - `references` [EXTRACTED]
-- [[dot-health()]] - `references` [EXTRACTED]
-- [[dot-ingest_episodes()]] - `calls` [EXTRACTED]
-- [[dot-is_stale()]] - `method` [EXTRACTED]
-- [[dot-record_sync_result()]] - `calls` [EXTRACTED]
+- [[.__init__()_18]] - `calls` [EXTRACTED]
+- [[.age_hours()]] - `method` [EXTRACTED]
+- [[.get_connector_health()]] - `references` [EXTRACTED]
+- [[.health()]] - `references` [EXTRACTED]
+- [[.ingest_episodes()]] - `calls` [EXTRACTED]
+- [[.is_stale()]] - `method` [EXTRACTED]
+- [[.record_sync_result()]] - `references` [EXTRACTED]
 - [[BaseConnector]] - `uses` [INFERRED]
+- [[InMemoryEpisodeStore]] - `uses` [INFERRED]
 - [[IngestionPipeline]] - `uses` [INFERRED]
+- [[PostgresEpisodeRepository]] - `uses` [INFERRED]
 - [[Visible connector freshness and operational health metadata.]] - `rationale_for` [EXTRACTED]
-- [[base.py]] - `imports` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
 - [[models.py]] - `contains` [EXTRACTED]
-- [[pipeline.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_71

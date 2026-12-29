@@ -1,17 +1,20 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/territory_simulator.py"
 type: "code"
-community: "Community 0"
-location: "L1205"
+community: "Community 10"
+location: "L12"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_10
 ---
 
 # RepCapacityRow
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[_summarize()]] - `references` [EXTRACTED]
+- [[territory_simulator.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_10

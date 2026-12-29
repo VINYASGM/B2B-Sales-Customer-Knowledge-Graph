@@ -10,28 +10,28 @@ members: 22
 **Members:** 22 nodes
 
 ## Members
-- [[dot-__post_init__()]] - code - apps/api/app/ingestion/models.py
-- [[dot-create()]] - code - apps/api/app/ingestion/models.py
-- [[dot-insert_if_absent()_2]] - code - apps/api/app/ingestion/pipeline.py
-- [[dot-test_postgres_episode_repository_uses_on_conflict_without_commit()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_raw_episode_is_immutable_and_hash_is_order_independent()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-to_db_params()]] - code - apps/api/app/ingestion/models.py
-- [[Any_20]] - code
-- [[Async SQL repository for P1's `raw_episodes` table (uses active SQLAlchemy…]] - rationale - apps/api/app/ingestion/pipeline.py
-- [[ChannelKind]] - code
-- [[ChannelKind_1]] - code
-- [[Extract deterministic entities, BOM line items, and active-fire signals into a…]] - rationale - apps/api/app/ingestion/bom_rfq.py
-- [[PostgresEpisodeRepository]] - code - apps/api/app/ingestion/pipeline.py
-- [[Receive signed channel webhooks (HMAC-SHA256 + replay window, fail-closed).]] - rationale - apps/api/app/routers/onboarding.py
-- [[Recursively convert JSON-compatible containers into immutable read-only…]] - rationale - apps/api/app/ingestion/models.py
-- [[Recursively convert frozen MappingProxyTypetuple structures back into plain…]] - rationale - apps/api/app/ingestion/models.py
-- [[Return parameter dict aligned with P1's `raw_episodes` table columns.]] - rationale - apps/api/app/ingestion/models.py
-- [[_verify_webhook_hmac()]] - code - apps/api/app/routers/onboarding.py
-- [[freeze_json()]] - code - apps/api/app/ingestion/models.py
-- [[ingest_signed_webhook()]] - code - apps/api/app/routers/onboarding.py
-- [[parse_channel_message()]] - code - apps/api/app/ingestion/bom_rfq.py
-- [[test_parse_bom_rfq_message_extracts_identifiers_parts_and_fire_flag()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
-- [[thaw_json()]] - code - apps/api/app/ingestion/models.py
+- [[.__enter__()_1]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[.__exit__()_1]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[.__init__()_50]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[.__init__()_49]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[._bind_tenant()_3]] - code - apps/api/app/ingestion/connectors.py
+- [[.begin()_1]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[.execute()_2]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[.fetchone()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[.get_cursor()_1]] - code - apps/api/app/ingestion/connectors.py
+- [[.list_cursors()]] - code - apps/api/app/ingestion/connectors.py
+- [[.save_cursor()_1]] - code - apps/api/app/ingestion/connectors.py
+- [[MonkeyPatch_6]] - code
+- [[Phase G2 TDD tests PostgresCursorStore, cursor-based skipping, and periodic con]] - rationale - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[PostgreSQL 17 RLS-scoped cursor store backed by connector_sync_cursors (migratio]] - rationale - apps/api/app/ingestion/connectors.py
+- [[PostgresCursorStore]] - code - apps/api/app/ingestion/connectors.py
+- [[Self_1]] - code
+- [[_FakeEngine]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[_FakeResult_1]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[test_build_procrastinate_app_registers_periodic_connector_sync()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[test_phase_g_cursor_store.py]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,24 +41,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 7]]
-- 8 edges to [[_COMMUNITY_Community 24]]
-- 8 edges to [[_COMMUNITY_Community 27]]
-- 6 edges to [[_COMMUNITY_Community 10]]
-- 5 edges to [[_COMMUNITY_Community 21]]
-- 4 edges to [[_COMMUNITY_Community 42]]
-- 4 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 43]]
-- 1 edge to [[_COMMUNITY_Community 13]]
-- 1 edge to [[_COMMUNITY_Community 12]]
-- 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 60]]
+- 7 edges to [[_COMMUNITY_Community 27]]
+- 2 edges to [[_COMMUNITY_Community 52]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 2 edges to [[_COMMUNITY_Community 124]]
+- 2 edges to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 22]]
+- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 107]]
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 125]]
+- 1 edge to [[_COMMUNITY_Community 44]]
 
 ## Top bridge nodes
-- [[thaw_json()]] - degree 18, connects to 5 communities
-- [[dot-create()]] - degree 16, connects to 5 communities
-- [[parse_channel_message()]] - degree 13, connects to 5 communities
-- [[ingest_signed_webhook()]] - degree 11, connects to 4 communities
-- [[PostgresEpisodeRepository]] - degree 7, connects to 4 communities
+- [[PostgresCursorStore]] - degree 21, connects to 5 communities
+- [[_FakeEngine]] - degree 13, connects to 3 communities
+- [[_FakeResult_1]] - degree 6, connects to 1 community
+- [[._bind_tenant()_3]] - degree 5, connects to 1 community
+- [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - degree 4, connects to 1 community

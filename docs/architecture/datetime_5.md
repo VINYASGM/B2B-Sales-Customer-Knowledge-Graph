@@ -1,19 +1,20 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 27"
+community: "Community 71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_71
 ---
 
 # datetime
 
 ## Connections
-- [[dot-ingest_connector()]] - `references` [EXTRACTED]
-- [[dot-ingest_episodes()]] - `references` [EXTRACTED]
-- [[dot-ingest_shadow_content()]] - `references` [EXTRACTED]
-- [[pipeline.py]] - `imports_from` [EXTRACTED]
+- [[.age_hours()]] - `references` [EXTRACTED]
+- [[.create()]] - `references` [EXTRACTED]
+- [[.is_stale()]] - `references` [EXTRACTED]
+- [[ensure_utc()]] - `references` [EXTRACTED]
+- [[models.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_71

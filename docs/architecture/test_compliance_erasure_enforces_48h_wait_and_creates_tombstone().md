@@ -1,19 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_compliance_router.py"
 type: "code"
-community: "Community 8"
+community: "Community 19"
 location: "L68"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_8
+  - graphify/INFERRED
+  - community/Community_19
 ---
 
 # test_compliance_erasure_enforces_48h_wait_and_creates_tombstone()
 
 ## Connections
-- [[asyncio_14]] - `references` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
+- [[create_app()]] - `calls` [INFERRED]
 - [[test_compliance_router.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/INFERRED #community/Community_19

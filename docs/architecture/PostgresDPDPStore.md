@@ -1,45 +1,56 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 25"
-location: "L526"
+community: "Community 42"
+location: "L529"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_25
+  - graphify/INFERRED
+  - community/Community_42
 ---
 
 # PostgresDPDPStore
 
 ## Connections
-- [[dot-__init__()_24]] - `method` [EXTRACTED]
-- [[dot-_bind_tenant()_3]] - `method` [EXTRACTED]
-- [[dot-execute_erasure()]] - `method` [EXTRACTED]
-- [[dot-find_personal_data_for_principal()]] - `method` [EXTRACTED]
-- [[dot-list_erasures()]] - `method` [EXTRACTED]
-- [[dot-list_grievances()]] - `method` [EXTRACTED]
-- [[dot-list_notices()]] - `method` [EXTRACTED]
-- [[dot-register_notice()]] - `method` [EXTRACTED]
-- [[dot-resolve_grievance()]] - `method` [EXTRACTED]
-- [[dot-schedule_erasure()]] - `method` [EXTRACTED]
-- [[dot-submit_grievance()]] - `method` [EXTRACTED]
+- [[.__init__()_1]] - `method` [EXTRACTED]
+- [[._bind_tenant()]] - `method` [EXTRACTED]
+- [[.execute_erasure()_1]] - `method` [EXTRACTED]
+- [[.find_personal_data_for_principal()]] - `method` [EXTRACTED]
+- [[.list_erasures()]] - `method` [EXTRACTED]
+- [[.list_grievances()]] - `method` [EXTRACTED]
+- [[.list_notices()_1]] - `method` [EXTRACTED]
+- [[.register_notice()_1]] - `method` [EXTRACTED]
+- [[.resolve_grievance()]] - `method` [EXTRACTED]
+- [[.schedule_erasure()_1]] - `method` [EXTRACTED]
+- [[.submit_grievance()]] - `method` [EXTRACTED]
+- [[CreateSuppressionRequest]] - `uses` [INFERRED]
+- [[DsrLookupRequest]] - `uses` [INFERRED]
+- [[ExecuteErasureRequest]] - `uses` [INFERRED]
 - [[PostgreSQL 17 RLS-scoped store for DPDP notices, grievances, and erasure jobs.]] - `rationale_for` [EXTRACTED]
 - [[PostgresSuppressionStore]] - `uses` [INFERRED]
-- [[compliance.py]] - `imports` [EXTRACTED]
-- [[create_app()]] - `uses` [INFERRED]
+- [[RegisterNoticeRequest]] - `uses` [INFERRED]
+- [[ScheduleErasureRequest]] - `uses` [INFERRED]
+- [[SubmitGrievanceRequest]] - `uses` [INFERRED]
+- [[UnifiedSuppressionStore]] - `uses` [INFERRED]
+- [[UpdateSourceHealthRequest]] - `uses` [INFERRED]
+- [[_BodyTooLargeError]] - `uses` [INFERRED]
+- [[_FakeErasureEngine]] - `uses` [INFERRED]
+- [[_FakeResult_2]] - `uses` [INFERRED]
+- [[_FakeTxConn]] - `uses` [INFERRED]
+- [[_FakeTxCtx]] - `uses` [INFERRED]
+- [[_SecurityMiddleware]] - `uses` [INFERRED]
+- [[create_app()]] - `calls` [INFERRED]
 - [[dpdp.py]] - `contains` [EXTRACTED]
-- [[dsr_lookup()]] - `uses` [INFERRED]
-- [[execute_erasure()]] - `uses` [INFERRED]
-- [[list_erasures()]] - `uses` [INFERRED]
-- [[list_grievances()]] - `uses` [INFERRED]
-- [[list_notices()]] - `uses` [INFERRED]
-- [[main.py]] - `imports` [EXTRACTED]
-- [[register_notice()]] - `uses` [INFERRED]
-- [[resolve_grievance()]] - `uses` [INFERRED]
-- [[schedule_erasure()]] - `uses` [INFERRED]
-- [[submit_grievance()]] - `uses` [INFERRED]
-- [[test_phase_g_erasure_purge.py]] - `imports` [EXTRACTED]
-- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `uses` [INFERRED]
-- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `uses` [INFERRED]
+- [[dsr_lookup()]] - `indirect_call` [INFERRED]
+- [[execute_erasure()]] - `indirect_call` [INFERRED]
+- [[list_erasures()]] - `indirect_call` [INFERRED]
+- [[list_grievances()]] - `indirect_call` [INFERRED]
+- [[list_notices()]] - `indirect_call` [INFERRED]
+- [[register_notice()]] - `indirect_call` [INFERRED]
+- [[resolve_grievance()]] - `indirect_call` [INFERRED]
+- [[schedule_erasure()]] - `indirect_call` [INFERRED]
+- [[submit_grievance()]] - `indirect_call` [INFERRED]
+- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [INFERRED]
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/INFERRED #community/Community_42

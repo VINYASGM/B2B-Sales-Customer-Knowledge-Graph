@@ -10,27 +10,27 @@ members: 21
 **Members:** 21 nodes
 
 ## Members
-- [[dot-_fetch_live()_3]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-_fetch_live()_4]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-_fetch_live()_5]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-_get_json_with_backoff()]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-live_endpoint_hint()_3]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-live_endpoint_hint()_4]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-live_endpoint_hint()_5]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-replay_records()_6]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-replay_records()_7]] - code - apps/api/app/ingestion/connectors.py
-- [[dot-replay_records()_8]] - code - apps/api/app/ingestion/connectors.py
-- [[HubSpot CRM connector (replay + live v3 companies cursor pagination).]] - rationale - apps/api/app/ingestion/connectors.py
-- [[HubSpotConnector]] - code - apps/api/app/ingestion/connectors.py
-- [[Shared cursor pagination + Retry-After backoff helper for live connector sync.]] - rationale - apps/api/app/ingestion/connectors.py
-- [[Zendesk helpdesk connector surfacing active operational fire signals (replay +…]] - rationale - apps/api/app/ingestion/connectors.py
-- [[ZendeskConnector]] - code - apps/api/app/ingestion/connectors.py
-- [[Zoho CRM connector (replay + live Accounts API adapter).]] - rationale - apps/api/app/ingestion/connectors.py
-- [[ZohoCrmConnector]] - code - apps/api/app/ingestion/connectors.py
-- [[_LiveHttpMixin]] - code - apps/api/app/ingestion/connectors.py
-- [[_zd_handler()]] - code - apps/api/tests/unit/test_live_connectors.py
-- [[datetime_11]] - code
-- [[test_zendesk_live_adapter_pagination_backoff_and_airgap_guard()]] - code - apps/api/tests/unit/test_live_connectors.py
+- [[.__enter__()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.__exit__()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.__init__()_48]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.__init__()_46]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.__init__()_47]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.all()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.all()_1]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.begin()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.execute()_1]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.mappings()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.scalar_one()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[.scalars()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[Path_14]] - code
+- [[Phase G3 TDD tests Postgres audit partition DB callbacks and gzipped NDJSON arc]] - rationale - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[Self]] - code
+- [[_FakeAuditEngine]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[_FakeMappings]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[_FakeResult]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[test_phase_g_audit_partition_db.py]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[test_postgres_callbacks_ensure_list_archive_gzip_and_drop()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
+- [[test_postgres_callbacks_reject_invalid_partition_names()]] - code - apps/api/tests/unit/test_phase_g_audit_partition_db.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -40,17 +40,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 40]]
-- 7 edges to [[_COMMUNITY_Community 102]]
-- 6 edges to [[_COMMUNITY_Community 73]]
-- 5 edges to [[_COMMUNITY_Community 88]]
-- 3 edges to [[_COMMUNITY_Community 124]]
-- 3 edges to [[_COMMUNITY_Community 21]]
-- 3 edges to [[_COMMUNITY_Community 24]]
+- 2 edges to [[_COMMUNITY_Community 125]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[HubSpotConnector]] - degree 11, connects to 5 communities
-- [[ZendeskConnector]] - degree 11, connects to 5 communities
-- [[ZohoCrmConnector]] - degree 11, connects to 5 communities
-- [[_LiveHttpMixin]] - degree 9, connects to 4 communities
-- [[dot-_get_json_with_backoff()]] - degree 7, connects to 3 communities
+- [[test_postgres_callbacks_ensure_list_archive_gzip_and_drop()]] - degree 5, connects to 2 communities
+- [[test_postgres_callbacks_reject_invalid_partition_names()]] - degree 4, connects to 1 community

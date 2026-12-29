@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/offline/db.ts"
 type: "code"
-community: "Community 5"
+community: "Community 1"
 location: "L151"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_1
 ---
 
 # purgeAllOfflineData()
@@ -16,6 +16,5 @@ tags:
 - [[AppStoreProvider.tsx]] - `imports` [EXTRACTED]
 - [[db.ts]] - `contains` [EXTRACTED]
 - [[getDb()]] - `calls` [EXTRACTED]
-- [[logoutAndPurge()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_1

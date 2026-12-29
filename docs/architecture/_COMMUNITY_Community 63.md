@@ -1,32 +1,31 @@
 ---
 type: community
-cohesion: 0.15
-members: 17
+cohesion: 0.21
+members: 16
 ---
 
 # Community 63
 
-**Cohesion:** 0.15 - loosely connected
-**Members:** 17 nodes
+**Cohesion:** 0.21 - loosely connected
+**Members:** 16 nodes
 
 ## Members
-- [[dot-__init__()_40]] - code - apps/api/app/ingestion/ghost_erasure.py
-- [[dot-__init__()_41]] - code - apps/api/app/ingestion/pipeline.py
-- [[dot-__init__()_42]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-is_suppressed()_4]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-is_tombstoned()_3]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_all_required_replay_connectors_load_with_zero_network()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_base_connector_enforces_airgapped_mode_and_live_gate()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_connector_since_filter_and_staleness_metadata()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_ghost_erasure_batch_and_record_quarantine()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_ghost_erasure_blocks_slow_baseline_poisoning_and_small_all_null_batch()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_shadow_parser_csv_json_ndjson_bom_and_malformed_lines()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[dot-test_tombstone_blocks_reingestion_of_erased_contact()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[Resolve AIRGAPPED_MODE failing closed to True when config is unavailable.…]] - rationale - apps/api/app/ingestion/base.py
-- [[Test double matching P1's UnifiedSuppressionStore protocol.]] - rationale - apps/api/tests/unit/test_ingestion_and_er.py
-- [[TestIngestion]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[_StubSuppressionChecker]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[resolve_airgapped_mode()]] - code - apps/api/app/ingestion/base.py
+- [[.from_records()]] - code - apps/api/app/er/blocking.py
+- [[.match_records()]] - code - apps/api/app/er/matcher.py
+- [[Any_6]] - code
+- [[Deterministic anchor + Fellegi-Sunter probabilistic + rapidfuzz linkage engine.]] - rationale - apps/api/app/er/matcher.py
+- [[EntityMatcher]] - code - apps/api/app/er/matcher.py
+- [[EntityRecord]] - code - apps/api/app/er/blocking.py
+- [[Normalized candidate entity shard entering blocking, matching, and resolution.]] - rationale - apps/api/app/er/blocking.py
+- [[Phase 12 tests ER v2 addresses, Indian PINs, shared NAT IPs, and Gold ER pairs.]] - rationale - apps/api/tests/unit/test_phase12_er_address_ip.py
+- [[Run real Splink (DuckDB backend) Fellegi-Sunter linkage when `splink` is install]] - rationale - apps/api/app/er/matcher.py
+- [[Run smart blocking + supernode isolation followed by hybrid pairwise scoring.]] - rationale - apps/api/app/er/matcher.py
+- [[_to_entity()]] - code - apps/api/tests/unit/test_phase12_er_address_ip.py
+- [[link_records_with_splink()]] - code - apps/api/app/er/matcher.py
+- [[test_er_gold_address_pin_and_shared_nat_ip_pairs()]] - code - apps/api/tests/unit/test_phase12_er_address_ip.py
+- [[test_phase12_er_address_ip.py]] - code - apps/api/tests/unit/test_phase12_er_address_ip.py
+- [[test_pin_only_match_never_auto_merges_alone()]] - code - apps/api/tests/unit/test_phase12_er_address_ip.py
+- [[test_shared_ip_registry_auto_detects_three_distinct_orgs()]] - code - apps/api/tests/unit/test_phase12_er_address_ip.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -36,22 +35,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 27]]
-- 4 edges to [[_COMMUNITY_Community 41]]
-- 4 edges to [[_COMMUNITY_Community 50]]
-- 3 edges to [[_COMMUNITY_Community 43]]
-- 3 edges to [[_COMMUNITY_Community 24]]
-- 3 edges to [[_COMMUNITY_Community 19]]
-- 3 edges to [[_COMMUNITY_Community 73]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 114]]
-- 1 edge to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_Community 51]]
+- 12 edges to [[_COMMUNITY_Community 21]]
+- 10 edges to [[_COMMUNITY_Community 38]]
+- 10 edges to [[_COMMUNITY_Community 39]]
+- 9 edges to [[_COMMUNITY_Community 9]]
+- 6 edges to [[_COMMUNITY_Community 87]]
+- 5 edges to [[_COMMUNITY_Community 26]]
+- 2 edges to [[_COMMUNITY_Community 61]]
+- 2 edges to [[_COMMUNITY_Community 67]]
+- 2 edges to [[_COMMUNITY_Community 101]]
+- 2 edges to [[_COMMUNITY_Community 117]]
+- 2 edges to [[_COMMUNITY_Community 123]]
+- 2 edges to [[_COMMUNITY_Community 48]]
 
 ## Top bridge nodes
-- [[resolve_airgapped_mode()]] - degree 8, connects to 5 communities
-- [[dot-__init__()_41]] - degree 10, connects to 4 communities
-- [[dot-test_ghost_erasure_batch_and_record_quarantine()]] - degree 7, connects to 3 communities
-- [[dot-test_ghost_erasure_blocks_slow_baseline_poisoning_and_small_all_null_batch()]] - degree 6, connects to 3 communities
-- [[dot-test_tombstone_blocks_reingestion_of_erased_contact()]] - degree 6, connects to 3 communities
+- [[EntityRecord]] - degree 39, connects to 11 communities
+- [[EntityMatcher]] - degree 26, connects to 11 communities
+- [[.match_records()]] - degree 8, connects to 3 communities
+- [[link_records_with_splink()]] - degree 7, connects to 3 communities
+- [[.from_records()]] - degree 7, connects to 2 communities

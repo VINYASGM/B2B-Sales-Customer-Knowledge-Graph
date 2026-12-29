@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/signal_analytics.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 64"
-location: "L13"
+community: "Community 0"
+location: "L1099"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_0
 ---
 
 # SignalAnalyticsResponse
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[compute_signal_analytics()]] - `calls` [EXTRACTED]
-- [[signal_analytics.py]] - `contains` [EXTRACTED]
+- [[.getSignalAnalytics()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_0

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/corroboration.py"
 type: "rationale"
-community: "Community 62"
+community: "Community 3"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_3
 ---
 
 # Deterministic Noisy-OR independence-weighted claim corroboration engine.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[corroboration.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_62
+#graphify/rationale #graphify/EXTRACTED #community/Community_3

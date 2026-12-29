@@ -1,19 +1,17 @@
 ---
-source_file: "apps/api/app/core/audit.py"
+source_file: ""
 type: "code"
-community: "Community 60"
-location: "L80"
+community: "Community 106"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_106
 ---
 
 # AuditEvent
 
 ## Connections
-- [[dot-append()]] - `calls` [EXTRACTED]
-- [[dot-write_event()]] - `calls` [EXTRACTED]
-- [[audit.py]] - `contains` [EXTRACTED]
+- [[.list_events()_1]] - `references` [EXTRACTED]
+- [[.record()_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_106

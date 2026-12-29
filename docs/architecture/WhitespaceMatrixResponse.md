@@ -1,19 +1,22 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/whitespace.py"
 type: "code"
-community: "Community 0"
-location: "L1076"
+community: "Community 8"
+location: "L39"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # WhitespaceMatrixResponse
 
 ## Connections
-- [[dot-getWhitespaceMatrix()]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[HierarchyTier]] - `uses` [INFERRED]
+- [[build_whitespace_matrix()]] - `references` [EXTRACTED]
+- [[whitespace.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_8

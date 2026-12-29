@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "code"
-community: "Community 12"
-location: "L263"
+community: "Community 38"
+location: "L264"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_38
 ---
 
 # _name_trigrams()
@@ -15,4 +15,4 @@ tags:
 - [[blocking.py]] - `contains` [EXTRACTED]
 - [[build_blocking_keys()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_38

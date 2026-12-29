@@ -1,27 +1,24 @@
 ---
-source_file: "apps/api/tests/unit/test_workflow_llm_integration.py"
+source_file: "apps/api/tests/unit/test_phase13_indian_er_and_pin.py"
 type: "code"
-community: "Community 6"
-location: "L22"
+community: "Community 9"
+location: "L49"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_6
+  - graphify/INFERRED
+  - community/Community_9
 ---
 
 # _account()
 
 ## Connections
-- [[AccountRecord_1]] - `calls` [EXTRACTED]
-- [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[ClaimItem_1]] - `calls` [EXTRACTED]
-- [[ContestedClusterInfo]] - `calls` [EXTRACTED]
-- [[DraftOutreach]] - `calls` [EXTRACTED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[HierarchyInfo]] - `calls` [EXTRACTED]
-- [[ProvenanceRecord_1]] - `calls` [EXTRACTED]
-- [[test_account_brief_uses_llm_router_and_falls_back_on_spend_cap_or_timeout()]] - `calls` [EXTRACTED]
-- [[test_territory_query_uses_llm_router_and_preserves_deterministic_counts_on_fallback()]] - `calls` [EXTRACTED]
-- [[test_workflow_llm_integration.py]] - `contains` [EXTRACTED]
+- [[AccountRecord_18]] - `references` [EXTRACTED]
+- [[ActiveFireInfo]] - `calls` [INFERRED]
+- [[ContestedClusterInfo]] - `calls` [INFERRED]
+- [[DraftOutreach]] - `calls` [INFERRED]
+- [[HierarchyInfo]] - `calls` [INFERRED]
+- [[PostalAddress]] - `calls` [INFERRED]
+- [[test_phase13_indian_er_and_pin.py]] - `contains` [EXTRACTED]
+- [[test_territory_query_matches_district_despite_one_digit_pin_typo()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/INFERRED #community/Community_9

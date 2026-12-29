@@ -1,28 +1,26 @@
 ---
 source_file: "apps/api/app/workflows/account_brief.py"
 type: "code"
-community: "Community 12"
-location: "L95"
+community: "Community 3"
+location: "L117"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_12
+  - graphify/INFERRED
+  - community/Community_3
 ---
 
 # match_accounts_by_lookup()
 
 ## Connections
-- [[AccountLookupHit_1]] - `calls` [EXTRACTED]
-- [[AccountRecord_1]] - `uses` [INFERRED]
-- [[Match accounts by GSTINPANCIN, email or email domain, normalized Indian…]] - `rationale_for` [EXTRACTED]
+- [[AccountLookupHit]] - `references` [EXTRACTED]
+- [[AccountRecord_7]] - `references` [EXTRACTED]
+- [[Match accounts by GSTINPANCIN, email or email domain, normalized Indian phone,]] - `rationale_for` [EXTRACTED]
 - [[_digits_only()]] - `calls` [EXTRACTED]
-- [[_handle_tool_call()]] - `calls` [EXTRACTED]
+- [[_handle_tool_call()]] - `calls` [INFERRED]
 - [[account_brief.py]] - `contains` [EXTRACTED]
-- [[accounts.py]] - `imports` [EXTRACTED]
-- [[extract_email_domain()]] - `calls` [EXTRACTED]
-- [[lookup_accounts()]] - `calls` [EXTRACTED]
-- [[normalize_indian_phone()]] - `calls` [EXTRACTED]
-- [[re]] - `calls` [EXTRACTED]
-- [[server.py]] - `imports` [EXTRACTED]
+- [[extract_email_domain()]] - `calls` [INFERRED]
+- [[lookup_accounts()]] - `calls` [INFERRED]
+- [[main()_11]] - `calls` [INFERRED]
+- [[normalize_indian_phone()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/INFERRED #community/Community_3

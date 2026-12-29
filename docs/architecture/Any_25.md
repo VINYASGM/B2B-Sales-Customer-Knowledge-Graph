@@ -1,19 +1,19 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 7"
+community: "Community 80"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_80
 ---
 
 # Any
 
 ## Connections
-- [[_build_account_from_normalized()]] - `references` [EXTRACTED]
-- [[_ingest_graph_bundle()]] - `references` [EXTRACTED]
-- [[_try_parse_bundle()]] - `references` [EXTRACTED]
-- [[_validate_and_normalize_row()]] - `references` [EXTRACTED]
+- [[compose()]] - `references` [EXTRACTED]
+- [[test_api_and_worker_fail_closed_against_internal_keycloak_jwks()]] - `references` [EXTRACTED]
+- [[test_compose_adds_internal_keycloak_and_database_without_host_ports()]] - `references` [EXTRACTED]
+- [[test_web_build_args_wire_oidc_and_disable_dev_stub_by_default()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_80

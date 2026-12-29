@@ -1,23 +1,20 @@
 ---
 source_file: "apps/api/app/compliance/suppression.py"
 type: "code"
-community: "Community 42"
+community: "Community 44"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_44
 ---
 
 # normalize_identifier()
 
 ## Connections
-- [[IdentifierType_3]] - `references` [EXTRACTED]
+- [[IdentifierType_1]] - `references` [EXTRACTED]
 - [[hash_identifier()]] - `calls` [EXTRACTED]
-- [[ipaddress]] - `calls` [EXTRACTED]
-- [[re]] - `calls` [EXTRACTED]
 - [[suppression.py]] - `contains` [EXTRACTED]
-- [[test_normalize_ip_and_device_identifier()]] - `calls` [EXTRACTED]
-- [[test_phase12_contracts_and_migration.py]] - `imports` [EXTRACTED]
+- [[test_normalize_ip_and_device_identifier()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_44

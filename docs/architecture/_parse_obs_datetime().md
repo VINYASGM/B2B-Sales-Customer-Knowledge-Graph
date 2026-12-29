@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/corroboration.py"
 type: "code"
-community: "Community 62"
-location: "L50"
+community: "Community 3"
+location: "L51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_3
 ---
 
 # _parse_obs_datetime()
@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[compute_corroboration()]] - `calls` [EXTRACTED]
 - [[corroboration.py]] - `contains` [EXTRACTED]
-- [[datetime_12]] - `references` [EXTRACTED]
+- [[datetime_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_3

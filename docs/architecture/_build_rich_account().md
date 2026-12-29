@@ -1,45 +1,43 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "code"
-community: "Community 7"
+community: "Community 23"
 location: "L209"
 tags:
   - graphify/code
-  - graphify/INFERRED
-  - community/Community_7
+  - graphify/EXTRACTED
+  - community/Community_23
 ---
 
 # _build_rich_account()
 
 ## Connections
-- [[AccountRecord_1]] - `uses` [INFERRED]
-- [[ActiveFireInfo]] - `uses` [INFERRED]
-- [[Any_14]] - `references` [EXTRACTED]
-- [[BomItemRecord_1]] - `uses` [INFERRED]
-- [[ClaimItem_1]] - `uses` [INFERRED]
-- [[CommunicationRecord_1]] - `uses` [INFERRED]
-- [[ContestedClusterInfo]] - `uses` [INFERRED]
-- [[ContractRecord_1]] - `uses` [INFERRED]
-- [[CoverageCheck]] - `uses` [INFERRED]
-- [[DealRecord_1]] - `uses` [INFERRED]
-- [[DraftOutreach]] - `uses` [INFERRED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[GraphEdgeData_1]] - `uses` [INFERRED]
-- [[GraphNodeData_1]] - `uses` [INFERRED]
-- [[HierarchyInfo]] - `uses` [INFERRED]
-- [[HierarchyTier_1]] - `uses` [INFERRED]
-- [[InvoiceRecord_1]] - `uses` [INFERRED]
-- [[ProvenanceConflict]] - `uses` [INFERRED]
-- [[ProvenanceRecord_1]] - `uses` [INFERRED]
-- [[SourceDocumentRecord_1]] - `uses` [INFERRED]
-- [[Stakeholder_1]] - `uses` [INFERRED]
-- [[SupportTicketRecord_1]] - `uses` [INFERRED]
-- [[TenderRecord_1]] - `uses` [INFERRED]
-- [[TimelineEvent_1]] - `uses` [INFERRED]
+- [[AccountRecord_28]] - `references` [EXTRACTED]
+- [[ActiveFireInfo]] - `references` [EXTRACTED]
+- [[Any_30]] - `references` [EXTRACTED]
+- [[BomItemRecord]] - `calls` [INFERRED]
+- [[ClaimItem]] - `calls` [INFERRED]
+- [[CommunicationRecord]] - `calls` [INFERRED]
+- [[ContestedClusterInfo]] - `references` [EXTRACTED]
+- [[ContractRecord]] - `calls` [INFERRED]
+- [[CoverageCheck]] - `references` [EXTRACTED]
+- [[DealRecord]] - `calls` [INFERRED]
+- [[DraftOutreach]] - `calls` [INFERRED]
+- [[EpistemicKind_7]] - `references` [EXTRACTED]
+- [[GraphEdgeData_4]] - `calls` [EXTRACTED]
+- [[GraphNodeData_1]] - `calls` [INFERRED]
+- [[HierarchyInfo]] - `calls` [INFERRED]
+- [[InvoiceRecord]] - `calls` [INFERRED]
+- [[ProvenanceConflict]] - `references` [EXTRACTED]
+- [[SourceDocumentRecord_5]] - `calls` [EXTRACTED]
+- [[Stakeholder_1]] - `calls` [INFERRED]
+- [[SupportTicketRecord]] - `calls` [INFERRED]
+- [[TenderRecord]] - `calls` [INFERRED]
+- [[TimelineEvent]] - `calls` [INFERRED]
 - [[_mk_prov()]] - `calls` [EXTRACTED]
 - [[build_accounts()]] - `calls` [EXTRACTED]
 - [[seed-showcase.py]] - `contains` [EXTRACTED]
 - [[sha()]] - `calls` [EXTRACTED]
 - [[u()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_23

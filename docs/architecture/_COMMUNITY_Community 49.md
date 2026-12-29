@@ -1,37 +1,37 @@
 ---
 type: community
-cohesion: 0.17
+cohesion: 0.13
 members: 22
 ---
 
 # Community 49
 
-**Cohesion:** 0.17 - loosely connected
+**Cohesion:** 0.13 - loosely connected
 **Members:** 22 nodes
 
 ## Members
-- [[dot-__init__()_38]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-apply_override()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-bump_resolution_version()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-consolidate_pending()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-enqueue_for_consolidation()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-get_resolution_version()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-is_artifact_stale()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-pending_consolidation_count()]] - code - apps/api/app/graph/bitemporal.py
-- [[dot-query()]] - code - apps/api/app/graph/bitemporal.py
-- [[Apply a human override immediately visible via read-your-writes without…]] - rationale - apps/api/app/graph/bitemporal.py
-- [[Bi-temporal assertion store, read-your-writes override overlay, epistemic &…]] - rationale - apps/api/app/graph/bitemporal.py
-- [[BiTemporalAssertion]] - code - apps/api/app/graph/contracts.py
-- [[BiTemporalGraphStore]] - code - apps/api/app/graph/bitemporal.py
-- [[Check whether an assertion is active in both valid time and transaction time.]] - rationale - apps/api/app/graph/bitemporal.py
-- [[ContradictionGroup]] - code - apps/api/app/graph/bitemporal.py
-- [[Flag conflicting active values for the same (subject_id, predicate) pair.]] - rationale - apps/api/app/graph/bitemporal.py
-- [[In-memory bi-temporal assertion store with async consolidation and read-your-…]] - rationale - apps/api/app/graph/bitemporal.py
-- [[Return active assertions for subject_id, preferring active human overrides per…]] - rationale - apps/api/app/graph/bitemporal.py
-- [[bitemporal.py]] - code - apps/api/app/graph/bitemporal.py
-- [[detect_contradictions()]] - code - apps/api/app/graph/bitemporal.py
-- [[is_active_at()]] - code - apps/api/app/graph/bitemporal.py
-- [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
+- [[.__init__()_13]] - code - apps/api/app/graph/postgres_repo.py
+- [[.__init__()_17]] - code - apps/api/app/graph/tei.py
+- [[._ensure_runtime_tables()]] - code - apps/api/app/graph/postgres_repo.py
+- [[._post_embeddings()]] - code - apps/api/app/graph/tei.py
+- [[.embed_documents()]] - code - apps/api/app/graph/tei.py
+- [[.embed_query()]] - code - apps/api/app/graph/tei.py
+- [[AirgapViolationError]] - code - apps/api/app/graph/tei.py
+- [[Async client for HuggingFace Text Embeddings Inference (v1embeddings).]] - rationale - apps/api/app/graph/tei.py
+- [[AsyncBaseTransport]] - code
+- [[Embed a retrieval query with asymmetric English instruction prefix (ADR-0010).]] - rationale - apps/api/app/graph/tei.py
+- [[Embed raw documentsassertions at index time without instruction prefix.]] - rationale - apps/api/app/graph/tei.py
+- [[Ensure runtime projection tables exist alongside Alembic core tables.]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[HuggingFace TEI embedding client for QwenQwen3-Embedding-0.6B (1024 dims).]] - rationale - apps/api/app/graph/tei.py
+- [[Raised when an external host is configured while AIRGAPPED_MODE=true.]] - rationale - apps/api/app/graph/tei.py
+- [[TeiEmbeddingClient]] - code - apps/api/app/graph/tei.py
+- [[ValueError]] - code
+- [[_l2_normalize()]] - code - apps/api/app/graph/tei.py
+- [[_validate_host()]] - code - apps/api/app/graph/tei.py
+- [[tei.py]] - code - apps/api/app/graph/tei.py
+- [[test_ensure_runtime_tables_configures_snapshot_rls_and_grants()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
+- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - code - apps/api/tests/unit/test_phase7c_semantic_search.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,15 +41,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 14 edges to [[_COMMUNITY_Community 6]]
-- 6 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 47]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 3 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 43]]
+- 2 edges to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 114]]
+- 1 edge to [[_COMMUNITY_Community 4]]
+- 1 edge to [[_COMMUNITY_Community 18]]
 
 ## Top bridge nodes
-- [[bitemporal.py]] - degree 17, connects to 5 communities
-- [[BiTemporalAssertion]] - degree 16, connects to 2 communities
-- [[BiTemporalGraphStore]] - degree 14, connects to 1 community
-- [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - degree 12, connects to 1 community
-- [[detect_contradictions()]] - degree 6, connects to 1 community
+- [[TeiEmbeddingClient]] - degree 12, connects to 2 communities
+- [[._ensure_runtime_tables()]] - degree 5, connects to 2 communities
+- [[.__init__()_13]] - degree 5, connects to 2 communities
+- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - degree 4, connects to 2 communities
+- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - degree 3, connects to 2 communities

@@ -1,17 +1,17 @@
 ---
-source_file: "tests/test-hooks.js"
+source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 34"
-location: "L6"
+community: "Community 113"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_113
 ---
 
 # { spawnSync }
 
 ## Connections
-- [[test-hooks.js]] - `contains` [EXTRACTED]
+- [[graphify-cli.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_113

@@ -12,7 +12,6 @@ tags:
 # FindLeadsPage()
 
 ## Connections
-- [[EpistemicBadge()]] - `calls` [EXTRACTED]
 - [[leadspage.tsx]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

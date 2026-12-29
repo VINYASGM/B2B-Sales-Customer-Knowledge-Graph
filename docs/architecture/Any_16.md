@@ -1,17 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 4"
+community: "Community 7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_7
 ---
 
 # Any
 
 ## Connections
-- [[dot-__init__()_37]] - `references` [EXTRACTED]
-- [[dot-_bind_tenant()_6]] - `references` [EXTRACTED]
+- [[.__init__()_27]] - `references` [EXTRACTED]
+- [[._bind_tenant()_4]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_7

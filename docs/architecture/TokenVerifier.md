@@ -1,32 +1,25 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 36"
-location: "L774"
+community: "Community 15"
+location: "L777"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_15
 ---
 
 # TokenVerifier
 
 ## Connections
-- [[dot-verify_bearer()_4]] - `method` [EXTRACTED]
-- [[Protocol_1]] - `inherits` [EXTRACTED]
-- [[_TenantTokenVerifier]] - `inherits` [EXTRACTED]
-- [[_verify_request_token()]] - `uses` [INFERRED]
+- [[.verify_bearer()_1]] - `method` [EXTRACTED]
+- [[Protocol]] - `inherits` [EXTRACTED]
+- [[_BodyTooLargeError]] - `uses` [INFERRED]
+- [[_FakePgStore]] - `uses` [INFERRED]
+- [[_SecurityMiddleware]] - `uses` [INFERRED]
+- [[_TenantTokenVerifier]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[create_app()]] - `uses` [INFERRED]
+- [[create_app()]] - `references` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
-- [[main.py]] - `imports` [EXTRACTED]
-- [[mcp_endpoint()]] - `uses` [INFERRED]
-- [[routers__init__.py]] - `imports` [EXTRACTED]
-- [[server.py]] - `imports` [EXTRACTED]
-- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - `uses` [INFERRED]
-- [[test_stage3a_persistent_audit_read.py]] - `imports` [EXTRACTED]
-- [[test_stage3b1_rollback_safety.py]] - `imports` [EXTRACTED]
-- [[test_stage3b_reversible_rollback.py]] - `imports` [EXTRACTED]
-- [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_15

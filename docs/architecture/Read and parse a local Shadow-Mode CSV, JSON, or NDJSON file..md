@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/shadow_parser.py"
 type: "rationale"
-community: "Community 24"
+community: "Community 31"
 location: "L275"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_31
 ---
 
 # Read and parse a local Shadow-Mode CSV, JSON, or NDJSON file.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[parse_shadow_file()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_24
+#graphify/rationale #graphify/EXTRACTED #community/Community_31

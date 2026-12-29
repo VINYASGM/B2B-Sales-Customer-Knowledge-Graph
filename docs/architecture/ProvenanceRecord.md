@@ -1,19 +1,16 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: ""
 type: "code"
-community: "Community 2"
-location: "L13"
+community: "Community 12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_12
 ---
 
 # ProvenanceRecord
 
 ## Connections
-- [[EvidenceDrawer.tsx]] - `imports` [EXTRACTED]
-- [[EvidenceDrawerProps]] - `references` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[_effective_dates()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_12

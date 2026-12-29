@@ -1,21 +1,26 @@
 ---
 source_file: "apps/api/tests/unit/test_phase_g_erasure_purge.py"
 type: "code"
-community: "Community 69"
+community: "Community 29"
 location: "L90"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_29
 ---
 
 # _FakeErasureEngine
 
 ## Connections
-- [[dot-__init__()_44]] - `references` [EXTRACTED]
-- [[dot-__init__()_45]] - `references` [EXTRACTED]
-- [[dot-__init__()_25]] - `method` [EXTRACTED]
-- [[dot-begin()_2]] - `method` [EXTRACTED]
+- [[.__init__()_52]] - `references` [EXTRACTED]
+- [[.__init__()_53]] - `references` [EXTRACTED]
+- [[.__init__()_54]] - `method` [EXTRACTED]
+- [[.begin()_2]] - `method` [EXTRACTED]
+- [[ComplianceViolationError]] - `uses` [INFERRED]
+- [[PostgresDPDPStore]] - `uses` [INFERRED]
+- [[UnifiedSuppressionStore]] - `uses` [INFERRED]
 - [[test_phase_g_erasure_purge.py]] - `contains` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_29

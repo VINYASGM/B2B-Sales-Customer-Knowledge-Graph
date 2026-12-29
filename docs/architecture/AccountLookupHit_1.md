@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/account_brief.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 39"
-location: "L38"
+community: "Community 0"
+location: "L645"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_0
 ---
 
 # AccountLookupHit
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[account_brief.py]] - `contains` [EXTRACTED]
-- [[match_accounts_by_lookup()]] - `calls` [EXTRACTED]
+- [[.lookupAccounts()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_0

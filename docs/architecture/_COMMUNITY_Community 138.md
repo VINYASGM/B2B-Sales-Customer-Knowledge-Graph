@@ -1,16 +1,18 @@
 ---
 type: community
-cohesion: 1.00
-members: 1
+cohesion: 0.67
+members: 3
 ---
 
 # Community 138
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 1 nodes
+**Cohesion:** 0.67 - moderately connected
+**Members:** 3 nodes
 
 ## Members
-- [[b2b-ckg-api]] - code - apps/api/pyproject.toml
+- [[0004_merge_heads.py]] - code - apps/api/alembic/versions/0004_merge_heads.py
+- [[downgrade()_4]] - code - apps/api/alembic/versions/0004_merge_heads.py
+- [[upgrade()_4]] - code - apps/api/alembic/versions/0004_merge_heads.py
 
 ## Live Query (requires Dataview plugin)
 

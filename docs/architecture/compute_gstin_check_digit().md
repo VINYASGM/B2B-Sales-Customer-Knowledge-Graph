@@ -1,22 +1,20 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 12"
-location: "L172"
+community: "Community 85"
+location: "L289"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_85
 ---
 
 # compute_gstin_check_digit()
 
 ## Connections
-- [[Compute official GSTN Mod-36 check digit over the first 14 alphanumeric…]] - `rationale_for` [EXTRACTED]
-- [[_make_gstin()]] - `calls` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[Compute official GSTN Mod-36 check digit over the first 14 alphanumeric characte]] - `rationale_for` [EXTRACTED]
+- [[_make_gstin()]] - `calls` [INFERRED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 - [[validate_gstin()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_85

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "rationale"
-community: "Community 45"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_28
 ---
 
 # Minimal SCIM 2.0 receiver service for users, groups, and territory assignments.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[corescim.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_45
+#graphify/rationale #graphify/EXTRACTED #community/Community_28

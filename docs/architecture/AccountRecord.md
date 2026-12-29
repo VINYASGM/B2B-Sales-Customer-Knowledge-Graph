@@ -1,28 +1,20 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: ""
 type: "code"
-community: "Community 0"
-location: "L413"
+community: "Community 12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_12
 ---
 
 # AccountRecord
 
 ## Connections
-- [[dot-getAccount()]] - `references` [EXTRACTED]
-- [[dot-listAccounts()]] - `references` [EXTRACTED]
-- [[AppStoreContextValue]] - `references` [EXTRACTED]
-- [[AppStoreProvider.tsx]] - `imports` [EXTRACTED]
-- [[CachedBriefRow]] - `references` [EXTRACTED]
-- [[HierarchyMatrixHeatmap.tsx]] - `imports` [EXTRACTED]
-- [[HierarchyMatrixHeatmapProps]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[confidence.ts]] - `imports` [EXTRACTED]
-- [[db.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
-- [[fixtures.ts]] - `imports` [EXTRACTED]
+- [[_collect_account_milestones()]] - `references` [EXTRACTED]
+- [[_ensure_four_tier_hierarchy()]] - `references` [EXTRACTED]
+- [[assemble_global_graph()]] - `references` [EXTRACTED]
+- [[build_evidence_bundle()]] - `references` [EXTRACTED]
+- [[filter_account_bitemporal()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_12

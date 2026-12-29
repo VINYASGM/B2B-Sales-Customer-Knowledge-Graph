@@ -1,25 +1,23 @@
 ---
 source_file: "apps/api/app/workflows/champion_graph.py"
 type: "code"
-community: "Community 90"
+community: "Community 8"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_8
 ---
 
 # find_warm_intro_paths()
 
 ## Connections
-- [[AccountRecord_1]] - `uses` [INFERRED]
-- [[Compute DPDP-compliant 1–2 hop warm-intro paths strictly across authorized…]] - `rationale_for` [EXTRACTED]
-- [[WarmIntroPath_1]] - `calls` [EXTRACTED]
-- [[WarmIntroResponse_1]] - `calls` [EXTRACTED]
-- [[accounts.py]] - `imports` [EXTRACTED]
+- [[AccountRecord_8]] - `references` [EXTRACTED]
+- [[Compute DPDP-compliant 1–2 hop warm-intro paths strictly across authorized accou]] - `rationale_for` [EXTRACTED]
+- [[WarmIntroPath]] - `calls` [EXTRACTED]
+- [[WarmIntroResponse]] - `references` [EXTRACTED]
 - [[champion_graph.py]] - `contains` [EXTRACTED]
-- [[get_warm_intros()]] - `calls` [EXTRACTED]
-- [[test_champion_graph_excludes_suppressed_and_minors()]] - `calls` [EXTRACTED]
-- [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
+- [[get_warm_intros()]] - `calls` [INFERRED]
+- [[test_champion_graph_excludes_suppressed_and_minors()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_8

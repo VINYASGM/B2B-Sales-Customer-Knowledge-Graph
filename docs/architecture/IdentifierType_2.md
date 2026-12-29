@@ -1,16 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 27"
+community: "Community 119"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_119
 ---
 
 # IdentifierType
 
 ## Connections
-- [[dot-_iter_identifiers()]] - `references` [EXTRACTED]
+- [[.is_suppressed()_3]] - `references` [EXTRACTED]
+- [[.is_tombstoned()_2]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_119

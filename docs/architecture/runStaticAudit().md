@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 100"
+community: "Community 89"
 location: "L124"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_100
+  - community/Community_89
 ---
 
 # runStaticAudit()
@@ -16,9 +16,9 @@ tags:
 - [[estTokens()]] - `calls` [EXTRACTED]
 - [[extractDescription()]] - `calls` [EXTRACTED]
 - [[extractFrontmatter()]] - `calls` [EXTRACTED]
-- [[main()]] - `calls` [EXTRACTED]
+- [[main()_10]] - `calls` [EXTRACTED]
 - [[resolveRef()]] - `calls` [EXTRACTED]
 - [[test-hooks.js]] - `imports` [EXTRACTED]
 - [[validateRoutingMatrix()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_100
+#graphify/code #graphify/EXTRACTED #community/Community_89

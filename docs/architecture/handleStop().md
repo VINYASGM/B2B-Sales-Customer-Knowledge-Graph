@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/lint-enforcer.js"
 type: "code"
-community: "Community 48"
+community: "Community 6"
 location: "L191"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_48
+  - community/Community_6
 ---
 
 # handleStop()
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[lint-enforcer.js]] - `contains` [EXTRACTED]
 - [[loadCache()]] - `calls` [EXTRACTED]
-- [[main()_6]] - `calls` [EXTRACTED]
+- [[main()_3]] - `calls` [EXTRACTED]
 - [[saveCache()]] - `calls` [EXTRACTED]
 - [[validateTrackedFiles()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/EXTRACTED #community/Community_6

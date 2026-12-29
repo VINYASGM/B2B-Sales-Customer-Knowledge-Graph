@@ -1,20 +1,26 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 0"
-location: "L827"
+community: "Community 15"
+location: "L688"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_15
 ---
 
 # TerritoryChip
 
 ## Connections
-- [[dot-queryTerritory()]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
-- [[territorypage.tsx]] - `imports` [EXTRACTED]
+- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[TerritoryQueryRequest]] - `uses` [INFERRED]
+- [[TerritoryQueryResult]] - `uses` [INFERRED]
+- [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
+- [[TerritoryRankedRow]] - `uses` [INFERRED]
+- [[TerritorySimulationRequest]] - `uses` [INFERRED]
+- [[TerritoryStructuredFilters]] - `uses` [INFERRED]
+- [[contracts.py]] - `contains` [EXTRACTED]
+- [[graph__init__.py]] - `imports` [EXTRACTED]
+- [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_15

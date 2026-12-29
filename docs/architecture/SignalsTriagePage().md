@@ -12,10 +12,6 @@ tags:
 # SignalsTriagePage()
 
 ## Connections
-- [[DecisionCalibrationPanel()]] - `calls` [EXTRACTED]
-- [[EpistemicBadge()]] - `calls` [EXTRACTED]
-- [[LiquidSegmentedControl()]] - `calls` [EXTRACTED]
-- [[isSignalApproved()]] - `contains` [EXTRACTED]
 - [[signalspage.tsx]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

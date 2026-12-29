@@ -1,22 +1,23 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "code"
-community: "Community 123"
+community: "Community 47"
 location: "L184"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_123
+  - community/Community_47
 ---
 
 # AuditLogger
 
 ## Connections
-- [[dot-__init__()_8]] - `method` [EXTRACTED]
-- [[dot-write_event()]] - `method` [EXTRACTED]
+- [[.__init__()_3]] - `method` [EXTRACTED]
+- [[.write_event()]] - `method` [EXTRACTED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
 - [[PostgresAuditLogger]] - `uses` [INFERRED]
-- [[Writes structured logs to stdout and INSERT-only hash-chained rows to…]] - `rationale_for` [EXTRACTED]
+- [[PostgresGraphRepository]] - `uses` [INFERRED]
+- [[Writes structured logs to stdout and INSERT-only hash-chained rows to security_a]] - `rationale_for` [EXTRACTED]
 - [[audit.py]] - `contains` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_123
+#graphify/code #graphify/EXTRACTED #community/Community_47

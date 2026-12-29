@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/packs/__init__.py"
 type: "code"
-community: "Community 132"
+community: "Community 154"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_132
+  - community/Community_154
 ---
 
 # packs/__init__.py
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[Modular industry vertical packs (FR-A1).]] - `rationale_for` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_132
+#graphify/code #graphify/EXTRACTED #community/Community_154

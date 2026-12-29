@@ -12,7 +12,7 @@ tags:
 # ApiAuthError
 
 ## Connections
-- [[dot-constructor()]] - `method` [EXTRACTED]
+- [[.constructor()]] - `method` [EXTRACTED]
 - [[client.ts]] - `contains` [EXTRACTED]
 - [[frontend-invariants.test.ts]] - `imports` [EXTRACTED]
 - [[oidc-auth.test.ts]] - `imports` [EXTRACTED]

@@ -1,17 +1,19 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.50
+members: 4
 ---
 
 # Community 131
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.50 - moderately connected
+**Members:** 4 nodes
 
 ## Members
-- [[Core infrastructure config, database RLS, audit, auth, and SCIM.]] - rationale - apps/api/app/core/__init__.py
-- [[core__init__.py]] - code - apps/api/app/core/__init__.py
+- [[fs]] - code - .antigravity/scripts/knowledge-injector.js
+- [[knowledge-injector.js]] - code - .antigravity/scripts/knowledge-injector.js
+- [[main()_2]] - code - .antigravity/scripts/knowledge-injector.js
+- [[path_2]] - code - .antigravity/scripts/knowledge-injector.js
 
 ## Live Query (requires Dataview plugin)
 

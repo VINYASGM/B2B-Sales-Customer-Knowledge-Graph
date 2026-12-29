@@ -1,21 +1,16 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: ""
 type: "code"
-community: "Community 2"
-location: "L389"
+community: "Community 12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_12
 ---
 
 # TimelineMilestone
 
 ## Connections
-- [[AccountTimeline.tsx]] - `imports` [EXTRACTED]
-- [[AccountTimelineProps]] - `references` [EXTRACTED]
-- [[BiTemporalControlBar.tsx]] - `imports` [EXTRACTED]
-- [[BiTemporalControlBarProps]] - `references` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[_collect_account_milestones()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_12

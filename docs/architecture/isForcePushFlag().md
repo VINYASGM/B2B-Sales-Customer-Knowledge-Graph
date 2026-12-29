@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 23"
+community: "Community 6"
 location: "L227"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_6
 ---
 
 # isForcePushFlag()
@@ -15,4 +15,4 @@ tags:
 - [[branch-guard.js]] - `contains` [EXTRACTED]
 - [[checkGitPush()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_6

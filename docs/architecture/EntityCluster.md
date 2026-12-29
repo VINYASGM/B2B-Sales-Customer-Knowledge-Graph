@@ -1,25 +1,26 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 26"
+community: "Community 21"
 location: "L110"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_21
 ---
 
 # EntityCluster
 
 ## Connections
-- [[dot-contested_banner()]] - `method` [EXTRACTED]
-- [[dot-flag_contested()]] - `references` [EXTRACTED]
-- [[dot-merge_clusters()]] - `references` [EXTRACTED]
-- [[dot-register_record()]] - `calls` [EXTRACTED]
-- [[dot-split_last_merge()]] - `calls` [EXTRACTED]
+- [[.contested_banner()]] - `method` [EXTRACTED]
+- [[.flag_contested()]] - `references` [EXTRACTED]
+- [[.merge_clusters()]] - `references` [EXTRACTED]
+- [[.register_record()]] - `references` [EXTRACTED]
+- [[.split_last_merge()]] - `references` [EXTRACTED]
 - [[EntityRecord]] - `uses` [INFERRED]
-- [[Resolved canonical cluster preserving immutable xref lineage and resolution…]] - `rationale_for` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[MatchScore]] - `uses` [INFERRED]
+- [[Resolved canonical cluster preserving immutable xref lineage and resolution vers]] - `rationale_for` [EXTRACTED]
+- [[SharedEmailBlacklist]] - `uses` [INFERRED]
 - [[resolution.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_21

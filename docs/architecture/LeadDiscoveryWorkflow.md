@@ -1,32 +1,32 @@
 ---
 source_file: "apps/api/app/workflows/lead_discovery.py"
 type: "code"
-community: "Community 20"
-location: "L262"
+community: "Community 8"
+location: "L275"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_20
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # LeadDiscoveryWorkflow
 
 ## Connections
-- [[dot-__init__()_20]] - `method` [EXTRACTED]
-- [[dot-discover()]] - `method` [EXTRACTED]
+- [[.__init__()_35]] - `method` [EXTRACTED]
+- [[.discover()]] - `method` [EXTRACTED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[BounceGateResult]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
 - [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[Finds authorized B2B buying-committee candidates while enforcing DPDP…]] - `rationale_for` [EXTRACTED]
-- [[SuppressionChecker_1]] - `uses` [INFERRED]
-- [[_handle_tool_call()]] - `uses` [INFERRED]
-- [[create_app()]] - `uses` [INFERRED]
+- [[Finds authorized B2B buying-committee candidates while enforcing DPDP suppressio]] - `rationale_for` [EXTRACTED]
+- [[PublicProspectRecord]] - `uses` [INFERRED]
+- [[Stakeholder_1]] - `uses` [INFERRED]
+- [[SuppressionChecker]] - `uses` [INFERRED]
+- [[_BodyTooLargeError]] - `uses` [INFERRED]
+- [[_SecurityMiddleware]] - `uses` [INFERRED]
+- [[create_app()]] - `references` [EXTRACTED]
 - [[lead_discovery.py]] - `contains` [EXTRACTED]
-- [[main.py]] - `imports` [EXTRACTED]
-- [[server.py]] - `imports` [EXTRACTED]
-- [[test_lead_discovery_enforces_hard_bounce_gate_under_2_percent()]] - `uses` [INFERRED]
-- [[test_step9_lead_discovery_dpdp_suppression_minor_exclusion_and_epistemic_labels()]] - `uses` [INFERRED]
-- [[test_suppression_persistence.py]] - `imports` [EXTRACTED]
-- [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
+- [[test_lead_discovery_enforces_hard_bounce_gate_under_2_percent()]] - `calls` [INFERRED]
+- [[test_step9_lead_discovery_dpdp_suppression_minor_exclusion_and_epistemic_labels()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/INFERRED #community/Community_8

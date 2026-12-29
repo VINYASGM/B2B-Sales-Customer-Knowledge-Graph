@@ -1,17 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0005_match_snapshots.py"
+source_file: "apps/api/alembic/versions/0006_compliance_and_scim_tables.py"
 type: "code"
-community: "Community 33"
-location: "L23"
+community: "Community 140"
+location: "L40"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_140
 ---
 
 # upgrade()
 
 ## Connections
-- [[0005_match_snapshots.py]] - `contains` [EXTRACTED]
+- [[0006_compliance_and_scim_tables.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_140

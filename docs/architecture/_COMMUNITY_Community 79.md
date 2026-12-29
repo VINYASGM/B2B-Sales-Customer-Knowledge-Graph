@@ -1,28 +1,27 @@
 ---
 type: community
-cohesion: 0.22
-members: 13
+cohesion: 0.35
+members: 12
 ---
 
 # Community 79
 
-**Cohesion:** 0.22 - loosely connected
-**Members:** 13 nodes
+**Cohesion:** 0.35 - loosely connected
+**Members:** 12 nodes
 
 ## Members
-- [[ACTIVE_OFFENSIVE_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
-- [[PROHIBITED_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
-- [[RFC-1918]] - concept - .antigravity/scripts/security-guard-hook.js
-- [[SECRET_REDACTION_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
-- [[commandMatchesRoeTarget()]] - code - .antigravity/scripts/security-guard-hook.js
-- [[fs_8]] - code - .antigravity/scripts/security-guard-hook.js
-- [[handlePostToolUse()]] - code - .antigravity/scripts/security-guard-hook.js
-- [[handlePreToolUse()]] - code - .antigravity/scripts/security-guard-hook.js
-- [[loadActiveRoe()]] - code - .antigravity/scripts/security-guard-hook.js
-- [[main()_14]] - code - .antigravity/scripts/security-guard-hook.js
-- [[path_17]] - code - .antigravity/scripts/security-guard-hook.js
-- [[redactText()]] - code - .antigravity/scripts/security-guard-hook.js
-- [[security-guard-hook.js]] - code - .antigravity/scripts/security-guard-hook.js
+- [[CreateDecisionRequest]] - code - apps/api/app/routers/signals.py
+- [[Request_9]] - code
+- [[Signals feed and human-approved outreach draft endpoints.]] - rationale - apps/api/app/routers/signals.py
+- [[_get_decision_store()]] - code - apps/api/app/routers/signals.py
+- [[approve_draft()]] - code - apps/api/app/routers/signals.py
+- [[get_signal_analytics()]] - code - apps/api/app/routers/signals.py
+- [[get_signal_calibration()]] - code - apps/api/app/routers/signals.py
+- [[list_decisions()]] - code - apps/api/app/routers/signals.py
+- [[list_inferred_signals()]] - code - apps/api/app/routers/signals.py
+- [[list_signals()]] - code - apps/api/app/routers/signals.py
+- [[record_decision()]] - code - apps/api/app/routers/signals.py
+- [[signals.py]] - code - apps/api/app/routers/signals.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,8 +31,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 34]]
+- 8 edges to [[_COMMUNITY_Community 16]]
+- 6 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 40]]
+- 1 edge to [[_COMMUNITY_Community 15]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 3]]
+- 1 edge to [[_COMMUNITY_Community 100]]
 
 ## Top bridge nodes
-- [[security-guard-hook.js]] - degree 15, connects to 2 communities
+- [[record_decision()]] - degree 7, connects to 3 communities
+- [[CreateDecisionRequest]] - degree 6, connects to 3 communities
+- [[get_signal_analytics()]] - degree 6, connects to 3 communities
+- [[get_signal_calibration()]] - degree 5, connects to 2 communities
+- [[approve_draft()]] - degree 4, connects to 2 communities

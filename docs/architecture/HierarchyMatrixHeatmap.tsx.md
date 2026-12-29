@@ -1,19 +1,19 @@
 ---
 source_file: "apps/web/src/components/HierarchyMatrixHeatmap.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # HierarchyMatrixHeatmap.tsx
 
 ## Connections
-- [[AccountRecord]] - `imports` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
+- [[AccountRecord_27]] - `imports` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
 - [[HierarchyMatrixHeatmap()]] - `contains` [EXTRACTED]
 - [[HierarchyMatrixHeatmapProps]] - `contains` [EXTRACTED]
 - [[TierHeatCell()]] - `contains` [EXTRACTED]
@@ -23,8 +23,5 @@ tags:
 - [[formatPct()]] - `imports` [EXTRACTED]
 - [[getBucketMeta()]] - `imports` [EXTRACTED]
 - [[graphpage.tsx]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[next]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

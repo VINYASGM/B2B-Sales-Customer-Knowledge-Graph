@@ -1,21 +1,20 @@
 ---
-source_file: "apps/api/app/compliance/suppression.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 35"
-location: "L51"
+community: "Community 0"
+location: "L1050"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_0
 ---
 
 # SuppressionEntry
 
 ## Connections
-- [[dot-list_suppressions()]] - `calls` [EXTRACTED]
-- [[dot-list_suppressions()_1]] - `references` [EXTRACTED]
-- [[dot-suppress()]] - `calls` [EXTRACTED]
-- [[dot-suppress()_1]] - `calls` [EXTRACTED]
-- [[suppression.py]] - `contains` [EXTRACTED]
+- [[.createSuppression()]] - `references` [EXTRACTED]
+- [[.listSuppressions()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_35
+#graphify/code #graphify/EXTRACTED #community/Community_0

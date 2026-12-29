@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "rationale"
-community: "Community 21"
+community: "Community 71"
 location: "L184"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_71
 ---
 
 # Visible connector freshness and operational health metadata.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ConnectorHealth]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_21
+#graphify/rationale #graphify/EXTRACTED #community/Community_71

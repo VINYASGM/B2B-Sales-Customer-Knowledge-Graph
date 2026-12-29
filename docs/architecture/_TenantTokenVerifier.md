@@ -1,21 +1,24 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3a_persistent_audit_read.py"
 type: "code"
-community: "Community 13"
+community: "Community 103"
 location: "L17"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_13
+  - graphify/INFERRED
+  - community/Community_103
 ---
 
 # _TenantTokenVerifier
 
 ## Connections
-- [[dot-verify_bearer()_3]] - `method` [EXTRACTED]
+- [[.verify_bearer()_5]] - `method` [EXTRACTED]
+- [[AuditEvent_1]] - `uses` [INFERRED]
 - [[AuthContext]] - `uses` [INFERRED]
-- [[TokenVerifier]] - `inherits` [EXTRACTED]
+- [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
+- [[TokenVerifier]] - `uses` [INFERRED]
 - [[test_stage3a_persistent_audit_read.py]] - `contains` [EXTRACTED]
 - [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/INFERRED #community/Community_103

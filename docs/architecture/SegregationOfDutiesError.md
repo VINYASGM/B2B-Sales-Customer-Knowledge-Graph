@@ -1,22 +1,24 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 26"
+community: "Community 21"
 location: "L48"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_26
+  - graphify/INFERRED
+  - community/Community_21
 ---
 
 # SegregationOfDutiesError
 
 ## Connections
-- [[dot-split_last_merge()]] - `calls` [EXTRACTED]
-- [[PermissionError_1]] - `inherits` [EXTRACTED]
+- [[.split_last_merge()]] - `calls` [EXTRACTED]
+- [[.test_survivorship_contested_banner_reversible_merge_split_and_sod()]] - `indirect_call` [INFERRED]
+- [[EntityRecord]] - `uses` [INFERRED]
+- [[MatchScore]] - `uses` [INFERRED]
+- [[PermissionError]] - `inherits` [EXTRACTED]
 - [[Raised when an unauthorized role attempts a high-impact parent split.]] - `rationale_for` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[SharedEmailBlacklist]] - `uses` [INFERRED]
 - [[resolution.py]] - `contains` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/INFERRED #community/Community_21

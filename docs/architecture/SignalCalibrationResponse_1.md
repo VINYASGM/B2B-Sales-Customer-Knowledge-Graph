@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/decision_logs.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 22"
-location: "L48"
+community: "Community 11"
+location: "L1268"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_11
 ---
 
 # SignalCalibrationResponse
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[compute_signal_calibration()]] - `calls` [EXTRACTED]
-- [[decision_logs.py]] - `contains` [EXTRACTED]
+- [[.getSignalCalibration()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_11

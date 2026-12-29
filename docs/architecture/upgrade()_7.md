@@ -1,17 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0006_compliance_and_scim_tables.py"
+source_file: "apps/api/alembic/versions/0007_writebacks_and_phase6_rls.py"
 type: "code"
-community: "Community 33"
-location: "L40"
+community: "Community 141"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_141
 ---
 
 # upgrade()
 
 ## Connections
-- [[0006_compliance_and_scim_tables.py]] - `contains` [EXTRACTED]
+- [[0007_writebacks_and_phase6_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_141

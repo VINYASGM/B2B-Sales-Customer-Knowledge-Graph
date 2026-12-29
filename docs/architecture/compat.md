@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/eslint.config.mjs"
 type: "code"
-community: "Community 53"
+community: "Community 130"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_130
 ---
 
 # compat
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[eslint.config.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_130

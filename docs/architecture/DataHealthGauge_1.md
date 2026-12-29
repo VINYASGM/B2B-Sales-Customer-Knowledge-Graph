@@ -1,20 +1,21 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 31"
-location: "L778"
+community: "Community 0"
+location: "L904"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_0
 ---
 
 # DataHealthGauge
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[contracts.py]] - `contains` [EXTRACTED]
-- [[get_stewardship_health()]] - `calls` [EXTRACTED]
-- [[stewardship.py]] - `imports` [EXTRACTED]
+- [[.getStewardshipHealth()]] - `references` [EXTRACTED]
+- [[AppStoreContextValue]] - `references` [EXTRACTED]
+- [[AppStoreProvider.tsx]] - `imports` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_0

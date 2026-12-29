@@ -13,14 +13,14 @@ tags:
 
 ## Connections
 - [[ACCOUNTS]] - `contains` [EXTRACTED]
-- [[AccountRecord]] - `imports` [EXTRACTED]
+- [[AccountRecord_27]] - `imports` [EXTRACTED]
 - [[DATA_HEALTH_GAUGES]] - `contains` [EXTRACTED]
-- [[FlaggedIssue]] - `imports` [EXTRACTED]
+- [[FlaggedIssue_3]] - `imports` [EXTRACTED]
 - [[INITIAL_FLAGS]] - `contains` [EXTRACTED]
 - [[POSSIBLE_MATCHES]] - `contains` [EXTRACTED]
-- [[PossibleMatchCase]] - `imports` [EXTRACTED]
+- [[PossibleMatchCase_4]] - `imports` [EXTRACTED]
 - [[SIGNALS]] - `contains` [EXTRACTED]
-- [[SignalItem]] - `imports` [EXTRACTED]
+- [[SignalItem_6]] - `imports` [EXTRACTED]
 - [[client.ts]] - `imports_from` [EXTRACTED]
 - [[confidence-heatmap.test.ts]] - `imports_from` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]

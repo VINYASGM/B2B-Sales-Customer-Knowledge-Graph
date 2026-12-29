@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/security-guard-hook.js"
 type: "code"
-community: "Community 79"
+community: "Community 69"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_79
+  - community/Community_69
 ---
 
 # security-guard-hook.js
@@ -17,15 +17,13 @@ tags:
 - [[RFC-1918]] - `cites` [EXTRACTED]
 - [[SECRET_REDACTION_PATTERNS]] - `contains` [EXTRACTED]
 - [[commandMatchesRoeTarget()]] - `indirect_call` [INFERRED]
-- [[fs_8]] - `contains` [EXTRACTED]
+- [[fs_3]] - `contains` [EXTRACTED]
 - [[handlePostToolUse()]] - `indirect_call` [INFERRED]
 - [[handlePreToolUse()]] - `indirect_call` [INFERRED]
 - [[loadActiveRoe()]] - `indirect_call` [INFERRED]
-- [[main()_14]] - `contains` [EXTRACTED]
-- [[path_17]] - `contains` [EXTRACTED]
+- [[main()_6]] - `contains` [EXTRACTED]
+- [[path_6]] - `contains` [EXTRACTED]
 - [[redactText()]] - `indirect_call` [INFERRED]
-- [[ref_fs]] - `imports_from` [EXTRACTED]
-- [[ref_path]] - `imports_from` [EXTRACTED]
 - [[test-hooks.js]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_79
+#graphify/code #graphify/EXTRACTED #community/Community_69

@@ -1,19 +1,30 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/account_brief.py"
 type: "code"
-community: "Community 0"
-location: "L642"
+community: "Community 8"
+location: "L40"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # AccountLookupHit
 
 ## Connections
-- [[dot-lookupAccounts()]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[CheckCoverageState]] - `uses` [INFERRED]
+- [[ClaimItem]] - `uses` [INFERRED]
+- [[CoverageCheck]] - `uses` [INFERRED]
+- [[CustomEntityRecord]] - `uses` [INFERRED]
+- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[GraphNodeData_1]] - `uses` [INFERRED]
+- [[LlmRouter]] - `uses` [INFERRED]
+- [[ModelTier]] - `uses` [INFERRED]
+- [[SourceObservation]] - `uses` [INFERRED]
+- [[account_brief.py]] - `contains` [EXTRACTED]
+- [[match_accounts_by_lookup()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_8

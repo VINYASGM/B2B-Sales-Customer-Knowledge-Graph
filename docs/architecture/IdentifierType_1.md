@@ -1,22 +1,25 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 25"
+community: "Community 44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_44
 ---
 
 # IdentifierType
 
 ## Connections
-- [[dot-find_personal_data_for_principal()]] - `references` [EXTRACTED]
-- [[dot-schedule_erasure()_1]] - `references` [EXTRACTED]
-- [[dot-schedule_erasure()]] - `references` [EXTRACTED]
-- [[dot-submit()]] - `references` [EXTRACTED]
-- [[dot-submit_grievance()]] - `references` [EXTRACTED]
-- [[find_personal_data_in_account_payloads()]] - `references` [EXTRACTED]
-- [[scrub_account_personal_data()]] - `references` [EXTRACTED]
+- [[.add_tombstone()_1]] - `references` [EXTRACTED]
+- [[.add_tombstone()]] - `references` [EXTRACTED]
+- [[.is_suppressed()_1]] - `references` [EXTRACTED]
+- [[.is_suppressed()]] - `references` [EXTRACTED]
+- [[.is_tombstoned()_1]] - `references` [EXTRACTED]
+- [[.is_tombstoned()]] - `references` [EXTRACTED]
+- [[.suppress()_1]] - `references` [EXTRACTED]
+- [[.suppress()]] - `references` [EXTRACTED]
+- [[hash_identifier()]] - `references` [EXTRACTED]
+- [[normalize_identifier()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_44

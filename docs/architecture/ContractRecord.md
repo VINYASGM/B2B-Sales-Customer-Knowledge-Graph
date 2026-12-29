@@ -1,17 +1,23 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 0"
-location: "L248"
+community: "Community 9"
+location: "L195"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_9
 ---
 
 # ContractRecord
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[CustomerIngestionSummary]] - `uses` [INFERRED]
+- [[NormalizedCustomerPreview]] - `uses` [INFERRED]
+- [[RecordValidationError]] - `uses` [INFERRED]
+- [[_build_rich_account()]] - `calls` [INFERRED]
+- [[_ingest_graph_bundle()]] - `calls` [INFERRED]
+- [[contracts.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_9

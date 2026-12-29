@@ -1,17 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 41"
+community: "Community 3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_3
 ---
 
 # datetime
 
 ## Connections
-- [[dot-evaluate_batch()]] - `references` [EXTRACTED]
-- [[ghost_erasure.py]] - `imports_from` [EXTRACTED]
+- [[_days_since()]] - `references` [EXTRACTED]
+- [[infer_account_next_needs()]] - `references` [EXTRACTED]
+- [[next_need_signals.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_41
+#graphify/code #graphify/EXTRACTED #community/Community_3

@@ -1,30 +1,24 @@
 ---
 source_file: "apps/api/tests/unit/test_compliance_and_rls.py"
 type: "code"
-community: "Community 18"
+community: "Community 37"
 location: "L103"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_18
+  - graphify/INFERRED
+  - community/Community_37
 ---
 
 # test_oidc_resource_server_rfc9728_rfc8707_and_sod()
 
 ## Connections
-- [[dot-__init__()_1]] - `calls` [EXTRACTED]
-- [[dot-__init__()_15]] - `calls` [EXTRACTED]
-- [[dot-can_adjudicate_merge_split()]] - `calls` [EXTRACTED]
-- [[dot-issue_token()]] - `calls` [INFERRED]
-- [[dot-mask_sensitive_fields()]] - `calls` [EXTRACTED]
-- [[dot-verify_bearer()_5]] - `calls` [INFERRED]
-- [[AuthenticatedPrincipal]] - `calls` [EXTRACTED]
-- [[LocalOIDCDevStub]] - `uses` [INFERRED]
-- [[OIDCResourceServer]] - `uses` [INFERRED]
-- [[PolicyEvaluator]] - `uses` [INFERRED]
-- [[Settings]] - `calls` [EXTRACTED]
-- [[build_protected_resource_metadata()]] - `calls` [EXTRACTED]
-- [[pytest]] - `calls` [EXTRACTED]
+- [[.can_adjudicate_merge_split()]] - `calls` [EXTRACTED]
+- [[.mask_sensitive_fields()]] - `calls` [EXTRACTED]
+- [[AuthenticatedPrincipal]] - `calls` [INFERRED]
+- [[LocalOIDCDevStub]] - `calls` [INFERRED]
+- [[OIDCResourceServer]] - `calls` [INFERRED]
+- [[Settings]] - `calls` [INFERRED]
+- [[build_protected_resource_metadata()]] - `calls` [INFERRED]
 - [[test_compliance_and_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/INFERRED #community/Community_37

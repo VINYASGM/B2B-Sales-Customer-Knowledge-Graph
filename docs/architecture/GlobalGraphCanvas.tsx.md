@@ -1,28 +1,26 @@
 ---
 source_file: "apps/web/src/components/GlobalGraphCanvas.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # GlobalGraphCanvas.tsx
 
 ## Connections
-- [[@tanstackreact-table]] - `imports_from` [EXTRACTED]
-- [[@xyflowreact]] - `imports_from` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[GlobalGraphCanvas()]] - `contains` [EXTRACTED]
 - [[GlobalGraphCanvasProps]] - `contains` [EXTRACTED]
 - [[GlobalGraphInner()]] - `contains` [EXTRACTED]
-- [[GlobalGraphResponse]] - `imports` [EXTRACTED]
+- [[GlobalGraphResponse_4]] - `imports` [EXTRACTED]
 - [[GraphColorMode]] - `contains` [EXTRACTED]
-- [[GraphEdgeData]] - `imports` [EXTRACTED]
+- [[GraphEdgeData_3]] - `imports` [EXTRACTED]
 - [[GraphLayoutMode]] - `contains` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
 - [[LayoutResult]] - `imports` [EXTRACTED]
 - [[LiquidSegmentedControl()]] - `imports` [EXTRACTED]
 - [[LiquidSegmentedControl.tsx]] - `imports_from` [EXTRACTED]
@@ -48,8 +46,6 @@ tags:
 - [[getNodeBorderColor()]] - `imports` [EXTRACTED]
 - [[graphpage.tsx]] - `imports_from` [EXTRACTED]
 - [[layouts.ts]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

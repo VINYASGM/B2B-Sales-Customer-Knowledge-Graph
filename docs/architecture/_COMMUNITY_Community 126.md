@@ -1,19 +1,20 @@
 ---
 type: community
-cohesion: 0.83
-members: 4
+cohesion: 0.50
+members: 5
 ---
 
 # Community 126
 
-**Cohesion:** 0.83 - tightly connected
-**Members:** 4 nodes
+**Cohesion:** 0.50 - moderately connected
+**Members:** 5 nodes
 
 ## Members
-- [[0009_commerce_er_prospects_dpdp.py]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
-- [[_replace_identifier_type_check()]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
-- [[downgrade()]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
-- [[upgrade()]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
+- [[.__init__()_45]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.is_suppressed()_4]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[.is_tombstoned()_3]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[Test double matching P1's UnifiedSuppressionStore protocol.]] - rationale - apps/api/tests/unit/test_ingestion_and_er.py
+- [[_StubSuppressionChecker]] - code - apps/api/tests/unit/test_ingestion_and_er.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -23,7 +24,8 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 33]]
+- 1 edge to [[_COMMUNITY_Community 87]]
+- 1 edge to [[_COMMUNITY_Community 24]]
 
 ## Top bridge nodes
-- [[0009_commerce_er_prospects_dpdp.py]] - degree 4, connects to 1 community
+- [[_StubSuppressionChecker]] - degree 6, connects to 2 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 100"
+community: "Community 89"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_100
+  - community/Community_89
 ---
 
 # audit-skills.js
@@ -16,14 +16,12 @@ tags:
 - [[estTokens()]] - `contains` [EXTRACTED]
 - [[extractDescription()]] - `contains` [EXTRACTED]
 - [[extractFrontmatter()]] - `contains` [EXTRACTED]
-- [[fs]] - `contains` [EXTRACTED]
-- [[main()]] - `contains` [EXTRACTED]
-- [[path]] - `contains` [EXTRACTED]
-- [[ref_fs]] - `imports_from` [EXTRACTED]
-- [[ref_path]] - `imports_from` [EXTRACTED]
+- [[fs_4]] - `contains` [EXTRACTED]
+- [[main()_10]] - `contains` [EXTRACTED]
+- [[path_16]] - `contains` [EXTRACTED]
 - [[resolveRef()]] - `contains` [EXTRACTED]
 - [[runStaticAudit()]] - `indirect_call` [INFERRED]
 - [[test-hooks.js]] - `imports_from` [EXTRACTED]
 - [[validateRoutingMatrix()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_100
+#graphify/code #graphify/EXTRACTED #community/Community_89

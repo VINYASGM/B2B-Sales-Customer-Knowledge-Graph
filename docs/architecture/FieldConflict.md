@@ -1,19 +1,21 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 26"
+community: "Community 21"
 location: "L53"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_26
+  - graphify/INFERRED
+  - community/Community_21
 ---
 
 # FieldConflict
 
 ## Connections
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[EntityRecord]] - `uses` [INFERRED]
+- [[MatchScore]] - `uses` [INFERRED]
+- [[SharedEmailBlacklist]] - `uses` [INFERRED]
 - [[resolution.py]] - `contains` [EXTRACTED]
-- [[resolve_survivorship()]] - `calls` [EXTRACTED]
+- [[resolve_survivorship()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/INFERRED #community/Community_21

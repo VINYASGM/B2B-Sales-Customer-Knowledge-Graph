@@ -1,20 +1,17 @@
 ---
-source_file: "apps/api/app/workflows/next_need_signals.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 39"
-location: "L24"
+community: "Community 11"
+location: "L796"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_11
 ---
 
 # NextNeedItem
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[infer_account_next_needs()]] - `calls` [EXTRACTED]
-- [[next_need_signals.py]] - `contains` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_11

@@ -1,30 +1,28 @@
 ---
 type: community
-cohesion: 0.21
-members: 15
+cohesion: 0.23
+members: 13
 ---
 
 # Community 69
 
-**Cohesion:** 0.21 - loosely connected
-**Members:** 15 nodes
+**Cohesion:** 0.23 - loosely connected
+**Members:** 13 nodes
 
 ## Members
-- [[dot-__enter__()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__exit__()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_43]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_44]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_45]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-begin()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-execute()_3]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-fetchall()]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-fetchone()_1]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[Phase G4 TDD tests real Postgres PII purge on DPDP erasure inside one…]] - rationale - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeErasureEngine]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeResult_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeTxConn]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeTxCtx]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[test_phase_g_erasure_purge.py]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
+- [[ACTIVE_OFFENSIVE_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
+- [[PROHIBITED_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
+- [[RFC-1918]] - concept - .antigravity/scripts/security-guard-hook.js
+- [[SECRET_REDACTION_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
+- [[commandMatchesRoeTarget()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[fs_3]] - code - .antigravity/scripts/security-guard-hook.js
+- [[handlePostToolUse()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[handlePreToolUse()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[loadActiveRoe()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[main()_6]] - code - .antigravity/scripts/security-guard-hook.js
+- [[path_6]] - code - .antigravity/scripts/security-guard-hook.js
+- [[redactText()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[security-guard-hook.js]] - code - .antigravity/scripts/security-guard-hook.js
 
 ## Live Query (requires Dataview plugin)
 
@@ -34,14 +32,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 25]]
-- 3 edges to [[_COMMUNITY_Community 42]]
-- 2 edges to [[_COMMUNITY_Community 30]]
-- 2 edges to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 33]]
+- 1 edge to [[_COMMUNITY_Community 76]]
 
 ## Top bridge nodes
-- [[test_phase_g_erasure_purge.py]] - degree 18, connects to 7 communities
-- [[_FakeErasureEngine]] - degree 5, connects to 1 community
+- [[security-guard-hook.js]] - degree 13, connects to 1 community

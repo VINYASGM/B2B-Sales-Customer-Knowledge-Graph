@@ -1,38 +1,33 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 6"
+community: "Community 9"
 location: "L52"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_6
+  - graphify/INFERRED
+  - community/Community_9
 ---
 
 # ProvenanceRecord
 
 ## Connections
 - [[CamelModel]] - `inherits` [EXTRACTED]
-- [[_acc()]] - `calls` [EXTRACTED]
-- [[_account()]] - `calls` [EXTRACTED]
-- [[_build_account_from_normalized()]] - `uses` [INFERRED]
-- [[_build_rich_account()]] - `uses` [INFERRED]
-- [[_effective_dates()]] - `uses` [INFERRED]
-- [[_ingest_graph_bundle()]] - `uses` [INFERRED]
-- [[_item_prov()]] - `calls` [EXTRACTED]
-- [[_mk_prov()]] - `uses` [INFERRED]
+- [[CustomerIngestionSummary]] - `uses` [INFERRED]
+- [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[NormalizedCustomerPreview]] - `uses` [INFERRED]
+- [[RecordValidationError]] - `uses` [INFERRED]
+- [[_TimeoutProvider]] - `uses` [INFERRED]
+- [[_acc()]] - `calls` [INFERRED]
+- [[_account()_1]] - `calls` [INFERRED]
 - [[_seed_accounts()]] - `calls` [EXTRACTED]
 - [[bitemporal_query.py]] - `imports` [EXTRACTED]
-- [[build_evidence_bundle()]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[customer_service.py]] - `imports` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
-- [[ingest_customer_content()]] - `calls` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
-- [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
-- [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [EXTRACTED]
-- [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [EXTRACTED]
-- [[test_workflow_llm_integration.py]] - `imports` [EXTRACTED]
-- [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
+- [[test_ai_inference_claims_lookalikes_and_coach_expose_plain_english_explanations()]] - `calls` [INFERRED]
+- [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [INFERRED]
+- [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [INFERRED]
+- [[test_weak_single_source_account_below_045_outputs_unknown()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/INFERRED #community/Community_9

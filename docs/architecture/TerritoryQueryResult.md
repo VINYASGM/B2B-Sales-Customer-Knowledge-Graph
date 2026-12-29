@@ -1,19 +1,23 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/territory_query.py"
 type: "code"
-community: "Community 0"
-location: "L965"
+community: "Community 15"
+location: "L80"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_15
 ---
 
 # TerritoryQueryResult
 
 ## Connections
-- [[dot-queryTerritory()]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[.execute()]] - `references` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[LlmRouter]] - `uses` [INFERRED]
+- [[ModelTier]] - `uses` [INFERRED]
+- [[TerritoryChip]] - `uses` [INFERRED]
+- [[territory_query.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_15

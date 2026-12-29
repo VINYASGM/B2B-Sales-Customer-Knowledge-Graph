@@ -13,7 +13,6 @@ tags:
 
 ## Connections
 - [[TerritorySimulatorPanel.tsx]] - `contains` [EXTRACTED]
-- [[TerritoryStudioPage()]] - `calls` [EXTRACTED]
 - [[territorypage.tsx]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

@@ -1,21 +1,21 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 2"
-location: "L381"
+community: "Community 12"
+location: "L329"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_12
 ---
 
 # BiTemporalDiffSummary
 
 ## Connections
-- [[AccountTimeline.tsx]] - `imports` [EXTRACTED]
-- [[AccountTimelineProps]] - `references` [EXTRACTED]
-- [[BiTemporalControlBar.tsx]] - `imports` [EXTRACTED]
-- [[BiTemporalControlBarProps]] - `references` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[assemble_global_graph()]] - `calls` [EXTRACTED]
+- [[bitemporal_query.py]] - `imports` [EXTRACTED]
+- [[contracts.py]] - `contains` [EXTRACTED]
+- [[filter_account_bitemporal()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_12

@@ -1,19 +1,19 @@
 ---
 source_file: "apps/web/src/components/ScopedGraphExplorer.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # ScopedGraphExplorerProps
 
 ## Connections
-- [[GraphEdgeData]] - `references` [EXTRACTED]
-- [[GraphNodeData]] - `references` [EXTRACTED]
+- [[GraphEdgeData_3]] - `references` [EXTRACTED]
+- [[GraphNodeData_3]] - `references` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

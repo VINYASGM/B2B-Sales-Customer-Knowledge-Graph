@@ -1,58 +1,51 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L552"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_7
+  - graphify/INFERRED
+  - community/Community_9
 ---
 
 # _ingest_graph_bundle()
 
 ## Connections
-- [[dot-save_source_document()_2]] - `calls` [INFERRED]
-- [[dot-upsert_account()_2]] - `calls` [INFERRED]
-- [[AccountRecord_1]] - `calls` [EXTRACTED]
-- [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[Any_25]] - `references` [EXTRACTED]
-- [[AuthContext]] - `uses` [INFERRED]
-- [[BomItemRecord_1]] - `calls` [EXTRACTED]
-- [[CheckCoverageState_1]] - `uses` [INFERRED]
-- [[ClaimItem_1]] - `calls` [EXTRACTED]
-- [[CommunicationRecord_1]] - `calls` [EXTRACTED]
-- [[ContestedClusterInfo]] - `calls` [EXTRACTED]
-- [[ContractRecord_1]] - `calls` [EXTRACTED]
-- [[CoverageCheck]] - `calls` [EXTRACTED]
-- [[CustomerIngestionSummary_1]] - `calls` [EXTRACTED]
-- [[DealRecord_1]] - `calls` [EXTRACTED]
-- [[DraftOutreach]] - `calls` [EXTRACTED]
-- [[EpistemicKind_1]] - `calls` [EXTRACTED]
-- [[GraphEdgeData_1]] - `calls` [EXTRACTED]
-- [[GraphNodeData_1]] - `calls` [EXTRACTED]
-- [[GraphRepository]] - `uses` [INFERRED]
-- [[HierarchyInfo]] - `calls` [EXTRACTED]
-- [[HierarchyTier_1]] - `calls` [EXTRACTED]
-- [[InvoiceRecord_1]] - `calls` [EXTRACTED]
-- [[NormalizedCustomerPreview_1]] - `calls` [EXTRACTED]
+- [[AccountRecord_4]] - `calls` [EXTRACTED]
+- [[ActiveFireInfo]] - `calls` [INFERRED]
+- [[Any_11]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[BomItemRecord]] - `calls` [INFERRED]
+- [[ClaimItem]] - `calls` [INFERRED]
+- [[CommunicationRecord]] - `calls` [INFERRED]
+- [[ContestedClusterInfo]] - `calls` [INFERRED]
+- [[ContractRecord]] - `calls` [INFERRED]
+- [[CoverageCheck]] - `calls` [INFERRED]
+- [[CustomerIngestionSummary]] - `references` [EXTRACTED]
+- [[DealRecord]] - `calls` [INFERRED]
+- [[DraftOutreach]] - `calls` [INFERRED]
+- [[EpistemicKind_4]] - `calls` [EXTRACTED]
+- [[GraphEdgeData_1]] - `calls` [INFERRED]
+- [[GraphNodeData_1]] - `calls` [INFERRED]
+- [[GraphRepository]] - `references` [EXTRACTED]
+- [[HierarchyInfo]] - `calls` [INFERRED]
+- [[HierarchyTier]] - `calls` [INFERRED]
+- [[InvoiceRecord]] - `calls` [INFERRED]
+- [[NormalizedCustomerPreview]] - `calls` [EXTRACTED]
 - [[ProvenanceConflict]] - `calls` [EXTRACTED]
-- [[ProvenanceRecord_1]] - `uses` [INFERRED]
-- [[RecordValidationError_1]] - `calls` [EXTRACTED]
-- [[SourceDocumentRecord_1]] - `calls` [EXTRACTED]
-- [[Stakeholder_1]] - `calls` [EXTRACTED]
-- [[SupportTicketRecord_1]] - `calls` [EXTRACTED]
-- [[TenderRecord_1]] - `calls` [EXTRACTED]
-- [[TimelineEvent_1]] - `calls` [EXTRACTED]
+- [[RecordValidationError]] - `calls` [EXTRACTED]
+- [[SourceDocumentRecord_1]] - `calls` [INFERRED]
+- [[Stakeholder_1]] - `calls` [INFERRED]
+- [[SupportTicketRecord]] - `calls` [INFERRED]
+- [[TenderRecord]] - `calls` [INFERRED]
+- [[TimelineEvent]] - `calls` [INFERRED]
 - [[_build_account_from_normalized()]] - `calls` [EXTRACTED]
-- [[_make_prov()]] - `contains` [EXTRACTED]
 - [[_slugify()]] - `calls` [EXTRACTED]
 - [[_validate_and_normalize_row()]] - `calls` [EXTRACTED]
 - [[customer_service.py]] - `contains` [EXTRACTED]
-- [[hashlib]] - `calls` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
-- [[normalize_email()]] - `calls` [EXTRACTED]
-- [[tag_contact_staleness()]] - `calls` [EXTRACTED]
+- [[normalize_email()]] - `calls` [INFERRED]
+- [[tag_contact_staleness()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/INFERRED #community/Community_9

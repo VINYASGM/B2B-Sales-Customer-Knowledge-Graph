@@ -1,19 +1,20 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/signal_analytics.py"
 type: "code"
-community: "Community 0"
-location: "L1085"
+community: "Community 13"
+location: "L13"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_13
 ---
 
 # SignalAnalyticsResponse
 
 ## Connections
-- [[dot-getSignalAnalytics()]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[SignalItem]] - `uses` [INFERRED]
+- [[compute_signal_analytics()]] - `references` [EXTRACTED]
+- [[signal_analytics.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_13

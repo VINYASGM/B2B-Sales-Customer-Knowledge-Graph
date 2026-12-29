@@ -1,24 +1,31 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 26"
-location: "L44"
+community: "Community 21"
+location: "L47"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_26
+  - graphify/INFERRED
+  - community/Community_21
 ---
 
 # MatchScore
 
 ## Connections
-- [[dot-enqueue_possible_match()]] - `references` [EXTRACTED]
-- [[dot-match_records()]] - `references` [EXTRACTED]
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
+- [[.enqueue_possible_match()]] - `references` [EXTRACTED]
+- [[.match_records()]] - `references` [EXTRACTED]
+- [[.score_pair()]] - `references` [EXTRACTED]
+- [[ClusterSnapshot]] - `uses` [INFERRED]
+- [[EntityCluster]] - `uses` [INFERRED]
+- [[EntityRecord]] - `uses` [INFERRED]
+- [[FieldConflict]] - `uses` [INFERRED]
+- [[InvalidationEvent]] - `uses` [INFERRED]
+- [[MergeRecord]] - `uses` [INFERRED]
 - [[PossibleMatchItem]] - `uses` [INFERRED]
 - [[ResolutionRegistry]] - `uses` [INFERRED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[SegregationOfDutiesError]] - `uses` [INFERRED]
+- [[SharedEmailBlacklist]] - `uses` [INFERRED]
+- [[SharedIpRegistry]] - `uses` [INFERRED]
 - [[matcher.py]] - `contains` [EXTRACTED]
-- [[resolution.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/INFERRED #community/Community_21

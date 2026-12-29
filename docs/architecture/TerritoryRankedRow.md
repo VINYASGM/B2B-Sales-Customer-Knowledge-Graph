@@ -1,17 +1,23 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/territory_query.py"
 type: "code"
-community: "Community 0"
-location: "L728"
+community: "Community 57"
+location: "L60"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_57
 ---
 
 # TerritoryRankedRow
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[LlmRouter]] - `uses` [INFERRED]
+- [[ModelTier]] - `uses` [INFERRED]
+- [[TerritoryChip]] - `uses` [INFERRED]
+- [[_rank_accounts()]] - `references` [EXTRACTED]
+- [[territory_query.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_57

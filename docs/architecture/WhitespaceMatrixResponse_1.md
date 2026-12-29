@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/whitespace.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 64"
-location: "L39"
+community: "Community 11"
+location: "L1090"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_11
 ---
 
 # WhitespaceMatrixResponse
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[build_whitespace_matrix()]] - `calls` [EXTRACTED]
-- [[whitespace.py]] - `contains` [EXTRACTED]
+- [[.getWhitespaceMatrix()]] - `references` [EXTRACTED]
+- [[client.ts]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_11

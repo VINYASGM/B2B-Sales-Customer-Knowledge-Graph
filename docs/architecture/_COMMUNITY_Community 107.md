@@ -1,24 +1,23 @@
 ---
 type: community
-cohesion: 0.25
-members: 9
+cohesion: 0.36
+members: 8
 ---
 
 # Community 107
 
-**Cohesion:** 0.25 - loosely connected
-**Members:** 9 nodes
+**Cohesion:** 0.36 - loosely connected
+**Members:** 8 nodes
 
 ## Members
-- [[dot-__enter__()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-__exit__()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-__init__()_5]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-__init__()_6]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-begin()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-execute()_1]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[dot-fetchone()]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[_FakeEngine]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
-- [[_FakeResult]] - code - apps/api/tests/unit/test_phase_g_cursor_store.py
+- [[Build the Procrastinate App configured with the isolated `procrastinate` schema.]] - rationale - apps/api/app/workers/runner.py
+- [[Lazily expose a Procrastinate `App` instance for CLI `--app=app.workers.runner.a]] - rationale - apps/api/app/workers/runner.py
+- [[Procrastinate worker entry point (`python -m app.workers.runner`).]] - rationale - apps/api/app/workers/runner.py
+- [[__getattr__()]] - code - apps/api/app/workers/runner.py
+- [[_to_psycopg_conninfo()]] - code - apps/api/app/workers/runner.py
+- [[create_worker_app()]] - code - apps/api/app/workers/runner.py
+- [[main()_8]] - code - apps/api/app/workers/runner.py
+- [[runner.py]] - code - apps/api/app/workers/runner.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,13 +27,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 88]]
-- 1 edge to [[_COMMUNITY_Community 102]]
-- 1 edge to [[_COMMUNITY_Community 119]]
-- 1 edge to [[_COMMUNITY_Community 120]]
-- 1 edge to [[_COMMUNITY_Community 112]]
+- 1 edge to [[_COMMUNITY_Community 43]]
+- 1 edge to [[_COMMUNITY_Community 50]]
+- 1 edge to [[_COMMUNITY_Community 125]]
 
 ## Top bridge nodes
-- [[dot-__init__()_5]] - degree 6, connects to 5 communities
-- [[_FakeEngine]] - degree 6, connects to 1 community
-- [[_FakeResult]] - degree 4, connects to 1 community
+- [[create_worker_app()]] - degree 8, connects to 3 communities

@@ -1,23 +1,23 @@
 ---
 type: community
-cohesion: 0.25
+cohesion: 0.36
 members: 8
 ---
 
 # Community 112
 
-**Cohesion:** 0.25 - loosely connected
+**Cohesion:** 0.36 - loosely connected
 **Members:** 8 nodes
 
 ## Members
-- [[__enter__()]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[__exit__()]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[__init__()]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[begin()]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[connect()]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[execute()_2]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[fetchone()]] - code - apps/api/tests/unit/test_suppression_persistence.py
-- [[test_postgres_suppression_store_binds_rls_and_persists_entries()]] - code - apps/api/tests/unit/test_suppression_persistence.py
+- [[OnboardingExtensionsPanel()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[OnboardingExtensionsPanel.tsx]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[OnboardingPreviewResult]] - code - apps/web/src/types/domain.ts
+- [[SAMPLE_JSON]] - code - apps/web/src/app/onboarding/page.tsx
+- [[ShadowOnboardingPage()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[downloadBlob()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[onboardingpage.tsx]] - code - apps/web/src/app/onboarding/page.tsx
+- [[triggerBrowserDownload()]] - code - apps/web/src/app/onboarding/page.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -27,10 +27,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 107]]
-- 1 edge to [[_COMMUNITY_Community 8]]
-- 1 edge to [[_COMMUNITY_Community 6]]
+- 4 edges to [[_COMMUNITY_Community 2]]
+- 3 edges to [[_COMMUNITY_Community 0]]
+- 2 edges to [[_COMMUNITY_Community 1]]
+- 2 edges to [[_COMMUNITY_Community 11]]
 
 ## Top bridge nodes
-- [[test_postgres_suppression_store_binds_rls_and_persists_entries()]] - degree 14, connects to 4 communities
+- [[onboardingpage.tsx]] - degree 10, connects to 4 communities
+- [[OnboardingExtensionsPanel.tsx]] - degree 5, connects to 2 communities
+- [[OnboardingPreviewResult]] - degree 4, connects to 2 communities
+- [[OnboardingExtensionsPanel()]] - degree 4, connects to 1 community
+- [[ShadowOnboardingPage()]] - degree 3, connects to 1 community

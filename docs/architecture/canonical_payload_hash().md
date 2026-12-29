@@ -12,17 +12,12 @@ tags:
 # canonical_payload_hash()
 
 ## Connections
-- [[dot-build_episodes()]] - `calls` [EXTRACTED]
-- [[dot-create()]] - `calls` [EXTRACTED]
-- [[Any_20]] - `references` [EXTRACTED]
-- [[Compute a deterministic SHA-256 hex digest over canonicalized JSON payload…]] - `rationale_for` [EXTRACTED]
-- [[_extract_source_id()]] - `calls` [EXTRACTED]
-- [[base.py]] - `imports` [EXTRACTED]
-- [[hashlib]] - `calls` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
+- [[.build_episodes()]] - `calls` [INFERRED]
+- [[.create()]] - `calls` [EXTRACTED]
+- [[Any_13]] - `references` [EXTRACTED]
+- [[Compute a deterministic SHA-256 hex digest over canonicalized JSON payload bytes]] - `rationale_for` [EXTRACTED]
+- [[_extract_source_id()]] - `calls` [INFERRED]
 - [[models.py]] - `contains` [EXTRACTED]
-- [[shadow_parser.py]] - `imports` [EXTRACTED]
 - [[thaw_json()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_24

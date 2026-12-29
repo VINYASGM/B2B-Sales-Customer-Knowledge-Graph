@@ -12,8 +12,6 @@ tags:
 # [id]/page.tsx
 
 ## Connections
-- [[@radix-uireact-tabs]] - `imports_from` [EXTRACTED]
-- [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[AccountBriefPage()]] - `contains` [EXTRACTED]
 - [[AccountBriefSections()]] - `imports` [EXTRACTED]
 - [[AccountBriefSections.tsx]] - `imports_from` [EXTRACTED]
@@ -31,18 +29,17 @@ tags:
 - [[EpistemicBadge.tsx]] - `imports_from` [EXTRACTED]
 - [[EvidenceDrawer()]] - `imports` [EXTRACTED]
 - [[EvidenceDrawer.tsx]] - `imports_from` [EXTRACTED]
-- [[EvidenceInspectorBundle]] - `imports` [EXTRACTED]
-- [[GraphEdgeData]] - `imports` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
+- [[EvidenceInspectorBundle_4]] - `imports` [EXTRACTED]
+- [[GraphEdgeData_3]] - `imports` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
 - [[HeatmapCell]] - `imports` [EXTRACTED]
+- [[MobileOneScreenBrief()]] - `imports` [EXTRACTED]
+- [[MobileOneScreenBrief.tsx]] - `imports_from` [EXTRACTED]
 - [[ScopedGraphExplorer()]] - `imports` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
 - [[buildAccountConfidenceStrip()]] - `imports` [EXTRACTED]
 - [[confidence.ts]] - `imports_from` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[next]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 56"
-location: "L91"
+community: "Community 39"
+location: "L118"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_39
 ---
 
 # _effective_pan()
 
 ## Connections
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
-- [[EntityRecord]] - `uses` [INFERRED]
+- [[.score_pair()]] - `calls` [EXTRACTED]
+- [[EntityRecord]] - `references` [EXTRACTED]
 - [[generate_candidate_pairs_duckdb()]] - `calls` [EXTRACTED]
 - [[matcher.py]] - `contains` [EXTRACTED]
-- [[validate_gstin()]] - `calls` [EXTRACTED]
-- [[validate_pan()]] - `calls` [EXTRACTED]
+- [[validate_gstin()]] - `calls` [INFERRED]
+- [[validate_pan()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_39

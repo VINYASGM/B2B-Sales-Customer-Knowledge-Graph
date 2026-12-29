@@ -1,18 +1,18 @@
 ---
 source_file: "apps/web/src/lib/offline/db.ts"
 type: "code"
-community: "Community 5"
+community: "Community 1"
 location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_1
 ---
 
 # CkgOfflineDatabase
 
 ## Connections
-- [[dot-constructor()_2]] - `method` [EXTRACTED]
+- [[.constructor()_3]] - `method` [EXTRACTED]
 - [[db.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_1

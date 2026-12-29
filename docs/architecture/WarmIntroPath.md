@@ -1,17 +1,21 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/workflows/champion_graph.py"
 type: "code"
-community: "Community 0"
-location: "L1185"
+community: "Community 8"
+location: "L11"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # WarmIntroPath
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountRecord_1]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[champion_graph.py]] - `contains` [EXTRACTED]
+- [[find_warm_intro_paths()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_8

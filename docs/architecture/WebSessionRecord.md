@@ -1,17 +1,26 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 0"
-location: "L542"
+community: "Community 15"
+location: "L493"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_15
 ---
 
 # WebSessionRecord
 
 ## Connections
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[ChannelMessageRequest]] - `uses` [INFERRED]
+- [[FieldCaptureRequest]] - `uses` [INFERRED]
+- [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[IncrementalEventItem]] - `uses` [INFERRED]
+- [[IncrementalEventsRequest]] - `uses` [INFERRED]
+- [[OnboardingIngestRequest]] - `uses` [INFERRED]
+- [[OnboardingPreviewRequest]] - `uses` [INFERRED]
+- [[contracts.py]] - `contains` [EXTRACTED]
+- [[seed.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_15

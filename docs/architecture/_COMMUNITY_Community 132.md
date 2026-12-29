@@ -1,17 +1,19 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.83
+members: 4
 ---
 
 # Community 132
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.83 - tightly connected
+**Members:** 4 nodes
 
 ## Members
-- [[Modular industry vertical packs (FR-A1).]] - rationale - apps/api/app/packs/__init__.py
-- [[packs__init__.py]] - code - apps/api/app/packs/__init__.py
+- [[0009_commerce_er_prospects_dpdp.py]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
+- [[_replace_identifier_type_check()]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
+- [[downgrade()_9]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
+- [[upgrade()_9]] - code - apps/api/alembic/versions/0009_commerce_er_prospects_dpdp.py
 
 ## Live Query (requires Dataview plugin)
 

@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 48"
+community: "Community 6"
 location: "L149"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_48
+  - graphify/INFERRED
+  - community/Community_6
 ---
 
 # tokenizeArgs()
@@ -15,4 +15,4 @@ tags:
 - [[branch-guard.js]] - `indirect_call` [INFERRED]
 - [[extractGitInvocation()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/INFERRED #community/Community_6

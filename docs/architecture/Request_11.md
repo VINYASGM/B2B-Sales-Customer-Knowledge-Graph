@@ -1,20 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 89"
+community: "Community 99"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_89
+  - community/Community_99
 ---
 
 # Request
 
 ## Connections
-- [[create_custom_entity()]] - `references` [EXTRACTED]
-- [[get_global_graph()]] - `references` [EXTRACTED]
-- [[list_custom_entities()]] - `references` [EXTRACTED]
-- [[list_entity_types()]] - `references` [EXTRACTED]
-- [[register_entity_type()]] - `references` [EXTRACTED]
+- [[query_territory()]] - `references` [EXTRACTED]
+- [[simulate_territory()]] - `references` [EXTRACTED]
+- [[stream_territory_query()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_89
+#graphify/code #graphify/EXTRACTED #community/Community_99

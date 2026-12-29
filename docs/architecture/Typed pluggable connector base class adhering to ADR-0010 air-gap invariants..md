@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/base.py"
 type: "rationale"
-community: "Community 21"
+community: "Community 22"
 location: "L39"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_22
 ---
 
 # Typed pluggable connector base class adhering to ADR-0010 air-gap invariants.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[BaseConnector]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_21
+#graphify/rationale #graphify/EXTRACTED #community/Community_22

@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/workflows/next_need_signals.py"
 type: "code"
-community: "Community 39"
-location: "L64"
+community: "Community 3"
+location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_3
 ---
 
 # _days_since()
 
 ## Connections
-- [[datetime_9]] - `references` [EXTRACTED]
+- [[datetime_10]] - `references` [EXTRACTED]
 - [[infer_account_next_needs()]] - `calls` [EXTRACTED]
 - [[next_need_signals.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_3

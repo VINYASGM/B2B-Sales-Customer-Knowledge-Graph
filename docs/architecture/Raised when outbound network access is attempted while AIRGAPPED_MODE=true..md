@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "rationale"
-community: "Community 21"
+community: "Community 22"
 location: "L21"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_22
 ---
 
 # Raised when outbound network access is attempted while AIRGAPPED_MODE=true.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[AirgappedViolationError]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_21
+#graphify/rationale #graphify/EXTRACTED #community/Community_22

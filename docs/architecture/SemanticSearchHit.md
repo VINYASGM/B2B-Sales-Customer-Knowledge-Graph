@@ -1,30 +1,33 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 101"
-location: "L786"
+community: "Community 20"
+location: "L789"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_101
+  - graphify/INFERRED
+  - community/Community_20
 ---
 
 # SemanticSearchHit
 
 ## Connections
-- [[dot-semantic_search()_1]] - `calls` [EXTRACTED]
-- [[dot-semantic_search()_2]] - `calls` [EXTRACTED]
-- [[dot-semantic_search()]] - `references` [EXTRACTED]
+- [[.semantic_search()]] - `references` [EXTRACTED]
+- [[BomCheckPart]] - `uses` [INFERRED]
+- [[BomCheckRequest]] - `uses` [INFERRED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
+- [[CreateAccountRequest]] - `uses` [INFERRED]
+- [[CreateNoteRequest]] - `uses` [INFERRED]
+- [[CreateSnapshotRequest]] - `uses` [INFERRED]
+- [[EvidenceReviewRequest]] - `uses` [INFERRED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
-- [[SemanticSearchResponse_1]] - `uses` [INFERRED]
-- [[accounts.py]] - `imports` [EXTRACTED]
+- [[SemanticSearchRequest]] - `uses` [INFERRED]
+- [[SemanticSearchResponse]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
-- [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
-- [[test_semantic_search_endpoint_auth_validation_audit_and_tei_errors()]] - `uses` [INFERRED]
-- [[test_semantic_search_hit_camel_case_serialization()]] - `calls` [EXTRACTED]
+- [[test_semantic_search_hit_camel_case_serialization()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_101
+#graphify/code #graphify/INFERRED #community/Community_20

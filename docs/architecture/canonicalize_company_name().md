@@ -1,33 +1,30 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 12"
-location: "L367"
+community: "Community 26"
+location: "L484"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_12
+  - graphify/INFERRED
+  - community/Community_26
 ---
 
 # canonicalize_company_name()
 
 ## Connections
-- [[dot-from_records()]] - `calls` [EXTRACTED]
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
-- [[dot-test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - `calls` [EXTRACTED]
-- [[Normalize Indian company names and separate canonical legal suffixes from the…]] - `rationale_for` [EXTRACTED]
-- [[NormalizedCompanyName]] - `calls` [EXTRACTED]
-- [[_validate_and_normalize_row()]] - `calls` [EXTRACTED]
-- [[blocking.py]] - `imports` [EXTRACTED]
-- [[build_blocking_keys()]] - `calls` [EXTRACTED]
-- [[customer_service.py]] - `imports` [EXTRACTED]
-- [[discover_public_lookalikes()]] - `calls` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
-- [[lead_discovery.py]] - `imports` [EXTRACTED]
-- [[link_records_with_splink()]] - `calls` [EXTRACTED]
-- [[matcher.py]] - `imports` [EXTRACTED]
+- [[.from_records()]] - `calls` [INFERRED]
+- [[.score_pair()]] - `calls` [INFERRED]
+- [[.test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - `calls` [INFERRED]
+- [[Normalize Indian company names and separate canonical legal suffixes from the co]] - `rationale_for` [EXTRACTED]
+- [[NormalizedCompanyName]] - `references` [EXTRACTED]
+- [[_validate_and_normalize_row()]] - `calls` [INFERRED]
+- [[build_blocking_keys()]] - `calls` [INFERRED]
+- [[core_brand_tokens()]] - `calls` [EXTRACTED]
+- [[discover_public_lookalikes()]] - `calls` [INFERRED]
+- [[link_records_with_splink()]] - `calls` [INFERRED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
-- [[re]] - `calls` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
+- [[test_b2b_abbreviations_and_city_codes_expand()]] - `calls` [INFERRED]
+- [[test_legal_suffix_variants_canonicalize_equally()]] - `calls` [INFERRED]
+- [[transliterate_indian_name()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/INFERRED #community/Community_26

@@ -16,8 +16,6 @@ tags:
 - [[StewardshipWorkbenchPage()]] - `contains` [EXTRACTED]
 - [[WriteBackPlansPanel()]] - `imports` [EXTRACTED]
 - [[WriteBackPlansPanel.tsx]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

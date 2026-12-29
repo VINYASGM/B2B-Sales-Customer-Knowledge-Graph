@@ -16,8 +16,6 @@ tags:
 - [[MonochromeBarCard()]] - `contains` [EXTRACTED]
 - [[MonochromeTrendCard()]] - `contains` [EXTRACTED]
 - [[apppage.tsx]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

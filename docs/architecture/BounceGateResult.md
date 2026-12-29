@@ -1,21 +1,26 @@
 ---
 source_file: "apps/api/app/compliance/suppression.py"
 type: "code"
-community: "Community 35"
+community: "Community 8"
 location: "L71"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_35
+  - graphify/INFERRED
+  - community/Community_8
 ---
 
 # BounceGateResult
 
 ## Connections
-- [[dot-evaluate_pre_send_bounce_gate()_1]] - `calls` [EXTRACTED]
-- [[dot-evaluate_pre_send_bounce_gate()]] - `calls` [EXTRACTED]
+- [[.discover()]] - `indirect_call` [INFERRED]
+- [[.evaluate_pre_send_bounce_gate()_1]] - `references` [EXTRACTED]
+- [[.evaluate_pre_send_bounce_gate()]] - `references` [EXTRACTED]
+- [[DiscoveryCandidate]] - `uses` [INFERRED]
+- [[LeadDiscoveryResult]] - `uses` [INFERRED]
 - [[LeadDiscoveryWorkflow]] - `uses` [INFERRED]
-- [[lead_discovery.py]] - `imports` [EXTRACTED]
+- [[LookalikeEvidenceItem]] - `uses` [INFERRED]
+- [[LookalikeLeadCandidate]] - `uses` [INFERRED]
+- [[PublicLeadDiscoveryResult]] - `uses` [INFERRED]
 - [[suppression.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_35
+#graphify/code #graphify/INFERRED #community/Community_8

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/account_brief.py"
 type: "code"
-community: "Community 12"
-location: "L91"
+community: "Community 3"
+location: "L113"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_12
+  - community/Community_3
 ---
 
 # _digits_only()
@@ -14,6 +14,5 @@ tags:
 ## Connections
 - [[account_brief.py]] - `contains` [EXTRACTED]
 - [[match_accounts_by_lookup()]] - `calls` [EXTRACTED]
-- [[re]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/EXTRACTED #community/Community_3

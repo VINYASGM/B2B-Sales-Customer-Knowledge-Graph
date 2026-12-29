@@ -1,23 +1,22 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 41"
+community: "Community 34"
 location: "L221"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_41
+  - graphify/INFERRED
+  - community/Community_34
 ---
 
 # QuarantineRecord
 
 ## Connections
-- [[dot-evaluate_batch()]] - `calls` [EXTRACTED]
+- [[.evaluate_batch()]] - `calls` [INFERRED]
+- [[FieldBaseline]] - `uses` [INFERRED]
 - [[GhostErasureGuard]] - `uses` [INFERRED]
 - [[GhostErasureResult]] - `uses` [INFERRED]
 - [[Quarantined record or batch blocked by the Ghost Erasure guard (EC-3).]] - `rationale_for` [EXTRACTED]
-- [[ghost_erasure.py]] - `imports` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
 - [[models.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_41
+#graphify/code #graphify/INFERRED #community/Community_34

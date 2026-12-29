@@ -10,12 +10,12 @@ members: 6
 **Members:** 6 nodes
 
 ## Members
-- [[dot-make_engine()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[__enter__()_3]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[__exit__()_3]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[__init__()_1]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[commit()_2]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[execute()_3]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[PostgreSQL 17 persistence, restart-survival, and Stage 2 RLS tenant-isolation te]] - rationale - apps/api/tests/integration/test_postgres_repo.py
+- [[Verify I core table territory RLS continues to work alongside Stage 2 runtime i]] - rationale - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_persistence_across_repo_restart()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_repo.py]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_runtime_tables_have_rls_enabled_and_forced()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_territory_restrictions_preserved()]] - code - apps/api/tests/integration/test_postgres_repo.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,7 +25,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 4 edges to [[_COMMUNITY_Community 13]]
+- 2 edges to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 16]]
 
 ## Top bridge nodes
-- [[dot-make_engine()]] - degree 6, connects to 1 community
+- [[test_postgres_persistence_across_repo_restart()]] - degree 4, connects to 3 communities
+- [[test_postgres_repo.py]] - degree 7, connects to 1 community
+- [[test_postgres_runtime_tables_have_rls_enabled_and_forced()]] - degree 2, connects to 1 community

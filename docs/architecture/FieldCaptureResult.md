@@ -1,20 +1,20 @@
 ---
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 5"
-location: "L1275"
+community: "Community 1"
+location: "L1291"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_1
 ---
 
 # FieldCaptureResult
 
 ## Connections
-- [[dot-submitFieldCapture()]] - `references` [EXTRACTED]
+- [[.submitFieldCapture()]] - `references` [EXTRACTED]
 - [[client.ts]] - `imports` [EXTRACTED]
 - [[domain.ts]] - `contains` [EXTRACTED]
 - [[field-capturepage.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_1

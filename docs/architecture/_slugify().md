@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L110"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # _slugify()
@@ -16,6 +16,5 @@ tags:
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
 - [[_validate_and_normalize_row()]] - `calls` [EXTRACTED]
 - [[customer_service.py]] - `contains` [EXTRACTED]
-- [[re]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_9

@@ -1,22 +1,21 @@
 ---
 source_file: "apps/api/app/routers/stewardship.py"
 type: "code"
-community: "Community 31"
+community: "Community 7"
 location: "L312"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_7
 ---
 
 # list_writeback_plans()
 
 ## Connections
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_6]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_10]] - `references` [EXTRACTED]
 - [[_get_writeback_store()]] - `calls` [EXTRACTED]
 - [[_wb_list()]] - `calls` [EXTRACTED]
-- [[get_5]] - `references` [EXTRACTED]
 - [[stewardship.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_7

@@ -1,18 +1,19 @@
 ---
-source_file: "apps/api/app/workers/runner.py"
+source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 74"
-location: "L52"
+community: "Community 113"
+location: "L79"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_113
 ---
 
 # main()
 
 ## Connections
-- [[create_worker_app()]] - `calls` [EXTRACTED]
-- [[runner.py]] - `contains` [EXTRACTED]
+- [[graphify-cli.js]] - `contains` [EXTRACTED]
+- [[parseArgs()]] - `calls` [EXTRACTED]
+- [[runPython()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_113

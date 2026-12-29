@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/lint-enforcer.js"
+source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 48"
-location: "L12"
+community: "Community 89"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_48
+  - community/Community_89
 ---
 
 # fs
 
 ## Connections
-- [[lint-enforcer.js]] - `contains` [EXTRACTED]
+- [[audit-skills.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/EXTRACTED #community/Community_89

@@ -12,9 +12,7 @@ tags:
 # WriteBackPlansPanel()
 
 ## Connections
-- [[StewardshipWorkbenchPage()]] - `calls` [EXTRACTED]
 - [[WriteBackPlansPanel.tsx]] - `contains` [EXTRACTED]
-- [[refresh()]] - `contains` [EXTRACTED]
 - [[stewardshippage.tsx]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 

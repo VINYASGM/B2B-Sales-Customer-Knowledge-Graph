@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/layout.tsx"
 type: "code"
-community: "Community 5"
+community: "Community 1"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_1
 ---
 
 # layout.tsx
@@ -18,8 +18,6 @@ tags:
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[RootLayout()]] - `contains` [EXTRACTED]
 - [[metadata]] - `contains` [EXTRACTED]
-- [[next]] - `imports_from` [EXTRACTED]
-- [[refstylesheetappswebsrcappglobals.css]] - `imports_from` [EXTRACTED]
 - [[viewport]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_1

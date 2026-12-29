@@ -1,21 +1,19 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/core/audit.py"
 type: "code"
-community: "Community 0"
-location: "L898"
+community: "Community 47"
+location: "L80"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_47
 ---
 
 # AuditEvent
 
 ## Connections
-- [[dot-listAuditEvents()]] - `references` [EXTRACTED]
-- [[AppStoreContextValue]] - `references` [EXTRACTED]
-- [[AppStoreProvider.tsx]] - `imports` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[.append()]] - `references` [EXTRACTED]
+- [[.write_event()]] - `references` [EXTRACTED]
+- [[audit.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_47

@@ -1,19 +1,17 @@
 ---
-source_file: "apps/api/app/packs/hardware_design_in.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 116"
-location: "L64"
+community: "Community 11"
+location: "L1146"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_116
+  - community/Community_11
 ---
 
 # ObsolescenceAlert
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[assess_hardware_design_in()]] - `calls` [EXTRACTED]
-- [[hardware_design_in.py]] - `contains` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_116
+#graphify/code #graphify/EXTRACTED #community/Community_11

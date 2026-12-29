@@ -1,22 +1,21 @@
 ---
 source_file: "evals/test_gold_evals.py"
 type: "code"
-community: "Community 96"
+community: "Community 101"
 location: "L90"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_96
+  - graphify/INFERRED
+  - community/Community_101
 ---
 
 # test_er_address_pin_and_shared_ip_gold_evals()
 
 ## Connections
-- [[EntityMatcher]] - `uses` [INFERRED]
-- [[EntityRecord]] - `uses` [INFERRED]
-- [[SharedIpRegistry]] - `uses` [INFERRED]
+- [[EntityMatcher]] - `calls` [INFERRED]
+- [[EntityRecord]] - `calls` [INFERRED]
+- [[SharedIpRegistry]] - `calls` [INFERRED]
 - [[_precision_recall()]] - `calls` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
 - [[test_gold_evals.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/INFERRED #community/Community_101

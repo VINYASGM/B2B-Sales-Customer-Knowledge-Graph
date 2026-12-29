@@ -11,7 +11,12 @@ tags:
 # Any
 
 ## Connections
-- [[dot-__init__()_23]] - `references` [EXTRACTED]
-- [[dot-_bind_tenant()_2]] - `references` [EXTRACTED]
+- [[._fetch_live()]] - `references` [EXTRACTED]
+- [[._filter_since()]] - `references` [EXTRACTED]
+- [[._load_fixture_file()]] - `references` [EXTRACTED]
+- [[.build_episodes()]] - `references` [EXTRACTED]
+- [[.fetch_raw_records()]] - `references` [EXTRACTED]
+- [[.normalize_source_id()]] - `references` [EXTRACTED]
+- [[.replay_records()]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_22

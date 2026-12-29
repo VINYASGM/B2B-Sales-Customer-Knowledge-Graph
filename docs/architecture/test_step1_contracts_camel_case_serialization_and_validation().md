@@ -1,41 +1,36 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 6"
+community: "Community 9"
 location: "L19"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_6
+  - graphify/INFERRED
+  - community/Community_9
 ---
 
 # test_step1_contracts_camel_case_serialization_and_validation()
 
 ## Connections
-- [[AccountRecord_1]] - `calls` [EXTRACTED]
-- [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[AuditEvent_1]] - `calls` [EXTRACTED]
-- [[AuthContext]] - `calls` [EXTRACTED]
-- [[BiTemporalAssertion]] - `calls` [EXTRACTED]
-- [[CheckCoverageState_1]] - `uses` [INFERRED]
-- [[ClaimItem_1]] - `calls` [EXTRACTED]
-- [[ContestedClusterInfo]] - `calls` [EXTRACTED]
-- [[CoverageCheck]] - `calls` [EXTRACTED]
-- [[DraftOutreach]] - `calls` [EXTRACTED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[FlaggedIssue_1]] - `calls` [EXTRACTED]
-- [[GraphEdgeData_1]] - `calls` [EXTRACTED]
-- [[GraphNodeData_1]] - `calls` [EXTRACTED]
-- [[HierarchyInfo]] - `calls` [EXTRACTED]
-- [[HierarchyTier_1]] - `uses` [INFERRED]
-- [[PossibleMatchCase_1]] - `calls` [EXTRACTED]
-- [[PossibleMatchSide]] - `calls` [EXTRACTED]
-- [[ProvenanceRecord_1]] - `calls` [EXTRACTED]
-- [[SignalItem_1]] - `calls` [EXTRACTED]
-- [[Stakeholder_1]] - `calls` [EXTRACTED]
-- [[TerritoryChip_1]] - `calls` [EXTRACTED]
-- [[TimelineEvent_1]] - `calls` [EXTRACTED]
-- [[pytest]] - `calls` [EXTRACTED]
+- [[AccountRecord_1]] - `calls` [INFERRED]
+- [[ActiveFireInfo]] - `calls` [INFERRED]
+- [[AuthContext]] - `calls` [INFERRED]
+- [[BiTemporalAssertion]] - `calls` [INFERRED]
+- [[ClaimItem]] - `calls` [INFERRED]
+- [[ContestedClusterInfo]] - `calls` [INFERRED]
+- [[CoverageCheck]] - `calls` [INFERRED]
+- [[DraftOutreach]] - `calls` [INFERRED]
+- [[FlaggedIssue]] - `calls` [INFERRED]
+- [[GraphEdgeData_1]] - `calls` [INFERRED]
+- [[GraphNodeData_1]] - `calls` [INFERRED]
+- [[HierarchyInfo]] - `calls` [INFERRED]
+- [[PossibleMatchCase]] - `calls` [INFERRED]
+- [[PossibleMatchSide]] - `calls` [INFERRED]
+- [[ProvenanceRecord_1]] - `calls` [INFERRED]
+- [[SignalItem]] - `calls` [INFERRED]
+- [[Stakeholder_1]] - `calls` [INFERRED]
+- [[TerritoryChip]] - `calls` [INFERRED]
+- [[TimelineEvent]] - `calls` [INFERRED]
 - [[test_workflows_and_mcp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/INFERRED #community/Community_9

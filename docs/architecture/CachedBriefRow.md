@@ -12,7 +12,7 @@ tags:
 # CachedBriefRow
 
 ## Connections
-- [[AccountRecord]] - `references` [EXTRACTED]
+- [[AccountRecord_27]] - `references` [EXTRACTED]
 - [[db.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_0

@@ -1,20 +1,22 @@
 ---
-source_file: ".antigravity/scripts/parse-coderabbit-review.js"
+source_file: ".antigravity/scripts/open-pr-on-goal.js"
 type: "code"
-community: "Community 34"
-location: "L189"
+community: "Community 6"
+location: "L130"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_6
 ---
 
 # main()
 
 ## Connections
-- [[fetchGithubPrComments()]] - `calls` [EXTRACTED]
-- [[parse-coderabbit-review.js]] - `contains` [EXTRACTED]
-- [[parseReviewComments()]] - `calls` [EXTRACTED]
-- [[updatePrdWithRemediations()]] - `calls` [EXTRACTED]
+- [[dispatchPr()]] - `calls` [EXTRACTED]
+- [[findTrackedSensitiveFiles()]] - `calls` [EXTRACTED]
+- [[getGitBranch()]] - `calls` [EXTRACTED]
+- [[hasUnpushedCommits()]] - `calls` [EXTRACTED]
+- [[isProtectedBranch()]] - `calls` [EXTRACTED]
+- [[open-pr-on-goal.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_6

@@ -1,26 +1,25 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 26"
+community: "Community 21"
 location: "L95"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_21
 ---
 
 # InvalidationEvent
 
 ## Connections
-- [[dot-adjudicate_match()_3]] - `references` [EXTRACTED]
-- [[dot-merge_clusters()]] - `calls` [EXTRACTED]
-- [[dot-split_last_merge()]] - `calls` [EXTRACTED]
+- [[.adjudicate_match()]] - `references` [EXTRACTED]
+- [[.merge_clusters()]] - `references` [EXTRACTED]
+- [[.split_last_merge()]] - `references` [EXTRACTED]
+- [[EntityRecord]] - `uses` [INFERRED]
+- [[MatchScore]] - `uses` [INFERRED]
+- [[SharedEmailBlacklist]] - `uses` [INFERRED]
 - [[Version-bound invalidation event emitted on mergesplit (FR-M3, EC-5).]] - `rationale_for` [EXTRACTED]
-- [[enqueue.py]] - `imports` [EXTRACTED]
-- [[enqueue_cascade_unmerge_invalidation()]] - `uses` [INFERRED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[enqueue_cascade_unmerge_invalidation()]] - `references` [EXTRACTED]
 - [[resolution.py]] - `contains` [EXTRACTED]
-- [[run_entity_resolution()]] - `uses` [INFERRED]
-- [[tasks.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_21

@@ -1,17 +1,17 @@
 ---
 source_file: "apps/api/app/compliance/suppression.py"
 type: "rationale"
-community: "Community 35"
+community: "Community 44"
 location: "L119"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_44
 ---
 
 # Persist cryptographic tombstone after PII purge to block future re-ingestion.
 
 ## Connections
-- [[dot-add_tombstone()_1]] - `rationale_for` [EXTRACTED]
+- [[.add_tombstone()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_35
+#graphify/rationale #graphify/EXTRACTED #community/Community_44

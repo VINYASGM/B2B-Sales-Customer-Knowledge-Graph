@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/__init__.py"
 type: "code"
-community: "Community 3"
+community: "Community 25"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_25
 ---
 
 # workflows/__init__.py
@@ -22,4 +22,4 @@ tags:
 - [[StubLlmProvider]] - `imports` [EXTRACTED]
 - [[llm_router.py]] - `re_exports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_25

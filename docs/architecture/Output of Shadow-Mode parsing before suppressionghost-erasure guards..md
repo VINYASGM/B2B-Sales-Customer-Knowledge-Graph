@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "rationale"
-community: "Community 24"
+community: "Community 31"
 location: "L175"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_31
 ---
 
 # Output of Shadow-Mode parsing before suppression/ghost-erasure guards.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ParsedBatch]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_24
+#graphify/rationale #graphify/EXTRACTED #community/Community_31

@@ -12,11 +12,8 @@ tags:
 # DesignInAndCoachPanel()
 
 ## Connections
-- [[AccountBriefPage()]] - `calls` [EXTRACTED]
 - [[AccountExtensionsPanels.tsx]] - `contains` [EXTRACTED]
-- [[EpistemicBadge()]] - `calls` [EXTRACTED]
 - [[idpage.tsx]] - `imports` [EXTRACTED]
-- [[runBomCheck()]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

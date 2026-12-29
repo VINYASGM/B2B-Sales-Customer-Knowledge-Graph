@@ -12,8 +12,6 @@ tags:
 # WhitespaceMatrixPage()
 
 ## Connections
-- [[EpistemicBadge()]] - `calls` [EXTRACTED]
-- [[LiquidSegmentedControl()]] - `calls` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 - [[whitespacepage.tsx]] - `contains` [EXTRACTED]
 

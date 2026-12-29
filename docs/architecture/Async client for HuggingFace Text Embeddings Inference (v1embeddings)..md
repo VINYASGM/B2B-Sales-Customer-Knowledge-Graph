@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "rationale"
-community: "Community 1"
+community: "Community 49"
 location: "L54"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_49
 ---
 
 # Async client for HuggingFace Text Embeddings Inference (/v1/embeddings).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[TeiEmbeddingClient]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_1
+#graphify/rationale #graphify/EXTRACTED #community/Community_49

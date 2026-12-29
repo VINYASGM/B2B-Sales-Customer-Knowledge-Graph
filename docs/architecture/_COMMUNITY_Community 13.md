@@ -1,66 +1,60 @@
 ---
 type: community
-cohesion: 0.07
-members: 51
+cohesion: 0.08
+members: 45
 ---
 
 # Community 13
 
-**Cohesion:** 0.07 - loosely connected
-**Members:** 51 nodes
+**Cohesion:** 0.08 - loosely connected
+**Members:** 45 nodes
 
 ## Members
-- [[dot-__init__()_9]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-__init__()_10]] - code - apps/api/app/mcp/auth.py
-- [[dot-__init__()_11]] - code - apps/api/tests/unit/test_scim_router.py
-- [[dot-list_events()]] - code - apps/api/app/graph/contracts.py
-- [[dot-list_events()_1]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-list_events()_2]] - code - apps/api/app/mcp/auth.py
-- [[dot-record()_2]] - code - apps/api/app/graph/contracts.py
-- [[dot-record()_3]] - code - apps/api/app/graph/postgres_repo.py
-- [[dot-record()_4]] - code - apps/api/app/mcp/auth.py
-- [[dot-verify_bearer()_1]] - code - apps/api/app/mcp/auth.py
-- [[dot-verify_bearer()_2]] - code - apps/api/tests/unit/test_scim_router.py
-- [[dot-verify_bearer()_3]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[AuditEvent_1]] - code - apps/api/app/graph/contracts.py
-- [[Bridges P3's AuditLogger protocol to P1's hash-chained security_audit_logs…]] - rationale - apps/api/app/graph/postgres_repo.py
-- [[Create a mocked async_sessionmaker returning rows filtered by…]] - rationale - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[Fail-closed default stub verifier until P1 wires production JWKS  OIDC…]] - rationale - apps/api/app/mcp/auth.py
-- [[In-memory pseudonymous audit recorder used until P1 Postgres…]] - rationale - apps/api/app/mcp/auth.py
-- [[InMemoryAuditLogger]] - code - apps/api/app/mcp/auth.py
-- [[InsufficientScopeError]] - code - apps/api/app/mcp/auth.py
-- [[InvalidTokenError]] - code - apps/api/app/mcp/auth.py
-- [[LocalDevTokenVerifier]] - code - apps/api/app/mcp/auth.py
-- [[MonkeyPatch_3]] - code
-- [[OAuth 2.1 delegated bearer verifier port and pseudonymous security_audit_logs…]] - rationale - apps/api/app/mcp/auth.py
-- [[PermissionError]] - code
-- [[Phase B3 RED tests SCIM 2.0 router, ckgadmin gate, and territory stripping on…]] - rationale - apps/api/tests/unit/test_scim_router.py
+- [[._find_account_for_side()]] - code - apps/api/app/graph/seed.py
+- [[.adjudicate_match()_3]] - code - apps/api/app/graph/seed.py
+- [[.list_prospects()_2]] - code - apps/api/app/graph/seed.py
+- [[.upsert_prospect()_2]] - code - apps/api/app/graph/seed.py
+- [[AccountRecord_16]] - code
+- [[AccountRecord_21]] - code
+- [[Bridges P3's AuditLogger protocol to P1's hash-chained security_audit_logs write]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[Bridges P3's TokenVerifier protocol to P1's OIDCResourceServer (JWKS  RFC 8707)]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[EvidenceInspectorBundle_1]] - code - apps/api/app/graph/contracts.py
+- [[EvidenceReviewRecord_1]] - code - apps/api/app/graph/contracts.py
+- [[FlaggedIssue]] - code - apps/api/app/graph/contracts.py
+- [[InMemoryGraphRepository]] - code - apps/api/app/graph/seed.py
+- [[OIDCTokenVerifierAdapter]] - code - apps/api/app/graph/postgres_repo.py
+- [[Phase 11 TDD ckg.bundle.v1 Graph Bundle ingestion, per-item CSV provenance & sa]] - rationale - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[PossibleMatchCase]] - code - apps/api/app/graph/contracts.py
+- [[PossibleMatchSide]] - code - apps/api/app/graph/contracts.py
 - [[PostgresAuditLogger]] - code - apps/api/app/graph/postgres_repo.py
-- [[Raised when RFC 8707 audience or scope requirements are not met (HTTP 403).]] - rationale - apps/api/app/mcp/auth.py
-- [[Raised when an OAuth 2.1 bearer token is missing or invalid (HTTP 401).]] - rationale - apps/api/app/mcp/auth.py
-- [[Stage 3A unit tests for persistent audit event retrieval (mocked Postgres + in-…]] - rationale - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[Stateless Streamable-HTTP MCP server with OAuth 2.1 delegation and pseudonymous…]] - rationale - apps/api/app/mcp/__init__.py
-- [[_ScopedTokenVerifier]] - code - apps/api/tests/unit/test_scim_router.py
-- [[_TenantTokenVerifier]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[_execute()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[_make_fake_session_factory()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[asyncio_3]] - code
-- [[list_events()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[mcp__init__.py]] - code - apps/api/app/mcp/__init__.py
-- [[mcpauth.py]] - code - apps/api/app/mcp/auth.py
-- [[record()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[test_create_app_postgres_wires_spend_ledger_llm_router_and_metrics()]] - code - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[test_postgres_audit_logger_tenant_isolation_and_empty_history_mocked()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_postgres_audit_logger_write_then_read_mocked()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_scim_router.py]] - code - apps/api/tests/unit/test_scim_router.py
-- [[test_scim_router_requires_ckg_admin_scope()]] - code - apps/api/tests/unit/test_scim_router.py
-- [[test_scim_users_and_groups_crud_and_deprovision_strips_territories()]] - code - apps/api/tests/unit/test_scim_router.py
-- [[test_stage3a_persistent_audit_read.py]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - code - apps/api/tests/unit/test_stage3a_persistent_audit_read.py
-- [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[verify_bearer()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[verify_bearer()_1]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
+- [[SignalAnalyticsResponse]] - code - apps/api/app/workflows/signal_analytics.py
+- [[SignalItem]] - code - apps/api/app/graph/contracts.py
+- [[SourceDocumentRecord_1]] - code - apps/api/app/graph/contracts.py
+- [[Stage 2B territory authorization tests across REST, InMemoryGraphRepository, and]] - rationale - apps/api/tests/unit/test_stage2b_territory_auth.py
+- [[Staging with memory backend must use OIDC and expose no dev token endpoint.]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[TestClient_4]] - code
+- [[TestClient_5]] - code
+- [[Thread-safe in-memory repository used standalone prior to P1 DB adapter wiring.]] - rationale - apps/api/app/graph/seed.py
+- [[_make_account()_1]] - code - apps/api/tests/unit/test_stage2b_territory_auth.py
+- [[_make_auth_client()]] - code - apps/api/tests/unit/test_stage2b_territory_auth.py
+- [[_make_client()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
+- [[_sample_account()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[_sample_bundle_dict()]] - code - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[test_bundle_commit_persists_unique_per_item_provenance_and_source_docs()]] - code - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[test_bundle_dry_run_zero_mutations_and_rich_counts()]] - code - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[test_channel_message_endpoint_auth_validation_and_extraction()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
+- [[test_flat_csv_import_creates_distinct_provenance_per_node()]] - code - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[test_onboarding_sample_download_endpoints()]] - code - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[test_phase11_bundle_ingestion.py]] - code - apps/api/tests/unit/test_phase11_bundle_ingestion.py
+- [[test_postgres_rls_two_tenant_isolation_all_runtime_tables()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_rest_mutations_propagate_authenticated_tenant_and_isolate_tenants()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
+- [[test_signals_analytics_endpoint_requires_auth_and_returns_camel_json()]] - code - apps/api/tests/unit/test_signal_analytics.py
+- [[test_stage2b_territory_auth.py]] - code - apps/api/tests/unit/test_stage2b_territory_auth.py
+- [[test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens()]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[test_territory_isolation_single_both_multi_and_cross_tenant()]] - code - apps/api/tests/unit/test_stage2b_territory_auth.py
+- [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - code - apps/api/tests/unit/test_stage2b_territory_auth.py
+- [[test_whitespace_endpoint_respects_auth_and_territory_scope()]] - code - apps/api/tests/unit/test_whitespace_matrix.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -70,27 +64,53 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 19 edges to [[_COMMUNITY_Community 8]]
-- 15 edges to [[_COMMUNITY_Community 1]]
-- 14 edges to [[_COMMUNITY_Community 17]]
-- 14 edges to [[_COMMUNITY_Community 36]]
-- 10 edges to [[_COMMUNITY_Community 20]]
-- 9 edges to [[_COMMUNITY_Community 11]]
-- 8 edges to [[_COMMUNITY_Community 3]]
-- 7 edges to [[_COMMUNITY_Community 6]]
-- 6 edges to [[_COMMUNITY_Community 7]]
-- 5 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 81]]
-- 2 edges to [[_COMMUNITY_Community 123]]
-- 2 edges to [[_COMMUNITY_Community 31]]
-- 2 edges to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 50]]
-- 1 edge to [[_COMMUNITY_Community 55]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 46 edges to [[_COMMUNITY_Community 9]]
+- 30 edges to [[_COMMUNITY_Community 16]]
+- 27 edges to [[_COMMUNITY_Community 15]]
+- 23 edges to [[_COMMUNITY_Community 12]]
+- 20 edges to [[_COMMUNITY_Community 30]]
+- 13 edges to [[_COMMUNITY_Community 8]]
+- 10 edges to [[_COMMUNITY_Community 7]]
+- 9 edges to [[_COMMUNITY_Community 43]]
+- 9 edges to [[_COMMUNITY_Community 45]]
+- 9 edges to [[_COMMUNITY_Community 19]]
+- 7 edges to [[_COMMUNITY_Community 84]]
+- 7 edges to [[_COMMUNITY_Community 4]]
+- 6 edges to [[_COMMUNITY_Community 110]]
+- 5 edges to [[_COMMUNITY_Community 103]]
+- 4 edges to [[_COMMUNITY_Community 121]]
+- 4 edges to [[_COMMUNITY_Community 94]]
+- 4 edges to [[_COMMUNITY_Community 115]]
+- 4 edges to [[_COMMUNITY_Community 100]]
+- 3 edges to [[_COMMUNITY_Community 27]]
+- 3 edges to [[_COMMUNITY_Community 20]]
+- 3 edges to [[_COMMUNITY_Community 105]]
+- 3 edges to [[_COMMUNITY_Community 97]]
+- 3 edges to [[_COMMUNITY_Community 93]]
+- 3 edges to [[_COMMUNITY_Community 114]]
+- 3 edges to [[_COMMUNITY_Community 111]]
+- 3 edges to [[_COMMUNITY_Community 129]]
+- 2 edges to [[_COMMUNITY_Community 47]]
+- 2 edges to [[_COMMUNITY_Community 77]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 70]]
+- 2 edges to [[_COMMUNITY_Community 106]]
+- 2 edges to [[_COMMUNITY_Community 49]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 86]]
+- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 23]]
+- 1 edge to [[_COMMUNITY_Community 41]]
+- 1 edge to [[_COMMUNITY_Community 75]]
+- 1 edge to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 117]]
+- 1 edge to [[_COMMUNITY_Community 24]]
 
 ## Top bridge nodes
-- [[test_stage3a_persistent_audit_read.py]] - degree 21, connects to 8 communities
-- [[AuditEvent_1]] - degree 27, connects to 7 communities
-- [[mcpauth.py]] - degree 15, connects to 6 communities
-- [[LocalDevTokenVerifier]] - degree 13, connects to 6 communities
-- [[test_scim_router.py]] - degree 11, connects to 5 communities
+- [[InMemoryGraphRepository]] - degree 111, connects to 29 communities
+- [[OIDCTokenVerifierAdapter]] - degree 45, connects to 23 communities
+- [[PostgresAuditLogger]] - degree 33, connects to 17 communities
+- [[FlaggedIssue]] - degree 26, connects to 7 communities
+- [[PossibleMatchSide]] - degree 22, connects to 7 communities

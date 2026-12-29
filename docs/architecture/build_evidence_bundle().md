@@ -1,29 +1,26 @@
 ---
 source_file: "apps/api/app/graph/bitemporal_query.py"
 type: "code"
-community: "Community 6"
+community: "Community 12"
 location: "L869"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_12
 ---
 
 # build_evidence_bundle()
 
 ## Connections
-- [[dot-get_evidence_bundle()_1]] - `calls` [EXTRACTED]
-- [[dot-get_evidence_bundle()_2]] - `calls` [EXTRACTED]
-- [[AccountRecord_1]] - `uses` [INFERRED]
-- [[ClaimItem_1]] - `uses` [INFERRED]
+- [[.get_evidence_bundle()_1]] - `calls` [INFERRED]
+- [[.get_evidence_bundle()_2]] - `calls` [EXTRACTED]
+- [[AccountRecord]] - `references` [EXTRACTED]
+- [[EvidenceInspectorBundle]] - `references` [EXTRACTED]
 - [[EvidenceInspectorBundle_1]] - `calls` [EXTRACTED]
-- [[EvidenceReviewRecord_1]] - `uses` [INFERRED]
-- [[HierarchyTier_1]] - `uses` [INFERRED]
-- [[ProvenanceRecord_1]] - `uses` [INFERRED]
-- [[Resolve direct vs inherited claims, conflicts, source doc preview & review log…]] - `rationale_for` [EXTRACTED]
-- [[SourceDocumentRecord_1]] - `uses` [INFERRED]
+- [[EvidenceReviewRecord]] - `references` [EXTRACTED]
+- [[Resolve direct vs inherited claims, conflicts, source doc preview & review log f]] - `rationale_for` [EXTRACTED]
+- [[SourceDocumentRecord]] - `references` [EXTRACTED]
 - [[bitemporal_query.py]] - `contains` [EXTRACTED]
-- [[postgres_repo.py]] - `imports` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_12

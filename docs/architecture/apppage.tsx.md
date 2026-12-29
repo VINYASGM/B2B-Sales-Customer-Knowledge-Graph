@@ -20,13 +20,10 @@ tags:
 - [[MinimalistCharts.tsx]] - `imports_from` [EXTRACTED]
 - [[MonochromeBarCard()]] - `imports` [EXTRACTED]
 - [[MonochromeTrendCard()]] - `imports` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `imports` [EXTRACTED]
+- [[SemanticSearchHit_3]] - `imports` [EXTRACTED]
 - [[SortMode]] - `contains` [EXTRACTED]
 - [[StatusFilter]] - `contains` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[next]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

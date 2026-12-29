@@ -12,6 +12,12 @@ tags:
 # ACCOUNTS
 
 ## Connections
+- [[.getAccount()]] - `references` [EXTRACTED]
+- [[.getEvidenceBundle()]] - `references` [EXTRACTED]
+- [[.getGlobalGraph()]] - `references` [EXTRACTED]
+- [[.getHardwareDesignIn()]] - `references` [EXTRACTED]
+- [[.getWhitespaceMatrix()]] - `references` [EXTRACTED]
+- [[buildFixtureNodesAndEdges()]] - `references` [EXTRACTED]
 - [[client.ts]] - `imports` [EXTRACTED]
 - [[confidence-heatmap.test.ts]] - `imports` [EXTRACTED]
 - [[fixtures.ts]] - `contains` [EXTRACTED]

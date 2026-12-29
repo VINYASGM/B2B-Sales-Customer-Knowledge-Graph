@@ -1,19 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_observability.py"
 type: "code"
-community: "Community 111"
+community: "Community 51"
 location: "L32"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_111
+  - graphify/INFERRED
+  - community/Community_51
 ---
 
 # test_request_id_propagation_and_prometheus_metrics_endpoint()
 
 ## Connections
-- [[asyncio_2]] - `references` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
+- [[create_app()]] - `calls` [INFERRED]
 - [[test_observability.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_111
+#graphify/code #graphify/INFERRED #community/Community_51

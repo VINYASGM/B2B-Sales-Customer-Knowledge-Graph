@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/graph/confidence.ts"
 type: "code"
-community: "Community 15"
+community: "Community 14"
 location: "L187"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_14
 ---
 
 # nodeIsAiInference()
@@ -19,4 +19,4 @@ tags:
 - [[matchesConfidenceFilter()]] - `calls` [EXTRACTED]
 - [[summarizeGraphConfidence()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_14

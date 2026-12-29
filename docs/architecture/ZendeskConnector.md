@@ -1,27 +1,26 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 54"
+community: "Community 78"
 location: "L385"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_78
 ---
 
 # ZendeskConnector
 
 ## Connections
-- [[dot-__init__()_51]] - `method` [EXTRACTED]
-- [[dot-_fetch_live()_4]] - `method` [EXTRACTED]
-- [[dot-live_endpoint_hint()_4]] - `method` [EXTRACTED]
-- [[dot-replay_records()_7]] - `method` [EXTRACTED]
-- [[BaseConnector]] - `inherits` [EXTRACTED]
-- [[Zendesk helpdesk connector surfacing active operational fire signals (replay +…]] - `rationale_for` [EXTRACTED]
+- [[.__init__()_23]] - `method` [EXTRACTED]
+- [[._fetch_live()_5]] - `method` [EXTRACTED]
+- [[.live_endpoint_hint()_5]] - `method` [EXTRACTED]
+- [[.replay_records()_4]] - `method` [EXTRACTED]
+- [[BaseConnector]] - `uses` [INFERRED]
+- [[Zendesk helpdesk connector surfacing active operational fire signals (replay + l]] - `rationale_for` [EXTRACTED]
 - [[_LiveHttpMixin]] - `inherits` [EXTRACTED]
+- [[build_default_replay_connectors()]] - `calls` [EXTRACTED]
 - [[connectors.py]] - `contains` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
-- [[test_live_connectors.py]] - `imports` [EXTRACTED]
-- [[test_zendesk_live_adapter_pagination_backoff_and_airgap_guard()]] - `uses` [INFERRED]
+- [[test_zendesk_live_adapter_pagination_backoff_and_airgap_guard()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_78

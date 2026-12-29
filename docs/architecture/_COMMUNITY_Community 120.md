@@ -10,12 +10,12 @@ members: 6
 **Members:** 6 nodes
 
 ## Members
-- [[__enter__()_2]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[__exit__()_2]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[commit()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[connect()_2]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[execute()_1]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
-- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - code - apps/api/tests/unit/test_phase7a_migrations_and_runtime_ddl.py
+- [[Live HTTP integration tests against FastAPI create_app() (using InMemoryGraphRep]] - rationale - apps/api/tests/integration/test_live_http_api.py
+- [[MonkeyPatch]] - code
+- [[test_live_http_api.py]] - code - apps/api/tests/integration/test_live_http_api.py
+- [[test_live_http_health_accounts_and_validation()]] - code - apps/api/tests/integration/test_live_http_api.py
+- [[test_live_http_territory_onboarding_and_stewardship_adjudication()]] - code - apps/api/tests/integration/test_live_http_api.py
+- [[test_postgres_backend_fails_loudly_without_silent_memory_fallback()]] - code - apps/api/tests/integration/test_live_http_api.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,10 +25,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 1]]
-- 2 edges to [[_COMMUNITY_Community 95]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 107]]
+- 3 edges to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - degree 11, connects to 4 communities
+- [[test_live_http_api.py]] - degree 5, connects to 1 community
+- [[test_postgres_backend_fails_loudly_without_silent_memory_fallback()]] - degree 3, connects to 1 community
+- [[test_live_http_health_accounts_and_validation()]] - degree 2, connects to 1 community
+- [[test_live_http_territory_onboarding_and_stewardship_adjudication()]] - degree 2, connects to 1 community

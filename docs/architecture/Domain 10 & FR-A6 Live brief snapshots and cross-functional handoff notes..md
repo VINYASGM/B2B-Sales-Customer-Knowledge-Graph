@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/collaboration.py"
 type: "rationale"
-community: "Community 4"
+community: "Community 20"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_20
 ---
 
 # Domain 10 & FR-A6: Live brief snapshots and cross-functional handoff notes.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[collaboration.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_4
+#graphify/rationale #graphify/EXTRACTED #community/Community_20

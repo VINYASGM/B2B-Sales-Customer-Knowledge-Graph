@@ -1,22 +1,20 @@
 ---
 source_file: "apps/api/app/routers/accounts.py"
 type: "code"
-community: "Community 4"
+community: "Community 46"
 location: "L320"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_46
 ---
 
 # get_account_brief()
 
 ## Connections
-- [[dot-build_brief()]] - `calls` [INFERRED]
-- [[AccountBriefWorkflow]] - `uses` [INFERRED]
-- [[AuthContext]] - `uses` [INFERRED]
-- [[Request_7]] - `references` [EXTRACTED]
+- [[AuthContext]] - `references` [EXTRACTED]
+- [[Request_3]] - `references` [EXTRACTED]
 - [[accounts.py]] - `contains` [EXTRACTED]
-- [[get_6]] - `references` [EXTRACTED]
+- [[list_accounts()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_46

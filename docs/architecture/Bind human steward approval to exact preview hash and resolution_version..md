@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/writeback.py"
 type: "rationale"
-community: "Community 55"
+community: "Community 7"
 location: "L134"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_7
 ---
 
 # Bind human steward approval to exact preview hash and resolution_version.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[approve_writeback_plan()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_55
+#graphify/rationale #graphify/EXTRACTED #community/Community_7

@@ -1,31 +1,30 @@
 ---
 type: community
-cohesion: 0.12
-members: 16
+cohesion: 0.24
+members: 15
 ---
 
 # Community 66
 
-**Cohesion:** 0.12 - loosely connected
-**Members:** 16 nodes
+**Cohesion:** 0.24 - loosely connected
+**Members:** 15 nodes
 
 ## Members
-- [[CADDY_SITE_ADDRESS]] - code - deploy/docker-compose.yml
-- [[CADDY_TLS_DIRECTIVE]] - code - deploy/docker-compose.yml
-- [[api_1]] - code - deploy/docker-compose.yml
-- [[caddy]] - code - deploy/docker-compose.yml
-- [[condition_1]] - code - deploy/docker-compose.yml
-- [[condition_2]] - code - deploy/docker-compose.yml
-- [[container_name_3]] - code - deploy/docker-compose.yml
-- [[depends_on_1]] - code - deploy/docker-compose.yml
-- [[deploy_1]] - code - deploy/docker-compose.yml
-- [[environment_5]] - code - deploy/docker-compose.yml
-- [[image_2]] - code - deploy/docker-compose.yml
-- [[networks_4]] - code - deploy/docker-compose.yml
-- [[ports]] - code - deploy/docker-compose.yml
-- [[restart_3]] - code - deploy/docker-compose.yml
-- [[volumes_4]] - code - deploy/docker-compose.yml
-- [[web]] - code - deploy/docker-compose.yml
+- [[AccountTimeline()]] - code - apps/web/src/components/AccountTimeline.tsx
+- [[AccountTimeline.tsx]] - code - apps/web/src/components/AccountTimeline.tsx
+- [[AccountTimelineProps]] - code - apps/web/src/components/AccountTimeline.tsx
+- [[BiTemporalControlBar()]] - code - apps/web/src/components/BiTemporalControlBar.tsx
+- [[BiTemporalControlBar.tsx]] - code - apps/web/src/components/BiTemporalControlBar.tsx
+- [[BiTemporalControlBarProps]] - code - apps/web/src/components/BiTemporalControlBar.tsx
+- [[BiTemporalDiffSummary_1]] - code - apps/web/src/types/domain.ts
+- [[CATEGORIES]] - code - apps/web/src/components/AccountTimeline.tsx
+- [[CATEGORY_LABELS]] - code - apps/web/src/components/AccountTimeline.tsx
+- [[GroupedTick]] - code - apps/web/src/components/BiTemporalControlBar.tsx
+- [[NumberLineTrack()]] - code - apps/web/src/components/BiTemporalControlBar.tsx
+- [[TimelineEvent_2]] - code - apps/web/src/types/domain.ts
+- [[TimelineMilestone_2]] - code - apps/web/src/types/domain.ts
+- [[computeGroupedTicks()]] - code - apps/web/src/components/BiTemporalControlBar.tsx
+- [[toMs()]] - code - apps/web/src/components/BiTemporalControlBar.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -35,11 +34,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 59]]
-- 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 84]]
+- 8 edges to [[_COMMUNITY_Community 2]]
+- 5 edges to [[_COMMUNITY_Community 11]]
+- 2 edges to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_Community 64]]
 
 ## Top bridge nodes
-- [[caddy]] - degree 10, connects to 1 community
-- [[depends_on_1]] - degree 4, connects to 1 community
-- [[deploy_1]] - degree 2, connects to 1 community
+- [[BiTemporalControlBar.tsx]] - degree 12, connects to 3 communities
+- [[BiTemporalControlBar()]] - degree 7, connects to 3 communities
+- [[AccountTimeline.tsx]] - degree 15, connects to 2 communities
+- [[BiTemporalDiffSummary_1]] - degree 5, connects to 1 community
+- [[TimelineMilestone_2]] - degree 5, connects to 1 community

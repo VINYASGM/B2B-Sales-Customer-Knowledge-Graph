@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_suppression_persistence.py"
 type: "code"
-community: "Community 6"
+community: "Community 145"
 location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_145
 ---
 
 # test_migration_0006_extends_compliance_scim_llm_and_cursors_with_rls()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_suppression_persistence.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_145

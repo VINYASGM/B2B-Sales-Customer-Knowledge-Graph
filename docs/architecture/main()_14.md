@@ -1,19 +1,21 @@
 ---
-source_file: ".antigravity/scripts/security-guard-hook.js"
+source_file: "scripts/score-skill-benchmark.js"
 type: "code"
-community: "Community 79"
-location: "L139"
+community: "Community 64"
+location: "L252"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_79
+  - community/Community_64
 ---
 
 # main()
 
 ## Connections
-- [[handlePostToolUse()]] - `calls` [EXTRACTED]
-- [[handlePreToolUse()]] - `calls` [EXTRACTED]
-- [[security-guard-hook.js]] - `contains` [EXTRACTED]
+- [[extractTranscriptForJudge()]] - `calls` [EXTRACTED]
+- [[runSelfTest()]] - `calls` [EXTRACTED]
+- [[score-skill-benchmark.js]] - `contains` [EXTRACTED]
+- [[scoreResults()]] - `calls` [EXTRACTED]
+- [[validateBenchmark()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_79
+#graphify/code #graphify/EXTRACTED #community/Community_64

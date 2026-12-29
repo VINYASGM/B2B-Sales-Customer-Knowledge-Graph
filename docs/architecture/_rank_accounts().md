@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/app/workflows/territory_query.py"
 type: "code"
-community: "Community 28"
-location: "L244"
+community: "Community 57"
+location: "L258"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_57
 ---
 
 # _rank_accounts()
 
 ## Connections
-- [[dot-execute()]] - `calls` [EXTRACTED]
-- [[AccountRecord_1]] - `uses` [INFERRED]
-- [[TerritoryRankedRow_1]] - `calls` [EXTRACTED]
-- [[datetime_6]] - `references` [EXTRACTED]
-- [[math]] - `calls` [EXTRACTED]
+- [[.execute()]] - `calls` [EXTRACTED]
+- [[AccountRecord_13]] - `references` [EXTRACTED]
+- [[TerritoryRankedRow]] - `references` [EXTRACTED]
+- [[datetime_11]] - `references` [EXTRACTED]
+- [[resolve_indian_pin_location()]] - `calls` [INFERRED]
 - [[territory_query.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_57

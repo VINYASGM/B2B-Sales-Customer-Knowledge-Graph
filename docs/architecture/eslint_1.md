@@ -1,18 +1,17 @@
 ---
-source_file: ".coderabbit.yaml"
-type: "code"
-community: "Community 44"
-location: "L24"
+source_file: "apps/web/package.json"
+type: "concept"
+community: "Community 58"
+location: "L32"
 tags:
-  - graphify/code
+  - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_58
 ---
 
 # eslint
 
 ## Connections
-- [[enabled_4]] - `contains` [EXTRACTED]
-- [[tools]] - `contains` [EXTRACTED]
+- [[eslint]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/concept #graphify/EXTRACTED #community/Community_58

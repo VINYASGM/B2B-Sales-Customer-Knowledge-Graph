@@ -12,7 +12,6 @@ tags:
 # MonochromeBarCard()
 
 ## Connections
-- [[AccountsHubContent()]] - `calls` [EXTRACTED]
 - [[MinimalistCharts.tsx]] - `contains` [EXTRACTED]
 - [[apppage.tsx]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]

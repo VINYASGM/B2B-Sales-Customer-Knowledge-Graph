@@ -1,21 +1,19 @@
 ---
 source_file: ".antigravity/scripts/knowledge-injector.js"
 type: "code"
-community: "Community 53"
+community: "Community 131"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_131
 ---
 
 # knowledge-injector.js
 
 ## Connections
-- [[fs_5]] - `contains` [EXTRACTED]
-- [[main()_10]] - `contains` [EXTRACTED]
-- [[path_13]] - `contains` [EXTRACTED]
-- [[ref_fs]] - `imports_from` [EXTRACTED]
-- [[ref_path]] - `imports_from` [EXTRACTED]
+- [[fs]] - `contains` [EXTRACTED]
+- [[main()_2]] - `contains` [EXTRACTED]
+- [[path_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_131

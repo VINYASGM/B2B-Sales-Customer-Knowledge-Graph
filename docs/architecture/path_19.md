@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/shell-sandbox.js"
+source_file: "scripts/ui-lint-hook.js"
 type: "code"
-community: "Community 87"
-location: "L14"
+community: "Community 104"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_87
+  - community/Community_104
 ---
 
 # path
 
 ## Connections
-- [[shell-sandbox.js]] - `contains` [EXTRACTED]
+- [[ui-lint-hook.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_87
+#graphify/code #graphify/EXTRACTED #community/Community_104

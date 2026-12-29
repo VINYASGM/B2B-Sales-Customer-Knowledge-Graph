@@ -1,17 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 3"
+community: "Community 28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_28
 ---
 
 # BaseModel
 
 ## Connections
-- [[LlmResponse]] - `inherits` [EXTRACTED]
-- [[LlmRouterConfig]] - `inherits` [EXTRACTED]
+- [[SCIMGroupPayload]] - `inherits` [EXTRACTED]
+- [[SCIMUserPayload]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_28

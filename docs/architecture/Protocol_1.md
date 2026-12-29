@@ -1,19 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 20"
+community: "Community 124"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_124
 ---
 
 # Protocol
 
 ## Connections
-- [[AuditLogger_1]] - `inherits` [EXTRACTED]
-- [[GraphRepository]] - `inherits` [EXTRACTED]
-- [[SuppressionChecker_1]] - `inherits` [EXTRACTED]
-- [[TokenVerifier]] - `inherits` [EXTRACTED]
+- [[CursorStore]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_124

@@ -1,30 +1,20 @@
 ---
 source_file: "apps/api/tests/unit/test_suppression_persistence.py"
 type: "code"
-community: "Community 112"
+community: "Community 44"
 location: "L91"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_112
+  - graphify/INFERRED
+  - community/Community_44
 ---
 
 # test_postgres_suppression_store_binds_rls_and_persists_entries()
 
 ## Connections
-- [[dot-__init__()_53]] - `calls` [EXTRACTED]
-- [[dot-__init__()_5]] - `calls` [INFERRED]
-- [[dot-is_suppressed()_2]] - `calls` [INFERRED]
-- [[dot-suppress()]] - `calls` [INFERRED]
-- [[PostgresSuppressionStore]] - `uses` [INFERRED]
-- [[__enter__()]] - `contains` [EXTRACTED]
-- [[__exit__()]] - `contains` [EXTRACTED]
-- [[__init__()]] - `contains` [EXTRACTED]
-- [[begin()]] - `contains` [EXTRACTED]
-- [[connect()]] - `contains` [EXTRACTED]
-- [[execute()_2]] - `contains` [EXTRACTED]
-- [[fetchone()]] - `contains` [EXTRACTED]
-- [[hash_identifier()]] - `calls` [EXTRACTED]
+- [[PostgresSuppressionStore]] - `calls` [INFERRED]
+- [[_FakeEngine]] - `calls` [INFERRED]
+- [[hash_identifier()]] - `calls` [INFERRED]
 - [[test_suppression_persistence.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_112
+#graphify/code #graphify/INFERRED #community/Community_44

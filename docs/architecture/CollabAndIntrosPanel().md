@@ -12,7 +12,6 @@ tags:
 # CollabAndIntrosPanel()
 
 ## Connections
-- [[AccountBriefPage()]] - `calls` [EXTRACTED]
 - [[AccountExtensionsPanels.tsx]] - `contains` [EXTRACTED]
 - [[idpage.tsx]] - `imports` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]

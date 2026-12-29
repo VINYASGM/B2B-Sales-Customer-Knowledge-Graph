@@ -1,21 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 16"
+type: "code"
+community: "Community 62"
 location: "L14"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_62
 ---
 
 # @radix-ui/react-dialog
 
 ## Connections
-- [[@radix-uireact-dialog@1.1.15]] - `declares` [EXTRACTED]
-- [[AppShell.tsx]] - `imports_from` [EXTRACTED]
-- [[EvidenceDrawer.tsx]] - `imports_from` [EXTRACTED]
-- [[compliancepage.tsx]] - `imports_from` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[@radix-uireact-dialog_1]] - `imports` [EXTRACTED]
+- [[dependencies]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_62

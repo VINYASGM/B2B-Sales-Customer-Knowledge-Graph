@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/main.py"
 type: "rationale"
-community: "Community 8"
+community: "Community 92"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_92
 ---
 
 # FastAPI application factory for the B2B Sales Customer Knowledge Graph API.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[main.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_8
+#graphify/rationale #graphify/EXTRACTED #community/Community_92

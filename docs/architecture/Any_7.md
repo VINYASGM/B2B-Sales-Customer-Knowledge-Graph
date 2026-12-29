@@ -1,18 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 20"
+community: "Community 21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_21
 ---
 
 # Any
 
 ## Connections
-- [[_handle_tool_call()]] - `references` [EXTRACTED]
-- [[_jsonrpc_error()]] - `references` [EXTRACTED]
-- [[_jsonrpc_result()]] - `references` [EXTRACTED]
+- [[resolve_survivorship()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_21

@@ -1,26 +1,24 @@
 ---
 type: community
-cohesion: 0.35
-members: 11
+cohesion: 0.44
+members: 9
 ---
 
 # Community 96
 
-**Cohesion:** 0.35 - loosely connected
-**Members:** 11 nodes
+**Cohesion:** 0.44 - moderately connected
+**Members:** 9 nodes
 
 ## Members
-- [[Load deterministic synthetic B2B commercesessionprospect bundle if present.]] - rationale - apps/api/app/graph/seed.py
-- [[_precision_recall()]] - code - evals/test_gold_evals.py
-- [[extract_pan_from_gstin()_1]] - code - evals/test_gold_evals.py
-- [[json]] - concept
-- [[load_synthetic_bundle_data()]] - code - apps/api/app/graph/seed.py
-- [[test_bitemporal_contradiction_detected()]] - code - evals/test_gold_evals.py
-- [[test_er_address_pin_and_shared_ip_gold_evals()]] - code - evals/test_gold_evals.py
-- [[test_gold_eval_precision_recall_thresholds()]] - code - evals/test_gold_evals.py
-- [[test_gold_evals.py]] - code - evals/test_gold_evals.py
-- [[test_statutory_pan_linkage_and_legacy_codes()]] - code - evals/test_gold_evals.py
-- [[test_supernode_webmail_never_auto_merges()]] - code - evals/test_gold_evals.py
+- [[._find_account_for_side_on_conn()]] - code - apps/api/app/graph/postgres_repo.py
+- [[._list_accounts_on_conn()]] - code - apps/api/app/graph/postgres_repo.py
+- [[.adjudicate_match()_2]] - code - apps/api/app/graph/postgres_repo.py
+- [[.list_matches()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[.rollback_match()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[.upsert_match()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[Any_8]] - code
+- [[PossibleMatchCase_1]] - code
+- [[_is_match_allowed()]] - code - apps/api/app/graph/postgres_repo.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,39 +28,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 51]]
-- 5 edges to [[_COMMUNITY_Community 19]]
-- 5 edges to [[_COMMUNITY_Community 4]]
-- 5 edges to [[_COMMUNITY_Community 7]]
-- 5 edges to [[_COMMUNITY_Community 24]]
-- 4 edges to [[_COMMUNITY_Community 11]]
-- 4 edges to [[_COMMUNITY_Community 43]]
-- 3 edges to [[_COMMUNITY_Community 82]]
-- 3 edges to [[_COMMUNITY_Community 14]]
-- 3 edges to [[_COMMUNITY_Community 52]]
-- 3 edges to [[_COMMUNITY_Community 55]]
-- 3 edges to [[_COMMUNITY_Community 83]]
-- 3 edges to [[_COMMUNITY_Community 97]]
-- 2 edges to [[_COMMUNITY_Community 20]]
-- 2 edges to [[_COMMUNITY_Community 101]]
-- 2 edges to [[_COMMUNITY_Community 32]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 8]]
-- 2 edges to [[_COMMUNITY_Community 94]]
-- 2 edges to [[_COMMUNITY_Community 6]]
-- 2 edges to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 125]]
-- 1 edge to [[_COMMUNITY_Community 50]]
-- 1 edge to [[_COMMUNITY_Community 22]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 36]]
-- 1 edge to [[_COMMUNITY_Community 42]]
-- 1 edge to [[_COMMUNITY_Community 69]]
-- 1 edge to [[_COMMUNITY_Community 81]]
+- 16 edges to [[_COMMUNITY_Community 45]]
+- 6 edges to [[_COMMUNITY_Community 16]]
+- 6 edges to [[_COMMUNITY_Community 70]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 106]]
+- 1 edge to [[_COMMUNITY_Community 49]]
+- 1 edge to [[_COMMUNITY_Community 143]]
 
 ## Top bridge nodes
-- [[json]] - degree 78, connects to 30 communities
-- [[load_synthetic_bundle_data()]] - degree 5, connects to 3 communities
-- [[test_gold_evals.py]] - degree 9, connects to 1 community
-- [[test_er_address_pin_and_shared_ip_gold_evals()]] - degree 6, connects to 1 community
+- [[._list_accounts_on_conn()]] - degree 16, connects to 4 communities
+- [[.adjudicate_match()_2]] - degree 8, connects to 3 communities
+- [[.rollback_match()_1]] - degree 7, connects to 3 communities
+- [[._find_account_for_side_on_conn()]] - degree 5, connects to 3 communities
+- [[Any_8]] - degree 5, connects to 3 communities

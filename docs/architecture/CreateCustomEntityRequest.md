@@ -1,19 +1,23 @@
 ---
 source_file: "apps/api/app/routers/graph.py"
 type: "code"
-community: "Community 89"
+community: "Community 15"
 location: "L34"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_89
+  - graphify/INFERRED
+  - community/Community_15
 ---
 
 # CreateCustomEntityRequest
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[CustomEntityRecord]] - `uses` [INFERRED]
+- [[EntityTypeDefinition]] - `uses` [INFERRED]
+- [[EpistemicKind_1]] - `uses` [INFERRED]
 - [[create_custom_entity()]] - `references` [EXTRACTED]
 - [[graph.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_89
+#graphify/code #graphify/INFERRED #community/Community_15

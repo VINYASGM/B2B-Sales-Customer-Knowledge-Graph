@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/territory.py"
 type: "rationale"
-community: "Community 28"
+community: "Community 99"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_99
 ---
 
 # Territory query studio REST + SSE endpoints.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[territory.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_28
+#graphify/rationale #graphify/EXTRACTED #community/Community_99

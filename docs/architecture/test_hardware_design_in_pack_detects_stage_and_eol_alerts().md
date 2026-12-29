@@ -1,23 +1,22 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_extensions.py"
 type: "code"
-community: "Community 6"
+community: "Community 10"
 location: "L79"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_10
 ---
 
 # test_hardware_design_in_pack_detects_stage_and_eol_alerts()
 
 ## Connections
-- [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[ClaimItem_1]] - `calls` [EXTRACTED]
-- [[EpistemicKind_1]] - `uses` [INFERRED]
+- [[ActiveFireInfo]] - `calls` [INFERRED]
+- [[ClaimItem_2]] - `calls` [EXTRACTED]
 - [[TimelineEvent_1]] - `calls` [EXTRACTED]
 - [[_acc()]] - `calls` [EXTRACTED]
-- [[assess_hardware_design_in()]] - `calls` [EXTRACTED]
+- [[assess_hardware_design_in()]] - `calls` [INFERRED]
 - [[test_phase6_extensions.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_10

@@ -12,7 +12,6 @@ tags:
 # AuthCallbackPage()
 
 ## Connections
-- [[AuthCallbackInner()]] - `calls` [EXTRACTED]
 - [[callbackpage.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

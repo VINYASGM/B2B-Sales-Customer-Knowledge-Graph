@@ -12,13 +12,10 @@ tags:
 # TerritorySimulatorPanel.tsx
 
 ## Connections
-- [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
-- [[TerritorySimulationResponse]] - `imports` [EXTRACTED]
+- [[TerritorySimulationResponse_1]] - `imports` [EXTRACTED]
 - [[TerritorySimulatorPanel()]] - `contains` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
-- [[lucide-react]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[territorypage.tsx]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 

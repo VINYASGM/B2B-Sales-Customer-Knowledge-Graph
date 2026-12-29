@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/signals.py"
 type: "rationale"
-community: "Community 22"
+community: "Community 79"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_79
 ---
 
 # Signals feed and human-approved outreach draft endpoints.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[signals.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_22
+#graphify/rationale #graphify/EXTRACTED #community/Community_79

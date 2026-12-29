@@ -1,19 +1,17 @@
 ---
-source_file: "apps/api/app/workflows/territory_query.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 28"
-location: "L59"
+community: "Community 11"
+location: "L737"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_11
 ---
 
 # TerritoryRankedRow
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[_rank_accounts()]] - `calls` [EXTRACTED]
-- [[territory_query.py]] - `contains` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_11

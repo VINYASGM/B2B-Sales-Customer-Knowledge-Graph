@@ -1,20 +1,19 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "code"
-community: "Community 32"
+community: "Community 23"
 location: "L1818"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_23
 ---
 
 # build_signals()
 
 ## Connections
-- [[EpistemicKind_1]] - `uses` [INFERRED]
-- [[SignalItem_1]] - `uses` [INFERRED]
-- [[main()_3]] - `calls` [EXTRACTED]
+- [[SignalItem_7]] - `references` [EXTRACTED]
+- [[main()_16]] - `calls` [EXTRACTED]
 - [[seed-showcase.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_23

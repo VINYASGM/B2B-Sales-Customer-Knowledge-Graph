@@ -1,29 +1,28 @@
 ---
 type: community
-cohesion: 0.18
-members: 14
+cohesion: 0.27
+members: 13
 ---
 
 # Community 75
 
-**Cohesion:** 0.18 - loosely connected
-**Members:** 14 nodes
+**Cohesion:** 0.27 - loosely connected
+**Members:** 13 nodes
 
 ## Members
-- [[Phase A1 RED tests health liveness, ready dependency probe, and migrate.sh…]] - rationale - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[_db_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[_db_ok()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[_ok()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[_tei_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[_tei_ok()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[asyncio_12]] - code
-- [[test_health_remains_lightweight_liveness_when_dependencies_fail()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[test_migrate_script_and_compose_service_contract()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[test_readiness_and_migrations.py]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[test_ready_returns_200_only_when_postgres_and_tei_are_healthy()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[test_ready_returns_503_with_diagnostics_when_postgres_unreachable()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
-- [[test_ready_returns_503_with_diagnostics_when_tei_unreachable()]] - code - apps/api/tests/unit/test_readiness_and_migrations.py
+- [[Temporary in-memory functional workflow tests for Phase 5 end-to-end customer jo]] - rationale - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[TestClient_1]] - code
+- [[_make_disposable_client()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_bitemporal_as_of_filtering()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_bug1_aether_and_demo_accounts_ingested_and_accessible()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_bug2_onboarding_edited_payload_updates_record_and_rejects_empty()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_dynamic_matching_conflict_detection_and_non_matching_records()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_empty_database_state_returns_empty_lists_and_zero_health()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_invalid_customer_rejection_preserves_empty_repo()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_phase5_customer_workflows.py]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_possible_match_merge_rollback_and_audit_history()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_territory_query_contract_returns_chips_and_results()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
+- [[test_valid_customer_ingestion_normalizes_and_builds_4tier_graph()]] - code - apps/api/tests/unit/test_phase5_customer_workflows.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,14 +32,10 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 8]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 55]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 19]]
 
 ## Top bridge nodes
-- [[test_readiness_and_migrations.py]] - degree 11, connects to 4 communities
-- [[test_ready_returns_503_with_diagnostics_when_postgres_unreachable()]] - degree 5, connects to 1 community
-- [[test_ready_returns_503_with_diagnostics_when_tei_unreachable()]] - degree 5, connects to 1 community
-- [[test_health_remains_lightweight_liveness_when_dependencies_fail()]] - degree 4, connects to 1 community
-- [[test_ready_returns_200_only_when_postgres_and_tei_are_healthy()]] - degree 4, connects to 1 community
+- [[_make_disposable_client()]] - degree 13, connects to 2 communities
+- [[test_phase5_customer_workflows.py]] - degree 12, connects to 1 community

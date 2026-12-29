@@ -1,20 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 9"
+type: "code"
+community: "Community 62"
 location: "L18"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_62
 ---
 
 # @xyflow/react
 
 ## Connections
-- [[@xyflowreact@12.9.2]] - `declares` [EXTRACTED]
-- [[GlobalGraphCanvas.tsx]] - `imports_from` [EXTRACTED]
-- [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[@xyflowreact_1]] - `imports` [EXTRACTED]
+- [[dependencies]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_62

@@ -15,8 +15,6 @@ tags:
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[AuthCallbackInner()]] - `contains` [EXTRACTED]
 - [[AuthCallbackPage()]] - `contains` [EXTRACTED]
-- [[next]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

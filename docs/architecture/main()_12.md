@@ -1,21 +1,18 @@
 ---
-source_file: "scripts/score-skill-benchmark.js"
+source_file: "scripts/generate_synthetic_b2b_data.py"
 type: "code"
-community: "Community 68"
-location: "L252"
+community: "Community 90"
+location: "L728"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_68
+  - community/Community_90
 ---
 
 # main()
 
 ## Connections
-- [[extractTranscriptForJudge()]] - `calls` [EXTRACTED]
-- [[runSelfTest()]] - `calls` [EXTRACTED]
-- [[score-skill-benchmark.js]] - `contains` [EXTRACTED]
-- [[scoreResults()]] - `calls` [EXTRACTED]
-- [[validateBenchmark()]] - `calls` [EXTRACTED]
+- [[build_bundle()]] - `calls` [EXTRACTED]
+- [[generate_synthetic_b2b_data.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_68
+#graphify/code #graphify/EXTRACTED #community/Community_90

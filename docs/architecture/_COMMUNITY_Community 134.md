@@ -1,17 +1,18 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.67
+members: 3
 ---
 
 # Community 134
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.67 - moderately connected
+**Members:** 3 nodes
 
 ## Members
-- [[01-init-roles.sh]] - code - deploy/postgres/01-init-roles.sh
-- [[01-init-roles.sh script]] - code - deploy/postgres/01-init-roles.sh
+- [[0001_initial_schema_and_rls.py]] - code - apps/api/alembic/versions/0001_initial_schema_and_rls.py
+- [[downgrade()]] - code - apps/api/alembic/versions/0001_initial_schema_and_rls.py
+- [[upgrade()]] - code - apps/api/alembic/versions/0001_initial_schema_and_rls.py
 
 ## Live Query (requires Dataview plugin)
 

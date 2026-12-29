@@ -1,25 +1,23 @@
 ---
 source_file: "apps/web/src/components/ScopedGraphExplorer.tsx"
 type: "code"
-community: "Community 9"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # ScopedGraphExplorer.tsx
 
 ## Connections
-- [[@tanstackreact-table]] - `imports_from` [EXTRACTED]
-- [[@xyflowreact]] - `imports_from` [EXTRACTED]
 - [[ADR-0008]] - `cites` [EXTRACTED]
 - [[ADR-0015]] - `cites` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports_from` [EXTRACTED]
 - [[EDGE_LABELS]] - `contains` [EXTRACTED]
-- [[GraphEdgeData]] - `imports` [EXTRACTED]
-- [[GraphNodeData]] - `imports` [EXTRACTED]
+- [[GraphEdgeData_3]] - `imports` [EXTRACTED]
+- [[GraphNodeData_3]] - `imports` [EXTRACTED]
 - [[LiquidSegmentedControl()]] - `imports` [EXTRACTED]
 - [[LiquidSegmentedControl.tsx]] - `imports_from` [EXTRACTED]
 - [[ScopedGraphExplorer()]] - `contains` [EXTRACTED]
@@ -43,7 +41,6 @@ tags:
 - [[getEdgeStrokeStyle()]] - `imports` [EXTRACTED]
 - [[getNodeBorderColor()]] - `imports` [EXTRACTED]
 - [[layouts.ts]] - `imports_from` [EXTRACTED]
-- [[react]] - `imports_from` [EXTRACTED]
 - [[useAppStore()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

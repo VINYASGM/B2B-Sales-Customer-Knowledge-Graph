@@ -1,18 +1,18 @@
 ---
 source_file: "apps/web/package.json"
-type: "concept"
-community: "Community 16"
+type: "code"
+community: "Community 161"
 location: "L28"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_161
 ---
 
 # @types/d3-force
 
 ## Connections
-- [[@typesd3-force@3.0.10]] - `declares` [EXTRACTED]
-- [[webpackage.json]] - `imports` [EXTRACTED]
+- [[@typesd3-force_1]] - `imports` [EXTRACTED]
+- [[devDependencies]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_161

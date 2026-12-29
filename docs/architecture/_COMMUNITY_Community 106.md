@@ -1,25 +1,23 @@
 ---
 type: community
-cohesion: 0.20
-members: 10
+cohesion: 0.29
+members: 8
 ---
 
 # Community 106
 
-**Cohesion:** 0.20 - loosely connected
-**Members:** 10 nodes
+**Cohesion:** 0.29 - loosely connected
+**Members:** 8 nodes
 
 ## Members
-- [[AIRGAPPED_MODE]] - code - .github/workflows/ci.yml
-- [[AUDIT_HMAC_SECRET]] - code - .github/workflows/ci.yml
-- [[DATABASE_URL]] - code - .github/workflows/ci.yml
-- [[ENVIRONMENT]] - code - .github/workflows/ci.yml
-- [[MIGRATION_DATABASE_URL]] - code - .github/workflows/ci.yml
-- [[TEST_POSTGRES_URL]] - code - .github/workflows/ci.yml
-- [[env]] - code - .github/workflows/ci.yml
-- [[name_2]] - code - .github/workflows/ci.yml
-- [[postgres-integration-and-evals]] - code - .github/workflows/ci.yml
-- [[runs-on_1]] - code - .github/workflows/ci.yml
+- [[.list_events()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[.record()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[.semantic_search()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[AuditEvent_2]] - code
+- [[Execute async DB call from synchronous GraphRepository protocol methods.]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[SemanticSearchHit_1]] - code
+- [[T]] - code
+- [[_run_sync()]] - code - apps/api/app/graph/postgres_repo.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -29,10 +27,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 105]]
-- 1 edge to [[_COMMUNITY_Community 93]]
-- 1 edge to [[_COMMUNITY_Community 86]]
-- 1 edge to [[_COMMUNITY_Community 113]]
+- 2 edges to [[_COMMUNITY_Community 70]]
+- 2 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 16]]
+- 1 edge to [[_COMMUNITY_Community 96]]
 
 ## Top bridge nodes
-- [[postgres-integration-and-evals]] - degree 7, connects to 4 communities
+- [[_run_sync()]] - degree 8, connects to 2 communities
+- [[.semantic_search()_1]] - degree 5, connects to 2 communities
+- [[.list_events()_1]] - degree 3, connects to 1 community
+- [[.record()_1]] - degree 3, connects to 1 community

@@ -1,27 +1,27 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 27"
+community: "Community 17"
 location: "L274"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_17
 ---
 
 # EpisodeStore
 
 ## Connections
-- [[dot-__init__()_41]] - `references` [EXTRACTED]
-- [[dot-exists()]] - `method` [EXTRACTED]
-- [[dot-get_latest_by_source_record()]] - `method` [EXTRACTED]
-- [[dot-insert_if_absent()]] - `method` [EXTRACTED]
-- [[dot-list_by_source()]] - `method` [EXTRACTED]
+- [[.__init__()_26]] - `references` [EXTRACTED]
+- [[.exists()]] - `method` [EXTRACTED]
+- [[.get_latest_by_source_record()]] - `method` [EXTRACTED]
+- [[.insert_if_absent()]] - `method` [EXTRACTED]
+- [[.list_by_source()]] - `method` [EXTRACTED]
 - [[Idempotent persistence interface for immutable `RawEpisode` records.]] - `rationale_for` [EXTRACTED]
+- [[InMemoryEpisodeStore]] - `uses` [INFERRED]
 - [[IngestionPipeline]] - `uses` [INFERRED]
-- [[Protocol]] - `inherits` [EXTRACTED]
-- [[ingestion__init__.py]] - `imports` [EXTRACTED]
+- [[PostgresEpisodeRepository]] - `uses` [INFERRED]
+- [[Protocol_2]] - `inherits` [EXTRACTED]
 - [[models.py]] - `contains` [EXTRACTED]
-- [[pipeline.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_17

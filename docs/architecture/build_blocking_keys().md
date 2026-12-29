@@ -1,38 +1,39 @@
 ---
 source_file: "apps/api/app/er/blocking.py"
 type: "code"
-community: "Community 12"
-location: "L271"
+community: "Community 38"
+location: "L272"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_12
+  - graphify/INFERRED
+  - community/Community_38
 ---
 
 # build_blocking_keys()
 
 ## Connections
-- [[dot-__init__()_16]] - `calls` [EXTRACTED]
-- [[dot-is_shared_ip()]] - `calls` [INFERRED]
-- [[dot-test_generic_webmail_and_shared_role_email_never_auto_merge()]] - `calls` [EXTRACTED]
+- [[.is_hub_domain()]] - `calls` [EXTRACTED]
+- [[.is_non_identifying_email()]] - `calls` [EXTRACTED]
+- [[.is_shared_ip()]] - `calls` [EXTRACTED]
+- [[.test_generic_webmail_and_shared_role_email_never_auto_merge()]] - `calls` [INFERRED]
 - [[Compute typed deterministic & trigram blocking keys, excluding supernode hubs.]] - `rationale_for` [EXTRACTED]
 - [[EntityRecord]] - `references` [EXTRACTED]
 - [[SharedEmailBlacklist]] - `references` [EXTRACTED]
 - [[SharedIpRegistry]] - `references` [EXTRACTED]
 - [[_name_trigrams()]] - `calls` [EXTRACTED]
 - [[blocking.py]] - `contains` [EXTRACTED]
-- [[canonicalize_company_name()]] - `calls` [EXTRACTED]
-- [[er__init__.py]] - `imports` [EXTRACTED]
-- [[extract_email_domain()]] - `calls` [EXTRACTED]
+- [[canonicalize_company_name()]] - `calls` [INFERRED]
+- [[extract_email_domain()]] - `calls` [INFERRED]
 - [[generate_candidate_pairs()]] - `calls` [EXTRACTED]
-- [[normalize_address()]] - `calls` [EXTRACTED]
-- [[normalize_email()]] - `calls` [EXTRACTED]
-- [[normalize_indian_phone()]] - `calls` [EXTRACTED]
-- [[normalize_indian_pin()]] - `calls` [EXTRACTED]
-- [[normalize_ip()]] - `calls` [EXTRACTED]
-- [[parse_cin()]] - `calls` [EXTRACTED]
-- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
-- [[validate_gstin()]] - `calls` [EXTRACTED]
-- [[validate_pan()]] - `calls` [EXTRACTED]
+- [[normalize_address()]] - `calls` [INFERRED]
+- [[normalize_email()]] - `calls` [INFERRED]
+- [[normalize_indian_phone()]] - `calls` [INFERRED]
+- [[normalize_indian_pin()]] - `calls` [INFERRED]
+- [[normalize_ip()]] - `calls` [INFERRED]
+- [[parse_cin()]] - `calls` [INFERRED]
+- [[phonetic_company_key()]] - `calls` [INFERRED]
+- [[test_phonetic_blocking_and_distinct_brand_false_merge_guard()]] - `calls` [INFERRED]
+- [[validate_gstin()]] - `calls` [INFERRED]
+- [[validate_pan()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_12
+#graphify/code #graphify/INFERRED #community/Community_38

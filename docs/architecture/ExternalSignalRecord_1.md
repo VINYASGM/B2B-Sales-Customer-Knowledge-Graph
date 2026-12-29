@@ -1,23 +1,17 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/web/src/types/domain.ts"
 type: "code"
-community: "Community 7"
-location: "L533"
+community: "Community 11"
+location: "L598"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_11
 ---
 
 # ExternalSignalRecord
 
 ## Connections
-- [[CamelModel]] - `inherits` [EXTRACTED]
-- [[_enrich_accounts_with_synthetic()]] - `uses` [INFERRED]
-- [[contracts.py]] - `contains` [EXTRACTED]
-- [[ingest_incremental_events()]] - `uses` [INFERRED]
-- [[main()_3]] - `uses` [INFERRED]
-- [[onboarding.py]] - `imports` [EXTRACTED]
-- [[seed.py]] - `imports` [EXTRACTED]
+- [[domain.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_11

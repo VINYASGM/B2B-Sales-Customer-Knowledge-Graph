@@ -1,28 +1,26 @@
 ---
 type: community
 cohesion: 0.18
-members: 13
+members: 11
 ---
 
 # Community 85
 
 **Cohesion:** 0.18 - loosely connected
-**Members:** 13 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[CKG_APP_PASSWORD]] - code - deploy/docker-compose.yml
-- [[CKG_APP_USER]] - code - deploy/docker-compose.yml
-- [[POSTGRES_DB]] - code - deploy/docker-compose.yml
-- [[POSTGRES_PASSWORD]] - code - deploy/docker-compose.yml
-- [[POSTGRES_USER]] - code - deploy/docker-compose.yml
-- [[container_name_7]] - code - deploy/docker-compose.yml
-- [[environment_8]] - code - deploy/docker-compose.yml
-- [[environment_9]] - code - deploy/docker-compose.yml
-- [[image_4]] - code - deploy/docker-compose.yml
-- [[keycloak-db_1]] - code - deploy/docker-compose.yml
-- [[networks_8]] - code - deploy/docker-compose.yml
-- [[restart_7]] - code - deploy/docker-compose.yml
-- [[volumes_6]] - code - deploy/docker-compose.yml
+- [[Compute official GSTN Mod-36 check digit over the first 14 alphanumeric characte]] - rationale - apps/api/app/er/normalizer.py
+- [[GSTINResult]] - code - apps/api/app/er/normalizer.py
+- [[Phase 12 tests deterministic synthetic B2B commerce, session, device, signal &]] - rationale - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[Return the embedded 10-char PAN from a valid GSTIN, or None if invalid.]] - rationale - apps/api/app/er/normalizer.py
+- [[Validate and parse a 15-character GSTIN, extracting state code, legacy warnings,]] - rationale - apps/api/app/er/normalizer.py
+- [[compute_gstin_check_digit()]] - code - apps/api/app/er/normalizer.py
+- [[extract_pan_from_gstin()]] - code - apps/api/app/er/normalizer.py
+- [[test_phase12_synthetic_data.py]] - code - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[test_synthetic_bundle_counts_and_field_completeness()]] - code - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[test_synthetic_generator_is_deterministic()]] - code - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[validate_gstin()]] - code - apps/api/app/er/normalizer.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,10 +30,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 59]]
-- 1 edge to [[_COMMUNITY_Community 84]]
-- 1 edge to [[_COMMUNITY_Community 98]]
+- 4 edges to [[_COMMUNITY_Community 26]]
+- 2 edges to [[_COMMUNITY_Community 48]]
+- 1 edge to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 39]]
+- 1 edge to [[_COMMUNITY_Community 87]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 101]]
 
 ## Top bridge nodes
-- [[keycloak-db_1]] - degree 9, connects to 3 communities
-- [[environment_9]] - degree 6, connects to 1 community
+- [[validate_gstin()]] - degree 12, connects to 6 communities
+- [[compute_gstin_check_digit()]] - degree 4, connects to 2 communities
+- [[extract_pan_from_gstin()]] - degree 3, connects to 1 community
+- [[GSTINResult]] - degree 2, connects to 1 community

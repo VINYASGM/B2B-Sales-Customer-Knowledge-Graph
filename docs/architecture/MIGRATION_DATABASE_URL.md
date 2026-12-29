@@ -1,17 +1,17 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: "deploy/scripts/migrate.sh"
 type: "code"
-community: "Community 106"
-location: "L80"
+community: "Community 148"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_106
+  - community/Community_148
 ---
 
 # MIGRATION_DATABASE_URL
 
 ## Connections
-- [[env]] - `contains` [EXTRACTED]
+- [[migrate.sh]] - `defines` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_106
+#graphify/code #graphify/EXTRACTED #community/Community_148

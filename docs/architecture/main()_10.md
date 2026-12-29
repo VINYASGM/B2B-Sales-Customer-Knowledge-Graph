@@ -1,17 +1,18 @@
 ---
-source_file: ".antigravity/scripts/knowledge-injector.js"
+source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 53"
-location: "L16"
+community: "Community 89"
+location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_89
 ---
 
 # main()
 
 ## Connections
-- [[knowledge-injector.js]] - `contains` [EXTRACTED]
+- [[audit-skills.js]] - `contains` [EXTRACTED]
+- [[runStaticAudit()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_89

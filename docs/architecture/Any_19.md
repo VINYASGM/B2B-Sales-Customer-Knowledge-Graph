@@ -1,19 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 43"
+community: "Community 72"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_72
 ---
 
 # Any
 
 ## Connections
-- [[defer_job_in_session()]] - `references` [EXTRACTED]
-- [[enqueue_cascade_unmerge_invalidation()]] - `references` [EXTRACTED]
-- [[enqueue_entity_resolution()]] - `references` [EXTRACTED]
-- [[enqueue_ingest_episode_batch()]] - `references` [EXTRACTED]
+- [[format_sse_event()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_72

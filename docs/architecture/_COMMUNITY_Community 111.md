@@ -1,23 +1,23 @@
 ---
 type: community
-cohesion: 0.29
+cohesion: 0.39
 members: 8
 ---
 
 # Community 111
 
-**Cohesion:** 0.29 - loosely connected
+**Cohesion:** 0.39 - loosely connected
 **Members:** 8 nodes
 
 ## Members
-- [[Any_3]] - code
-- [[Phase D1 RED tests structlog JSON correlation IDs, PII redaction, and…]] - rationale - apps/api/tests/unit/test_observability.py
-- [[Structlog processor redacting secret and PII fields before JSON serialization.]] - rationale - apps/api/app/core/observability.py
-- [[asyncio_2]] - code
-- [[redact_sensitive_fields()]] - code - apps/api/app/core/observability.py
-- [[test_observability.py]] - code - apps/api/tests/unit/test_observability.py
-- [[test_pii_and_secret_redaction_processor()]] - code - apps/api/tests/unit/test_observability.py
-- [[test_request_id_propagation_and_prometheus_metrics_endpoint()]] - code - apps/api/tests/unit/test_observability.py
+- [[Rolescope boundary tests for first-party browser tokens.]] - rationale - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[TestClient_3]] - code
+- [[_setup()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[test_phase9_role_scope_boundary.py]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[test_rep_can_approve_draft_with_read_scope_but_viewer_cannot_even_with_privileged_scope()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[test_steward_role_is_sufficient_without_privileged_scope_and_roles_propagate()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[test_unknown_roles_are_filtered_and_missing_roles_default_to_viewer()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
+- [[test_viewer_cannot_exercise_privileged_scopes_even_when_token_contains_them()]] - code - apps/api/tests/unit/test_phase9_role_scope_boundary.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -27,12 +27,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 8]]
-- 1 edge to [[_COMMUNITY_Community 72]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 55]]
+- 3 edges to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 84]]
+- 1 edge to [[_COMMUNITY_Community 43]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 19]]
 
 ## Top bridge nodes
-- [[test_observability.py]] - degree 8, connects to 3 communities
-- [[redact_sensitive_fields()]] - degree 6, connects to 2 communities
-- [[test_request_id_propagation_and_prometheus_metrics_endpoint()]] - degree 3, connects to 1 community
+- [[_setup()]] - degree 11, connects to 4 communities
+- [[test_phase9_role_scope_boundary.py]] - degree 7, connects to 1 community
+- [[test_steward_role_is_sufficient_without_privileged_scope_and_roles_propagate()]] - degree 3, connects to 1 community

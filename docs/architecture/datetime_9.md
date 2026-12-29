@@ -1,18 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 39"
+community: "Community 3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_3
 ---
 
 # datetime
 
 ## Connections
-- [[_days_since()]] - `references` [EXTRACTED]
-- [[infer_account_next_needs()]] - `references` [EXTRACTED]
-- [[next_need_signals.py]] - `imports_from` [EXTRACTED]
+- [[.build_brief()]] - `references` [EXTRACTED]
+- [[_build_public_projects()]] - `references` [EXTRACTED]
+- [[account_brief.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_3

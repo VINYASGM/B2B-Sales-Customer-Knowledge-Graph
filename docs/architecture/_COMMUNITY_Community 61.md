@@ -1,33 +1,33 @@
 ---
 type: community
-cohesion: 0.21
+cohesion: 0.20
 members: 18
 ---
 
 # Community 61
 
-**Cohesion:** 0.21 - loosely connected
+**Cohesion:** 0.20 - loosely connected
 **Members:** 18 nodes
 
 ## Members
-- [[AIRGAPPED_MODE_1]] - code - deploy/docker-compose.yml
-- [[AUDIT_HMAC_SECRET_1]] - code - deploy/docker-compose.yml
-- [[CKG_STORAGE_BACKEND]] - code - deploy/docker-compose.yml
-- [[DATABASE_URL_1]] - code - deploy/docker-compose.yml
-- [[ENVIRONMENT_2]] - code - deploy/docker-compose.yml
-- [[LLM_PROVIDER]] - code - deploy/docker-compose.yml
-- [[LLM_REGION]] - code - deploy/docker-compose.yml
-- [[MIGRATION_DATABASE_URL_2]] - code - deploy/docker-compose.yml
-- [[OIDC_AUDIENCE]] - code - deploy/docker-compose.yml
-- [[OIDC_DEV_STUB_ENABLED]] - code - deploy/docker-compose.yml
-- [[OIDC_ISSUER]] - code - deploy/docker-compose.yml
-- [[OIDC_JWKS_URL]] - code - deploy/docker-compose.yml
-- [[PUBLIC_ORIGIN]] - code - deploy/docker-compose.yml
-- [[TEI_BASE_URL]] - code - deploy/docker-compose.yml
-- [[TEI_EMBEDDING_DIMS]] - code - deploy/docker-compose.yml
-- [[environment_1]] - code - deploy/docker-compose.yml
-- [[environment_3]] - code - deploy/docker-compose.yml
-- [[environment_4]] - code - deploy/docker-compose.yml
+- [[.test_task_handlers_execute_end_to_end()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[Any_21]] - code
+- [[Ensure current + next month security_audit_logs partitions and archivedrop expi]] - rationale - apps/api/app/workers/tasks.py
+- [[Execute smart blocking, hybrid scoring, auto-merge, and possible_match queueing.]] - rationale - apps/api/app/workers/tasks.py
+- [[Ingest a batch of raw source records idempotently as SHA-256 RawEpisode payloads]] - rationale - apps/api/app/workers/tasks.py
+- [[Invalidate version-bound downstream artifacts after a merge or unmergesplit (FR]] - rationale - apps/api/app/workers/tasks.py
+- [[Procrastinate transactional task definitions for ingestion, ER, and unmerge casc]] - rationale - apps/api/app/workers/tasks.py
+- [[Run incremental connector sync with replay fallback in air-gapped mode and stale]] - rationale - apps/api/app/workers/tasks.py
+- [[_extract_record_timestamp()]] - code - apps/api/app/workers/tasks.py
+- [[_parse_cursor_timestamp()]] - code - apps/api/app/workers/tasks.py
+- [[_validate_audit_partition_name()]] - code - apps/api/app/workers/tasks.py
+- [[cascade_unmerge_invalidation()]] - code - apps/api/app/workers/tasks.py
+- [[datetime_8]] - code
+- [[ingest_episode_batch()]] - code - apps/api/app/workers/tasks.py
+- [[maintain_audit_partitions()]] - code - apps/api/app/workers/tasks.py
+- [[run_entity_resolution()]] - code - apps/api/app/workers/tasks.py
+- [[sync_connector()]] - code - apps/api/app/workers/tasks.py
+- [[tasks.py]] - code - apps/api/app/workers/tasks.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -37,11 +37,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 122]]
-- 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 84]]
+- 4 edges to [[_COMMUNITY_Community 125]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 2 edges to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 48]]
+- 1 edge to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 54]]
+- 1 edge to [[_COMMUNITY_Community 50]]
+- 1 edge to [[_COMMUNITY_Community 87]]
+- 1 edge to [[_COMMUNITY_Community 65]]
 
 ## Top bridge nodes
-- [[environment_1]] - degree 16, connects to 1 community
-- [[environment_4]] - degree 12, connects to 1 community
-- [[environment_3]] - degree 7, connects to 1 community
+- [[sync_connector()]] - degree 9, connects to 3 communities
+- [[run_entity_resolution()]] - degree 8, connects to 3 communities
+- [[.test_task_handlers_execute_end_to_end()]] - degree 6, connects to 3 communities
+- [[ingest_episode_batch()]] - degree 7, connects to 2 communities
+- [[tasks.py]] - degree 12, connects to 1 community

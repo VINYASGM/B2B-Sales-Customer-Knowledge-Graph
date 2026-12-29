@@ -1,17 +1,18 @@
 ---
 type: community
-cohesion: 1.00
-members: 2
+cohesion: 0.67
+members: 3
 ---
 
 # Community 135
 
-**Cohesion:** 1.00 - tightly connected
-**Members:** 2 nodes
+**Cohesion:** 0.67 - moderately connected
+**Members:** 3 nodes
 
 ## Members
-- [[backup-postgres.sh]] - code - deploy/scripts/backup-postgres.sh
-- [[backup-postgres.sh script]] - code - deploy/scripts/backup-postgres.sh
+- [[0002_audit_partition_helper.py]] - code - apps/api/alembic/versions/0002_audit_partition_helper.py
+- [[downgrade()_1]] - code - apps/api/alembic/versions/0002_audit_partition_helper.py
+- [[upgrade()_1]] - code - apps/api/alembic/versions/0002_audit_partition_helper.py
 
 ## Live Query (requires Dataview plugin)
 

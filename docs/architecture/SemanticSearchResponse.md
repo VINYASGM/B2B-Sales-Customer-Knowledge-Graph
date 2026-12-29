@@ -1,19 +1,25 @@
 ---
-source_file: "apps/web/src/types/domain.ts"
+source_file: "apps/api/app/routers/accounts.py"
 type: "code"
-community: "Community 0"
-location: "L990"
+community: "Community 20"
+location: "L63"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_0
+  - graphify/INFERRED
+  - community/Community_20
 ---
 
 # SemanticSearchResponse
 
 ## Connections
-- [[dot-semanticSearch()]] - `references` [EXTRACTED]
-- [[client.ts]] - `imports` [EXTRACTED]
-- [[domain.ts]] - `contains` [EXTRACTED]
+- [[AccountBriefWorkflow]] - `uses` [INFERRED]
+- [[AuthContext]] - `uses` [INFERRED]
+- [[CamelModel]] - `uses` [INFERRED]
+- [[EmbeddingDimensionError]] - `uses` [INFERRED]
+- [[InMemoryCollaborationStore]] - `uses` [INFERRED]
+- [[PostgresCollaborationStore]] - `uses` [INFERRED]
+- [[SemanticSearchHit]] - `uses` [INFERRED]
+- [[accounts.py]] - `contains` [EXTRACTED]
+- [[semantic_search_accounts()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/INFERRED #community/Community_20

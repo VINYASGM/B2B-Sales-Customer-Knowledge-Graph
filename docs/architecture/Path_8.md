@@ -1,17 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 24"
+community: "Community 22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_22
 ---
 
 # Path
 
 ## Connections
-- [[infer_format()]] - `references` [EXTRACTED]
-- [[parse_shadow_file()]] - `references` [EXTRACTED]
+- [[.__init__()_18]] - `references` [EXTRACTED]
+- [[._load_fixture_file()]] - `references` [EXTRACTED]
+- [[.fetch_raw_records()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_22

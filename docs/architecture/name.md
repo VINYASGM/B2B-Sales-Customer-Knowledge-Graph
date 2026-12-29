@@ -1,17 +1,17 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: ".agents/settings.json"
 type: "code"
-community: "Community 105"
-location: "L119"
+community: "Community 35"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_105
+  - community/Community_35
 ---
 
 # name
 
 ## Connections
-- [[compose-check]] - `contains` [EXTRACTED]
+- [[.agentssettings.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_105
+#graphify/code #graphify/EXTRACTED #community/Community_35

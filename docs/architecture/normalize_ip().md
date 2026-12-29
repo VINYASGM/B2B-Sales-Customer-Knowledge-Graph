@@ -1,31 +1,27 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 19"
-location: "L482"
+community: "Community 38"
+location: "L884"
 tags:
   - graphify/code
-  - graphify/EXTRACTED
-  - community/Community_19
+  - graphify/INFERRED
+  - community/Community_38
 ---
 
 # normalize_ip()
 
 ## Connections
-- [[dot-__init__()_17]] - `calls` [EXTRACTED]
-- [[dot-is_shared_ip()]] - `calls` [EXTRACTED]
-- [[dot-mark_shared()]] - `calls` [EXTRACTED]
-- [[dot-observe()]] - `calls` [EXTRACTED]
-- [[dot-score_pair()]] - `calls` [EXTRACTED]
+- [[.__init__()_8]] - `calls` [INFERRED]
+- [[.is_shared_ip()]] - `calls` [INFERRED]
+- [[.mark_shared()]] - `calls` [INFERRED]
+- [[.observe()]] - `calls` [INFERRED]
+- [[.score_pair()]] - `calls` [INFERRED]
 - [[Canonicalize IPv4IPv6 (unwrapping IPv4-mapped IPv6) via stdlib ipaddress.]] - `rationale_for` [EXTRACTED]
-- [[blocking.py]] - `imports` [EXTRACTED]
-- [[build_blocking_keys()]] - `calls` [EXTRACTED]
-- [[generate_candidate_pairs()]] - `calls` [EXTRACTED]
-- [[ipaddress]] - `calls` [EXTRACTED]
+- [[build_blocking_keys()]] - `calls` [INFERRED]
+- [[generate_candidate_pairs()]] - `calls` [INFERRED]
 - [[is_private_or_nat_ip()]] - `calls` [EXTRACTED]
-- [[matcher.py]] - `imports` [EXTRACTED]
 - [[normalizer.py]] - `contains` [EXTRACTED]
-- [[test_address_pin_and_ip_normalizers()]] - `calls` [EXTRACTED]
-- [[test_phase12_er_address_ip.py]] - `imports` [EXTRACTED]
+- [[test_address_pin_and_ip_normalizers()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/INFERRED #community/Community_38
