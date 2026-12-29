@@ -42,6 +42,13 @@ def create_worker_app():
     )
 
 
+def __getattr__(name: str):
+    """Lazily expose a Procrastinate `App` instance for CLI `--app=app.workers.runner.app`."""
+    if name == "app":
+        return create_worker_app()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 async def main() -> None:
     app = create_worker_app()
     async with app.open_async():

@@ -32,7 +32,7 @@ PY
 
 if [[ "$SCHEMA_EXISTS" != "yes" ]]; then
   echo "Applying Procrastinate schema..."
-  DATABASE_URL="$MIGRATION_URL" uv run procrastinate --app=app.workers.runner.create_worker_app schema --apply
+  DATABASE_URL="$MIGRATION_URL" uv run python -m procrastinate --app=app.workers.runner.app schema --apply
 else
   echo "Procrastinate schema already present."
 fi

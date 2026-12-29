@@ -109,7 +109,7 @@ jobs:
       - name: Run Alembic migrations and Procrastinate schema
         run: |
           uv run alembic upgrade head
-          DATABASE_URL="$MIGRATION_DATABASE_URL" uv run procrastinate --app=app.workers.runner.create_worker_app schema --apply
+          DATABASE_URL="$MIGRATION_DATABASE_URL" uv run python -m procrastinate --app=app.workers.runner.app schema --apply
       - name: Run PostgreSQL 17 integration tests
         run: uv run pytest tests/integration -q
       - name: Run Gold Eval precision/recall gate

@@ -84,9 +84,17 @@ def test_migrate_script_and_compose_service_contract() -> None:
     assert "set -euo pipefail" in src
     assert "alembic upgrade head" in src
     assert "procrastinate" in src
-    assert "app.workers.runner.create_worker_app" in src
+    assert "python -m procrastinate --app=app.workers.runner.app" in src
     assert "schema --apply" in src
     assert "|| true" not in src
+
+    # Regression: Procrastinate CLI loader requires an App instance (not a factory function).
+    import procrastinate
+    from procrastinate.connector import BaseAsyncConnector
+
+    loaded = procrastinate.App.from_path("app.workers.runner.app")
+    assert isinstance(loaded, procrastinate.App)
+    assert isinstance(loaded.connector, BaseAsyncConnector)
 
     compose = COMPOSE_FILE.read_text(encoding="utf-8")
     assert "  migrate:" in compose
