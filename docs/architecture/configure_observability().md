@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/observability.py"
 type: "code"
-community: "Community 3"
+community: "Community 8"
 location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_8
 ---
 
 # configure_observability()
@@ -19,4 +19,4 @@ tags:
 - [[redact_sensitive_fields()]] - `indirect_call` [INFERRED]
 - [[structlog]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_8

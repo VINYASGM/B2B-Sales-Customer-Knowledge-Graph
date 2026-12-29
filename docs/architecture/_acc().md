@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_extensions.py"
 type: "code"
-community: "Community 13"
-location: "L22"
+community: "Community 6"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # _acc()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AccountRecord_1]] - `calls` [EXTRACTED]
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[CheckCoverageState]] - `uses` [INFERRED]
+- [[CheckCoverageState_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `uses` [INFERRED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
 - [[CoverageCheck]] - `calls` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[test_phase6_extensions.py]] - `contains` [EXTRACTED]
 - [[test_territory_simulator_models_reassignment_and_overload()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

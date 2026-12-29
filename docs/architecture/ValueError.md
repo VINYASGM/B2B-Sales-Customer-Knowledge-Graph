@@ -1,17 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 1"
+community: "Community 24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_24
 ---
 
 # ValueError
 
 ## Connections
-- [[AirgapViolationError]] - `inherits` [EXTRACTED]
-- [[EmbeddingDimensionError]] - `inherits` [EXTRACTED]
+- [[IngestionValidationError]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_24

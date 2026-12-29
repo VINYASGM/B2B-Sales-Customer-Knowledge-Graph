@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 23"
+community: "Community 27"
 location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_27
 ---
 
 # RawEpisode
@@ -19,15 +19,15 @@ tags:
 - [[dot-build_episodes()]] - `references` [EXTRACTED]
 - [[dot-create()]] - `method` [EXTRACTED]
 - [[dot-evaluate_batch()]] - `references` [EXTRACTED]
-- [[dot-get_latest_by_source_record()_1]] - `references` [EXTRACTED]
 - [[dot-get_latest_by_source_record()]] - `references` [EXTRACTED]
+- [[dot-get_latest_by_source_record()_1]] - `references` [EXTRACTED]
 - [[dot-idempotency_key()]] - `method` [EXTRACTED]
 - [[dot-ingest_episodes()]] - `references` [EXTRACTED]
-- [[dot-insert_if_absent()_1]] - `references` [EXTRACTED]
 - [[dot-insert_if_absent()]] - `references` [EXTRACTED]
+- [[dot-insert_if_absent()_1]] - `references` [EXTRACTED]
 - [[dot-insert_if_absent()_2]] - `references` [EXTRACTED]
-- [[dot-list_by_source()_1]] - `references` [EXTRACTED]
 - [[dot-list_by_source()]] - `references` [EXTRACTED]
+- [[dot-list_by_source()_1]] - `references` [EXTRACTED]
 - [[dot-seed_baseline()]] - `references` [EXTRACTED]
 - [[dot-to_db_params()]] - `method` [EXTRACTED]
 - [[dot-update()]] - `references` [EXTRACTED]
@@ -54,4 +54,4 @@ tags:
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 - [[test_parse_bom_rfq_message_extracts_identifiers_parts_and_fire_flag()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_27

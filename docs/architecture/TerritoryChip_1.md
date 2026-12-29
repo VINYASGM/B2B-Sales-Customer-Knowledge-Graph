@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 54"
-location: "L444"
+community: "Community 28"
+location: "L685"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_28
 ---
 
 # TerritoryChip
@@ -20,6 +20,7 @@ tags:
 - [[TerritoryQueryResult_1]] - `uses` [INFERRED]
 - [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
 - [[_filter_accounts()]] - `uses` [INFERRED]
+- [[_filters_to_chips()]] - `calls` [EXTRACTED]
 - [[contracts.py]] - `contains` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
 - [[territory.py]] - `imports` [EXTRACTED]
@@ -27,4 +28,4 @@ tags:
 - [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_28

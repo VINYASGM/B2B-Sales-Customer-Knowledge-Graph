@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/audit-skills.js"
+source_file: ".antigravity/scripts/security-guard-hook.js"
 type: "code"
-community: "Community 90"
-location: "L24"
+community: "Community 79"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_79
 ---
 
 # fs
 
 ## Connections
-- [[audit-skills.js]] - `contains` [EXTRACTED]
+- [[security-guard-hook.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_79

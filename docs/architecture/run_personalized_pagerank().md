@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/ppr.py"
 type: "code"
-community: "Community 56"
+community: "Community 6"
 location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_6
 ---
 
 # run_personalized_pagerank()
@@ -24,4 +24,4 @@ tags:
 - [[test_step5_hipporag2_ppr_rls_prefilter_hop_cap_and_25_node_limit()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_6

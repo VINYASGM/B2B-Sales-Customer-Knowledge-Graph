@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/auth.py"
 type: "code"
-community: "Community 20"
+community: "Community 13"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_13
 ---
 
 # .verify_bearer()
@@ -17,4 +17,4 @@ tags:
 - [[LocalDevTokenVerifier]] - `method` [EXTRACTED]
 - [[test_local_dev_verifier_preserves_unrestricted_behavior()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_13

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/account_brief.py"
 type: "code"
-community: "Community 56"
-location: "L43"
+community: "Community 39"
+location: "L76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_39
 ---
 
 # _filter_cited_claims()
@@ -17,4 +17,4 @@ tags:
 - [[ClaimItem_1]] - `uses` [INFERRED]
 - [[account_brief.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_39

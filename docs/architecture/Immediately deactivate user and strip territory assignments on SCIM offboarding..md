@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "rationale"
-community: "Community 41"
-location: "L80"
+community: "Community 46"
+location: "L81"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_46
 ---
 
 # Immediately deactivate user and strip territory assignments on SCIM offboarding.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[dot-deprovision_user()_1]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_41
+#graphify/rationale #graphify/EXTRACTED #community/Community_46

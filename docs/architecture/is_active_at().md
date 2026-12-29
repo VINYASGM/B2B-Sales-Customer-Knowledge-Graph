@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 46"
+community: "Community 49"
 location: "L78"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_46
+  - community/Community_49
 ---
 
 # is_active_at()
@@ -18,4 +18,4 @@ tags:
 - [[bitemporal.py]] - `contains` [EXTRACTED]
 - [[parse_iso_date()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_46
+#graphify/code #graphify/EXTRACTED #community/Community_49

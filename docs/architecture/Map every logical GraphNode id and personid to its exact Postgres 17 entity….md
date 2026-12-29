@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "rationale"
-community: "Community 30"
+community: "Community 32"
 location: "L1614"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_30
+  - community/Community_32
 ---
 
 # Map every logical GraphNode id and person:<id> to its exact Postgres 17 entity…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[build_relational_node_uuid_map()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_30
+#graphify/rationale #graphify/EXTRACTED #community/Community_32

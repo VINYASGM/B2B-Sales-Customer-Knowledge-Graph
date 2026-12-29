@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 6"
+community: "Community 54"
 location: "L216"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_54
 ---
 
 # HubSpot CRM connector (replay + live v3 companies cursor pagination).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[HubSpotConnector]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_6
+#graphify/rationale #graphify/EXTRACTED #community/Community_54

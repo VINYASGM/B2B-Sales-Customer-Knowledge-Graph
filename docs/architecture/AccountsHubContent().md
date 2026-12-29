@@ -17,6 +17,7 @@ tags:
 - [[MonochromeBarCard()]] - `calls` [EXTRACTED]
 - [[MonochromeTrendCard()]] - `calls` [EXTRACTED]
 - [[apppage.tsx]] - `contains` [EXTRACTED]
+- [[matchBadgeFor()]] - `contains` [EXTRACTED]
 - [[runSemanticSearch()]] - `contains` [EXTRACTED]
 - [[updateParams()]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]

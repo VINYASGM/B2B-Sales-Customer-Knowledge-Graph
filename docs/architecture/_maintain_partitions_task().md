@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "code"
-community: "Community 24"
+community: "Community 14"
 location: "L572"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_14
 ---
 
 # _maintain_partitions_task()
@@ -16,4 +16,4 @@ tags:
 - [[build_procrastinate_app()]] - `contains` [EXTRACTED]
 - [[maintain_audit_partitions()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_14

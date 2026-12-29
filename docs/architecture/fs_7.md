@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/security-guard-hook.js"
+source_file: "scripts/score-skill-benchmark.js"
 type: "code"
-community: "Community 80"
-location: "L16"
+community: "Community 68"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/Community_68
 ---
 
 # fs
 
 ## Connections
-- [[security-guard-hook.js]] - `contains` [EXTRACTED]
+- [[score-skill-benchmark.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/Community_68

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L35"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # HierarchyTier
@@ -15,10 +15,11 @@ tags:
 - [[StrEnum_1]] - `inherits` [EXTRACTED]
 - [[_build_account_from_normalized()]] - `uses` [INFERRED]
 - [[_build_rich_account()]] - `uses` [INFERRED]
+- [[_ensure_four_tier_hierarchy()]] - `uses` [INFERRED]
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
-- [[_make_account()_1]] - `uses` [INFERRED]
 - [[_make_account()_2]] - `uses` [INFERRED]
-- [[_make_account()_4]] - `uses` [INFERRED]
+- [[_make_account()_3]] - `uses` [INFERRED]
+- [[_make_account()]] - `uses` [INFERRED]
 - [[_node_spec()]] - `uses` [INFERRED]
 - [[_seed_accounts()]] - `uses` [INFERRED]
 - [[assemble_global_graph()]] - `uses` [INFERRED]
@@ -32,7 +33,7 @@ tags:
 - [[customer_service.py]] - `imports` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
 - [[ingest_customer_content()]] - `uses` [INFERRED]
-- [[main()_1]] - `uses` [INFERRED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[seed.py]] - `imports` [EXTRACTED]
 - [[test_postgres_repo.py]] - `imports` [EXTRACTED]
 - [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - `uses` [INFERRED]
@@ -47,4 +48,4 @@ tags:
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 - [[whitespace.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_13
+#graphify/code #graphify/INFERRED #community/Community_6

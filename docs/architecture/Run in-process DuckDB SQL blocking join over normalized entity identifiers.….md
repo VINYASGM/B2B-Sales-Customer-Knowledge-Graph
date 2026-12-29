@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "rationale"
-community: "Community 31"
-location: "L295"
+community: "Community 56"
+location: "L406"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_56
 ---
 
 # Run in-process DuckDB SQL blocking join over normalized entity identifiers.…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[generate_candidate_pairs_duckdb()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_31
+#graphify/rationale #graphify/EXTRACTED #community/Community_56

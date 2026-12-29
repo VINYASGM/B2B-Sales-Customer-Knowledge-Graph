@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/scim.py"
 type: "code"
-community: "Community 57"
-location: "L37"
+community: "Community 45"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_57
+  - community/Community_45
 ---
 
 # _group_dict()
@@ -18,4 +18,4 @@ tags:
 - [[routersscim.py]] - `contains` [EXTRACTED]
 - [[update_scim_group()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_57
+#graphify/code #graphify/EXTRACTED #community/Community_45

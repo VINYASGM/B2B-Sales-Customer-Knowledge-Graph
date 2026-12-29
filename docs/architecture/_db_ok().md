@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_readiness_and_migrations.py"
 type: "code"
-community: "Community 3"
-location: "L63"
+community: "Community 75"
+location: "L64"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_3
+  - community/Community_75
 ---
 
 # _db_ok()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test_ready_returns_503_with_diagnostics_when_tei_unreachable()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_3
+#graphify/code #graphify/INFERRED #community/Community_75

@@ -1,33 +1,31 @@
 ---
 type: community
-cohesion: 0.21
-members: 18
+cohesion: 0.12
+members: 16
 ---
 
 # Community 66
 
-**Cohesion:** 0.21 - loosely connected
-**Members:** 18 nodes
+**Cohesion:** 0.12 - loosely connected
+**Members:** 16 nodes
 
 ## Members
-- [[AIRGAPPED_MODE]] - code - deploy/docker-compose.yml
-- [[AUDIT_HMAC_SECRET]] - code - deploy/docker-compose.yml
-- [[CKG_STORAGE_BACKEND]] - code - deploy/docker-compose.yml
-- [[DATABASE_URL]] - code - deploy/docker-compose.yml
-- [[ENVIRONMENT_1]] - code - deploy/docker-compose.yml
-- [[LLM_PROVIDER]] - code - deploy/docker-compose.yml
-- [[LLM_REGION]] - code - deploy/docker-compose.yml
-- [[MIGRATION_DATABASE_URL_1]] - code - deploy/docker-compose.yml
-- [[OIDC_AUDIENCE]] - code - deploy/docker-compose.yml
-- [[OIDC_DEV_STUB_ENABLED]] - code - deploy/docker-compose.yml
-- [[OIDC_ISSUER]] - code - deploy/docker-compose.yml
-- [[OIDC_JWKS_URL]] - code - deploy/docker-compose.yml
-- [[PUBLIC_ORIGIN]] - code - deploy/docker-compose.yml
-- [[TEI_BASE_URL]] - code - deploy/docker-compose.yml
-- [[TEI_EMBEDDING_DIMS]] - code - deploy/docker-compose.yml
-- [[environment]] - code - deploy/docker-compose.yml
-- [[environment_2]] - code - deploy/docker-compose.yml
-- [[environment_3]] - code - deploy/docker-compose.yml
+- [[CADDY_SITE_ADDRESS]] - code - deploy/docker-compose.yml
+- [[CADDY_TLS_DIRECTIVE]] - code - deploy/docker-compose.yml
+- [[api_1]] - code - deploy/docker-compose.yml
+- [[caddy]] - code - deploy/docker-compose.yml
+- [[condition_1]] - code - deploy/docker-compose.yml
+- [[condition_2]] - code - deploy/docker-compose.yml
+- [[container_name_3]] - code - deploy/docker-compose.yml
+- [[depends_on_1]] - code - deploy/docker-compose.yml
+- [[deploy_1]] - code - deploy/docker-compose.yml
+- [[environment_5]] - code - deploy/docker-compose.yml
+- [[image_2]] - code - deploy/docker-compose.yml
+- [[networks_4]] - code - deploy/docker-compose.yml
+- [[ports]] - code - deploy/docker-compose.yml
+- [[restart_3]] - code - deploy/docker-compose.yml
+- [[volumes_4]] - code - deploy/docker-compose.yml
+- [[web]] - code - deploy/docker-compose.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -37,11 +35,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 104]]
-- 1 edge to [[_COMMUNITY_Community 71]]
-- 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 59]]
+- 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 84]]
 
 ## Top bridge nodes
-- [[environment]] - degree 16, connects to 1 community
-- [[environment_3]] - degree 12, connects to 1 community
-- [[environment_2]] - degree 7, connects to 1 community
+- [[caddy]] - degree 10, connects to 1 community
+- [[depends_on_1]] - degree 4, connects to 1 community
+- [[deploy_1]] - degree 2, connects to 1 community

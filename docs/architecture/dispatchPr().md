@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/open-pr-on-goal.js"
 type: "code"
-community: "Community 91"
+community: "Community 23"
 location: "L88"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_23
 ---
 
 # dispatchPr()
@@ -15,7 +15,7 @@ tags:
 - [[checkGhCli()]] - `calls` [EXTRACTED]
 - [[detectBaseBranch()]] - `calls` [EXTRACTED]
 - [[getLatestCommitMessage()]] - `calls` [EXTRACTED]
-- [[main()_14]] - `calls` [EXTRACTED]
+- [[main()_2]] - `calls` [EXTRACTED]
 - [[open-pr-on-goal.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_23

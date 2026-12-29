@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/app/routers/signals.py"
 type: "code"
-community: "Community 58"
-location: "L141"
+community: "Community 22"
+location: "L164"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_22
 ---
 
 # get_signal_calibration()
 
 ## Connections
 - [[AuthContext]] - `uses` [INFERRED]
-- [[Request_6]] - `references` [EXTRACTED]
+- [[Request_3]] - `references` [EXTRACTED]
 - [[_get_decision_store()]] - `calls` [EXTRACTED]
 - [[compute_signal_calibration()]] - `calls` [EXTRACTED]
-- [[get_4]] - `references` [EXTRACTED]
+- [[get_3]] - `references` [EXTRACTED]
 - [[signals.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_22

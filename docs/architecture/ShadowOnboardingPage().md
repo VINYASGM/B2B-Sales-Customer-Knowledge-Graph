@@ -1,18 +1,18 @@
 ---
 source_file: "apps/web/src/app/onboarding/page.tsx"
 type: "code"
-community: "Community 101"
+community: "Community 76"
 location: "L47"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_101
+  - community/Community_76
 ---
 
 # ShadowOnboardingPage()
 
 ## Connections
-- [[LiquidSegmentedControl()]] - `calls` [EXTRACTED]
+- [[OnboardingExtensionsPanel()]] - `calls` [EXTRACTED]
 - [[handleCommit()]] - `contains` [EXTRACTED]
 - [[handleDownloadSample()]] - `contains` [EXTRACTED]
 - [[handleFileUpload()]] - `contains` [EXTRACTED]
@@ -21,4 +21,4 @@ tags:
 - [[updateContent()]] - `contains` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_101
+#graphify/code #graphify/EXTRACTED #community/Community_76

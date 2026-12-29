@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/pipeline.py"
 type: "code"
-community: "Community 27"
+community: "Community 42"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_42
 ---
 
 # pipeline.py
@@ -27,7 +27,7 @@ tags:
 - [[base.py]] - `imports_from` [EXTRACTED]
 - [[collections_abc]] - `imports_from` [EXTRACTED]
 - [[dataclasses]] - `imports_from` [EXTRACTED]
-- [[datetime_3]] - `imports_from` [EXTRACTED]
+- [[datetime_5]] - `imports_from` [EXTRACTED]
 - [[ensure_utc()]] - `imports` [EXTRACTED]
 - [[ghost_erasure.py]] - `imports_from` [EXTRACTED]
 - [[ingestion__init__.py]] - `re_exports` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[tasks.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_42

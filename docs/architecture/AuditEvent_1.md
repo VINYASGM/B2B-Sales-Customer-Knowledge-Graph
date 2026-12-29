@@ -1,23 +1,23 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 21"
-location: "L513"
+community: "Community 13"
+location: "L754"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_13
 ---
 
 # AuditEvent
 
 ## Connections
-- [[dot-list_events()]] - `calls` [EXTRACTED]
+- [[dot-list_events()_1]] - `calls` [EXTRACTED]
+- [[dot-list_events()]] - `references` [EXTRACTED]
 - [[dot-list_events()_2]] - `references` [EXTRACTED]
-- [[dot-list_events()_1]] - `references` [EXTRACTED]
-- [[dot-record()_4]] - `references` [EXTRACTED]
 - [[dot-record()_2]] - `references` [EXTRACTED]
 - [[dot-record()_3]] - `references` [EXTRACTED]
+- [[dot-record()_4]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[InMemoryAuditLogger]] - `uses` [INFERRED]
 - [[PostgresAuditLogger]] - `uses` [INFERRED]
@@ -40,4 +40,4 @@ tags:
 - [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_13

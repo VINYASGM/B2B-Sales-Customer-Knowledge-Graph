@@ -1,41 +1,40 @@
 ---
 type: community
 cohesion: 0.15
-members: 26
+members: 25
 ---
 
 # Community 41
 
 **Cohesion:** 0.15 - loosely connected
-**Members:** 26 nodes
+**Members:** 25 nodes
 
 ## Members
-- [[dot-_bind_tenant()_3]] - code - apps/api/app/core/scim.py
-- [[dot-delete_group()]] - code - apps/api/app/core/scim.py
-- [[dot-delete_group()_1]] - code - apps/api/app/core/scim.py
-- [[dot-deprovision_user()]] - code - apps/api/app/core/scim.py
-- [[dot-deprovision_user()_1]] - code - apps/api/app/core/scim.py
-- [[dot-get_user_territories()]] - code - apps/api/app/core/scim.py
-- [[dot-get_user_territories()_1]] - code - apps/api/app/core/scim.py
-- [[dot-list_groups()]] - code - apps/api/app/core/scim.py
-- [[dot-list_groups()_1]] - code - apps/api/app/core/scim.py
-- [[dot-list_users()]] - code - apps/api/app/core/scim.py
-- [[dot-list_users()_1]] - code - apps/api/app/core/scim.py
-- [[dot-upsert_group()]] - code - apps/api/app/core/scim.py
-- [[dot-upsert_group()_1]] - code - apps/api/app/core/scim.py
-- [[dot-upsert_user()]] - code - apps/api/app/core/scim.py
-- [[dot-upsert_user()_1]] - code - apps/api/app/core/scim.py
-- [[BaseModel_2]] - code
-- [[Immediately deactivate user and strip territory assignments on SCIM offboarding.]] - rationale - apps/api/app/core/scim.py
-- [[In-memory  DB-adaptable SCIM 2.0 directory sync for users, groups, and…]] - rationale - apps/api/app/core/scim.py
-- [[PostgreSQL 17 RLS-scoped SCIM 2.0 store using 00010006 scim_ tables.]] - rationale - apps/api/app/core/scim.py
-- [[PostgresSCIMStore]] - code - apps/api/app/core/scim.py
-- [[SCIMGroupPayload]] - code - apps/api/app/core/scim.py
-- [[SCIMGroupRecord]] - code - apps/api/app/core/scim.py
-- [[SCIMSyncService]] - code - apps/api/app/core/scim.py
-- [[SCIMUserPayload]] - code - apps/api/app/core/scim.py
-- [[SCIMUserRecord]] - code - apps/api/app/core/scim.py
-- [[test_scim_sync_and_offboarding_revokes_territories()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[dot-_detect_batch_anomalies()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-_detect_record_wipe()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-evaluate_batch()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-get_baseline()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-non_null_rate()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-reference_rate()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-seed_baseline()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[dot-update()]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[Any_17]] - code
+- [[Details of a single field exhibiting sudden nullification.]] - rationale - apps/api/app/ingestion/models.py
+- [[FieldAnomaly]] - code - apps/api/app/ingestion/models.py
+- [[FieldBaseline]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[Ghost Erasure bulk-null anomaly guard (EC-3). Detects sudden bulk nullification…]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[GhostErasureGuard]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[GhostErasureResult]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[Historical non-null fill statistics (rolling + high-water peak) for a…]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[Output of Ghost Erasure evaluation for an incoming episode batch.]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[QuarantineRecord]] - code - apps/api/app/ingestion/models.py
+- [[Quarantined record or batch blocked by the Ghost Erasure guard (EC-3).]] - rationale - apps/api/app/ingestion/models.py
+- [[Quarantines unexpected bulk null-overwrites while preserving valid baseline…]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[Return max of current rolling rate and high-water peak to defeat slow baseline…]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[Treat None, whitespace-only strings, empty containers, and null placeholders as…]] - rationale - apps/api/app/ingestion/ghost_erasure.py
+- [[datetime_10]] - code
+- [[ghost_erasure.py]] - code - apps/api/app/ingestion/ghost_erasure.py
+- [[is_effectively_null()]] - code - apps/api/app/ingestion/ghost_erasure.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -45,15 +44,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 57]]
-- 6 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 3]]
-- 4 edges to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 10]]
+- 10 edges to [[_COMMUNITY_Community 27]]
+- 7 edges to [[_COMMUNITY_Community 24]]
+- 7 edges to [[_COMMUNITY_Community 42]]
+- 4 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 43]]
+- 1 edge to [[_COMMUNITY_Community 32]]
+- 1 edge to [[_COMMUNITY_Community 33]]
 
 ## Top bridge nodes
-- [[PostgresSCIMStore]] - degree 13, connects to 3 communities
-- [[SCIMSyncService]] - degree 13, connects to 3 communities
-- [[SCIMGroupPayload]] - degree 9, connects to 3 communities
-- [[SCIMUserPayload]] - degree 9, connects to 3 communities
-- [[SCIMUserRecord]] - degree 9, connects to 2 communities
+- [[ghost_erasure.py]] - degree 17, connects to 6 communities
+- [[GhostErasureGuard]] - degree 16, connects to 5 communities
+- [[dot-evaluate_batch()]] - degree 10, connects to 3 communities
+- [[FieldBaseline]] - degree 10, connects to 2 communities
+- [[FieldAnomaly]] - degree 7, connects to 2 communities

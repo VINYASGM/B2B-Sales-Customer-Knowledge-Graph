@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/ppr.py"
 type: "code"
-community: "Community 56"
+community: "Community 6"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_6
 ---
 
 # ppr.py
@@ -26,4 +26,4 @@ tags:
 - [[run_personalized_pagerank()]] - `contains` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_6

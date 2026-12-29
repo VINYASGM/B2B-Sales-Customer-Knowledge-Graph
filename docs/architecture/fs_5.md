@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/lint-enforcer.js"
+source_file: ".antigravity/scripts/knowledge-injector.js"
 type: "code"
-community: "Community 67"
-location: "L12"
+community: "Community 53"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_67
+  - community/Community_53
 ---
 
 # fs
 
 ## Connections
-- [[lint-enforcer.js]] - `contains` [EXTRACTED]
+- [[knowledge-injector.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_67
+#graphify/code #graphify/EXTRACTED #community/Community_53

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 23"
+community: "Community 41"
 location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # .non_null_rate()
@@ -16,4 +16,4 @@ tags:
 - [[dot-update()]] - `calls` [EXTRACTED]
 - [[FieldBaseline]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_41

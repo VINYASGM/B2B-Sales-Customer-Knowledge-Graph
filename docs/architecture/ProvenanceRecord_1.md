@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # ProvenanceRecord
@@ -35,4 +35,4 @@ tags:
 - [[test_workflow_llm_integration.py]] - `imports` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

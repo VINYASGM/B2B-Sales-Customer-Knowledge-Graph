@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/accounts.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # accounts.py
@@ -26,7 +26,7 @@ tags:
 - [[FastAPI]] - `imports_from` [EXTRACTED]
 - [[InMemoryCollaborationStore]] - `imports` [EXTRACTED]
 - [[PostgresCollaborationStore]] - `imports` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `imports` [EXTRACTED]
+- [[SemanticSearchHit]] - `imports` [EXTRACTED]
 - [[SemanticSearchRequest]] - `contains` [EXTRACTED]
 - [[SemanticSearchResponse_1]] - `contains` [EXTRACTED]
 - [[_get_collab_store()]] - `contains` [EXTRACTED]
@@ -49,19 +49,25 @@ tags:
 - [[find_warm_intro_paths()]] - `imports` [EXTRACTED]
 - [[format_sse_event()]] - `imports` [EXTRACTED]
 - [[get_account()]] - `contains` [EXTRACTED]
+- [[get_account_brief()]] - `contains` [EXTRACTED]
 - [[get_account_evidence()]] - `contains` [EXTRACTED]
+- [[get_account_next_needs()]] - `contains` [EXTRACTED]
 - [[get_hardware_design_in()]] - `contains` [EXTRACTED]
 - [[get_readiness_coach()]] - `contains` [EXTRACTED]
 - [[get_warm_intros()]] - `contains` [EXTRACTED]
 - [[get_whitespace_matrix()]] - `contains` [EXTRACTED]
 - [[hardware_design_in.py]] - `imports_from` [EXTRACTED]
 - [[httpx]] - `imports` [EXTRACTED]
+- [[infer_account_next_needs()]] - `imports` [EXTRACTED]
 - [[ingest_customer_content()]] - `imports` [EXTRACTED]
 - [[json]] - `imports` [EXTRACTED]
 - [[list_account_notes()]] - `contains` [EXTRACTED]
 - [[list_accounts()]] - `contains` [EXTRACTED]
 - [[list_brief_snapshots()]] - `contains` [EXTRACTED]
+- [[lookup_accounts()]] - `contains` [EXTRACTED]
 - [[main.py]] - `imports_from` [EXTRACTED]
+- [[match_accounts_by_lookup()]] - `imports` [EXTRACTED]
+- [[next_need_signals.py]] - `imports_from` [EXTRACTED]
 - [[objection_coach.py]] - `imports_from` [EXTRACTED]
 - [[pydantic]] - `imports_from` [EXTRACTED]
 - [[record_audit_event()]] - `imports` [EXTRACTED]
@@ -73,4 +79,4 @@ tags:
 - [[tei.py]] - `imports_from` [EXTRACTED]
 - [[whitespace.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage2c_final_auth.py"
 type: "code"
-community: "Community 15"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_11
 ---
 
 # test_stage2c_final_auth.py
@@ -28,7 +28,7 @@ tags:
 - [[SignalItem_1]] - `imports` [EXTRACTED]
 - [[Stage 2C final territory (unassigned account) and draft approval authorization…]] - `rationale_for` [EXTRACTED]
 - [[_is_account_allowed()]] - `imports` [EXTRACTED]
-- [[_make_account()_2]] - `contains` [EXTRACTED]
+- [[_make_account()_3]] - `contains` [EXTRACTED]
 - [[_make_auth_client()_1]] - `contains` [EXTRACTED]
 - [[_make_signal()]] - `contains` [EXTRACTED]
 - [[config.py]] - `imports_from` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[test_draft_approval_enforces_territory_via_account_and_signal_resolution()]] - `contains` [EXTRACTED]
 - [[test_unassigned_accounts_denied_to_restricted_user_but_allowed_for_admin_and_unrestricted_dev()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_11

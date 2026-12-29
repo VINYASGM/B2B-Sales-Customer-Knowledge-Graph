@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/score-skill-benchmark.js"
 type: "code"
-community: "Community 72"
+community: "Community 68"
 location: "L76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_68
 ---
 
 # scoreSingleRun()
@@ -16,4 +16,4 @@ tags:
 - [[score-skill-benchmark.js]] - `indirect_call` [INFERRED]
 - [[scoreResults()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_68

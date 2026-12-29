@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "rationale"
-community: "Community 38"
-location: "L173"
+community: "Community 60"
+location: "L174"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_60
 ---
 
 # Defense-in-depth: redact any accidental raw PII keys from audit metadata.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_strip_pii_keys()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_38
+#graphify/rationale #graphify/EXTRACTED #community/Community_60

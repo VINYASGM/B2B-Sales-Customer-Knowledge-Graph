@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 10"
+community: "Community 17"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # logging_config
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[env.py]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_10
+#graphify/concept #graphify/EXTRACTED #community/Community_17

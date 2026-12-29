@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 28"
-location: "L537"
+community: "Community 31"
+location: "L778"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_31
 ---
 
 # DataHealthGauge
@@ -17,4 +17,4 @@ tags:
 - [[get_stewardship_health()]] - `calls` [EXTRACTED]
 - [[stewardship.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_31

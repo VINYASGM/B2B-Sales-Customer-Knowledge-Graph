@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "rationale"
-community: "Community 35"
+community: "Community 24"
 location: "L166"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_24
 ---
 
 # Structured parse diagnostic for malformed CSV/JSON/NDJSON input rows.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ParseError]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_35
+#graphify/rationale #graphify/EXTRACTED #community/Community_24

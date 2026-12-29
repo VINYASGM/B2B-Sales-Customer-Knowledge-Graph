@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/settings.json"
 type: "code"
-community: "Community 44"
+community: "Community 38"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_38
 ---
 
 # .antigravity/settings.json
@@ -15,9 +15,9 @@ tags:
 - [[$schema_1]] - `contains` [EXTRACTED]
 - [[goalPolicy_1]] - `contains` [EXTRACTED]
 - [[knowledgeSources_1]] - `contains` [EXTRACTED]
-- [[name_2]] - `contains` [EXTRACTED]
+- [[name_7]] - `contains` [EXTRACTED]
 - [[planningPolicy_1]] - `contains` [EXTRACTED]
 - [[reviewGate_1]] - `contains` [EXTRACTED]
-- [[version_2]] - `contains` [EXTRACTED]
+- [[version_3]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_38

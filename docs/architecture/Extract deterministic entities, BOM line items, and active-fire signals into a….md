@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/bom_rfq.py"
 type: "rationale"
-community: "Community 34"
+community: "Community 50"
 location: "L45"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_50
 ---
 
 # Extract deterministic entities, BOM line items, and active-fire signals into a…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[parse_channel_message()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_34
+#graphify/rationale #graphify/EXTRACTED #community/Community_50

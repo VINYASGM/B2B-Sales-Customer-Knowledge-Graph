@@ -1,17 +1,17 @@
 ---
 source_file: "deploy/docker-compose.yml"
 type: "code"
-community: "Community 78"
-location: "L138"
+community: "Community 122"
+location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_122
 ---
 
 # command
 
 ## Connections
-- [[tei_1]] - `contains` [EXTRACTED]
+- [[migrate]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_122

@@ -1,29 +1,28 @@
 ---
 type: community
-cohesion: 0.14
-members: 14
+cohesion: 0.22
+members: 13
 ---
 
 # Community 79
 
-**Cohesion:** 0.14 - loosely connected
-**Members:** 14 nodes
+**Cohesion:** 0.22 - loosely connected
+**Members:** 13 nodes
 
 ## Members
-- [[evaluation_interval]] - code - deploy/monitoring/prometheus.yml
-- [[global]] - code - deploy/monitoring/prometheus.yml
-- [[job_name]] - code - deploy/monitoring/prometheus.yml
-- [[labels]] - code - deploy/monitoring/prometheus.yml
-- [[metrics_path]] - code - deploy/monitoring/prometheus.yml
-- [[probe]] - code - deploy/monitoring/prometheus.yml
-- [[prometheus.yml]] - code - deploy/monitoring/prometheus.yml
-- [[rule_files]] - code - deploy/monitoring/prometheus.yml
-- [[scrape_configs]] - code - deploy/monitoring/prometheus.yml
-- [[scrape_interval]] - code - deploy/monitoring/prometheus.yml
-- [[scrape_interval_1]] - code - deploy/monitoring/prometheus.yml
-- [[service]] - code - deploy/monitoring/prometheus.yml
-- [[static_configs]] - code - deploy/monitoring/prometheus.yml
-- [[targets]] - code - deploy/monitoring/prometheus.yml
+- [[ACTIVE_OFFENSIVE_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
+- [[PROHIBITED_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
+- [[RFC-1918]] - concept - .antigravity/scripts/security-guard-hook.js
+- [[SECRET_REDACTION_PATTERNS]] - code - .antigravity/scripts/security-guard-hook.js
+- [[commandMatchesRoeTarget()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[fs_8]] - code - .antigravity/scripts/security-guard-hook.js
+- [[handlePostToolUse()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[handlePreToolUse()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[loadActiveRoe()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[main()_14]] - code - .antigravity/scripts/security-guard-hook.js
+- [[path_17]] - code - .antigravity/scripts/security-guard-hook.js
+- [[redactText()]] - code - .antigravity/scripts/security-guard-hook.js
+- [[security-guard-hook.js]] - code - .antigravity/scripts/security-guard-hook.js
 
 ## Live Query (requires Dataview plugin)
 
@@ -31,3 +30,10 @@ members: 14
 TABLE source_file, type FROM #community/Community_79
 SORT file.name ASC
 ```
+
+## Connections to other communities
+- 2 edges to [[_COMMUNITY_Community 53]]
+- 1 edge to [[_COMMUNITY_Community 34]]
+
+## Top bridge nodes
+- [[security-guard-hook.js]] - degree 15, connects to 2 communities

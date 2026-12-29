@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 100"
+community: "Community 53"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_100
+  - community/Community_53
 ---
 
 # ref_eslint_eslintrc
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[eslint.config.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_100
+#graphify/concept #graphify/EXTRACTED #community/Community_53

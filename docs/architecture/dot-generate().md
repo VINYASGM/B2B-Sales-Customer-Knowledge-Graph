@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/llm_router.py"
 type: "code"
-community: "Community 1"
-location: "L400"
+community: "Community 3"
+location: "L401"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # .generate()
@@ -27,4 +27,4 @@ tags:
 - [[test_spend_ledger_persists_and_enforces_cap_across_router_instances()]] - `calls` [INFERRED]
 - [[test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_1
+#graphify/code #graphify/INFERRED #community/Community_3

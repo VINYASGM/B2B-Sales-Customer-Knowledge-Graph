@@ -1,69 +1,86 @@
 ---
 type: community
 cohesion: 0.07
-members: 54
+members: 71
 ---
 
 # Community 9
 
 **Cohesion:** 0.07 - loosely connected
-**Members:** 54 nodes
+**Members:** 71 nodes
 
 ## Members
-- [[dot-constructor()_3]] - code - apps/web/src/lib/auth/oidc.ts
-- [[dot-getItem()]] - code - apps/web/tests/oidc-auth.test.ts
-- [[dot-removeItem()]] - code - apps/web/tests/oidc-auth.test.ts
-- [[dot-setItem()]] - code - apps/web/tests/oidc-auth.test.ts
-- [[AppShell()]] - code - apps/web/src/components/AppShell.tsx
-- [[AppStoreInner()]] - code - apps/web/src/components/AppStoreProvider.tsx
-- [[AppStoreProvider()]] - code - apps/web/src/components/AppStoreProvider.tsx
-- [[CFG]] - code - apps/web/tests/oidc-auth.test.ts
-- [[DEFAULT_OIDC_BROWSER_SCOPE]] - code - apps/web/src/lib/auth/oidc.ts
-- [[FORBIDDEN_BROWSER_SCOPES]] - code - apps/web/src/lib/auth/oidc.ts
-- [[ID_TOKEN_CLOCK_SKEW_SECONDS]] - code - apps/web/src/lib/auth/oidc.ts
-- [[LOCALHOST_DEV_HOSTS]] - code - apps/web/src/lib/auth/oidc.ts
-- [[NOTE Decoding JWT claims in the browser is NOT cryptographic signature…]] - rationale - apps/web/src/lib/auth/oidc.ts
-- [[OidcAuthError]] - code - apps/web/src/lib/auth/oidc.ts
-- [[OidcCallbackParams]] - code - apps/web/src/lib/auth/oidc.ts
-- [[OidcConfig]] - code - apps/web/src/lib/auth/oidc.ts
-- [[OidcEnvironmentInput]] - code - apps/web/src/lib/auth/oidc.ts
-- [[OidcPrincipal]] - code - apps/web/src/lib/auth/oidc.ts
-- [[OidcSession]] - code - apps/web/src/lib/auth/oidc.ts
-- [[PKCE_TX_FUTURE_SKEW_MS]] - code - apps/web/src/lib/auth/oidc.ts
-- [[PKCE_TX_MAX_AGE_MS]] - code - apps/web/src/lib/auth/oidc.ts
-- [[PkceTransaction]] - code - apps/web/src/lib/auth/oidc.ts
-- [[RootLayout()]] - code - apps/web/src/app/layout.tsx
-- [[b64()]] - code - apps/web/tests/oidc-auth.test.ts
-- [[buildAuthorizationUrl()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[buildTenantUserKey()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[completeAuthCallback()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[createSingleFlightCallbackRunner()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[createSingleFlightTokenGetter()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[decodeJwtPayload()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[discoverOidcEndpoints()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[extractPrincipalFromClaims()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[generatePkcePair()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[getOidcConfig()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[isDevStubAuthEnabled()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[isSessionExpired()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[layout.tsx]] - code - apps/web/src/app/layout.tsx
-- [[logoutAndPurge()]] - code - apps/web/src/components/AppStoreProvider.tsx
-- [[makeJwt()]] - code - apps/web/tests/oidc-auth.test.ts
-- [[memoryStorage()]] - code - apps/web/tests/oidc-auth.test.ts
-- [[metadata]] - code - apps/web/src/app/layout.tsx
-- [[oidc-auth.test.ts]] - code - apps/web/tests/oidc-auth.test.ts
-- [[oidc.ts]] - code - apps/web/src/lib/auth/oidc.ts
-- [[purgeAllOfflineData()]] - code - apps/web/src/lib/offline/db.ts
-- [[randomBase64Url()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[readOidcEnvironment()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[refstylesheetappswebsrcappglobals.css]] - concept
-- [[refreshOidcSession()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[sessionFromToken()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[toBase64Url()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[toggleTheme()]] - code - apps/web/src/components/AppStoreProvider.tsx
-- [[validateIdTokenClaims()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[validateOidcEndpointUrl()]] - code - apps/web/src/lib/auth/oidc.ts
-- [[viewport]] - code - apps/web/src/app/layout.tsx
+- [[dot-constructor()_3]] - code - apps/web/src/lib/api/client.ts
+- [[@tanstackreact-table]] - concept - apps/web/package.json
+- [[@xyflowreact]] - concept - apps/web/package.json
+- [[ADR-0008]] - concept - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[ADR-0015]] - concept - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[ClusterBound]] - code - apps/web/src/lib/graph/layouts.ts
+- [[ConfidenceSummaryStrip()]] - code - apps/web/src/components/ConfidenceSummaryStrip.tsx
+- [[EDGE_LABELS]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[ForceLinkDatum]] - code - apps/web/src/lib/graph/layouts.ts
+- [[ForceNodeDatum]] - code - apps/web/src/lib/graph/layouts.ts
+- [[GlobalGraphCanvas()]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[GlobalGraphCanvas.tsx]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[GlobalGraphCanvasProps]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[GlobalGraphInner()]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[GlobalGraphResponse]] - code - apps/web/src/types/domain.ts
+- [[GraphEdgeData]] - code - apps/web/src/types/domain.ts
+- [[GraphNodeData]] - code - apps/web/src/types/domain.ts
+- [[HierarchyMatrixHeatmap()]] - code - apps/web/src/components/HierarchyMatrixHeatmap.tsx
+- [[HierarchyMatrixHeatmap.tsx]] - code - apps/web/src/components/HierarchyMatrixHeatmap.tsx
+- [[LayoutResult]] - code - apps/web/src/lib/graph/layouts.ts
+- [[NodePosition]] - code - apps/web/src/lib/graph/layouts.ts
+- [[NodeQuickInspector()]] - code - apps/web/src/components/NodeQuickInspector.tsx
+- [[NodeQuickInspector.tsx]] - code - apps/web/src/components/NodeQuickInspector.tsx
+- [[NodeQuickInspectorProps]] - code - apps/web/src/components/NodeQuickInspector.tsx
+- [[ScopedGraphExplorer()]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[ScopedGraphExplorer.tsx]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[ScopedGraphExplorerProps]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[ScopedGraphInner()]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[TIER_DESCRIPTION]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[TIER_LABEL]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[TIER_LABEL_1]] - code - apps/web/src/components/NodeQuickInspector.tsx
+- [[TIER_LABEL_2]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[TierHeatCell()]] - code - apps/web/src/components/HierarchyMatrixHeatmap.tsx
+- [[TierIcon()]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[TierIcon()_1]] - code - apps/web/src/components/NodeQuickInspector.tsx
+- [[WEB_ROOT]] - code - apps/web/tests/phase12-objectives.test.ts
+- [[buildFixtureNodesAndEdges()]] - code - apps/web/tests/confidence-heatmap.test.ts
+- [[classifyConfidenceBucket()]] - code - apps/web/src/lib/graph/confidence.ts
+- [[columnHelper]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
+- [[columnHelper_1]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[computeClusterBounds()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[computeEgoLayout()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[computeForceLayout()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[computeHierarchyLayout()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[computeLayoutFingerprint()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[confidence-heatmap.test.ts]] - code - apps/web/tests/confidence-heatmap.test.ts
+- [[focusNode()]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[formatEdgeLabel()]] - code - apps/web/src/components/ScopedGraphExplorer.tsx
+- [[formatPct()]] - code - apps/web/src/lib/graph/confidence.ts
+- [[getBucketMeta()]] - code - apps/web/src/lib/graph/confidence.ts
+- [[getConfidenceEdgeStyle()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[getConfidenceNodeStyle()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[getDiffRingColor()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[getEdgeStrokeStyle()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[getMiniMapNodeColor()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[getNodeBorderColor()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[graph-and-bitemporal.test.ts]] - code - apps/web/tests/graph-and-bitemporal.test.ts
+- [[hashSeed()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[layouts.ts]] - code - apps/web/src/lib/graph/layouts.ts
+- [[makeSyntheticGraph()]] - code - apps/web/tests/graph-and-bitemporal.test.ts
+- [[nodeCardSize()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[phase12-objectives.test.ts]] - code - apps/web/tests/phase12-objectives.test.ts
+- [[ref_node_assert]] - concept
+- [[ref_node_fs]] - concept
+- [[ref_node_path]] - concept
+- [[ref_node_test]] - concept
+- [[resolveRectOverlaps()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[tierRadius()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[tierRank()]] - code - apps/web/src/lib/graph/layouts.ts
+- [[toggle()]] - code - apps/web/src/components/ConfidenceSummaryStrip.tsx
+- [[zoomToNode()]] - code - apps/web/src/components/GlobalGraphCanvas.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -73,14 +90,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
+- 38 edges to [[_COMMUNITY_Community 15]]
+- 27 edges to [[_COMMUNITY_Community 0]]
 - 25 edges to [[_COMMUNITY_Community 2]]
-- 5 edges to [[_COMMUNITY_Community 55]]
-- 4 edges to [[_COMMUNITY_Community 0]]
-- 4 edges to [[_COMMUNITY_Community 7]]
+- 7 edges to [[_COMMUNITY_Community 5]]
+- 6 edges to [[_COMMUNITY_Community 16]]
 
 ## Top bridge nodes
-- [[AppStoreInner()]] - degree 20, connects to 3 communities
-- [[oidc-auth.test.ts]] - degree 27, connects to 2 communities
-- [[purgeAllOfflineData()]] - degree 5, connects to 2 communities
-- [[OidcPrincipal]] - degree 3, connects to 2 communities
-- [[oidc.ts]] - degree 36, connects to 1 community
+- [[GlobalGraphCanvas.tsx]] - degree 39, connects to 4 communities
+- [[ScopedGraphExplorer.tsx]] - degree 33, connects to 4 communities
+- [[HierarchyMatrixHeatmap.tsx]] - degree 14, connects to 4 communities
+- [[layouts.ts]] - degree 34, connects to 3 communities
+- [[GraphNodeData]] - degree 17, connects to 3 communities

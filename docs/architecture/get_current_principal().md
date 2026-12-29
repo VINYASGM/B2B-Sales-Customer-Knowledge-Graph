@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 17"
-location: "L294"
+community: "Community 18"
+location: "L295"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_18
 ---
 
 # get_current_principal()
 
 ## Connections
-- [[dot-__init__()_18]] - `calls` [EXTRACTED]
+- [[dot-__init__()_15]] - `calls` [EXTRACTED]
 - [[dot-verify_bearer()_5]] - `calls` [INFERRED]
 - [[AuthenticatedPrincipal]] - `references` [EXTRACTED]
 - [[HTTPAuthorizationCredentials]] - `references` [EXTRACTED]
@@ -20,4 +20,4 @@ tags:
 - [[Settings]] - `uses` [INFERRED]
 - [[coreauth.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_18

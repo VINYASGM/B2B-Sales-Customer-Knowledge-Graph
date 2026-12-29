@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/package.json"
 type: "concept"
-community: "Community 2"
+community: "Community 5"
 location: "L22"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_5
 ---
 
 # next
@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[AccountExtensionsPanels.tsx]] - `imports_from` [EXTRACTED]
 - [[AppShell.tsx]] - `imports_from` [EXTRACTED]
+- [[HierarchyMatrixHeatmap.tsx]] - `imports_from` [EXTRACTED]
 - [[idpage.tsx]] - `imports_from` [EXTRACTED]
 - [[apppage.tsx]] - `imports_from` [EXTRACTED]
 - [[callbackpage.tsx]] - `imports_from` [EXTRACTED]
@@ -27,4 +28,4 @@ tags:
 - [[webpackage.json]] - `imports` [EXTRACTED]
 - [[whitespacepage.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_2
+#graphify/concept #graphify/EXTRACTED #community/Community_5

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 23"
+community: "Community 41"
 location: "L107"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # .evaluate_batch()
@@ -20,7 +20,7 @@ tags:
 - [[GhostErasureResult]] - `calls` [EXTRACTED]
 - [[QuarantineRecord]] - `calls` [EXTRACTED]
 - [[RawEpisode]] - `references` [EXTRACTED]
-- [[datetime]] - `references` [EXTRACTED]
+- [[datetime_10]] - `references` [EXTRACTED]
 - [[ensure_utc()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_41

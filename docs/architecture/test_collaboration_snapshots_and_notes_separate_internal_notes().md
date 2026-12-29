@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_extensions.py"
 type: "code"
-community: "Community 8"
-location: "L139"
+community: "Community 4"
+location: "L138"
 tags:
   - graphify/code
-  - graphify/INFERRED
-  - community/Community_8
+  - graphify/EXTRACTED
+  - community/Community_4
 ---
 
 # test_collaboration_snapshots_and_notes_separate_internal_notes()
 
 ## Connections
-- [[dot-__init__()_49]] - `calls` [EXTRACTED]
+- [[dot-__init__()_36]] - `calls` [EXTRACTED]
 - [[dot-list_notes()]] - `calls` [INFERRED]
 - [[dot-list_snapshots()]] - `calls` [INFERRED]
 - [[dot-save_note()]] - `calls` [INFERRED]
@@ -23,4 +23,4 @@ tags:
 - [[create_brief_snapshot()]] - `calls` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/INFERRED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

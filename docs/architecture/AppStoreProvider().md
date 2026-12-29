@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/components/AppStoreProvider.tsx"
 type: "code"
-community: "Community 9"
-location: "L458"
+community: "Community 5"
+location: "L521"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_5
 ---
 
 # AppStoreProvider()
@@ -17,4 +17,4 @@ tags:
 - [[RootLayout()]] - `calls` [EXTRACTED]
 - [[layout.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_5

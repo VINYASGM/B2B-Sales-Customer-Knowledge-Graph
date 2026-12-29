@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/scim.py"
 type: "code"
-community: "Community 57"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_57
+  - community/Community_45
 ---
 
 # routers/scim.py
@@ -37,4 +37,4 @@ tags:
 - [[update_scim_group()]] - `contains` [EXTRACTED]
 - [[update_scim_user()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_57
+#graphify/code #graphify/EXTRACTED #community/Community_45

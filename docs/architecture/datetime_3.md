@@ -1,19 +1,18 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 27"
+community: "Community 24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_24
 ---
 
 # datetime
 
 ## Connections
-- [[dot-ingest_connector()]] - `references` [EXTRACTED]
-- [[dot-ingest_episodes()]] - `references` [EXTRACTED]
-- [[dot-ingest_shadow_content()]] - `references` [EXTRACTED]
-- [[pipeline.py]] - `imports_from` [EXTRACTED]
+- [[parse_shadow_content()]] - `references` [EXTRACTED]
+- [[parse_shadow_file()]] - `references` [EXTRACTED]
+- [[shadow_parser.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_24

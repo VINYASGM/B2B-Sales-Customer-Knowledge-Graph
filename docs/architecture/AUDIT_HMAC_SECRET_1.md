@@ -1,17 +1,19 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: "deploy/docker-compose.yml"
 type: "code"
-community: "Community 95"
-location: "L82"
+community: "Community 61"
+location: "L46"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/Community_61
 ---
 
 # AUDIT_HMAC_SECRET
 
 ## Connections
-- [[env_2]] - `contains` [EXTRACTED]
+- [[environment_1]] - `contains` [EXTRACTED]
+- [[environment_3]] - `contains` [EXTRACTED]
+- [[environment_4]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/Community_61

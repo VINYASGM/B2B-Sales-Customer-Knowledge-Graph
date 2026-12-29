@@ -1,17 +1,17 @@
 ---
-source_file: "apps/api/alembic/versions/0004_merge_heads.py"
+source_file: "apps/api/alembic/versions/0003_runtime_territory_rls.py"
 type: "code"
-community: "Community 25"
-location: "L20"
+community: "Community 33"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_33
 ---
 
 # upgrade()
 
 ## Connections
-- [[0004_merge_heads.py]] - `contains` [EXTRACTED]
+- [[0003_runtime_territory_rls.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_33

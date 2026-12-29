@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 23"
+community: "Community 41"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # ghost_erasure.py
@@ -21,7 +21,7 @@ tags:
 - [[RawEpisode]] - `imports` [EXTRACTED]
 - [[collections_abc]] - `imports_from` [EXTRACTED]
 - [[dataclasses]] - `imports_from` [EXTRACTED]
-- [[datetime]] - `imports_from` [EXTRACTED]
+- [[datetime_10]] - `imports_from` [EXTRACTED]
 - [[ensure_utc()]] - `imports` [EXTRACTED]
 - [[ingestion__init__.py]] - `re_exports` [EXTRACTED]
 - [[is_effectively_null()]] - `contains` [EXTRACTED]
@@ -30,4 +30,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[uuid]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_41

@@ -1,25 +1,25 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 22"
-location: "L551"
+community: "Community 7"
+location: "L552"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # _ingest_graph_bundle()
 
 ## Connections
-- [[dot-save_source_document()_1]] - `calls` [INFERRED]
+- [[dot-save_source_document()_2]] - `calls` [INFERRED]
 - [[dot-upsert_account()_2]] - `calls` [INFERRED]
 - [[AccountRecord_1]] - `calls` [EXTRACTED]
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[Any_5]] - `references` [EXTRACTED]
+- [[Any_25]] - `references` [EXTRACTED]
 - [[AuthContext]] - `uses` [INFERRED]
 - [[BomItemRecord_1]] - `calls` [EXTRACTED]
-- [[CheckCoverageState]] - `uses` [INFERRED]
+- [[CheckCoverageState_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `calls` [EXTRACTED]
 - [[CommunicationRecord_1]] - `calls` [EXTRACTED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
@@ -55,4 +55,4 @@ tags:
 - [[normalize_email()]] - `calls` [EXTRACTED]
 - [[tag_contact_staleness()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

@@ -1,22 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/llm_router.py"
+source_file: "apps/api/app/ingestion/writeback.py"
 type: "code"
-community: "Community 1"
-location: "L251"
+community: "Community 103"
+location: "L225"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_103
 ---
 
 # .__init__()
 
 ## Connections
-- [[AsyncBaseTransport]] - `references` [EXTRACTED]
-- [[OllamaLlmProvider]] - `method` [EXTRACTED]
-- [[_validate_local_endpoint()]] - `calls` [EXTRACTED]
-- [[build_llm_router_from_settings()]] - `calls` [EXTRACTED]
-- [[test_ollama_provider_posts_generate_and_retries_transient_503()]] - `calls` [EXTRACTED]
-- [[test_spend_ledger_persists_and_enforces_cap_across_router_instances()]] - `calls` [EXTRACTED]
+- [[Any_2]] - `references` [EXTRACTED]
+- [[PostgresWriteBackStore]] - `method` [EXTRACTED]
+- [[_get_writeback_store()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_103

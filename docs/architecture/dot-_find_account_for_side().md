@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 32"
-location: "L594"
+community: "Community 11"
+location: "L668"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_11
 ---
 
 # ._find_account_for_side()
@@ -16,4 +16,4 @@ tags:
 - [[InMemoryGraphRepository]] - `method` [EXTRACTED]
 - [[PossibleMatchSide]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_11

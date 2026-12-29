@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 13"
-location: "L836"
+community: "Community 6"
+location: "L838"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # test_step8_territory_query_nl_to_chips_deterministic_counts_and_unmodeled_rejection()
 
 ## Connections
-- [[dot-__init__()_7]] - `calls` [EXTRACTED]
+- [[dot-__init__()_33]] - `calls` [EXTRACTED]
 - [[dot-compile_chips()]] - `calls` [INFERRED]
 - [[dot-execute()]] - `calls` [INFERRED]
 - [[AccountRecord_1]] - `calls` [EXTRACTED]
@@ -23,9 +23,9 @@ tags:
 - [[EpistemicKind_1]] - `uses` [INFERRED]
 - [[HierarchyInfo]] - `calls` [EXTRACTED]
 - [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
-- [[asyncio_4]] - `references` [EXTRACTED]
+- [[asyncio_11]] - `references` [EXTRACTED]
 - [[failing_summary()]] - `indirect_call` [INFERRED]
 - [[make_acc()_1]] - `contains` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

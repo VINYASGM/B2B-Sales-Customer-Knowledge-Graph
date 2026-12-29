@@ -1,22 +1,22 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 39"
-location: "L451"
+community: "Community 6"
+location: "L692"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_6
 ---
 
 # SignalItem
 
 ## Connections
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[dot-evaluate()]] - `references` [EXTRACTED]
-- [[dot-list_signals()_2]] - `references` [EXTRACTED]
 - [[dot-list_signals()]] - `references` [EXTRACTED]
 - [[dot-list_signals()_1]] - `references` [EXTRACTED]
+- [[dot-list_signals()_2]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
 - [[NextNeedSignalWorkflow]] - `uses` [INFERRED]
@@ -37,4 +37,4 @@ tags:
 - [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_6

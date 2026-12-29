@@ -2,7 +2,7 @@
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
 community: "Community 0"
-location: "L818"
+location: "L1185"
 tags:
   - graphify/code
   - graphify/EXTRACTED

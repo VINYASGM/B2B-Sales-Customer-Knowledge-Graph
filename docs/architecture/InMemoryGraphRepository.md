@@ -1,41 +1,52 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 20"
-location: "L412"
+community: "Community 11"
+location: "L464"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # InMemoryGraphRepository
 
 ## Connections
-- [[dot-__init__()_19]] - `method` [EXTRACTED]
+- [[dot-__init__()_7]] - `method` [EXTRACTED]
 - [[dot-_allowed()]] - `method` [EXTRACTED]
 - [[dot-_find_account_for_side()]] - `method` [EXTRACTED]
 - [[dot-_is_match_allowed()]] - `method` [EXTRACTED]
 - [[dot-adjudicate_match()_2]] - `method` [EXTRACTED]
-- [[dot-approve_draft()_1]] - `method` [EXTRACTED]
-- [[dot-create_flag()_1]] - `method` [EXTRACTED]
-- [[dot-get_account()_1]] - `method` [EXTRACTED]
-- [[dot-get_account_at_time()_1]] - `method` [EXTRACTED]
-- [[dot-get_evidence_bundle()]] - `method` [EXTRACTED]
+- [[dot-approve_draft()_2]] - `method` [EXTRACTED]
+- [[dot-create_flag()_2]] - `method` [EXTRACTED]
+- [[dot-find_personal_data()_2]] - `method` [EXTRACTED]
+- [[dot-get_account()_2]] - `method` [EXTRACTED]
+- [[dot-get_account_at_time()_2]] - `method` [EXTRACTED]
+- [[dot-get_evidence_bundle()_2]] - `method` [EXTRACTED]
 - [[dot-list_accounts()_1]] - `method` [EXTRACTED]
-- [[dot-list_flags()_1]] - `method` [EXTRACTED]
+- [[dot-list_custom_entities()_2]] - `method` [EXTRACTED]
+- [[dot-list_entity_types()_2]] - `method` [EXTRACTED]
+- [[dot-list_flags()_2]] - `method` [EXTRACTED]
 - [[dot-list_matches()_2]] - `method` [EXTRACTED]
-- [[dot-list_signals()_1]] - `method` [EXTRACTED]
+- [[dot-list_prospects()_2]] - `method` [EXTRACTED]
+- [[dot-list_signals()_2]] - `method` [EXTRACTED]
+- [[dot-list_source_health()_2]] - `method` [EXTRACTED]
 - [[dot-query_global_graph()_1]] - `method` [EXTRACTED]
-- [[dot-resolve_flag()_1]] - `method` [EXTRACTED]
-- [[dot-review_evidence()_1]] - `method` [EXTRACTED]
+- [[dot-register_entity_type()_2]] - `method` [EXTRACTED]
+- [[dot-resolve_flag()_2]] - `method` [EXTRACTED]
+- [[dot-review_evidence()_2]] - `method` [EXTRACTED]
 - [[dot-rollback_match()_2]] - `method` [EXTRACTED]
-- [[dot-save_source_document()_2]] - `method` [EXTRACTED]
-- [[dot-semantic_search()_1]] - `method` [EXTRACTED]
+- [[dot-save_source_document()_1]] - `method` [EXTRACTED]
+- [[dot-semantic_search()_2]] - `method` [EXTRACTED]
+- [[dot-set_source_health()_2]] - `method` [EXTRACTED]
 - [[dot-upsert_account()_1]] - `method` [EXTRACTED]
+- [[dot-upsert_custom_entity()_2]] - `method` [EXTRACTED]
 - [[dot-upsert_match()_2]] - `method` [EXTRACTED]
+- [[dot-upsert_prospect()_2]] - `method` [EXTRACTED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[AuthContext]] - `uses` [INFERRED]
+- [[CustomEntityRecord_1]] - `uses` [INFERRED]
+- [[EntityTypeDefinition_1]] - `uses` [INFERRED]
 - [[EpistemicKind_1]] - `uses` [INFERRED]
 - [[EvidenceInspectorBundle_1]] - `uses` [INFERRED]
 - [[EvidenceReviewRecord_1]] - `uses` [INFERRED]
@@ -43,9 +54,11 @@ tags:
 - [[GlobalGraphResponse_1]] - `uses` [INFERRED]
 - [[PossibleMatchCase_1]] - `uses` [INFERRED]
 - [[PossibleMatchSide]] - `uses` [INFERRED]
-- [[SemanticSearchHit_1]] - `uses` [INFERRED]
+- [[PublicProspectRecord]] - `uses` [INFERRED]
+- [[SemanticSearchHit]] - `uses` [INFERRED]
 - [[SignalItem_1]] - `uses` [INFERRED]
 - [[SourceDocumentRecord_1]] - `uses` [INFERRED]
+- [[SourceHealthEntry_1]] - `uses` [INFERRED]
 - [[Thread-safe in-memory repository used standalone prior to P1 DB adapter wiring.]] - `rationale_for` [EXTRACTED]
 - [[_make_auth_client()]] - `uses` [INFERRED]
 - [[_make_auth_client()_1]] - `uses` [INFERRED]
@@ -69,6 +82,7 @@ tags:
 - [[test_create_app_postgres_wires_spend_ledger_llm_router_and_metrics()]] - `uses` [INFERRED]
 - [[test_draft_approval_enforces_territory_via_account_and_signal_resolution()]] - `uses` [INFERRED]
 - [[test_flat_csv_import_creates_distinct_provenance_per_node()]] - `uses` [INFERRED]
+- [[test_global_graph_marks_recorded_data_added_milestones_and_four_tiers()]] - `uses` [INFERRED]
 - [[test_in_memory_semantic_search_deterministic_and_scoped()]] - `uses` [INFERRED]
 - [[test_jwt_rejects_expired_wrong_aud_wrong_iss_and_alg_none()]] - `uses` [INFERRED]
 - [[test_local_dev_verifier_preserves_unrestricted_behavior()]] - `uses` [INFERRED]
@@ -107,4 +121,4 @@ tags:
 - [[test_writeback_plan_approves_clean_diff_and_rejects_stale_hash_or_version()]] - `uses` [INFERRED]
 - [[test_writeback_plan_blocks_fire_contested_ghost_erasure_and_suppressed_email()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_20
+#graphify/code #graphify/INFERRED #community/Community_11

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/db.py"
 type: "code"
-community: "Community 21"
-location: "L72"
+community: "Community 17"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_17
 ---
 
 # get_rls_session()
@@ -19,4 +19,4 @@ tags:
 - [[async_sessionmaker]] - `references` [EXTRACTED]
 - [[db.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_17

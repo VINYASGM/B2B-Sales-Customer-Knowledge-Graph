@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "code"
-community: "Community 38"
-location: "L145"
+community: "Community 60"
+location: "L146"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_60
 ---
 
 # .verify_chain()
@@ -16,4 +16,4 @@ tags:
 - [[compute_audit_row_hash()]] - `calls` [EXTRACTED]
 - [[test_audit_log_hash_chain_and_pseudonymous_ids()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_60

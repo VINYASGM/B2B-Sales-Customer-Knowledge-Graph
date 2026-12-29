@@ -1,19 +1,20 @@
 ---
-source_file: "apps/api/app/graph/seed.py"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 32"
-location: "L856"
+community: "Community 7"
+location: "L859"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_7
 ---
 
 # .save_source_document()
 
 ## Connections
 - [[AuthContext]] - `references` [EXTRACTED]
-- [[InMemoryGraphRepository]] - `method` [EXTRACTED]
+- [[GraphRepository]] - `method` [EXTRACTED]
 - [[SourceDocumentRecord_1]] - `references` [EXTRACTED]
+- [[_ingest_graph_bundle()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_7

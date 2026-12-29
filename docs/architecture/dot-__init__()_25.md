@@ -1,18 +1,19 @@
 ---
-source_file: "apps/api/app/core/observability.py"
+source_file: "apps/api/tests/unit/test_phase_g_erasure_purge.py"
 type: "code"
-community: "Community 3"
-location: "L68"
+community: "Community 25"
+location: "L91"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_25
 ---
 
 # .__init__()
 
 ## Connections
-- [[MetricsRegistry]] - `method` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
+- [[_FakeErasureEngine]] - `method` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - `calls` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_25

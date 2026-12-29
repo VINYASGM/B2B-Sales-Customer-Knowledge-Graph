@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/graph/bitemporal_query.py"
 type: "code"
-community: "Community 22"
-location: "L582"
+community: "Community 6"
+location: "L869"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_6
 ---
 
 # build_evidence_bundle()
 
 ## Connections
 - [[dot-get_evidence_bundle()_1]] - `calls` [EXTRACTED]
-- [[dot-get_evidence_bundle()]] - `calls` [EXTRACTED]
+- [[dot-get_evidence_bundle()_2]] - `calls` [EXTRACTED]
 - [[AccountRecord_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `uses` [INFERRED]
 - [[EvidenceInspectorBundle_1]] - `calls` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[postgres_repo.py]] - `imports` [EXTRACTED]
 - [[seed.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_6

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py"
 type: "code"
-community: "Community 36"
-location: "L157"
+community: "Community 18"
+location: "L158"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # test_draft_approval_requires_draft_role_and_territory()
@@ -16,4 +16,4 @@ tags:
 - [[build_protected_resource_metadata()]] - `calls` [EXTRACTED]
 - [[test_stage2d_prod_claims_and_draft_scope.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_18

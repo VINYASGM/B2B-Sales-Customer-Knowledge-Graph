@@ -1,19 +1,18 @@
 ---
-source_file: "apps/api/app/workflows/decision_logs.py"
+source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 65"
-location: "L165"
+community: "Community 25"
+location: "L170"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_65
+  - community/Community_25
 ---
 
 # .list_for_tenant()
 
 ## Connections
-- [[dot-_bind_tenant()_6]] - `calls` [EXTRACTED]
-- [[DecisionLogEntry_1]] - `references` [EXTRACTED]
-- [[PostgresDecisionLogStore]] - `method` [EXTRACTED]
+- [[GrievanceTicket_1]] - `references` [EXTRACTED]
+- [[GrievanceWorkflow]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_65
+#graphify/code #graphify/EXTRACTED #community/Community_25

@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/ingestion/ghost_erasure.py"
 type: "code"
-community: "Community 23"
+community: "Community 41"
 location: "L70"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_41
 ---
 
 # GhostErasureGuard
 
 ## Connections
-- [[dot-__init__()_54]] - `references` [EXTRACTED]
-- [[dot-__init__()_53]] - `method` [EXTRACTED]
+- [[dot-__init__()_41]] - `references` [EXTRACTED]
+- [[dot-__init__()_40]] - `method` [EXTRACTED]
 - [[dot-_detect_batch_anomalies()]] - `method` [EXTRACTED]
 - [[dot-_detect_record_wipe()]] - `method` [EXTRACTED]
 - [[dot-evaluate_batch()]] - `method` [EXTRACTED]
@@ -29,4 +29,4 @@ tags:
 - [[pipeline.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_41

@@ -1,20 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 5"
+community: "Community 20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_20
 ---
 
 # get
 
 ## Connections
-- [[get_stewardship_health()]] - `references` [EXTRACTED]
-- [[list_audit_events()]] - `references` [EXTRACTED]
-- [[list_flags()]] - `references` [EXTRACTED]
-- [[list_matches()]] - `references` [EXTRACTED]
-- [[list_writeback_plans()]] - `references` [EXTRACTED]
+- [[discover_public_leads()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_20

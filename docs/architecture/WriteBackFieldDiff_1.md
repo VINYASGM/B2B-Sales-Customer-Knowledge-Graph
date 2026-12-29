@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/writeback.py"
 type: "code"
-community: "Community 5"
+community: "Community 55"
 location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_55
 ---
 
 # WriteBackFieldDiff
@@ -16,7 +16,7 @@ tags:
 - [[WriteBackPreviewRequest]] - `uses` [INFERRED]
 - [[_compute_plan_sha256()]] - `references` [EXTRACTED]
 - [[build_writeback_plan()]] - `references` [EXTRACTED]
-- [[main()_1]] - `uses` [INFERRED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[stewardship.py]] - `imports` [EXTRACTED]
 - [[test_execute_writeback_plan_replay_and_live_http()]] - `calls` [EXTRACTED]
 - [[test_phase5_webhook_and_writeback_exec.py]] - `imports` [EXTRACTED]
@@ -25,4 +25,4 @@ tags:
 - [[test_writeback_plan_blocks_fire_contested_ghost_erasure_and_suppressed_email()]] - `calls` [EXTRACTED]
 - [[writeback.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_55

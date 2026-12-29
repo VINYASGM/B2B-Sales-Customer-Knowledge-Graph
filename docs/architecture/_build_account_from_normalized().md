@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 22"
-location: "L291"
+community: "Community 6"
+location: "L292"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_6
 ---
 
 # _build_account_from_normalized()
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[AccountRecord_1]] - `calls` [EXTRACTED]
 - [[ActiveFireInfo]] - `calls` [EXTRACTED]
-- [[Any_5]] - `references` [EXTRACTED]
-- [[CheckCoverageState]] - `uses` [INFERRED]
+- [[Any_25]] - `references` [EXTRACTED]
+- [[CheckCoverageState_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `calls` [EXTRACTED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
 - [[CoverageCheck]] - `calls` [EXTRACTED]
@@ -35,4 +35,4 @@ tags:
 - [[ingest_customer_content()]] - `calls` [EXTRACTED]
 - [[tag_contact_staleness()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_6

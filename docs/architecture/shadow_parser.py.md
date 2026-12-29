@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/shadow_parser.py"
 type: "code"
-community: "Community 35"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_24
 ---
 
 # shadow_parser.py
@@ -27,7 +27,7 @@ tags:
 - [[collections_abc]] - `imports_from` [EXTRACTED]
 - [[csv]] - `imports` [EXTRACTED]
 - [[customer_service.py]] - `imports_from` [EXTRACTED]
-- [[datetime_5]] - `imports_from` [EXTRACTED]
+- [[datetime_3]] - `imports_from` [EXTRACTED]
 - [[ensure_utc()]] - `imports` [EXTRACTED]
 - [[infer_format()]] - `contains` [EXTRACTED]
 - [[ingestion__init__.py]] - `re_exports` [EXTRACTED]
@@ -40,4 +40,4 @@ tags:
 - [[pipeline.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_35
+#graphify/code #graphify/EXTRACTED #community/Community_24

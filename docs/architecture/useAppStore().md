@@ -2,7 +2,7 @@
 source_file: "apps/web/src/components/AppStoreProvider.tsx"
 type: "code"
 community: "Community 2"
-location: "L478"
+location: "L541"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -13,6 +13,8 @@ tags:
 
 ## Connections
 - [[AccountBriefPage()]] - `calls` [EXTRACTED]
+- [[AccountBriefSections()]] - `calls` [EXTRACTED]
+- [[AccountBriefSections.tsx]] - `imports` [EXTRACTED]
 - [[AccountExtensionsPanels.tsx]] - `imports` [EXTRACTED]
 - [[AccountsHubContent()]] - `calls` [EXTRACTED]
 - [[AppShell()]] - `calls` [EXTRACTED]
@@ -21,18 +23,23 @@ tags:
 - [[AuthCallbackInner()]] - `calls` [EXTRACTED]
 - [[CollabAndIntrosPanel()]] - `calls` [EXTRACTED]
 - [[ComplianceAdminPage()]] - `calls` [EXTRACTED]
+- [[ComplianceDsrPanels()]] - `calls` [EXTRACTED]
+- [[ComplianceDsrPanels.tsx]] - `imports` [EXTRACTED]
 - [[DecisionCalibrationPanel()]] - `calls` [EXTRACTED]
 - [[DecisionCalibrationPanel.tsx]] - `imports` [EXTRACTED]
 - [[DesignInAndCoachPanel()]] - `calls` [EXTRACTED]
 - [[EvidenceDrawer()]] - `calls` [EXTRACTED]
 - [[EvidenceDrawer.tsx]] - `imports` [EXTRACTED]
 - [[FieldCapturePage()]] - `calls` [EXTRACTED]
+- [[FindLeadsPage()]] - `calls` [EXTRACTED]
 - [[GlobalGraphCanvas.tsx]] - `imports` [EXTRACTED]
 - [[GlobalGraphInner()]] - `calls` [EXTRACTED]
 - [[KnowledgeGraphContent()]] - `calls` [EXTRACTED]
 - [[MinimalistCharts.tsx]] - `imports` [EXTRACTED]
 - [[MonochromeBarCard()]] - `calls` [EXTRACTED]
 - [[MonochromeTrendCard()]] - `calls` [EXTRACTED]
+- [[OnboardingExtensionsPanel()]] - `calls` [EXTRACTED]
+- [[OnboardingExtensionsPanel.tsx]] - `imports` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports` [EXTRACTED]
 - [[ScopedGraphInner()]] - `calls` [EXTRACTED]
 - [[ShadowOnboardingPage()]] - `calls` [EXTRACTED]
@@ -50,6 +57,7 @@ tags:
 - [[compliancepage.tsx]] - `imports` [EXTRACTED]
 - [[field-capturepage.tsx]] - `imports` [EXTRACTED]
 - [[graphpage.tsx]] - `imports` [EXTRACTED]
+- [[leadspage.tsx]] - `imports` [EXTRACTED]
 - [[onboardingpage.tsx]] - `imports` [EXTRACTED]
 - [[signalspage.tsx]] - `imports` [EXTRACTED]
 - [[stewardshippage.tsx]] - `imports` [EXTRACTED]

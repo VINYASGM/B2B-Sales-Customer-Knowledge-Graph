@@ -1,18 +1,19 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 74"
+community: "Community 7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_7
 ---
 
 # Any
 
 ## Connections
-- [[dot-mask_sensitive_fields()]] - `references` [EXTRACTED]
-- [[_claims_to_principal()]] - `references` [EXTRACTED]
-- [[build_protected_resource_metadata()]] - `references` [EXTRACTED]
+- [[_build_account_from_normalized()]] - `references` [EXTRACTED]
+- [[_ingest_graph_bundle()]] - `references` [EXTRACTED]
+- [[_try_parse_bundle()]] - `references` [EXTRACTED]
+- [[_validate_and_normalize_row()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_7

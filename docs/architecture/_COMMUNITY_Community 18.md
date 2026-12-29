@@ -1,57 +1,64 @@
 ---
 type: community
-cohesion: 0.11
-members: 42
+cohesion: 0.08
+members: 49
 ---
 
 # Community 18
 
-**Cohesion:** 0.11 - loosely connected
-**Members:** 42 nodes
+**Cohesion:** 0.08 - loosely connected
+**Members:** 49 nodes
 
 ## Members
-- [[dot-_has_pending_match()]] - code - apps/api/app/er/resolution.py
-- [[dot-_refresh_contested_flag()]] - code - apps/api/app/er/resolution.py
-- [[dot-_resolve_live_cluster_pair()]] - code - apps/api/app/er/resolution.py
-- [[dot-adjudicate_match()_3]] - code - apps/api/app/er/resolution.py
-- [[dot-contested_banner()]] - code - apps/api/app/er/resolution.py
-- [[dot-enqueue_possible_match()]] - code - apps/api/app/er/resolution.py
-- [[dot-flag_contested()]] - code - apps/api/app/er/resolution.py
-- [[dot-list_pending_matches()]] - code - apps/api/app/er/resolution.py
-- [[dot-match_records()]] - code - apps/api/app/er/matcher.py
-- [[dot-merge_clusters()]] - code - apps/api/app/er/resolution.py
-- [[dot-register_record()]] - code - apps/api/app/er/resolution.py
-- [[dot-split_last_merge()]] - code - apps/api/app/er/resolution.py
-- [[dot-test_adjudicate_after_prior_merge_nested_split_and_contested_flag()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
-- [[Any_3]] - code
-- [[Any_4]] - code
-- [[ClusterSnapshot]] - code - apps/api/app/er/resolution.py
-- [[EntityCluster]] - code - apps/api/app/er/resolution.py
-- [[EntityRecord]] - code - apps/api/app/er/blocking.py
-- [[FieldConflict]] - code - apps/api/app/er/resolution.py
-- [[Indian statutory normalizer, smart blocking, hybrid ER matcher, and reversible…]] - rationale - apps/api/app/er/__init__.py
-- [[InvalidationEvent]] - code - apps/api/app/er/resolution.py
-- [[Manages clusters, possible_match queue, contested banners, and reversible…]] - rationale - apps/api/app/er/resolution.py
-- [[MatchScore]] - code - apps/api/app/er/matcher.py
-- [[MergeRecord]] - code - apps/api/app/er/resolution.py
-- [[Normalized candidate entity shard entering blocking, matching, and resolution.]] - rationale - apps/api/app/er/blocking.py
-- [[PermissionError]] - code
-- [[PossibleMatchItem]] - code - apps/api/app/er/resolution.py
-- [[Raised when an unauthorized role attempts a high-impact parent split.]] - rationale - apps/api/app/er/resolution.py
-- [[ResolutionRegistry]] - code - apps/api/app/er/resolution.py
-- [[Resolve current live cluster IDs through immutable xref lineage (survives prior…]] - rationale - apps/api/app/er/resolution.py
-- [[Resolved canonical cluster preserving immutable xref lineage and resolution…]] - rationale - apps/api/app/er/resolution.py
-- [[Reverse the most recent merge, bump resolution_version, and blacklist shared…]] - rationale - apps/api/app/er/resolution.py
-- [[Reversible entity resolution, survivorship precedence, possible_match queue,…]] - rationale - apps/api/app/er/resolution.py
-- [[Run real Splink (DuckDB backend) Fellegi-Sunter linkage when `splink` is…]] - rationale - apps/api/app/er/matcher.py
-- [[Run smart blocking + supernode isolation followed by hybrid pairwise scoring.]] - rationale - apps/api/app/er/matcher.py
-- [[SegregationOfDutiesError]] - code - apps/api/app/er/resolution.py
-- [[Select winning canonical values by source authority, epistemic rank, and…]] - rationale - apps/api/app/er/resolution.py
-- [[Version-bound invalidation event emitted on mergesplit (FR-M3, EC-5).]] - rationale - apps/api/app/er/resolution.py
-- [[er__init__.py]] - code - apps/api/app/er/__init__.py
-- [[link_records_with_splink()]] - code - apps/api/app/er/matcher.py
-- [[resolution.py]] - code - apps/api/app/er/resolution.py
-- [[resolve_survivorship()]] - code - apps/api/app/er/resolution.py
+- [[dot-__init__()_15]] - code - apps/api/app/core/auth.py
+- [[dot-can_adjudicate_merge_split()]] - code - apps/api/app/core/auth.py
+- [[dot-can_author_matching_rules()]] - code - apps/api/app/core/auth.py
+- [[dot-can_publish_crm_writeback()]] - code - apps/api/app/core/auth.py
+- [[dot-mask_sensitive_fields()]] - code - apps/api/app/core/auth.py
+- [[dot-verify_bearer()_5]] - code - apps/api/app/core/auth.py
+- [[dot-verify_token()]] - code - apps/api/app/core/auth.py
+- [[Any_6]] - code
+- [[AuthenticatedPrincipal]] - code - apps/api/app/core/auth.py
+- [[BaseModel]] - code
+- [[Deterministic RBACABAC + Segregation of Duties + Field-Level PIIPricing…]] - rationale - apps/api/app/core/auth.py
+- [[FastAPI dependency factory enforcing RFC 8707  OAuth 2.1 scopes.]] - rationale - apps/api/app/core/auth.py
+- [[HTTPAuthorizationCredentials]] - code
+- [[Mask raw personal contact details & unit pricing for viewer-only principals.]] - rationale - apps/api/app/core/auth.py
+- [[MonkeyPatch_4]] - code
+- [[OIDC  OAuth 2.1 Resource Server (RFC 9728, RFC 8707), Local OIDC Stub, and…]] - rationale - apps/api/app/core/auth.py
+- [[OIDC  OAuth 2.1 Resource Server with JWKS verification and RFC 8707 audience…]] - rationale - apps/api/app/core/auth.py
+- [[OIDCResourceServer]] - code - apps/api/app/core/auth.py
+- [[PolicyEvaluator]] - code - apps/api/app/core/auth.py
+- [[Request]] - code
+- [[Return RFC 9728 OAuth 2.0 Protected Resource Metadata document.]] - rationale - apps/api/app/core/auth.py
+- [[Stage 2D tests fail-closed production territory claims and ckgdraftapprove…]] - rationale - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
+- [[Stage 3D OIDC Identity and Security Audit regression tests.]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[Unit tests for Phase 8 Stage 2D Stage 2B trusted JWKS URL validation.]] - rationale - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[Validate OIDC JWKS URL local-only in airgapped mode; HTTPS, localhost, or…]] - rationale - apps/api/app/core/auth.py
+- [[Verified OIDC  OAuth 2.1 principal for pre-retrieval RLS and policy checks.]] - rationale - apps/api/app/core/auth.py
+- [[When JWKS is configured (non-airgapped), HS256 tokens must be rejected (no…]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[_claims_to_principal()]] - code - apps/api/app/core/auth.py
+- [[_dependency()_1]] - code - apps/api/app/core/auth.py
+- [[build_protected_resource_metadata()]] - code - apps/api/app/core/auth.py
+- [[coreauth.py]] - code - apps/api/app/core/auth.py
+- [[fastapi_security]] - concept
+- [[get_current_principal()]] - code - apps/api/app/core/auth.py
+- [[jwt]] - concept
+- [[parametrize_1]] - code
+- [[require_scopes()]] - code - apps/api/app/core/auth.py
+- [[test_draft_approval_requires_draft_role_and_territory()]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
+- [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[test_oidc_resource_server_allows_explicit_development_stub()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycloak()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[test_phase8_jwks_url.py]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[test_production_oidc_missing_empty_and_whitespace_territories_fail_closed()]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
+- [[test_stage2d_prod_claims_and_draft_scope.py]] - code - apps/api/tests/unit/test_stage2d_prod_claims_and_draft_scope.py
+- [[test_stage3d_oidc_security_audit.py]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[test_validate_jwks_url_accepts_trusted_urls()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[test_validate_jwks_url_rejects_untrusted_or_malformed_urls()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
+- [[validate_jwks_url()]] - code - apps/api/app/core/auth.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -61,20 +68,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 26 edges to [[_COMMUNITY_Community 31]]
-- 26 edges to [[_COMMUNITY_Community 19]]
-- 13 edges to [[_COMMUNITY_Community 69]]
-- 11 edges to [[_COMMUNITY_Community 45]]
-- 6 edges to [[_COMMUNITY_Community 22]]
-- 4 edges to [[_COMMUNITY_Community 24]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 36]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 30]]
+- 42 edges to [[_COMMUNITY_Community 10]]
+- 17 edges to [[_COMMUNITY_Community 17]]
+- 8 edges to [[_COMMUNITY_Community 11]]
+- 8 edges to [[_COMMUNITY_Community 6]]
+- 8 edges to [[_COMMUNITY_Community 8]]
+- 6 edges to [[_COMMUNITY_Community 30]]
+- 4 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 13]]
+- 2 edges to [[_COMMUNITY_Community 101]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 117]]
+- 1 edge to [[_COMMUNITY_Community 4]]
+- 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 45]]
 
 ## Top bridge nodes
-- [[resolution.py]] - degree 24, connects to 10 communities
-- [[EntityRecord]] - degree 25, connects to 6 communities
-- [[er__init__.py]] - degree 41, connects to 4 communities
-- [[link_records_with_splink()]] - degree 9, connects to 4 communities
-- [[ResolutionRegistry]] - degree 20, connects to 3 communities
+- [[coreauth.py]] - degree 38, connects to 11 communities
+- [[test_stage2d_prod_claims_and_draft_scope.py]] - degree 29, connects to 9 communities
+- [[test_stage3d_oidc_security_audit.py]] - degree 20, connects to 6 communities
+- [[OIDCResourceServer]] - degree 15, connects to 3 communities
+- [[build_protected_resource_metadata()]] - degree 9, connects to 3 communities

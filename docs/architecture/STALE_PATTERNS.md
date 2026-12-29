@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 90"
+community: "Community 100"
 location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_100
 ---
 
 # STALE_PATTERNS
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[audit-skills.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_100

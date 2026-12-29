@@ -12,7 +12,7 @@ tags:
 # frontend-invariants.test.ts
 
 ## Connections
-- [[dot-constructor()_2]] - `calls` [EXTRACTED]
+- [[dot-constructor()_3]] - `calls` [EXTRACTED]
 - [[ACCOUNTS]] - `imports` [EXTRACTED]
 - [[ApiAuthError]] - `imports` [EXTRACTED]
 - [[CkgApiClient]] - `imports` [EXTRACTED]

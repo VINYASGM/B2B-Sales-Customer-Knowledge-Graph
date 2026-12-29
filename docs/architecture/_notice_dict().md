@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/compliance.py"
 type: "code"
-community: "Community 47"
-location: "L53"
+community: "Community 29"
+location: "L66"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_29
 ---
 
 # _notice_dict()
@@ -17,4 +17,4 @@ tags:
 - [[list_notices()]] - `calls` [EXTRACTED]
 - [[register_notice()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_29

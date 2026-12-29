@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/workflows/llm_router.py"
 type: "code"
-community: "Community 1"
-location: "L204"
+community: "Community 3"
+location: "L205"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_3
 ---
 
 # LlmRouterConfig
 
 ## Connections
-- [[dot-__init__()_3]] - `references` [EXTRACTED]
+- [[dot-__init__()_29]] - `references` [EXTRACTED]
 - [[dot-validate_residency_and_airgap()]] - `method` [EXTRACTED]
-- [[BaseModel]] - `inherits` [EXTRACTED]
+- [[BaseModel_1]] - `inherits` [EXTRACTED]
 - [[build_llm_router_from_settings()]] - `calls` [EXTRACTED]
 - [[llm_router.py]] - `contains` [EXTRACTED]
 - [[test_account_brief_uses_llm_router_and_falls_back_on_spend_cap_or_timeout()]] - `calls` [EXTRACTED]
@@ -29,4 +29,4 @@ tags:
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 - [[workflows__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_3

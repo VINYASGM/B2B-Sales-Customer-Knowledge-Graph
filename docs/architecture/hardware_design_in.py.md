@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/packs/hardware_design_in.py"
 type: "code"
-community: "Community 28"
+community: "Community 116"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_116
 ---
 
 # hardware_design_in.py
@@ -24,4 +24,4 @@ tags:
 - [[contracts.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_116

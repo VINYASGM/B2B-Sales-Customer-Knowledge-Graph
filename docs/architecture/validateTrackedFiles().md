@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/lint-enforcer.js"
 type: "code"
-community: "Community 67"
+community: "Community 48"
 location: "L88"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_67
+  - community/Community_48
 ---
 
 # validateTrackedFiles()
@@ -17,4 +17,4 @@ tags:
 - [[lint-enforcer.js]] - `indirect_call` [INFERRED]
 - [[validateFileSyntax()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_67
+#graphify/code #graphify/EXTRACTED #community/Community_48

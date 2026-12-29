@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/bom_rfq.py"
 type: "code"
-community: "Community 34"
+community: "Community 42"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_42
 ---
 
 # bom_rfq.py
@@ -21,4 +21,4 @@ tags:
 - [[test_bom_rfq_parser.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_42

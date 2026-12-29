@@ -1,12 +1,12 @@
 ---
 source_file: "deploy/docker-compose.yml"
 type: "code"
-community: "Community 88"
+community: "Community 98"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_88
+  - community/Community_98
 ---
 
 # retries
@@ -19,4 +19,4 @@ tags:
 - [[healthcheck_4]] - `contains` [EXTRACTED]
 - [[healthcheck_5]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_88
+#graphify/code #graphify/EXTRACTED #community/Community_98

@@ -1,57 +1,64 @@
 ---
 type: community
-cohesion: 0.10
-members: 42
+cohesion: 0.07
+members: 49
 ---
 
 # Community 17
 
-**Cohesion:** 0.10 - loosely connected
-**Members:** 42 nodes
+**Cohesion:** 0.07 - loosely connected
+**Members:** 49 nodes
 
 ## Members
-- [[dot-__init__()_18]] - code - apps/api/app/core/auth.py
+- [[dot-territories_csv()]] - code - apps/api/app/core/db.py
+- [[dot-to_rls_context()]] - code - apps/api/app/core/auth.py
 - [[dot-validate_data_residency_and_security()]] - code - apps/api/app/core/config.py
-- [[dot-verify_bearer()_5]] - code - apps/api/app/core/auth.py
-- [[Application settings loaded from environment variables.]] - rationale - apps/api/app/core/config.py
-- [[BaseSettings]] - code
-- [[HTTPAuthorizationCredentials]] - code
-- [[MonkeyPatch_3]] - code
-- [[OIDC  OAuth 2.1 Resource Server with JWKS verification and RFC 8707 audience…]] - rationale - apps/api/app/core/auth.py
-- [[OIDCResourceServer]] - code - apps/api/app/core/auth.py
-- [[Request]] - code
-- [[Settings]] - code - apps/api/app/core/config.py
-- [[Stage 3D OIDC Identity and Security Audit regression tests.]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[Staging with memory backend must use OIDC and expose no dev token endpoint.]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[Unit tests for Phase 8 Stage 2A production authentication fail-closed…]] - rationale - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[Unit tests for Phase 8 Stage 2D Stage 2B trusted JWKS URL validation.]] - rationale - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[Validate OIDC JWKS URL local-only in airgapped mode; HTTPS, localhost, or…]] - rationale - apps/api/app/core/auth.py
-- [[When JWKS is configured (non-airgapped), HS256 tokens must be rejected (no…]] - rationale - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
+- [[Any_5]] - code
+- [[Async SQLAlchemy 2.0 session management, transaction-scoped RLS, and…]] - rationale - apps/api/app/core/db.py
+- [[AsyncEngine]] - code
+- [[AsyncSession]] - code
+- [[Bind tenant, user, and territory scope to the current Postgres transaction…]] - rationale - apps/api/app/core/db.py
+- [[Connection]] - code
+- [[Core application configuration and environment invariants.]] - rationale - apps/api/app/core/config.py
+- [[Exclude Procrastinate's dedicated schema from Alembic autogenerate (ADR-0010).]] - rationale - apps/api/alembic/env.py
+- [[PostgreSQL 17 runtime implementations of GraphRepository, AuditLogger, and…]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[RLSContext]] - code - apps/api/app/core/db.py
+- [[Return cached Settings instance.]] - rationale - apps/api/app/core/config.py
+- [[Return deterministic (setting_name, value) pairs for testing or inspection.]] - rationale - apps/api/app/core/db.py
+- [[Transaction-scoped Row-Level Security parameters set via SET LOCAL.]] - rationale - apps/api/app/core/db.py
+- [[Yield an AsyncSession inside a transaction with RLS variables applied.]] - rationale - apps/api/app/core/db.py
+- [[_account_territories()]] - code - apps/api/app/graph/postgres_repo.py
+- [[_get_migration_url()]] - code - apps/api/alembic/env.py
 - [[_looks_like_placeholder_secret()]] - code - apps/api/app/core/config.py
-- [[get_current_principal()]] - code - apps/api/app/core/auth.py
-- [[model_validator_1]] - code
-- [[parametrize]] - code
-- [[parametrize_1]] - code
-- [[pytest]] - concept
-- [[test_dev_stub_defaults_off()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
-- [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[test_non_development_environments_reject_dev_stub()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_oidc_resource_server_allows_explicit_development_stub()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycloak()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
-- [[test_phase8_jwks_url.py]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[test_phase8_prod_auth_config.py]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_accepts_valid_jwks_and_overridden_secrets()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_rejects_dev_stub_and_missing_jwks()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_rejects_placeholder_audit_hmac_secret()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_production_requires_jwks_even_when_airgapped()]] - code - apps/api/tests/unit/test_phase8_prod_auth_config.py
-- [[test_stage3d_oidc_security_audit.py]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens()]] - code - apps/api/tests/unit/test_stage3d_oidc_security_audit.py
-- [[test_validate_jwks_url_accepts_trusted_urls()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[test_validate_jwks_url_rejects_untrusted_or_malformed_urls()]] - code - apps/api/tests/unit/test_phase8_jwks_url.py
-- [[validate_jwks_url()]] - code - apps/api/app/core/auth.py
+- [[_read()]] - code - apps/api/app/graph/postgres_repo.py
+- [[_write()]] - code - apps/api/app/graph/postgres_repo.py
+- [[apply_rls_context()]] - code - apps/api/app/core/db.py
+- [[async_sessionmaker]] - code
+- [[asyncio_5]] - code
+- [[asyncio_16]] - concept
+- [[build_async_engine()]] - code - apps/api/app/core/db.py
+- [[build_rls_set_local_statements()]] - code - apps/api/app/core/db.py
+- [[build_session_factory()]] - code - apps/api/app/core/db.py
+- [[config.py]] - code - apps/api/app/core/config.py
+- [[db.py]] - code - apps/api/app/core/db.py
+- [[do_run_migrations()]] - code - apps/api/alembic/env.py
+- [[env.py]] - code - apps/api/alembic/env.py
+- [[functools]] - concept
+- [[get_rls_session()]] - code - apps/api/app/core/db.py
+- [[get_settings()]] - code - apps/api/app/core/config.py
+- [[include_object()]] - code - apps/api/alembic/env.py
+- [[logging_config]] - concept
+- [[model_validator]] - code
+- [[postgres_repo.py]] - code - apps/api/app/graph/postgres_repo.py
+- [[pydantic_settings]] - concept
+- [[run_async_migrations()]] - code - apps/api/alembic/env.py
+- [[run_migrations_offline()]] - code - apps/api/alembic/env.py
+- [[run_migrations_online()]] - code - apps/api/alembic/env.py
+- [[sqlalchemy]] - concept
+- [[sqlalchemy_engine]] - concept
+- [[sqlalchemy_ext_asyncio]] - concept
+- [[test_apply_rls_context_rejects_empty_tenant_id()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
+- [[test_rls_context_set_local_and_steward_bypass()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -61,34 +68,45 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 34 edges to [[_COMMUNITY_Community 15]]
-- 18 edges to [[_COMMUNITY_Community 10]]
-- 16 edges to [[_COMMUNITY_Community 36]]
-- 9 edges to [[_COMMUNITY_Community 3]]
-- 7 edges to [[_COMMUNITY_Community 11]]
+- 20 edges to [[_COMMUNITY_Community 10]]
+- 17 edges to [[_COMMUNITY_Community 18]]
+- 14 edges to [[_COMMUNITY_Community 1]]
+- 14 edges to [[_COMMUNITY_Community 13]]
+- 14 edges to [[_COMMUNITY_Community 8]]
+- 12 edges to [[_COMMUNITY_Community 11]]
+- 8 edges to [[_COMMUNITY_Community 42]]
+- 7 edges to [[_COMMUNITY_Community 30]]
 - 7 edges to [[_COMMUNITY_Community 74]]
-- 6 edges to [[_COMMUNITY_Community 1]]
-- 6 edges to [[_COMMUNITY_Community 13]]
-- 5 edges to [[_COMMUNITY_Community 52]]
-- 5 edges to [[_COMMUNITY_Community 4]]
-- 5 edges to [[_COMMUNITY_Community 21]]
-- 5 edges to [[_COMMUNITY_Community 20]]
-- 5 edges to [[_COMMUNITY_Community 42]]
-- 4 edges to [[_COMMUNITY_Community 38]]
-- 4 edges to [[_COMMUNITY_Community 5]]
-- 3 edges to [[_COMMUNITY_Community 16]]
-- 3 edges to [[_COMMUNITY_Community 34]]
-- 2 edges to [[_COMMUNITY_Community 24]]
+- 6 edges to [[_COMMUNITY_Community 6]]
+- 6 edges to [[_COMMUNITY_Community 60]]
+- 6 edges to [[_COMMUNITY_Community 3]]
+- 5 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 47]]
+- 3 edges to [[_COMMUNITY_Community 101]]
+- 3 edges to [[_COMMUNITY_Community 29]]
+- 2 edges to [[_COMMUNITY_Community 25]]
+- 2 edges to [[_COMMUNITY_Community 32]]
 - 2 edges to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 50]]
-- 1 edge to [[_COMMUNITY_Community 56]]
-- 1 edge to [[_COMMUNITY_Community 26]]
-- 1 edge to [[_COMMUNITY_Community 6]]
-- 1 edge to [[_COMMUNITY_Community 73]]
+- 2 edges to [[_COMMUNITY_Community 43]]
+- 2 edges to [[_COMMUNITY_Community 117]]
+- 2 edges to [[_COMMUNITY_Community 95]]
+- 2 edges to [[_COMMUNITY_Community 96]]
+- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 36]]
+- 1 edge to [[_COMMUNITY_Community 123]]
+- 1 edge to [[_COMMUNITY_Community 39]]
+- 1 edge to [[_COMMUNITY_Community 63]]
+- 1 edge to [[_COMMUNITY_Community 102]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 88]]
+- 1 edge to [[_COMMUNITY_Community 82]]
+- 1 edge to [[_COMMUNITY_Community 72]]
+- 1 edge to [[_COMMUNITY_Community 4]]
 
 ## Top bridge nodes
-- [[pytest]] - degree 66, connects to 23 communities
-- [[Settings]] - degree 70, connects to 12 communities
-- [[test_stage3d_oidc_security_audit.py]] - degree 20, connects to 6 communities
-- [[OIDCResourceServer]] - degree 15, connects to 4 communities
-- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - degree 14, connects to 4 communities
+- [[postgres_repo.py]] - degree 76, connects to 24 communities
+- [[get_settings()]] - degree 42, connects to 19 communities
+- [[config.py]] - degree 37, connects to 15 communities
+- [[db.py]] - degree 22, connects to 9 communities
+- [[sqlalchemy]] - degree 8, connects to 5 communities

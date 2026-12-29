@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 63"
-location: "L534"
+community: "Community 36"
+location: "L775"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_36
 ---
 
 # .verify_bearer()
@@ -17,4 +17,4 @@ tags:
 - [[_verify_request_token()]] - `calls` [INFERRED]
 - [[mcp_endpoint()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_36

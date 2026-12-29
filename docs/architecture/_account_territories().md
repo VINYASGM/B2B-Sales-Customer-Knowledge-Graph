@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L55"
+community: "Community 17"
+location: "L62"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_17
 ---
 
 # _account_territories()
@@ -16,4 +16,4 @@ tags:
 - [[_is_account_allowed()]] - `calls` [EXTRACTED]
 - [[postgres_repo.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_17

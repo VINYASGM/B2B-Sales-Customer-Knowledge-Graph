@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/onboarding/page.tsx"
 type: "code"
-community: "Community 101"
+community: "Community 76"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_101
+  - community/Community_76
 ---
 
 # triggerBrowserDownload()
@@ -15,4 +15,4 @@ tags:
 - [[handleDownloadSample()]] - `calls` [EXTRACTED]
 - [[onboardingpage.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_101
+#graphify/code #graphify/EXTRACTED #community/Community_76

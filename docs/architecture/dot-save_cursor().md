@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 16"
-location: "L591"
+community: "Community 102"
+location: "L645"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_102
 ---
 
 # .save_cursor()
 
 ## Connections
-- [[CursorStore]] - `method` [EXTRACTED]
-- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - `calls` [INFERRED]
+- [[dot-_bind_tenant()]] - `calls` [EXTRACTED]
+- [[PostgresCursorStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_102

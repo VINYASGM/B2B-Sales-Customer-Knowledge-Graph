@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 53"
+community: "Community 25"
 location: "L117"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_25
 ---
 
 # GrievanceTicket
 
 ## Connections
-- [[dot-list_for_tenant()_2]] - `references` [EXTRACTED]
+- [[dot-list_for_tenant()_4]] - `references` [EXTRACTED]
 - [[dot-list_grievances()]] - `calls` [EXTRACTED]
 - [[dot-list_overdue()]] - `references` [EXTRACTED]
 - [[dot-resolve()]] - `references` [EXTRACTED]
@@ -23,4 +23,4 @@ tags:
 - [[compliance.py]] - `imports` [EXTRACTED]
 - [[dpdp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_25

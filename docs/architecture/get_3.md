@@ -1,17 +1,20 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 57"
+community: "Community 22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_57
+  - community/Community_22
 ---
 
 # get
 
 ## Connections
-- [[list_scim_groups()]] - `references` [EXTRACTED]
-- [[list_scim_users()]] - `references` [EXTRACTED]
+- [[get_signal_analytics()]] - `references` [EXTRACTED]
+- [[get_signal_calibration()]] - `references` [EXTRACTED]
+- [[list_decisions()]] - `references` [EXTRACTED]
+- [[list_inferred_signals()]] - `references` [EXTRACTED]
+- [[list_signals()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_57
+#graphify/code #graphify/EXTRACTED #community/Community_22

@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/tests/unit/test_whitespace_matrix.py"
 type: "code"
-community: "Community 15"
+community: "Community 10"
 location: "L81"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_10
 ---
 
 # test_whitespace_endpoint_respects_auth_and_territory_scope()
 
 ## Connections
-- [[dot-__init__()_14]] - `calls` [EXTRACTED]
-- [[dot-__init__()_13]] - `calls` [EXTRACTED]
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
+- [[dot-__init__()_2]] - `calls` [EXTRACTED]
+- [[dot-__init__()_1]] - `calls` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[dot-issue_token()]] - `calls` [INFERRED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
 - [[LocalOIDCDevStub]] - `uses` [INFERRED]
@@ -23,4 +23,4 @@ tags:
 - [[create_app()]] - `calls` [EXTRACTED]
 - [[test_whitespace_matrix.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_10

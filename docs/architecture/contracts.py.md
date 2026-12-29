@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 22"
+community: "Community 7"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # contracts.py
@@ -15,24 +15,30 @@ tags:
 - [[AccountRecord_1]] - `contains` [EXTRACTED]
 - [[ActiveFireInfo]] - `contains` [EXTRACTED]
 - [[AuditEvent_1]] - `contains` [EXTRACTED]
-- [[AuditLogger]] - `contains` [EXTRACTED]
+- [[AuditLogger_1]] - `contains` [EXTRACTED]
 - [[AuthContext]] - `contains` [EXTRACTED]
 - [[BiTemporalAssertion]] - `contains` [EXTRACTED]
 - [[BiTemporalDiffSummary_1]] - `contains` [EXTRACTED]
 - [[BomItemRecord_1]] - `contains` [EXTRACTED]
 - [[CamelModel]] - `contains` [EXTRACTED]
-- [[CheckCoverageState]] - `contains` [EXTRACTED]
+- [[CartEvent_1]] - `contains` [EXTRACTED]
+- [[CheckCoverageState_1]] - `contains` [EXTRACTED]
 - [[ClaimItem_1]] - `contains` [EXTRACTED]
 - [[CommunicationRecord_1]] - `contains` [EXTRACTED]
 - [[ContestedClusterInfo]] - `contains` [EXTRACTED]
 - [[ContractRecord_1]] - `contains` [EXTRACTED]
+- [[CorroborationSummary_1]] - `contains` [EXTRACTED]
 - [[CoverageCheck]] - `contains` [EXTRACTED]
+- [[CustomEntityRecord_1]] - `contains` [EXTRACTED]
 - [[DataHealthGauge_1]] - `contains` [EXTRACTED]
 - [[DealRecord_1]] - `contains` [EXTRACTED]
+- [[DeviceRecord_1]] - `contains` [EXTRACTED]
 - [[DraftOutreach]] - `contains` [EXTRACTED]
+- [[EntityTypeDefinition_1]] - `contains` [EXTRACTED]
 - [[EpistemicKind_1]] - `contains` [EXTRACTED]
 - [[EvidenceInspectorBundle_1]] - `contains` [EXTRACTED]
 - [[EvidenceReviewRecord_1]] - `contains` [EXTRACTED]
+- [[ExternalSignalRecord_1]] - `contains` [EXTRACTED]
 - [[FlaggedIssue_1]] - `contains` [EXTRACTED]
 - [[GlobalGraphResponse_1]] - `contains` [EXTRACTED]
 - [[GraphEdgeData_1]] - `contains` [EXTRACTED]
@@ -41,14 +47,21 @@ tags:
 - [[HierarchyInfo]] - `contains` [EXTRACTED]
 - [[HierarchyTier_1]] - `contains` [EXTRACTED]
 - [[InvoiceRecord_1]] - `contains` [EXTRACTED]
+- [[OrderLineItem_1]] - `contains` [EXTRACTED]
+- [[OrderRecord_1]] - `contains` [EXTRACTED]
 - [[PossibleMatchCase_1]] - `contains` [EXTRACTED]
 - [[PossibleMatchSide]] - `contains` [EXTRACTED]
+- [[PostalAddress_1]] - `contains` [EXTRACTED]
+- [[ProductItem]] - `contains` [EXTRACTED]
 - [[ProvenanceConflict]] - `contains` [EXTRACTED]
 - [[ProvenanceRecord_1]] - `contains` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `contains` [EXTRACTED]
+- [[PublicProspectRecord]] - `contains` [EXTRACTED]
+- [[PurposeMetadata_1]] - `contains` [EXTRACTED]
+- [[SemanticSearchHit]] - `contains` [EXTRACTED]
 - [[Shared Pydantic v2 domain contracts and injected P1P2 Protocol ports.]] - `rationale_for` [EXTRACTED]
 - [[SignalItem_1]] - `contains` [EXTRACTED]
 - [[SourceDocumentRecord_1]] - `contains` [EXTRACTED]
+- [[SourceHealthEntry_1]] - `contains` [EXTRACTED]
 - [[Stakeholder_1]] - `contains` [EXTRACTED]
 - [[SupportTicketRecord_1]] - `contains` [EXTRACTED]
 - [[SuppressionChecker_1]] - `contains` [EXTRACTED]
@@ -57,6 +70,7 @@ tags:
 - [[TimelineEvent_1]] - `contains` [EXTRACTED]
 - [[TimelineMilestone_1]] - `contains` [EXTRACTED]
 - [[TokenVerifier]] - `contains` [EXTRACTED]
+- [[WebSessionRecord_1]] - `contains` [EXTRACTED]
 - [[account_brief.py]] - `imports_from` [EXTRACTED]
 - [[accounts.py]] - `imports_from` [EXTRACTED]
 - [[apply_match_decision_to_account()]] - `contains` [EXTRACTED]
@@ -65,6 +79,7 @@ tags:
 - [[champion_graph.py]] - `imports_from` [EXTRACTED]
 - [[collaboration.py]] - `imports_from` [EXTRACTED]
 - [[compliance.py]] - `imports_from` [EXTRACTED]
+- [[corroboration.py]] - `imports_from` [EXTRACTED]
 - [[customer_service.py]] - `imports_from` [EXTRACTED]
 - [[decision_logs.py]] - `imports_from` [EXTRACTED]
 - [[enum]] - `imports_from` [EXTRACTED]
@@ -72,6 +87,7 @@ tags:
 - [[graph__init__.py]] - `re_exports` [EXTRACTED]
 - [[hardware_design_in.py]] - `imports_from` [EXTRACTED]
 - [[lead_discovery.py]] - `imports_from` [EXTRACTED]
+- [[leads.py]] - `imports_from` [EXTRACTED]
 - [[main.py]] - `imports_from` [EXTRACTED]
 - [[mcpauth.py]] - `imports_from` [EXTRACTED]
 - [[next_need_signals.py]] - `imports_from` [EXTRACTED]
@@ -94,6 +110,8 @@ tags:
 - [[test_phase11_bitemporal_and_graph_api.py]] - `imports_from` [EXTRACTED]
 - [[test_phase11_bundle_ingestion.py]] - `imports_from` [EXTRACTED]
 - [[test_phase11_contracts_and_migration.py]] - `imports_from` [EXTRACTED]
+- [[test_phase12_contracts_and_migration.py]] - `imports_from` [EXTRACTED]
+- [[test_phase12_workflows.py]] - `imports_from` [EXTRACTED]
 - [[test_phase5_webhook_and_writeback_exec.py]] - `imports_from` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `imports_from` [EXTRACTED]
 - [[test_phase7c_semantic_search.py]] - `imports_from` [EXTRACTED]
@@ -116,4 +134,4 @@ tags:
 - [[whitespace.py]] - `imports_from` [EXTRACTED]
 - [[writeback.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

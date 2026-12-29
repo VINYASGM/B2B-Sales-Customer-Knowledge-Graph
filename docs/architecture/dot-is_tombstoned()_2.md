@@ -1,20 +1,20 @@
 ---
 source_file: "apps/api/app/compliance/suppression.py"
 type: "code"
-community: "Community 29"
-location: "L342"
+community: "Community 35"
+location: "L140"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_35
 ---
 
 # .is_tombstoned()
 
 ## Connections
-- [[dot-_bind_tenant()_2]] - `calls` [EXTRACTED]
-- [[IdentifierType_2]] - `references` [EXTRACTED]
-- [[PostgresSuppressionStore]] - `method` [EXTRACTED]
+- [[IdentifierType_3]] - `references` [EXTRACTED]
+- [[UnifiedSuppressionStore]] - `method` [EXTRACTED]
 - [[hash_identifier()]] - `calls` [EXTRACTED]
+- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_35

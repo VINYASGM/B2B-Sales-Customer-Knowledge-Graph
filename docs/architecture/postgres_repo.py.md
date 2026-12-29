@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 10"
+community: "Community 17"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # postgres_repo.py
@@ -14,8 +14,10 @@ tags:
 ## Connections
 - [[AccountRecord_1]] - `imports` [EXTRACTED]
 - [[AuditEvent_1]] - `imports` [EXTRACTED]
-- [[AuditLogger_1]] - `imports` [EXTRACTED]
+- [[AuditLogger]] - `imports` [EXTRACTED]
 - [[AuthContext]] - `imports` [EXTRACTED]
+- [[CustomEntityRecord_1]] - `imports` [EXTRACTED]
+- [[EntityTypeDefinition_1]] - `imports` [EXTRACTED]
 - [[EpistemicKind_1]] - `imports` [EXTRACTED]
 - [[EvidenceInspectorBundle_1]] - `imports` [EXTRACTED]
 - [[EvidenceReviewRecord_1]] - `imports` [EXTRACTED]
@@ -28,11 +30,13 @@ tags:
 - [[PostgreSQL 17 runtime implementations of GraphRepository, AuditLogger, and…]] - `rationale_for` [EXTRACTED]
 - [[PostgresAuditLogger]] - `contains` [EXTRACTED]
 - [[PostgresGraphRepository]] - `contains` [EXTRACTED]
+- [[PublicProspectRecord]] - `imports` [EXTRACTED]
 - [[RLSContext]] - `imports` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `imports` [EXTRACTED]
+- [[SemanticSearchHit]] - `imports` [EXTRACTED]
 - [[Settings]] - `imports` [EXTRACTED]
 - [[SignalItem_1]] - `imports` [EXTRACTED]
 - [[SourceDocumentRecord_1]] - `imports` [EXTRACTED]
+- [[SourceHealthEntry_1]] - `imports` [EXTRACTED]
 - [[TeiEmbeddingClient]] - `imports` [EXTRACTED]
 - [[_account_territories()]] - `contains` [EXTRACTED]
 - [[_is_account_allowed()]] - `contains` [EXTRACTED]
@@ -51,9 +55,11 @@ tags:
 - [[config.py]] - `imports_from` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
 - [[coreauth.py]] - `imports_from` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
 - [[db.py]] - `imports_from` [EXTRACTED]
+- [[dpdp.py]] - `imports_from` [EXTRACTED]
 - [[filter_account_bitemporal()]] - `imports` [EXTRACTED]
+- [[find_personal_data_in_account_payloads()]] - `imports` [EXTRACTED]
 - [[get_settings()]] - `imports` [EXTRACTED]
 - [[json]] - `imports` [EXTRACTED]
 - [[logging]] - `imports` [EXTRACTED]
@@ -61,6 +67,7 @@ tags:
 - [[sqlalchemy]] - `imports_from` [EXTRACTED]
 - [[sqlalchemy_engine]] - `imports_from` [EXTRACTED]
 - [[sqlalchemy_ext_asyncio]] - `imports_from` [EXTRACTED]
+- [[suppression.py]] - `imports_from` [EXTRACTED]
 - [[tei.py]] - `imports_from` [EXTRACTED]
 - [[test_phase11_bitemporal_and_graph_api.py]] - `imports_from` [EXTRACTED]
 - [[test_phase6_stage1_rest_auth.py]] - `imports_from` [EXTRACTED]
@@ -82,4 +89,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[uuid]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_17

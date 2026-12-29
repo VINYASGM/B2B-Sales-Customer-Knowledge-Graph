@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_ingestion_and_er.py"
 type: "code"
-community: "Community 31"
+community: "Community 19"
 location: "L99"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_19
 ---
 
 # _make_gstin()
@@ -23,4 +23,4 @@ tags:
 - [[compute_gstin_check_digit()]] - `calls` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_19

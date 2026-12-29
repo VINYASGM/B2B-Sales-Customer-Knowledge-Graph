@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 39"
-location: "L392"
+community: "Community 6"
+location: "L622"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_6
 ---
 
 # AccountRecord
@@ -14,18 +14,19 @@ tags:
 ## Connections
 - [[dot-_allowed()]] - `references` [EXTRACTED]
 - [[dot-_embed_account_claims_best_effort()]] - `references` [EXTRACTED]
+- [[dot-_ensure_ingested_timestamps()]] - `references` [EXTRACTED]
 - [[dot-_find_account_for_side_on_conn()]] - `references` [EXTRACTED]
 - [[dot-_list_accounts_on_conn()]] - `references` [EXTRACTED]
 - [[dot-build_brief()]] - `references` [EXTRACTED]
 - [[dot-discover()]] - `references` [EXTRACTED]
 - [[dot-evaluate()]] - `references` [EXTRACTED]
 - [[dot-execute()]] - `references` [EXTRACTED]
-- [[dot-get_account()_2]] - `references` [EXTRACTED]
 - [[dot-get_account()]] - `references` [EXTRACTED]
 - [[dot-get_account()_1]] - `references` [EXTRACTED]
-- [[dot-get_account_at_time()_2]] - `references` [EXTRACTED]
+- [[dot-get_account()_2]] - `references` [EXTRACTED]
 - [[dot-get_account_at_time()]] - `references` [EXTRACTED]
 - [[dot-get_account_at_time()_1]] - `references` [EXTRACTED]
+- [[dot-get_account_at_time()_2]] - `references` [EXTRACTED]
 - [[dot-list_accounts()_2]] - `references` [EXTRACTED]
 - [[dot-list_accounts()]] - `references` [EXTRACTED]
 - [[dot-list_accounts()_1]] - `references` [EXTRACTED]
@@ -43,21 +44,36 @@ tags:
 - [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
 - [[_acc()]] - `calls` [EXTRACTED]
 - [[_account()]] - `calls` [EXTRACTED]
+- [[_account_categories()]] - `uses` [INFERRED]
+- [[_account_categories()_1]] - `uses` [INFERRED]
+- [[_account_cities()]] - `uses` [INFERRED]
+- [[_account_districts()]] - `uses` [INFERRED]
+- [[_account_hsn_prefixes()]] - `uses` [INFERRED]
+- [[_account_pins()]] - `uses` [INFERRED]
 - [[_account_territories()]] - `uses` [INFERRED]
 - [[_account_to_entity_record()]] - `uses` [INFERRED]
 - [[_apply_suppression()]] - `uses` [INFERRED]
 - [[_build_account_from_normalized()]] - `calls` [EXTRACTED]
+- [[_build_browsing_activity()]] - `uses` [INFERRED]
+- [[_build_public_projects()]] - `uses` [INFERRED]
+- [[_build_purchase_history()]] - `uses` [INFERRED]
 - [[_build_rich_account()]] - `uses` [INFERRED]
+- [[_collect_account_milestones()]] - `uses` [INFERRED]
+- [[_enrich_accounts_with_synthetic()]] - `uses` [INFERRED]
+- [[_ensure_four_tier_hierarchy()]] - `uses` [INFERRED]
 - [[_filter_accounts()]] - `uses` [INFERRED]
 - [[_filter_cited_claims()]] - `uses` [INFERRED]
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
 - [[_is_account_allowed()]] - `uses` [INFERRED]
-- [[_make_account()]] - `calls` [EXTRACTED]
 - [[_make_account()_1]] - `calls` [EXTRACTED]
 - [[_make_account()_2]] - `calls` [EXTRACTED]
 - [[_make_account()_3]] - `calls` [EXTRACTED]
 - [[_make_account()_4]] - `calls` [EXTRACTED]
+- [[_make_account()]] - `calls` [EXTRACTED]
 - [[_make_match()]] - `uses` [INFERRED]
+- [[_ordered_categories()]] - `uses` [INFERRED]
+- [[_ordered_hsn_prefixes()]] - `uses` [INFERRED]
+- [[_rank_accounts()]] - `uses` [INFERRED]
 - [[_sample_account()]] - `calls` [EXTRACTED]
 - [[_sample_account_with_contacts()]] - `calls` [EXTRACTED]
 - [[_seed_accounts()]] - `calls` [EXTRACTED]
@@ -77,18 +93,24 @@ tags:
 - [[build_writeback_plan()]] - `uses` [INFERRED]
 - [[champion_graph.py]] - `imports` [EXTRACTED]
 - [[collaboration.py]] - `imports` [EXTRACTED]
+- [[compliance.py]] - `imports` [EXTRACTED]
 - [[contracts.py]] - `contains` [EXTRACTED]
 - [[create_brief_snapshot()]] - `uses` [INFERRED]
 - [[customer_service.py]] - `imports` [EXTRACTED]
+- [[discover_public_lookalikes()]] - `uses` [INFERRED]
+- [[execute_erasure()]] - `uses` [INFERRED]
 - [[execute_writeback_plan()]] - `uses` [INFERRED]
 - [[filter_account_bitemporal()]] - `uses` [INFERRED]
 - [[find_warm_intro_paths()]] - `uses` [INFERRED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
 - [[hardware_design_in.py]] - `imports` [EXTRACTED]
+- [[infer_account_next_needs()]] - `uses` [INFERRED]
 - [[ingest_customer_content()]] - `uses` [INFERRED]
 - [[lead_discovery.py]] - `imports` [EXTRACTED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[make_acc()]] - `calls` [EXTRACTED]
 - [[make_acc()_1]] - `calls` [EXTRACTED]
+- [[match_accounts_by_lookup()]] - `uses` [INFERRED]
 - [[next_need_signals.py]] - `imports` [EXTRACTED]
 - [[objection_coach.py]] - `imports` [EXTRACTED]
 - [[postgres_repo.py]] - `imports` [EXTRACTED]
@@ -115,4 +137,4 @@ tags:
 - [[whitespace.py]] - `imports` [EXTRACTED]
 - [[writeback.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_6

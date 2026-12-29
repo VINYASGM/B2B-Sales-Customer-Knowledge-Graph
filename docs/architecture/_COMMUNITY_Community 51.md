@@ -1,37 +1,37 @@
 ---
 type: community
-cohesion: 0.16
+cohesion: 0.14
 members: 22
 ---
 
 # Community 51
 
-**Cohesion:** 0.16 - loosely connected
+**Cohesion:** 0.14 - loosely connected
 **Members:** 22 nodes
 
 ## Members
-- [[dot-__enter__()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__exit__()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_35]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-__init__()_36]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_37]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_38]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-__init__()_39]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-begin()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-execute()_2]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-execute_erasure()_1]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-fetchall()]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[dot-fetchone()_1]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[Phase G4 TDD tests real Postgres PII purge on DPDP erasure inside one…]] - rationale - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[Return deterministic SHA-256 hash of normalized identifier for tombstones &…]] - rationale - apps/api/app/compliance/suppression.py
-- [[_FakeErasureEngine]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeResult_1]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeTxConn]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[_FakeTxCtx]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[hash_identifier()]] - code - apps/api/app/compliance/suppression.py
-- [[test_phase_g_erasure_purge.py]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[test_postgres_dpdp_execute_erasure_purges_contacts_and_projections_atomically()]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
-- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - code - apps/api/tests/unit/test_phase_g_erasure_purge.py
+- [[Any_21]] - code
+- [[Phase 12 PostgreSQL 17 RLS integration tests for ckg_app (rolbypassrls =…]] - rationale - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[Phase 12 tests deterministic synthetic B2B commerce, session, device, signal &…]] - rationale - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[Repeatable, idempotent demo-data seeder using the live THINKGRAPH ingestion…]] - rationale - scripts/seed-demo.py
+- [[Reproducible live proof suite verifying all 9 core B2B Sales CKG objectives +…]] - rationale - scripts/verify-objectives-proof.py
+- [[_check()]] - code - scripts/verify-objectives-proof.py
+- [[_db_url()]] - code - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[argparse]] - concept
+- [[main()_7]] - code - scripts/seed-demo.py
+- [[main()_8]] - code - scripts/verify-objectives-proof.py
+- [[os_1]] - concept
+- [[pathlib]] - concept
+- [[run_proof()]] - code - scripts/verify-objectives-proof.py
+- [[seed-demo.py]] - code - scripts/seed-demo.py
+- [[subprocess]] - concept
+- [[sys]] - concept
+- [[test_phase12_postgres_rls.py]] - code - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[test_phase12_synthetic_data.py]] - code - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[test_phase12_tables_rls_and_widened_constraints()]] - code - apps/api/tests/integration/test_phase12_postgres_rls.py
+- [[test_synthetic_bundle_counts_and_field_completeness()]] - code - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[test_synthetic_generator_is_deterministic()]] - code - apps/api/tests/unit/test_phase12_synthetic_data.py
+- [[verify-objectives-proof.py]] - code - scripts/verify-objectives-proof.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,22 +41,39 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 18 edges to [[_COMMUNITY_Community 29]]
-- 12 edges to [[_COMMUNITY_Community 53]]
-- 6 edges to [[_COMMUNITY_Community 50]]
-- 2 edges to [[_COMMUNITY_Community 10]]
+- 7 edges to [[_COMMUNITY_Community 96]]
+- 4 edges to [[_COMMUNITY_Community 19]]
+- 4 edges to [[_COMMUNITY_Community 14]]
+- 4 edges to [[_COMMUNITY_Community 52]]
+- 4 edges to [[_COMMUNITY_Community 6]]
+- 3 edges to [[_COMMUNITY_Community 82]]
+- 3 edges to [[_COMMUNITY_Community 8]]
+- 3 edges to [[_COMMUNITY_Community 12]]
+- 3 edges to [[_COMMUNITY_Community 32]]
+- 3 edges to [[_COMMUNITY_Community 55]]
 - 2 edges to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 98]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 4]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 2 edges to [[_COMMUNITY_Community 43]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 2 edges to [[_COMMUNITY_Community 88]]
+- 1 edge to [[_COMMUNITY_Community 50]]
+- 1 edge to [[_COMMUNITY_Community 63]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 110]]
+- 1 edge to [[_COMMUNITY_Community 115]]
+- 1 edge to [[_COMMUNITY_Community 118]]
+- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 74]]
+- 1 edge to [[_COMMUNITY_Community 75]]
+- 1 edge to [[_COMMUNITY_Community 94]]
+- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_Community 97]]
 
 ## Top bridge nodes
-- [[test_phase_g_erasure_purge.py]] - degree 18, connects to 8 communities
-- [[hash_identifier()]] - degree 28, connects to 6 communities
-- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - degree 9, connects to 4 communities
-- [[dot-__init__()_35]] - degree 5, connects to 3 communities
-- [[dot-execute_erasure()_1]] - degree 8, connects to 2 communities
+- [[pathlib]] - degree 26, connects to 21 communities
+- [[os_1]] - degree 17, connects to 9 communities
+- [[run_proof()]] - degree 9, connects to 3 communities
+- [[test_phase12_postgres_rls.py]] - degree 7, connects to 3 communities
+- [[sys]] - degree 6, connects to 3 communities

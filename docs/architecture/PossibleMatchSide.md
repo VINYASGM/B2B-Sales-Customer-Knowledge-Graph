@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 13"
-location: "L471"
+community: "Community 11"
+location: "L712"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_11
 ---
 
 # PossibleMatchSide
 
 ## Connections
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[dot-_find_account_for_side()]] - `references` [EXTRACTED]
 - [[dot-_find_account_for_side_on_conn()]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
@@ -36,4 +36,4 @@ tags:
 - [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_11

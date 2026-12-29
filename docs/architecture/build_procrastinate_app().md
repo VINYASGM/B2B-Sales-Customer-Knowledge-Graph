@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/workers/tasks.py"
 type: "code"
-community: "Community 24"
+community: "Community 14"
 location: "L481"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_14
 ---
 
 # build_procrastinate_app()
 
 ## Connections
 - [[dot-test_build_procrastinate_app_fails_loudly_without_procrastinate()]] - `calls` [EXTRACTED]
-- [[Any_7]] - `references` [EXTRACTED]
+- [[Any_4]] - `references` [EXTRACTED]
 - [[Create a real Procrastinate App with P2 tasks registered on the `procrastinate`…]] - `rationale_for` [EXTRACTED]
-- [[Path]] - `references` [EXTRACTED]
+- [[Path_3]] - `references` [EXTRACTED]
 - [[_cascade_task()]] - `contains` [EXTRACTED]
 - [[_er_task()]] - `contains` [EXTRACTED]
 - [[_ingest_task()]] - `contains` [EXTRACTED]
@@ -30,4 +30,4 @@ tags:
 - [[test_phase_g_cursor_store.py]] - `imports` [EXTRACTED]
 - [[workers__init__.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_14

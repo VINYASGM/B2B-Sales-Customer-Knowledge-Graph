@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 69"
-location: "L114"
+community: "Community 19"
+location: "L126"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_19
 ---
 
 # .score_pair()
@@ -29,8 +29,14 @@ tags:
 - [[canonicalize_company_name()]] - `calls` [EXTRACTED]
 - [[extract_email_domain()]] - `calls` [EXTRACTED]
 - [[ingest_customer_content()]] - `calls` [INFERRED]
+- [[normalize_address()]] - `calls` [EXTRACTED]
 - [[normalize_email()]] - `calls` [EXTRACTED]
 - [[normalize_indian_phone()]] - `calls` [EXTRACTED]
+- [[normalize_indian_pin()]] - `calls` [EXTRACTED]
+- [[normalize_ip()]] - `calls` [EXTRACTED]
 - [[parse_cin()]] - `calls` [EXTRACTED]
+- [[test_er_gold_address_pin_and_shared_nat_ip_pairs()]] - `calls` [INFERRED]
+- [[test_pin_only_match_never_auto_merges_alone()]] - `calls` [INFERRED]
+- [[test_shared_ip_registry_auto_detects_three_distinct_orgs()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_19

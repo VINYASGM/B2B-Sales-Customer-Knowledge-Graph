@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/ingestion/writeback.py"
 type: "code"
-community: "Community 5"
+community: "Community 103"
 location: "L222"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_103
 ---
 
 # PostgresWriteBackStore
 
 ## Connections
-- [[dot-__init__()_33]] - `method` [EXTRACTED]
-- [[dot-_bind_tenant()_4]] - `method` [EXTRACTED]
+- [[dot-__init__()_4]] - `method` [EXTRACTED]
+- [[dot-_bind_tenant()_1]] - `method` [EXTRACTED]
 - [[dot-get()]] - `method` [EXTRACTED]
 - [[dot-list_for_tenant()]] - `method` [EXTRACTED]
 - [[dot-save()]] - `method` [EXTRACTED]
@@ -25,4 +25,4 @@ tags:
 - [[stewardship.py]] - `imports` [EXTRACTED]
 - [[writeback.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_103

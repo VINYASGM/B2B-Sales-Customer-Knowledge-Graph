@@ -1,21 +1,21 @@
 ---
-source_file: "apps/api/app/graph/seed.py"
+source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 20"
-location: "L726"
+community: "Community 1"
+location: "L511"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_1
 ---
 
 # .semantic_search()
 
 ## Connections
-- [[dot-list_accounts()_1]] - `calls` [EXTRACTED]
+- [[dot-_bind_rls()]] - `calls` [EXTRACTED]
 - [[AuthContext]] - `references` [EXTRACTED]
-- [[InMemoryGraphRepository]] - `method` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `calls` [EXTRACTED]
-- [[test_in_memory_semantic_search_deterministic_and_scoped()]] - `calls` [INFERRED]
+- [[PostgresGraphRepository]] - `method` [EXTRACTED]
+- [[SemanticSearchHit]] - `calls` [EXTRACTED]
+- [[_run_sync()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_1

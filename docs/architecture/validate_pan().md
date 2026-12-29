@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 19"
-location: "L187"
+community: "Community 12"
+location: "L188"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # validate_pan()
@@ -28,4 +28,4 @@ tags:
 - [[stewardship.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_12

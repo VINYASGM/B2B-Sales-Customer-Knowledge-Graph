@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_extensions.py"
 type: "code"
-community: "Community 13"
-location: "L265"
+community: "Community 6"
+location: "L264"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # test_territory_simulator_models_reassignment_and_overload()
@@ -16,4 +16,4 @@ tags:
 - [[simulate_territory_plan()]] - `calls` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

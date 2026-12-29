@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "code"
-community: "Community 38"
-location: "L21"
+community: "Community 123"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_123
 ---
 
 # configure_structlog()
@@ -16,4 +16,4 @@ tags:
 - [[audit.py]] - `contains` [EXTRACTED]
 - [[structlog]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_123

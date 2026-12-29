@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/customer_service.py"
 type: "code"
-community: "Community 22"
+community: "Community 7"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # customer_service.py
@@ -17,7 +17,7 @@ tags:
 - [[AuthContext]] - `imports` [EXTRACTED]
 - [[BomItemRecord_1]] - `imports` [EXTRACTED]
 - [[CamelModel]] - `imports` [EXTRACTED]
-- [[CheckCoverageState]] - `imports` [EXTRACTED]
+- [[CheckCoverageState_1]] - `imports` [EXTRACTED]
 - [[ClaimItem_1]] - `imports` [EXTRACTED]
 - [[CommunicationRecord_1]] - `imports` [EXTRACTED]
 - [[ContestedClusterInfo]] - `imports` [EXTRACTED]
@@ -61,7 +61,7 @@ tags:
 - [[canonicalize_company_name()]] - `imports` [EXTRACTED]
 - [[collections_abc]] - `imports_from` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
 - [[extract_email_domain()]] - `imports` [EXTRACTED]
 - [[hashlib]] - `imports` [EXTRACTED]
 - [[ingest_customer_content()]] - `contains` [EXTRACTED]
@@ -86,4 +86,4 @@ tags:
 - [[validate_gstin()]] - `imports` [EXTRACTED]
 - [[validate_pan()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

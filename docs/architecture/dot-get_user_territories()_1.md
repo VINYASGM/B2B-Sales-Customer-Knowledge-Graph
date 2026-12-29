@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 41"
-location: "L110"
+community: "Community 46"
+location: "L111"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_41
+  - community/Community_46
 ---
 
 # .get_user_territories()
@@ -15,4 +15,4 @@ tags:
 - [[SCIMSyncService]] - `method` [EXTRACTED]
 - [[test_scim_sync_and_offboarding_revokes_territories()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_41
+#graphify/code #graphify/INFERRED #community/Community_46

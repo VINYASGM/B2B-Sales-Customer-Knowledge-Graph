@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/components/GlobalGraphCanvas.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L99"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # GlobalGraphInner()
@@ -33,4 +33,4 @@ tags:
 - [[useAppStore()]] - `calls` [EXTRACTED]
 - [[zoomToNode()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_9

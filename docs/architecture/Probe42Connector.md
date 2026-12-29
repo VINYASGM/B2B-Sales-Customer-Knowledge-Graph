@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 6"
+community: "Community 40"
 location: "L481"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_40
 ---
 
 # Probe42Connector
@@ -21,4 +21,4 @@ tags:
 - [[test_indian_statutory_and_gem_live_adapters()]] - `uses` [INFERRED]
 - [[test_live_connectors.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_40

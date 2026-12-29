@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 56"
+community: "Community 6"
 location: "L147"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_6
 ---
 
 # GraphEdgeData
@@ -16,6 +16,7 @@ tags:
 - [[PprSubgraphResult]] - `uses` [INFERRED]
 - [[_build_account_from_normalized()]] - `calls` [EXTRACTED]
 - [[_build_rich_account()]] - `uses` [INFERRED]
+- [[_ensure_four_tier_hierarchy()]] - `calls` [EXTRACTED]
 - [[_extract_bounded_hop_subgraph()]] - `uses` [INFERRED]
 - [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
 - [[_seed_accounts()]] - `calls` [EXTRACTED]
@@ -37,4 +38,4 @@ tags:
 - [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_6

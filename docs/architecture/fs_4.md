@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/ui-lint-hook.js"
+source_file: ".antigravity/scripts/lint-enforcer.js"
 type: "code"
-community: "Community 49"
-location: "L15"
+community: "Community 48"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_48
 ---
 
 # fs
 
 ## Connections
-- [[ui-lint-hook.js]] - `contains` [EXTRACTED]
+- [[lint-enforcer.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_48

@@ -1,23 +1,28 @@
 ---
-source_file: "apps/api/app/ingestion/connectors.py"
+source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 16"
-location: "L605"
+community: "Community 18"
+location: "L157"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_18
 ---
 
 # .__init__()
 
 ## Connections
-- [[Any_22]] - `references` [EXTRACTED]
-- [[PostgresCursorStore]] - `method` [EXTRACTED]
-- [[create_worker_app()]] - `calls` [EXTRACTED]
+- [[dot-__init__()_2]] - `calls` [EXTRACTED]
+- [[dot-__init__()_1]] - `calls` [EXTRACTED]
+- [[OIDCResourceServer]] - `method` [EXTRACTED]
+- [[Settings]] - `references` [EXTRACTED]
+- [[get_current_principal()]] - `calls` [EXTRACTED]
 - [[get_settings()]] - `calls` [EXTRACTED]
-- [[list_connectors()]] - `calls` [EXTRACTED]
-- [[test_postgres_cursor_store_binds_tenant_and_persists()]] - `calls` [EXTRACTED]
-- [[test_sync_connector_uses_cursor_store_and_skips_already_synced_records()]] - `calls` [EXTRACTED]
+- [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_allows_explicit_development_stub()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycloak()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `calls` [EXTRACTED]
+- [[validate_jwks_url()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_18

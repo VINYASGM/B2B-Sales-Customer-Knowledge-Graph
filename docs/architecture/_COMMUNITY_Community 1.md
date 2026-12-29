@@ -1,112 +1,115 @@
 ---
 type: community
-cohesion: 0.05
-members: 97
+cohesion: 0.06
+members: 100
 ---
 
 # Community 1
 
-**Cohesion:** 0.05 - loosely connected
-**Members:** 97 nodes
+**Cohesion:** 0.06 - loosely connected
+**Members:** 100 nodes
 
 ## Members
-- [[dot-__init__()]] - code - apps/api/app/workflows/account_brief.py
-- [[dot-__init__()_1]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-__init__()_2]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-__init__()_3]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-__init__()_4]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-__init__()_5]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-__init__()_6]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-__init__()_7]] - code - apps/api/app/workflows/territory_query.py
-- [[dot-_bind_tenant()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-complete()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-complete()_1]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-complete()_2]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-complete()_3]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-complete()_4]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-complete()_5]] - code - apps/api/tests/unit/test_workflow_llm_integration.py
-- [[dot-generate()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-get_total_spend_inr()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-get_total_spend_inr()_1]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-get_total_spend_inr()_2]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-record_spend()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-record_spend()_1]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-record_spend()_2]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-select_model()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-tenant_spend_inr()]] - code - apps/api/app/workflows/llm_router.py
-- [[dot-validate_residency_and_airgap()]] - code - apps/api/app/workflows/llm_router.py
-- [[AirgapViolationError]] - code - apps/api/app/graph/tei.py
+- [[dot-__init__()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-_bind_rls()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-_embed_account_claims_best_effort()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-_ensure_ingested_timestamps()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-_ensure_runtime_tables()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-_find_account_for_side_on_conn()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-_list_accounts_on_conn()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-adjudicate_match()]] - code - apps/api/app/graph/contracts.py
+- [[dot-adjudicate_match()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-approve_draft()]] - code - apps/api/app/graph/contracts.py
+- [[dot-approve_draft()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-close()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-create_flag()]] - code - apps/api/app/graph/contracts.py
+- [[dot-create_flag()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-find_personal_data()]] - code - apps/api/app/graph/contracts.py
+- [[dot-find_personal_data()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-get_account()]] - code - apps/api/app/graph/contracts.py
+- [[dot-get_account()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-get_account_at_time()]] - code - apps/api/app/graph/contracts.py
+- [[dot-get_account_at_time()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-get_evidence_bundle()]] - code - apps/api/app/graph/contracts.py
+- [[dot-get_evidence_bundle()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_accounts()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_custom_entities()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_custom_entities()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_custom_entities()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-list_entity_types()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_entity_types()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_entity_types()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-list_flags()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_flags()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_matches()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_matches()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_prospects()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_prospects()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_prospects()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-list_signals()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_signals()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_source_health()]] - code - apps/api/app/graph/contracts.py
+- [[dot-list_source_health()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-list_source_health()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-query_global_graph()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-register_entity_type()]] - code - apps/api/app/graph/contracts.py
+- [[dot-register_entity_type()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-register_entity_type()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-resolve_flag()]] - code - apps/api/app/graph/contracts.py
+- [[dot-resolve_flag()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-review_evidence()]] - code - apps/api/app/graph/contracts.py
+- [[dot-review_evidence()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-rollback_match()]] - code - apps/api/app/graph/contracts.py
+- [[dot-rollback_match()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-save_source_document()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-save_source_document()_1]] - code - apps/api/app/graph/seed.py
+- [[dot-semantic_search()]] - code - apps/api/app/graph/contracts.py
+- [[dot-semantic_search()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-set_source_health()]] - code - apps/api/app/graph/contracts.py
+- [[dot-set_source_health()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-set_source_health()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-upsert_account()]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-upsert_custom_entity()]] - code - apps/api/app/graph/contracts.py
+- [[dot-upsert_custom_entity()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-upsert_custom_entity()_2]] - code - apps/api/app/graph/seed.py
+- [[dot-upsert_match()]] - code - apps/api/app/graph/contracts.py
+- [[dot-upsert_match()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-upsert_prospect()]] - code - apps/api/app/graph/contracts.py
+- [[dot-upsert_prospect()_1]] - code - apps/api/app/graph/postgres_repo.py
+- [[dot-upsert_prospect()_2]] - code - apps/api/app/graph/seed.py
 - [[Any]] - code
-- [[AsyncBaseTransport]] - code
-- [[BaseModel]] - code
-- [[Build an LlmRouter from Settings; never selects StubLlmProvider outside…]] - rationale - apps/api/app/workflows/llm_router.py
-- [[Core B2B sales workflows and India-only  air-gapped LLM router.]] - rationale - apps/api/app/workflows/__init__.py
-- [[Deterministic air-gap-safe LLM provider for unit tests and offline previews.]] - rationale - apps/api/app/workflows/llm_router.py
-- [[HuggingFace TEI embedding client for QwenQwen3-Embedding-0.6B (1024 dims).]] - rationale - apps/api/app/graph/tei.py
-- [[In-memory tenant spend ledger suitable for unit tests and dev mode.]] - rationale - apps/api/app/workflows/llm_router.py
-- [[InMemorySpendLedger]] - code - apps/api/app/workflows/llm_router.py
-- [[India-VPC HTTP adapter for AWS Bedrock (ap-south-12) or GCP Vertex (asia-…]] - rationale - apps/api/app/workflows/llm_router.py
-- [[India-only  air-gapped LLM router with live OllamavLLMVPC adapters, caching,…]] - rationale - apps/api/app/workflows/llm_router.py
-- [[IndiaVpcLlmProvider]] - code - apps/api/app/workflows/llm_router.py
-- [[Live HTTP client for local Ollama (apigenerate) with retry and air-gap…]] - rationale - apps/api/app/workflows/llm_router.py
-- [[Live OpenAI-compatible HTTP client for local vLLM (v1chatcompletions).]] - rationale - apps/api/app/workflows/llm_router.py
-- [[LlmProvider]] - code - apps/api/app/workflows/llm_router.py
-- [[LlmResponse]] - code - apps/api/app/workflows/llm_router.py
-- [[LlmRouter]] - code - apps/api/app/workflows/llm_router.py
-- [[LlmRouterConfig]] - code - apps/api/app/workflows/llm_router.py
-- [[ModelTier]] - code - apps/api/app/workflows/llm_router.py
-- [[MonkeyPatch]] - code
-- [[OllamaLlmProvider]] - code - apps/api/app/workflows/llm_router.py
-- [[Phase C1 RED tests live OllamavLLMVPC LLM providers, air-gap checks, and…]] - rationale - apps/api/tests/unit/test_live_llm_providers.py
-- [[Phase G1 TDD tests live LlmRouter, PostgresSpendLedger, and spend metrics…]] - rationale - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[PostgreSQL 17 RLS-scoped spend ledger backed by llm_spend_ledger (migration…]] - rationale - apps/api/app/workflows/llm_router.py
-- [[PostgresSpendLedger]] - code - apps/api/app/workflows/llm_router.py
-- [[Protocol]] - code
-- [[Raised when a tenant LLM request would exceed its configured spend cap.]] - rationale - apps/api/app/workflows/llm_router.py
-- [[Raised when an external host is configured while AIRGAPPED_MODE=true.]] - rationale - apps/api/app/graph/tei.py
-- [[Routes extraction vs synthesis tiers with prompt caching and per-tenant spend…]] - rationale - apps/api/app/workflows/llm_router.py
-- [[RuntimeError]] - code
-- [[SpendCallback]] - code
-- [[SpendCapExceededError]] - code - apps/api/app/workflows/llm_router.py
-- [[SpendLedger]] - code - apps/api/app/workflows/llm_router.py
-- [[StrEnum]] - code
-- [[StubLlmProvider]] - code - apps/api/app/workflows/llm_router.py
-- [[ValueError]] - code
-- [[VllmLlmProvider]] - code - apps/api/app/workflows/llm_router.py
-- [[_TimeoutProvider]] - code - apps/api/tests/unit/test_workflow_llm_integration.py
-- [[_handler()]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[_handler()_1]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[_handler()_2]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[_l2_normalize()]] - code - apps/api/app/graph/tei.py
-- [[_on_spend()]] - code - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[_post_json_with_retry()]] - code - apps/api/app/workflows/llm_router.py
-- [[_validate_host()]] - code - apps/api/app/graph/tei.py
-- [[_validate_local_endpoint()]] - code - apps/api/app/workflows/llm_router.py
-- [[asyncio]] - code
-- [[asyncio_1]] - code
-- [[asyncio_2]] - code
-- [[build_llm_router_from_settings()]] - code - apps/api/app/workflows/llm_router.py
-- [[enum]] - concept
-- [[httpx]] - concept
-- [[ipaddress]] - concept
-- [[llm_router.py]] - code - apps/api/app/workflows/llm_router.py
-- [[model_validator]] - code
-- [[tei.py]] - code - apps/api/app/graph/tei.py
-- [[test_account_brief_uses_llm_router_and_falls_back_on_spend_cap_or_timeout()]] - code - apps/api/tests/unit/test_workflow_llm_integration.py
-- [[test_build_llm_router_from_settings_never_uses_stub_in_production()]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[test_create_app_dev_memory_stays_zero_network_and_accepts_injected_router()]] - code - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[test_create_app_postgres_wires_spend_ledger_llm_router_and_metrics()]] - code - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[test_live_llm_providers.py]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[test_llm_router_invokes_on_spend_only_after_ledger_write()]] - code - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[test_ollama_provider_posts_generate_and_retries_transient_503()]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[test_phase_g_runtime_wiring.py]] - code - apps/api/tests/unit/test_phase_g_runtime_wiring.py
-- [[test_spend_ledger_persists_and_enforces_cap_across_router_instances()]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap()]] - code - apps/api/tests/unit/test_workflows_and_mcp.py
-- [[test_territory_query_uses_llm_router_and_preserves_deterministic_counts_on_fallback()]] - code - apps/api/tests/unit/test_workflow_llm_integration.py
-- [[test_vllm_provider_openai_compat_and_airgap_blocks_external_host()]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[test_vpc_provider_enforces_india_regions()]] - code - apps/api/tests/unit/test_live_llm_providers.py
-- [[urllib_parse]] - concept
-- [[workflows__init__.py]] - code - apps/api/app/workflows/__init__.py
+- [[Async client for HuggingFace Text Embeddings Inference (v1embeddings).]] - rationale - apps/api/app/graph/tei.py
+- [[AuthContext]] - code - apps/api/app/graph/contracts.py
+- [[Ensure runtime projection tables exist alongside Alembic core tables.]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[EntityTypeDefinition_1]] - code - apps/api/app/graph/contracts.py
+- [[EvidenceReviewAction_1]] - code
+- [[EvidenceReviewAction_2]] - code
+- [[Execute async DB call from synchronous GraphRepository protocol methods.]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[FlaggedIssue_1]] - code - apps/api/app/graph/contracts.py
+- [[GraphRepository]] - code - apps/api/app/graph/contracts.py
+- [[Guarantee every node, edge, claim, stakeholder, and timeline event has…]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[Populate missing assertions.embedding rows for newly ingested claims without…]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[PostgreSQL 17 persistence, restart-survival, and Stage 2 RLS tenant-isolation…]] - rationale - apps/api/tests/integration/test_postgres_repo.py
+- [[PostgreSQL 17 persistent implementation of GraphRepository with RLS scoping.…]] - rationale - apps/api/app/graph/postgres_repo.py
+- [[PostgresGraphRepository]] - code - apps/api/app/graph/postgres_repo.py
+- [[PublicProspectRecord]] - code - apps/api/app/graph/contracts.py
+- [[SourceHealthEntry_1]] - code - apps/api/app/graph/contracts.py
+- [[TeiEmbeddingClient]] - code - apps/api/app/graph/tei.py
+- [[Verify I core table territory RLS continues to work alongside Stage 2 runtime…]] - rationale - apps/api/tests/integration/test_postgres_repo.py
+- [[_exec()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[_is_account_allowed()]] - code - apps/api/app/graph/postgres_repo.py
+- [[_is_match_allowed()]] - code - apps/api/app/graph/postgres_repo.py
+- [[_run_sync()]] - code - apps/api/app/graph/postgres_repo.py
+- [[skipif]] - code
+- [[sqlalchemy_exc]] - concept
+- [[test_bind_rls_rejects_missing_or_empty_tenant_id()]] - code - apps/api/tests/unit/test_stage2_tenant_context.py
+- [[test_ensure_runtime_tables_configures_snapshot_rls_and_grants()]] - code - apps/api/tests/unit/test_stage3b1_rollback_safety.py
+- [[test_postgres_persistence_across_repo_restart()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_repo.py]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_rls_two_tenant_isolation_all_runtime_tables()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_runtime_tables_have_rls_enabled_and_forced()]] - code - apps/api/tests/integration/test_postgres_repo.py
+- [[test_postgres_territory_restrictions_preserved()]] - code - apps/api/tests/integration/test_postgres_repo.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -116,31 +119,40 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 22 edges to [[_COMMUNITY_Community 3]]
-- 21 edges to [[_COMMUNITY_Community 13]]
-- 10 edges to [[_COMMUNITY_Community 10]]
-- 9 edges to [[_COMMUNITY_Community 56]]
-- 9 edges to [[_COMMUNITY_Community 54]]
-- 7 edges to [[_COMMUNITY_Community 52]]
-- 6 edges to [[_COMMUNITY_Community 17]]
-- 5 edges to [[_COMMUNITY_Community 20]]
-- 4 edges to [[_COMMUNITY_Community 8]]
-- 4 edges to [[_COMMUNITY_Community 5]]
-- 3 edges to [[_COMMUNITY_Community 4]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 2 edges to [[_COMMUNITY_Community 69]]
-- 2 edges to [[_COMMUNITY_Community 36]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 2 edges to [[_COMMUNITY_Community 26]]
-- 1 edge to [[_COMMUNITY_Community 32]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 42]]
-- 1 edge to [[_COMMUNITY_Community 22]]
-- 1 edge to [[_COMMUNITY_Community 6]]
+- 75 edges to [[_COMMUNITY_Community 11]]
+- 52 edges to [[_COMMUNITY_Community 6]]
+- 46 edges to [[_COMMUNITY_Community 7]]
+- 27 edges to [[_COMMUNITY_Community 4]]
+- 17 edges to [[_COMMUNITY_Community 29]]
+- 16 edges to [[_COMMUNITY_Community 36]]
+- 15 edges to [[_COMMUNITY_Community 13]]
+- 15 edges to [[_COMMUNITY_Community 31]]
+- 14 edges to [[_COMMUNITY_Community 10]]
+- 14 edges to [[_COMMUNITY_Community 17]]
+- 10 edges to [[_COMMUNITY_Community 8]]
+- 10 edges to [[_COMMUNITY_Community 45]]
+- 10 edges to [[_COMMUNITY_Community 39]]
+- 8 edges to [[_COMMUNITY_Community 89]]
+- 8 edges to [[_COMMUNITY_Community 22]]
+- 7 edges to [[_COMMUNITY_Community 20]]
+- 7 edges to [[_COMMUNITY_Community 101]]
+- 7 edges to [[_COMMUNITY_Community 32]]
+- 6 edges to [[_COMMUNITY_Community 81]]
+- 4 edges to [[_COMMUNITY_Community 28]]
+- 4 edges to [[_COMMUNITY_Community 47]]
+- 2 edges to [[_COMMUNITY_Community 117]]
+- 2 edges to [[_COMMUNITY_Community 3]]
+- 2 edges to [[_COMMUNITY_Community 119]]
+- 2 edges to [[_COMMUNITY_Community 120]]
+- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 125]]
+- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 51]]
 
 ## Top bridge nodes
-- [[llm_router.py]] - degree 34, connects to 8 communities
-- [[test_phase_g_runtime_wiring.py]] - degree 22, connects to 8 communities
-- [[httpx]] - degree 22, connects to 8 communities
-- [[LlmRouter]] - degree 27, connects to 4 communities
-- [[tei.py]] - degree 13, connects to 4 communities
+- [[AuthContext]] - degree 261, connects to 24 communities
+- [[PostgresGraphRepository]] - degree 75, connects to 14 communities
+- [[test_postgres_repo.py]] - degree 26, connects to 7 communities
+- [[dot-__init__()]] - degree 14, connects to 7 communities
+- [[FlaggedIssue_1]] - degree 30, connects to 6 communities

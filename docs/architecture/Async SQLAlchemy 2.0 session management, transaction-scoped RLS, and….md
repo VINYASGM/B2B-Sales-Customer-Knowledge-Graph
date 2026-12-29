@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/db.py"
 type: "rationale"
-community: "Community 10"
+community: "Community 17"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # Async SQLAlchemy 2.0 session management, transaction-scoped RLS, and…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[db.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_10
+#graphify/rationale #graphify/EXTRACTED #community/Community_17

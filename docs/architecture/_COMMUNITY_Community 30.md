@@ -1,45 +1,44 @@
 ---
 type: community
-cohesion: 0.11
-members: 30
+cohesion: 0.13
+members: 29
 ---
 
 # Community 30
 
-**Cohesion:** 0.11 - loosely connected
-**Members:** 30 nodes
+**Cohesion:** 0.13 - loosely connected
+**Members:** 29 nodes
 
 ## Members
-- [[Any_10]] - code
-- [[Assemble all hierarchy, buying-committee, sibling, and cross-account edges…]] - rationale - scripts/seed-showcase.py
-- [[Comprehensive, idempotent Indian B2B showcase dataset seeder for ThinkGraph…]] - rationale - scripts/seed-showcase.py
-- [[Map every logical GraphNode id and personid to its exact Postgres 17 entity…]] - rationale - scripts/seed-showcase.py
-- [[_add()]] - code - scripts/seed-showcase.py
-- [[_mk_prov()]] - code - scripts/seed-showcase.py
-- [[_node_spec()]] - code - scripts/seed-showcase.py
-- [[_parse_ts()]] - code - scripts/seed-showcase.py
-- [[_stk_spec()]] - code - scripts/seed-showcase.py
-- [[app_compliance_suppression]] - concept
-- [[app_core_config]] - concept
-- [[app_graph_contracts]] - concept
-- [[app_graph_postgres_repo]] - concept
-- [[app_ingestion_writeback]] - concept
-- [[app_workflows_collaboration]] - concept
-- [[app_workflows_decision_logs]] - concept
-- [[build_accounts()]] - code - scripts/seed-showcase.py
-- [[build_flags()]] - code - scripts/seed-showcase.py
-- [[build_global_graph_edges()]] - code - scripts/seed-showcase.py
-- [[build_matches()]] - code - scripts/seed-showcase.py
-- [[build_relational_node_uuid_map()]] - code - scripts/seed-showcase.py
-- [[build_signals()]] - code - scripts/seed-showcase.py
-- [[build_source_documents()]] - code - scripts/seed-showcase.py
-- [[datetime_4]] - code
-- [[main()_1]] - code - scripts/seed-showcase.py
-- [[psycopg]] - concept
-- [[seed-showcase.py]] - code - scripts/seed-showcase.py
-- [[sha()]] - code - scripts/seed-showcase.py
-- [[u()]] - code - scripts/seed-showcase.py
-- [[uuid]] - concept
+- [[dot-__init__()_34]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-admit_to_b2b_graph()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-execute_erasure()_1]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-get_notice()]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-list_notices()_1]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-register_notice()_1]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-schedule_erasure()_1]] - code - apps/api/app/compliance/dpdp.py
+- [[dot-store_isolated_minor_record()]] - code - apps/api/app/compliance/dpdp.py
+- [[ComplianceViolationError]] - code - apps/api/app/compliance/dpdp.py
+- [[DPDPNoticeMetadata]] - code - apps/api/app/compliance/dpdp.py
+- [[DPDPNoticeRegistry]] - code - apps/api/app/compliance/dpdp.py
+- [[Enforces 48-hour pre-erasure notice and writes hashed suppression tombstones on…]] - rationale - apps/api/app/compliance/dpdp.py
+- [[ErasureWorkflow]] - code - apps/api/app/compliance/dpdp.py
+- [[Exception]] - code
+- [[India DPDP Act 2023  Rules 2025 & GDPR Art. 17 compliance workflows.]] - rationale - apps/api/app/compliance/dpdp.py
+- [[LawfulBasis]] - code
+- [[Manages versioned DPDP notices across English + all 22 scheduled Indian…]] - rationale - apps/api/app/compliance/dpdp.py
+- [[MinorStudentPartitionGuard]] - code - apps/api/app/compliance/dpdp.py
+- [[MinorStudentRecord]] - code - apps/api/app/compliance/dpdp.py
+- [[Raised when an operation violates DPDPGDPR invariants.]] - rationale - apps/api/app/compliance/dpdp.py
+- [[Strictly partitions B2C minorstudent accounts out of B2B profiling graphs…]] - rationale - apps/api/app/compliance/dpdp.py
+- [[Tag DPDP Section 3(c)(ii) exclusion for data made publicly available by the…]] - rationale - apps/api/app/compliance/dpdp.py
+- [[Unit tests for RLS context, Alembic isolation, OIDCSCIM auth, audit chain, and…]] - rationale - apps/api/tests/unit/test_compliance_and_rls.py
+- [[classify_dpdp_basis()]] - code - apps/api/app/compliance/dpdp.py
+- [[dpdp.py]] - code - apps/api/app/compliance/dpdp.py
+- [[include_object()_1]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[test_alembic_excludes_procrastinate_schema()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[test_compliance_and_rls.py]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -49,34 +48,27 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 13]]
-- 11 edges to [[_COMMUNITY_Community 22]]
-- 5 edges to [[_COMMUNITY_Community 28]]
-- 5 edges to [[_COMMUNITY_Community 39]]
-- 4 edges to [[_COMMUNITY_Community 5]]
-- 4 edges to [[_COMMUNITY_Community 29]]
-- 3 edges to [[_COMMUNITY_Community 11]]
-- 3 edges to [[_COMMUNITY_Community 8]]
-- 3 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 32]]
-- 2 edges to [[_COMMUNITY_Community 65]]
-- 2 edges to [[_COMMUNITY_Community 4]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 56]]
-- 1 edge to [[_COMMUNITY_Community 51]]
-- 1 edge to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 23]]
-- 1 edge to [[_COMMUNITY_Community 26]]
-- 1 edge to [[_COMMUNITY_Community 27]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 36]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 63]]
+- 23 edges to [[_COMMUNITY_Community 25]]
+- 14 edges to [[_COMMUNITY_Community 35]]
+- 7 edges to [[_COMMUNITY_Community 17]]
+- 6 edges to [[_COMMUNITY_Community 18]]
+- 6 edges to [[_COMMUNITY_Community 29]]
+- 6 edges to [[_COMMUNITY_Community 42]]
+- 5 edges to [[_COMMUNITY_Community 8]]
+- 4 edges to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 60]]
+- 3 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 69]]
+- 2 edges to [[_COMMUNITY_Community 46]]
+- 1 edge to [[_COMMUNITY_Community 55]]
+- 1 edge to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 32]]
+- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 81]]
 
 ## Top bridge nodes
-- [[uuid]] - degree 21, connects to 17 communities
-- [[main()_1]] - degree 24, connects to 10 communities
-- [[seed-showcase.py]] - degree 30, connects to 5 communities
-- [[build_accounts()]] - degree 13, connects to 4 communities
-- [[build_global_graph_edges()]] - degree 8, connects to 4 communities
+- [[dpdp.py]] - degree 31, connects to 11 communities
+- [[test_compliance_and_rls.py]] - degree 40, connects to 10 communities
+- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - degree 19, connects to 3 communities
+- [[ComplianceViolationError]] - degree 16, connects to 3 communities
+- [[ErasureWorkflow]] - degree 10, connects to 3 communities

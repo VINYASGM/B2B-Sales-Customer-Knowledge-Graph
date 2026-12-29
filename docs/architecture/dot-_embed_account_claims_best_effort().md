@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/postgres_repo.py"
 type: "code"
-community: "Community 11"
-location: "L359"
+community: "Community 1"
+location: "L440"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # ._embed_account_claims_best_effort()
@@ -20,4 +20,4 @@ tags:
 - [[PostgresGraphRepository]] - `method` [EXTRACTED]
 - [[_run_sync()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

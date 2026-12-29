@@ -1,19 +1,21 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 58"
+community: "Community 29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_29
 ---
 
 # get
 
 ## Connections
-- [[get_signal_analytics()]] - `references` [EXTRACTED]
-- [[get_signal_calibration()]] - `references` [EXTRACTED]
-- [[list_decisions()]] - `references` [EXTRACTED]
-- [[list_signals()]] - `references` [EXTRACTED]
+- [[get_source_health()]] - `references` [EXTRACTED]
+- [[list_connectors()]] - `references` [EXTRACTED]
+- [[list_erasures()]] - `references` [EXTRACTED]
+- [[list_grievances()]] - `references` [EXTRACTED]
+- [[list_notices()]] - `references` [EXTRACTED]
+- [[list_suppressions()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_29

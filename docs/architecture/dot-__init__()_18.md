@@ -1,28 +1,30 @@
 ---
-source_file: "apps/api/app/core/auth.py"
+source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 17"
-location: "L156"
+community: "Community 19"
+location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_19
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__init__()_13]] - `calls` [EXTRACTED]
-- [[dot-__init__()_14]] - `calls` [EXTRACTED]
-- [[OIDCResourceServer]] - `method` [EXTRACTED]
-- [[Settings]] - `references` [EXTRACTED]
-- [[get_current_principal()]] - `calls` [EXTRACTED]
-- [[get_settings()]] - `calls` [EXTRACTED]
-- [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - `calls` [EXTRACTED]
-- [[test_oidc_resource_server_allows_explicit_development_stub()]] - `calls` [EXTRACTED]
-- [[test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycloak()]] - `calls` [EXTRACTED]
-- [[test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled()]] - `calls` [EXTRACTED]
-- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `calls` [EXTRACTED]
-- [[validate_jwks_url()]] - `calls` [EXTRACTED]
+- [[dot-__init__()_16]] - `calls` [EXTRACTED]
+- [[dot-__init__()_17]] - `calls` [EXTRACTED]
+- [[dot-test_adjudicate_after_prior_merge_nested_split_and_contested_flag()]] - `calls` [EXTRACTED]
+- [[dot-test_deterministic_pan_merge_and_conflicting_id_guard()]] - `calls` [EXTRACTED]
+- [[dot-test_generic_webmail_and_shared_role_email_never_auto_merge()]] - `calls` [EXTRACTED]
+- [[dot-test_survivorship_contested_banner_reversible_merge_split_and_sod()]] - `calls` [EXTRACTED]
+- [[EntityMatcher]] - `method` [EXTRACTED]
+- [[SharedEmailBlacklist]] - `references` [EXTRACTED]
+- [[SharedIpRegistry]] - `references` [EXTRACTED]
+- [[ingest_customer_content()]] - `calls` [EXTRACTED]
+- [[run_entity_resolution()]] - `calls` [EXTRACTED]
+- [[test_er_gold_address_pin_and_shared_nat_ip_pairs()]] - `calls` [EXTRACTED]
+- [[test_pin_only_match_never_auto_merges_alone()]] - `calls` [EXTRACTED]
+- [[test_shared_ip_registry_auto_detects_three_distinct_orgs()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_19

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/__init__.py"
 type: "code"
-community: "Community 45"
+community: "Community 43"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_43
 ---
 
 # workers/__init__.py
@@ -26,4 +26,4 @@ tags:
 - [[test_ingestion_and_er.py]] - `imports_from` [EXTRACTED]
 - [[test_phase7b_docker_and_worker.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_43

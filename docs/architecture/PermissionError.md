@@ -1,16 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 18"
+community: "Community 13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_13
 ---
 
 # PermissionError
 
 ## Connections
-- [[SegregationOfDutiesError]] - `inherits` [EXTRACTED]
+- [[InsufficientScopeError]] - `inherits` [EXTRACTED]
+- [[InvalidTokenError]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_13

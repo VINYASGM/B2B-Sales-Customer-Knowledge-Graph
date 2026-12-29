@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_workflows_and_mcp.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # test_step1_contracts_camel_case_serialization_and_validation()
@@ -17,7 +17,7 @@ tags:
 - [[AuditEvent_1]] - `calls` [EXTRACTED]
 - [[AuthContext]] - `calls` [EXTRACTED]
 - [[BiTemporalAssertion]] - `calls` [EXTRACTED]
-- [[CheckCoverageState]] - `uses` [INFERRED]
+- [[CheckCoverageState_1]] - `uses` [INFERRED]
 - [[ClaimItem_1]] - `calls` [EXTRACTED]
 - [[ContestedClusterInfo]] - `calls` [EXTRACTED]
 - [[CoverageCheck]] - `calls` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[pytest]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

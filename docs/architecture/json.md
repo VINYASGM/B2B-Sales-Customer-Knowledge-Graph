@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 4"
+community: "Community 96"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_96
 ---
 
 # json
@@ -35,11 +35,15 @@ tags:
 - [[dpdp.py]] - `imports` [EXTRACTED]
 - [[enqueue.py]] - `imports` [EXTRACTED]
 - [[format_sse_event()]] - `calls` [EXTRACTED]
+- [[generate_synthetic_b2b_data.py]] - `imports` [EXTRACTED]
 - [[ingest_signed_webhook()]] - `calls` [EXTRACTED]
+- [[load_synthetic_bundle_data()]] - `calls` [EXTRACTED]
 - [[load_work_packages()]] - `calls` [EXTRACTED]
-- [[main()_5]] - `calls` [EXTRACTED]
-- [[main()_1]] - `calls` [EXTRACTED]
-- [[main()_4]] - `calls` [EXTRACTED]
+- [[main()_16]] - `calls` [EXTRACTED]
+- [[main()_7]] - `calls` [EXTRACTED]
+- [[main()_3]] - `calls` [EXTRACTED]
+- [[main()_9]] - `calls` [EXTRACTED]
+- [[main()_8]] - `calls` [EXTRACTED]
 - [[main.py]] - `imports` [EXTRACTED]
 - [[models.py]] - `imports` [EXTRACTED]
 - [[onboarding.py]] - `imports` [EXTRACTED]
@@ -48,12 +52,15 @@ tags:
 - [[routers__init__.py]] - `imports` [EXTRACTED]
 - [[seed-demo.py]] - `imports` [EXTRACTED]
 - [[seed-showcase.py]] - `imports` [EXTRACTED]
+- [[seed.py]] - `imports` [EXTRACTED]
 - [[server.py]] - `imports` [EXTRACTED]
 - [[shadow_parser.py]] - `imports` [EXTRACTED]
 - [[tasks.py]] - `imports` [EXTRACTED]
 - [[test_bitemporal_contradiction_detected()]] - `calls` [EXTRACTED]
 - [[test_bundle_commit_persists_unique_per_item_provenance_and_source_docs()]] - `calls` [EXTRACTED]
 - [[test_bundle_dry_run_zero_mutations_and_rich_counts()]] - `calls` [EXTRACTED]
+- [[test_er_address_pin_and_shared_ip_gold_evals()]] - `calls` [EXTRACTED]
+- [[test_er_gold_address_pin_and_shared_nat_ip_pairs()]] - `calls` [EXTRACTED]
 - [[test_gold_eval_precision_recall_thresholds()]] - `calls` [EXTRACTED]
 - [[test_gold_evals.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
@@ -62,6 +69,8 @@ tags:
 - [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
 - [[test_phase10_keycloak_realm_contract.py]] - `imports` [EXTRACTED]
 - [[test_phase11_bundle_ingestion.py]] - `imports` [EXTRACTED]
+- [[test_phase12_er_address_ip.py]] - `imports` [EXTRACTED]
+- [[test_phase12_synthetic_data.py]] - `imports` [EXTRACTED]
 - [[test_phase5_customer_workflows.py]] - `imports` [EXTRACTED]
 - [[test_phase5_webhook_and_writeback_exec.py]] - `imports` [EXTRACTED]
 - [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
@@ -72,11 +81,13 @@ tags:
 - [[test_stage3b_reversible_rollback.py]] - `imports` [EXTRACTED]
 - [[test_statutory_pan_linkage_and_legacy_codes()]] - `calls` [EXTRACTED]
 - [[test_supernode_webmail_never_auto_merges()]] - `calls` [EXTRACTED]
+- [[test_synthetic_bundle_counts_and_field_completeness()]] - `calls` [EXTRACTED]
 - [[test_tenant_claims_are_admin_managed_user_profile_attributes()]] - `calls` [EXTRACTED]
 - [[test_valid_customer_ingestion_normalizes_and_builds_4tier_graph()]] - `calls` [EXTRACTED]
 - [[test_web_build_args_wire_oidc_and_disable_dev_stub_by_default()]] - `calls` [EXTRACTED]
 - [[test_webhook_accepts_valid_hmac_and_parses_bom_fire()]] - `calls` [EXTRACTED]
 - [[validate_architecture.py]] - `imports` [EXTRACTED]
+- [[verify-objectives-proof.py]] - `imports` [EXTRACTED]
 - [[writeback.py]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_4
+#graphify/concept #graphify/EXTRACTED #community/Community_96

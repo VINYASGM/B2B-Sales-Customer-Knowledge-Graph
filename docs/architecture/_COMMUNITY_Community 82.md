@@ -1,28 +1,28 @@
 ---
 type: community
-cohesion: 0.18
+cohesion: 0.21
 members: 13
 ---
 
 # Community 82
 
-**Cohesion:** 0.18 - loosely connected
+**Cohesion:** 0.21 - loosely connected
 **Members:** 13 nodes
 
 ## Members
-- [[CKG_APP_PASSWORD]] - code - deploy/docker-compose.yml
-- [[CKG_APP_USER]] - code - deploy/docker-compose.yml
-- [[POSTGRES_DB]] - code - deploy/docker-compose.yml
-- [[POSTGRES_PASSWORD]] - code - deploy/docker-compose.yml
-- [[POSTGRES_USER]] - code - deploy/docker-compose.yml
-- [[container_name_6]] - code - deploy/docker-compose.yml
-- [[environment_7]] - code - deploy/docker-compose.yml
-- [[environment_8]] - code - deploy/docker-compose.yml
-- [[image_3]] - code - deploy/docker-compose.yml
-- [[keycloak-db]] - code - deploy/docker-compose.yml
-- [[networks_7]] - code - deploy/docker-compose.yml
-- [[restart_6]] - code - deploy/docker-compose.yml
-- [[volumes_5]] - code - deploy/docker-compose.yml
+- [[Any_27]] - code
+- [[Bundled Keycloak deployment and production auth wiring contract tests.]] - rationale - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[Path_18]] - code
+- [[TempPathFactory]] - code
+- [[_parse_env_file()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[compose()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[fixture]] - code
+- [[shutil]] - concept
+- [[test_api_and_worker_fail_closed_against_internal_keycloak_jwks()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_caddy_routes_keycloak_discovery_and_assets_without_admin_console()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_compose_adds_internal_keycloak_and_database_without_host_ports()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_phase10_deploy_auth_contract.py]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
+- [[test_web_build_args_wire_oidc_and_disable_dev_stub_by_default()]] - code - apps/api/tests/unit/test_phase10_deploy_auth_contract.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,10 +32,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 81]]
-- 1 edge to [[_COMMUNITY_Community 88]]
+- 5 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 51]]
+- 3 edges to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 42]]
 
 ## Top bridge nodes
-- [[keycloak-db]] - degree 9, connects to 3 communities
-- [[environment_8]] - degree 6, connects to 1 community
+- [[test_phase10_deploy_auth_contract.py]] - degree 17, connects to 6 communities
+- [[compose()]] - degree 8, connects to 3 communities
+- [[_parse_env_file()]] - degree 3, connects to 1 community
+- [[test_web_build_args_wire_oidc_and_disable_dev_stub_by_default()]] - degree 3, connects to 1 community

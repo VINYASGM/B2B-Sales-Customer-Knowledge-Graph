@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 41"
-location: "L51"
+community: "Community 46"
+location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_46
 ---
 
 # SCIMSyncService
@@ -26,4 +26,4 @@ tags:
 - [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
 - [[test_scim_sync_and_offboarding_revokes_territories()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_41
+#graphify/code #graphify/EXTRACTED #community/Community_46

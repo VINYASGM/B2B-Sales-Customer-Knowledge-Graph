@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 4"
+community: "Community 51"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_51
 ---
 
 # sys
@@ -13,7 +13,9 @@ tags:
 ## Connections
 - [[seed-demo.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
+- [[test_phase12_synthetic_data.py]] - `imports` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 - [[validate_architecture.py]] - `imports` [EXTRACTED]
+- [[verify-objectives-proof.py]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_4
+#graphify/concept #graphify/EXTRACTED #community/Community_51

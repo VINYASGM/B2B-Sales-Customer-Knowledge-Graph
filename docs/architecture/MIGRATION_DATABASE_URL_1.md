@@ -1,18 +1,17 @@
 ---
-source_file: "deploy/docker-compose.yml"
+source_file: "deploy/scripts/migrate.sh"
 type: "code"
-community: "Community 66"
-location: "L42"
+community: "Community 129"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_129
 ---
 
 # MIGRATION_DATABASE_URL
 
 ## Connections
-- [[environment]] - `contains` [EXTRACTED]
-- [[environment_2]] - `contains` [EXTRACTED]
+- [[migrate.sh]] - `defines` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_129

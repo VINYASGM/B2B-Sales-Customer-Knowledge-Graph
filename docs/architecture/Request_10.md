@@ -1,32 +1,20 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 8"
+community: "Community 81"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_81
 ---
 
 # Request
 
 ## Connections
-- [[_get_collab_store()]] - `references` [EXTRACTED]
-- [[check_hardware_bom()]] - `references` [EXTRACTED]
-- [[create_account()]] - `references` [EXTRACTED]
-- [[create_account_note_route()]] - `references` [EXTRACTED]
-- [[create_snapshot_route()]] - `references` [EXTRACTED]
-- [[get_account()]] - `references` [EXTRACTED]
-- [[get_account_evidence()]] - `references` [EXTRACTED]
-- [[get_hardware_design_in()]] - `references` [EXTRACTED]
-- [[get_readiness_coach()]] - `references` [EXTRACTED]
-- [[get_warm_intros()]] - `references` [EXTRACTED]
-- [[get_whitespace_matrix()]] - `references` [EXTRACTED]
-- [[list_account_notes()]] - `references` [EXTRACTED]
-- [[list_accounts()]] - `references` [EXTRACTED]
-- [[list_brief_snapshots()]] - `references` [EXTRACTED]
-- [[review_account_evidence()]] - `references` [EXTRACTED]
-- [[semantic_search_accounts()]] - `references` [EXTRACTED]
-- [[stream_account_brief()]] - `references` [EXTRACTED]
+- [[_extract_bearer_token()]] - `references` [EXTRACTED]
+- [[_verify_request_token()]] - `references` [EXTRACTED]
+- [[get_request_auth()]] - `references` [EXTRACTED]
+- [[record_audit_event()]] - `references` [EXTRACTED]
+- [[require_rest_auth()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_81

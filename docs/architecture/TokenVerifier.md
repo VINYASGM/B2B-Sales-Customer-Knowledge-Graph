@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 42"
-location: "L533"
+community: "Community 36"
+location: "L774"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # TokenVerifier
 
 ## Connections
 - [[dot-verify_bearer()_4]] - `method` [EXTRACTED]
-- [[Protocol_3]] - `inherits` [EXTRACTED]
+- [[Protocol_1]] - `inherits` [EXTRACTED]
 - [[_TenantTokenVerifier]] - `inherits` [EXTRACTED]
 - [[_verify_request_token()]] - `uses` [INFERRED]
 - [[contracts.py]] - `contains` [EXTRACTED]
@@ -29,4 +29,4 @@ tags:
 - [[test_stage3b_reversible_rollback.py]] - `imports` [EXTRACTED]
 - [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_36

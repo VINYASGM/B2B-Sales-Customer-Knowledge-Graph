@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 40"
+community: "Community 3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_40
+  - community/Community_3
 ---
 
 # RuntimeError
 
 ## Connections
-- [[AirgappedViolationError]] - `inherits` [EXTRACTED]
+- [[SpendCapExceededError]] - `inherits` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_40
+#graphify/code #graphify/EXTRACTED #community/Community_3

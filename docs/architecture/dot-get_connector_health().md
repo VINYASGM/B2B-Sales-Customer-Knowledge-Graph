@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/pipeline.py"
 type: "code"
-community: "Community 27"
+community: "Community 21"
 location: "L323"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_21
 ---
 
 # .get_connector_health()
@@ -15,4 +15,4 @@ tags:
 - [[ConnectorHealth]] - `references` [EXTRACTED]
 - [[IngestionPipeline]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_21

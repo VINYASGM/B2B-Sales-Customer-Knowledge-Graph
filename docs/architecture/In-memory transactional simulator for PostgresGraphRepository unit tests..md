@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
 type: "rationale"
-community: "Community 42"
-location: "L98"
+community: "Community 36"
+location: "L99"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # In-memory transactional simulator for PostgresGraphRepository unit tests.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_FakePgStore]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_42
+#graphify/rationale #graphify/EXTRACTED #community/Community_36

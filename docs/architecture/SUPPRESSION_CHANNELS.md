@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/compliance/page.tsx"
 type: "code"
-community: "Community 75"
-location: "L56"
+community: "Community 65"
+location: "L59"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_75
+  - community/Community_65
 ---
 
 # SUPPRESSION_CHANNELS
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[compliancepage.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_75
+#graphify/code #graphify/EXTRACTED #community/Community_65

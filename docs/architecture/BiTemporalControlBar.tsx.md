@@ -16,13 +16,15 @@ tags:
 - [[BiTemporalControlBar()]] - `contains` [EXTRACTED]
 - [[BiTemporalControlBarProps]] - `contains` [EXTRACTED]
 - [[BiTemporalDiffSummary]] - `imports` [EXTRACTED]
+- [[GroupedTick]] - `contains` [EXTRACTED]
+- [[NumberLineTrack()]] - `contains` [EXTRACTED]
 - [[TimelineMilestone]] - `imports` [EXTRACTED]
 - [[idpage.tsx]] - `imports_from` [EXTRACTED]
+- [[computeGroupedTicks()]] - `contains` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
-- [[fromDayIndex()]] - `contains` [EXTRACTED]
 - [[graphpage.tsx]] - `imports_from` [EXTRACTED]
 - [[lucide-react]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
-- [[toDayIndex()]] - `contains` [EXTRACTED]
+- [[toMs()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

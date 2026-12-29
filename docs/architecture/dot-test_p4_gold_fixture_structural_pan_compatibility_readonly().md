@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_ingestion_and_er.py"
 type: "code"
-community: "Community 19"
+community: "Community 12"
 location: "L611"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # .test_p4_gold_fixture_structural_pan_compatibility_readonly()
@@ -15,4 +15,4 @@ tags:
 - [[TestIndianStatutoryNormalizer]] - `method` [EXTRACTED]
 - [[validate_gstin()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_12

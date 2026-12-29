@@ -1,8 +1,8 @@
 ---
-source_file: "apps/api/app/mcp/auth.py"
+source_file: "apps/api/app/ingestion/base.py"
 type: "code"
 community: "Community 21"
-location: "L36"
+location: "L45"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,11 +12,10 @@ tags:
 # .__init__()
 
 ## Connections
-- [[InMemoryAuditLogger]] - `method` [EXTRACTED]
-- [[create_app()]] - `calls` [EXTRACTED]
-- [[test_api_rollback_maps_cross_territory_403_and_legacy_409_and_preserves_audit()]] - `calls` [EXTRACTED]
-- [[test_create_app_postgres_wires_spend_ledger_llm_router_and_metrics()]] - `calls` [EXTRACTED]
-- [[test_stewardship_audit_endpoint_pagination_and_tenant_isolation_in_memory()]] - `calls` [EXTRACTED]
-- [[test_unauthorized_rollback_and_audit_preservation_in_memory()]] - `calls` [EXTRACTED]
+- [[BaseConnector]] - `method` [EXTRACTED]
+- [[ConnectorHealth]] - `calls` [EXTRACTED]
+- [[ConnectorMode]] - `references` [EXTRACTED]
+- [[Path_5]] - `references` [EXTRACTED]
+- [[resolve_airgapped_mode()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_21

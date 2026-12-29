@@ -1,8 +1,8 @@
 ---
-source_file: "apps/web/src/lib/auth/oidc.ts"
+source_file: "apps/web/src/lib/api/client.ts"
 type: "code"
 community: "Community 9"
-location: "L37"
+location: "L82"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,14 +12,11 @@ tags:
 # .constructor()
 
 ## Connections
-- [[OidcAuthError]] - `method` [EXTRACTED]
-- [[completeAuthCallback()]] - `calls` [EXTRACTED]
-- [[decodeJwtPayload()]] - `calls` [EXTRACTED]
-- [[discoverOidcEndpoints()]] - `calls` [EXTRACTED]
-- [[extractPrincipalFromClaims()]] - `calls` [EXTRACTED]
-- [[refreshOidcSession()]] - `calls` [EXTRACTED]
-- [[sessionFromToken()]] - `calls` [EXTRACTED]
-- [[validateIdTokenClaims()]] - `calls` [EXTRACTED]
-- [[validateOidcEndpointUrl()]] - `calls` [EXTRACTED]
+- [[AppStoreInner()]] - `calls` [EXTRACTED]
+- [[CkgApiClient]] - `method` [EXTRACTED]
+- [[frontend-invariants.test.ts]] - `calls` [EXTRACTED]
+- [[graph-and-bitemporal.test.ts]] - `calls` [EXTRACTED]
+- [[oidc-auth.test.ts]] - `calls` [EXTRACTED]
+- [[phase12-objectives.test.ts]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_9

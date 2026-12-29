@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/account_brief.py"
 type: "rationale"
-community: "Community 56"
-location: "L59"
+community: "Community 39"
+location: "L317"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_39
 ---
 
 # Synthesizes evidence-backed briefs combining pruned PPR graph walks and raw…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[AccountBriefWorkflow]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_56
+#graphify/rationale #graphify/EXTRACTED #community/Community_39

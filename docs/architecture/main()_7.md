@@ -1,19 +1,20 @@
 ---
-source_file: "scripts/graphify-cli.js"
+source_file: "scripts/seed-demo.py"
 type: "code"
-community: "Community 49"
-location: "L79"
+community: "Community 51"
+location: "L66"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_51
 ---
 
 # main()
 
 ## Connections
-- [[graphify-cli.js]] - `contains` [EXTRACTED]
-- [[parseArgs()]] - `calls` [EXTRACTED]
-- [[runPython()]] - `calls` [EXTRACTED]
+- [[httpx]] - `calls` [EXTRACTED]
+- [[json]] - `calls` [EXTRACTED]
+- [[os_1]] - `calls` [EXTRACTED]
+- [[seed-demo.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_51

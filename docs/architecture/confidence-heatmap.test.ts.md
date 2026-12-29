@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/tests/confidence-heatmap.test.ts"
 type: "code"
-community: "Community 7"
+community: "Community 9"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_9
 ---
 
 # confidence-heatmap.test.ts
@@ -33,4 +33,4 @@ tags:
 - [[ref_node_test]] - `imports_from` [EXTRACTED]
 - [[summarizeGraphConfidence()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_9

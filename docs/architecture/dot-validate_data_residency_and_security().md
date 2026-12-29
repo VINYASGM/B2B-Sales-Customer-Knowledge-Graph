@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[Settings]] - `method` [EXTRACTED]
 - [[_looks_like_placeholder_secret()]] - `calls` [EXTRACTED]
-- [[model_validator_1]] - `references` [EXTRACTED]
+- [[model_validator]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

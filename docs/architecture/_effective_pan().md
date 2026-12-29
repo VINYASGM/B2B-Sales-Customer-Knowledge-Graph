@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 69"
-location: "L81"
+community: "Community 56"
+location: "L91"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # _effective_pan()
@@ -19,4 +19,4 @@ tags:
 - [[validate_gstin()]] - `calls` [EXTRACTED]
 - [[validate_pan()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_56

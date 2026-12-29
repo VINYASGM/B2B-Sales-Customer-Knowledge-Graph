@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/pipeline.py"
 type: "code"
-community: "Community 34"
+community: "Community 50"
 location: "L87"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_50
 ---
 
 # PostgresEpisodeRepository
@@ -20,4 +20,4 @@ tags:
 - [[pipeline.py]] - `contains` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_50

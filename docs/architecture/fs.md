@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/parse-coderabbit-review.js"
+source_file: "scripts/audit-skills.js"
 type: "code"
-community: "Community 37"
-location: "L14"
+community: "Community 100"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_100
 ---
 
 # fs
 
 ## Connections
-- [[parse-coderabbit-review.js]] - `contains` [EXTRACTED]
+- [[audit-skills.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_100

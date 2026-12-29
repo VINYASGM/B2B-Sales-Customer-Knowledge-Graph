@@ -1,18 +1,19 @@
 ---
 source_file: "apps/web/src/components/AppStoreProvider.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_5
 ---
 
 # AppStoreProvider.tsx
 
 ## Connections
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
+- [[AccountBriefSections.tsx]] - `imports_from` [EXTRACTED]
 - [[AccountExtensionsPanels.tsx]] - `imports_from` [EXTRACTED]
 - [[AccountRecord]] - `imports` [EXTRACTED]
 - [[AppShell.tsx]] - `imports_from` [EXTRACTED]
@@ -22,6 +23,7 @@ tags:
 - [[AppStoreProvider()]] - `contains` [EXTRACTED]
 - [[AuditEvent]] - `imports` [EXTRACTED]
 - [[CkgApiClient]] - `imports` [EXTRACTED]
+- [[ComplianceDsrPanels.tsx]] - `imports_from` [EXTRACTED]
 - [[DataHealthGauge]] - `imports` [EXTRACTED]
 - [[DecisionCalibrationPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[EvidenceDrawer.tsx]] - `imports_from` [EXTRACTED]
@@ -31,6 +33,7 @@ tags:
 - [[OidcCallbackParams]] - `imports` [EXTRACTED]
 - [[OidcPrincipal]] - `imports` [EXTRACTED]
 - [[OidcSession]] - `imports` [EXTRACTED]
+- [[OnboardingExtensionsPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[PossibleMatchCase]] - `imports` [EXTRACTED]
 - [[ScopedGraphExplorer.tsx]] - `imports_from` [EXTRACTED]
 - [[SignalItem]] - `imports` [EXTRACTED]
@@ -57,6 +60,7 @@ tags:
 - [[isDevStubAuthEnabled()]] - `imports` [EXTRACTED]
 - [[isSessionExpired()]] - `imports` [EXTRACTED]
 - [[layout.tsx]] - `imports_from` [EXTRACTED]
+- [[leadspage.tsx]] - `imports_from` [EXTRACTED]
 - [[oidc.ts]] - `imports_from` [EXTRACTED]
 - [[onboardingpage.tsx]] - `imports_from` [EXTRACTED]
 - [[purgeAllOfflineData()]] - `imports` [EXTRACTED]
@@ -70,4 +74,4 @@ tags:
 - [[useAppStore()]] - `contains` [EXTRACTED]
 - [[whitespacepage.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_5

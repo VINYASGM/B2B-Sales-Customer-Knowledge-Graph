@@ -20,6 +20,7 @@ tags:
 - [[TerritoryChip]] - `imports` [EXTRACTED]
 - [[TerritorySimulatorPanel()]] - `imports` [EXTRACTED]
 - [[TerritorySimulatorPanel.tsx]] - `imports_from` [EXTRACTED]
+- [[TerritoryStructuredFilters]] - `imports` [EXTRACTED]
 - [[TerritoryStudioPage()]] - `contains` [EXTRACTED]
 - [[domain.ts]] - `imports_from` [EXTRACTED]
 - [[lucide-react]] - `imports_from` [EXTRACTED]

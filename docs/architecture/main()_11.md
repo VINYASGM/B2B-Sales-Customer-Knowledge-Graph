@@ -1,19 +1,19 @@
 ---
-source_file: ".antigravity/scripts/security-guard-hook.js"
+source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 80"
-location: "L139"
+community: "Community 53"
+location: "L79"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/Community_53
 ---
 
 # main()
 
 ## Connections
-- [[handlePostToolUse()]] - `calls` [EXTRACTED]
-- [[handlePreToolUse()]] - `calls` [EXTRACTED]
-- [[security-guard-hook.js]] - `contains` [EXTRACTED]
+- [[graphify-cli.js]] - `contains` [EXTRACTED]
+- [[parseArgs()]] - `calls` [EXTRACTED]
+- [[runPython()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/Community_53

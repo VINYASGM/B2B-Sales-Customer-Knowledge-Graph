@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L133"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # PostgresCollaborationStore
 
 ## Connections
-- [[dot-__init__()_50]] - `method` [EXTRACTED]
-- [[dot-_bind_tenant()_7]] - `method` [EXTRACTED]
+- [[dot-__init__()_37]] - `method` [EXTRACTED]
+- [[dot-_bind_tenant()_6]] - `method` [EXTRACTED]
 - [[dot-list_notes()_1]] - `method` [EXTRACTED]
 - [[dot-list_snapshots()_1]] - `method` [EXTRACTED]
 - [[dot-save_note()_1]] - `method` [EXTRACTED]
@@ -23,4 +23,4 @@ tags:
 - [[accounts.py]] - `imports` [EXTRACTED]
 - [[collaboration.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

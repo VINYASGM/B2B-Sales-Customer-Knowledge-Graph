@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/server.py"
 type: "rationale"
-community: "Community 26"
-location: "L84"
+community: "Community 20"
+location: "L119"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_20
 ---
 
 # Record pseudonymous metadata only (never raw tokens, emails, or PII).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_emit_audit()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_26
+#graphify/rationale #graphify/EXTRACTED #community/Community_20

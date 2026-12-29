@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 18"
+community: "Community 26"
 location: "L125"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # .contested_banner()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[EntityCluster]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_26

@@ -1,21 +1,21 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 6"
+community: "Community 73"
 location: "L713"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_73
 ---
 
 # build_default_replay_connectors()
 
 ## Connections
-- [[dot-__init__()_43]] - `calls` [EXTRACTED]
-- [[dot-__init__()_42]] - `calls` [EXTRACTED]
-- [[dot-__init__()_45]] - `calls` [EXTRACTED]
-- [[dot-__init__()_44]] - `calls` [EXTRACTED]
+- [[dot-__init__()_50]] - `calls` [EXTRACTED]
+- [[dot-__init__()_49]] - `calls` [EXTRACTED]
+- [[dot-__init__()_52]] - `calls` [EXTRACTED]
+- [[dot-__init__()_51]] - `calls` [EXTRACTED]
 - [[dot-test_all_required_replay_connectors_load_with_zero_network()]] - `calls` [EXTRACTED]
 - [[BaseConnector]] - `uses` [INFERRED]
 - [[GemConnector]] - `calls` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[tasks.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_73

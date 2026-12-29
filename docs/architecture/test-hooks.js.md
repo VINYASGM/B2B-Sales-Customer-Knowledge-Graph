@@ -1,12 +1,12 @@
 ---
 source_file: "tests/test-hooks.js"
 type: "code"
-community: "Community 37"
+community: "Community 34"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_34
 ---
 
 # test-hooks.js
@@ -22,11 +22,11 @@ tags:
 - [[audit-skills.js]] - `imports_from` [EXTRACTED]
 - [[ci.yml]] - `invokes` [INFERRED]
 - [[coderabbit.yml]] - `invokes` [INFERRED]
-- [[fs_1]] - `contains` [EXTRACTED]
+- [[fs_3]] - `contains` [EXTRACTED]
 - [[isPathWithinWorkspace()]] - `imports` [EXTRACTED]
 - [[parse-coderabbit-review.js]] - `imports_from` [EXTRACTED]
 - [[parseReviewComments()]] - `imports` [EXTRACTED]
-- [[path_5]] - `contains` [EXTRACTED]
+- [[path_10]] - `contains` [EXTRACTED]
 - [[ref_child_process]] - `imports_from` [EXTRACTED]
 - [[ref_fs]] - `imports_from` [EXTRACTED]
 - [[ref_path]] - `imports_from` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[validateBenchmark()]] - `imports` [EXTRACTED]
 - [[{ spawnSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_34

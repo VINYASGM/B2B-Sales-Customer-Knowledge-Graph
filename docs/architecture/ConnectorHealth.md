@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 27"
+community: "Community 21"
 location: "L183"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_21
 ---
 
 # ConnectorHealth
 
 ## Connections
-- [[dot-__init__()_31]] - `calls` [EXTRACTED]
+- [[dot-__init__()_21]] - `calls` [EXTRACTED]
 - [[dot-age_hours()]] - `method` [EXTRACTED]
 - [[dot-get_connector_health()]] - `references` [EXTRACTED]
 - [[dot-health()]] - `references` [EXTRACTED]
@@ -27,4 +27,4 @@ tags:
 - [[models.py]] - `contains` [EXTRACTED]
 - [[pipeline.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_21

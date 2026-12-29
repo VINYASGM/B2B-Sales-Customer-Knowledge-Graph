@@ -1,20 +1,17 @@
 ---
-source_file: ".github/workflows/ci.yml"
+source_file: ".github/workflows/coderabbit.yml"
 type: "code"
-community: "Community 99"
-location: "L26"
+community: "Community 57"
+location: "L28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_99
+  - community/Community_57
 ---
 
 # run
 
 ## Connections
-- [[defaults]] - `contains` [EXTRACTED]
-- [[defaults_1]] - `contains` [EXTRACTED]
-- [[defaults_2]] - `contains` [EXTRACTED]
-- [[working-directory]] - `contains` [EXTRACTED]
+- [[steps_5]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_99
+#graphify/code #graphify/EXTRACTED #community/Community_57

@@ -1,12 +1,12 @@
 ---
 source_file: ".agents/skills/system-design-architect/scripts/validate_architecture.py"
 type: "code"
-community: "Community 4"
+community: "Community 52"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_52
 ---
 
 # validate_architecture.py
@@ -21,7 +21,7 @@ tags:
 - [[collections]] - `imports_from` [EXTRACTED]
 - [[json]] - `imports` [EXTRACTED]
 - [[load_work_packages()]] - `contains` [EXTRACTED]
-- [[main()_4]] - `contains` [EXTRACTED]
+- [[main()_9]] - `contains` [EXTRACTED]
 - [[normalize_path()]] - `contains` [EXTRACTED]
 - [[parse_frontmatter()]] - `contains` [EXTRACTED]
 - [[pathlib]] - `imports_from` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[validate_architecture.py — Deterministic architectural governance validator for…]] - `rationale_for` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_52

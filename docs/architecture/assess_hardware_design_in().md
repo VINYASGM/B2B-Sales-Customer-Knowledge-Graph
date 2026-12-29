@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/packs/hardware_design_in.py"
 type: "code"
-community: "Community 28"
+community: "Community 116"
 location: "L84"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_116
 ---
 
 # assess_hardware_design_in()
@@ -23,4 +23,4 @@ tags:
 - [[test_hardware_design_in_pack_detects_stage_and_eol_alerts()]] - `calls` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_116

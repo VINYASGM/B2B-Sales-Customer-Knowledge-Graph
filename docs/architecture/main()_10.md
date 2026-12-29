@@ -1,21 +1,17 @@
 ---
-source_file: "scripts/score-skill-benchmark.js"
+source_file: ".antigravity/scripts/knowledge-injector.js"
 type: "code"
-community: "Community 72"
-location: "L252"
+community: "Community 53"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_53
 ---
 
 # main()
 
 ## Connections
-- [[extractTranscriptForJudge()]] - `calls` [EXTRACTED]
-- [[runSelfTest()]] - `calls` [EXTRACTED]
-- [[score-skill-benchmark.js]] - `contains` [EXTRACTED]
-- [[scoreResults()]] - `calls` [EXTRACTED]
-- [[validateBenchmark()]] - `calls` [EXTRACTED]
+- [[knowledge-injector.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_53

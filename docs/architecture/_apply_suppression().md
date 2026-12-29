@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/next_need_signals.py"
 type: "code"
-community: "Community 39"
-location: "L16"
+community: "Community 6"
+location: "L282"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_6
 ---
 
 # _apply_suppression()
@@ -17,4 +17,4 @@ tags:
 - [[SignalItem_1]] - `uses` [INFERRED]
 - [[next_need_signals.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_6

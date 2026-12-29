@@ -1,21 +1,19 @@
 ---
-source_file: "apps/api/app/graph/postgres_repo.py"
+source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 11"
-location: "L430"
+community: "Community 1"
+location: "L817"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # .semantic_search()
 
 ## Connections
-- [[dot-_bind_rls()]] - `calls` [EXTRACTED]
 - [[AuthContext]] - `references` [EXTRACTED]
-- [[PostgresGraphRepository]] - `method` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `calls` [EXTRACTED]
-- [[_run_sync()]] - `calls` [EXTRACTED]
+- [[GraphRepository]] - `method` [EXTRACTED]
+- [[SemanticSearchHit]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

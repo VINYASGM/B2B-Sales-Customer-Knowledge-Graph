@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/auth.py"
 type: "rationale"
-community: "Community 20"
+community: "Community 13"
 location: "L17"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_13
 ---
 
 # Fail-closed default stub verifier until P1 wires production JWKS / OIDC…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[LocalDevTokenVerifier]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_20
+#graphify/rationale #graphify/EXTRACTED #community/Community_13

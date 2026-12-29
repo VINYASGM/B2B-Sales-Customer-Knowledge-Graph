@@ -1,20 +1,18 @@
 ---
-source_file: "apps/api/app/ingestion/base.py"
+source_file: "apps/api/app/ingestion/connectors.py"
 type: "code"
-community: "Community 40"
-location: "L116"
+community: "Community 124"
+location: "L175"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_40
+  - community/Community_124
 ---
 
 # .replay_records()
 
 ## Connections
-- [[dot-fetch_raw_records()]] - `calls` [EXTRACTED]
-- [[Any_18]] - `references` [EXTRACTED]
-- [[BaseConnector]] - `method` [EXTRACTED]
-- [[Return deterministic local fixture records (zero outbound HTTP).]] - `rationale_for` [EXTRACTED]
+- [[Any_1]] - `references` [EXTRACTED]
+- [[TallyPrimeConnector]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_40
+#graphify/code #graphify/EXTRACTED #community/Community_124

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b1_rollback_safety.py"
 type: "code"
-community: "Community 11"
-location: "L212"
+community: "Community 1"
+location: "L213"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # test_ensure_runtime_tables_configures_snapshot_rls_and_grants()
@@ -17,4 +17,4 @@ tags:
 - [[_exec()]] - `indirect_call` [INFERRED]
 - [[test_stage3b1_rollback_safety.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

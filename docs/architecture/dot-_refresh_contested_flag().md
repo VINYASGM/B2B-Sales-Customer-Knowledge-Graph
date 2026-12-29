@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 18"
+community: "Community 26"
 location: "L235"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # ._refresh_contested_flag()
@@ -18,4 +18,4 @@ tags:
 - [[dot-split_last_merge()]] - `calls` [EXTRACTED]
 - [[ResolutionRegistry]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_26

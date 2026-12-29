@@ -1,25 +1,22 @@
 ---
-source_file: "apps/api/app/compliance/dpdp.py"
+source_file: "apps/api/app/compliance/suppression.py"
 type: "code"
-community: "Community 53"
-location: "L327"
+community: "Community 35"
+location: "L239"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_35
 ---
 
 # ._bind_tenant()
 
 ## Connections
-- [[dot-execute_erasure()_1]] - `calls` [EXTRACTED]
-- [[dot-list_erasures()]] - `calls` [EXTRACTED]
-- [[dot-list_grievances()]] - `calls` [EXTRACTED]
-- [[dot-list_notices()_1]] - `calls` [EXTRACTED]
-- [[dot-register_notice()_1]] - `calls` [EXTRACTED]
-- [[dot-resolve_grievance()]] - `calls` [EXTRACTED]
-- [[dot-schedule_erasure()_1]] - `calls` [EXTRACTED]
-- [[dot-submit_grievance()]] - `calls` [EXTRACTED]
-- [[PostgresDPDPStore]] - `method` [EXTRACTED]
+- [[dot-add_tombstone()]] - `calls` [EXTRACTED]
+- [[dot-is_suppressed()_2]] - `calls` [EXTRACTED]
+- [[dot-is_tombstoned()_1]] - `calls` [EXTRACTED]
+- [[dot-list_suppressions()]] - `calls` [EXTRACTED]
+- [[dot-suppress()]] - `calls` [EXTRACTED]
+- [[PostgresSuppressionStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_35

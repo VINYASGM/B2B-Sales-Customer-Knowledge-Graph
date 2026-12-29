@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/bitemporal.py"
 type: "code"
-community: "Community 22"
+community: "Community 6"
 location: "L53"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_6
 ---
 
 # tag_contact_staleness()
@@ -22,4 +22,4 @@ tags:
 - [[test_step4_epistemic_partition_contradictions_and_90d_staleness()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_6

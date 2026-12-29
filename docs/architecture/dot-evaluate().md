@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/next_need_signals.py"
 type: "code"
-community: "Community 39"
-location: "L42"
+community: "Community 6"
+location: "L308"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_39
+  - community/Community_6
 ---
 
 # .evaluate()
@@ -18,4 +18,4 @@ tags:
 - [[_apply_suppression()]] - `calls` [EXTRACTED]
 - [[test_step10_next_need_signals_dedupe_burn_budget_and_suppression()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_39
+#graphify/code #graphify/EXTRACTED #community/Community_6

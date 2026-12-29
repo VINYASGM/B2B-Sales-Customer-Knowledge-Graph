@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 13"
+community: "Community 6"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # seed.py
@@ -15,14 +15,18 @@ tags:
 - [[AccountRecord_1]] - `imports` [EXTRACTED]
 - [[ActiveFireInfo]] - `imports` [EXTRACTED]
 - [[AuthContext]] - `imports` [EXTRACTED]
-- [[CheckCoverageState]] - `imports` [EXTRACTED]
+- [[CheckCoverageState_1]] - `imports` [EXTRACTED]
 - [[ClaimItem_1]] - `imports` [EXTRACTED]
 - [[ContestedClusterInfo]] - `imports` [EXTRACTED]
 - [[CoverageCheck]] - `imports` [EXTRACTED]
+- [[CustomEntityRecord_1]] - `imports` [EXTRACTED]
+- [[DeviceRecord_1]] - `imports` [EXTRACTED]
 - [[DraftOutreach]] - `imports` [EXTRACTED]
+- [[EntityTypeDefinition_1]] - `imports` [EXTRACTED]
 - [[EpistemicKind_1]] - `imports` [EXTRACTED]
 - [[EvidenceInspectorBundle_1]] - `imports` [EXTRACTED]
 - [[EvidenceReviewRecord_1]] - `imports` [EXTRACTED]
+- [[ExternalSignalRecord_1]] - `imports` [EXTRACTED]
 - [[FlaggedIssue_1]] - `imports` [EXTRACTED]
 - [[GlobalGraphResponse_1]] - `imports` [EXTRACTED]
 - [[GraphEdgeData_1]] - `imports` [EXTRACTED]
@@ -31,23 +35,35 @@ tags:
 - [[HierarchyTier_1]] - `imports` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `contains` [EXTRACTED]
 - [[Minimal in-memory demo GraphRepository aligned with appsweb fixtures and gold…]] - `rationale_for` [EXTRACTED]
+- [[OrderRecord_1]] - `imports` [EXTRACTED]
 - [[PossibleMatchCase_1]] - `imports` [EXTRACTED]
 - [[PossibleMatchSide]] - `imports` [EXTRACTED]
+- [[PostalAddress_1]] - `imports` [EXTRACTED]
 - [[ProvenanceRecord_1]] - `imports` [EXTRACTED]
-- [[SemanticSearchHit_1]] - `imports` [EXTRACTED]
+- [[PublicProspectRecord]] - `imports` [EXTRACTED]
+- [[SemanticSearchHit]] - `imports` [EXTRACTED]
 - [[SignalItem_1]] - `imports` [EXTRACTED]
 - [[SourceDocumentRecord_1]] - `imports` [EXTRACTED]
+- [[SourceHealthEntry_1]] - `imports` [EXTRACTED]
 - [[Stakeholder_1]] - `imports` [EXTRACTED]
 - [[TimelineEvent_1]] - `imports` [EXTRACTED]
+- [[WebSessionRecord_1]] - `imports` [EXTRACTED]
+- [[_enrich_accounts_with_synthetic()]] - `contains` [EXTRACTED]
 - [[_seed_accounts()]] - `contains` [EXTRACTED]
 - [[apply_match_decision_to_account()]] - `imports` [EXTRACTED]
 - [[assemble_global_graph()]] - `imports` [EXTRACTED]
 - [[bitemporal_query.py]] - `imports_from` [EXTRACTED]
 - [[build_evidence_bundle()]] - `imports` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
+- [[dpdp.py]] - `imports_from` [EXTRACTED]
 - [[filter_account_bitemporal()]] - `imports` [EXTRACTED]
+- [[find_personal_data_in_account_payloads()]] - `imports` [EXTRACTED]
+- [[json]] - `imports` [EXTRACTED]
+- [[load_synthetic_bundle_data()]] - `contains` [EXTRACTED]
 - [[main.py]] - `imports_from` [EXTRACTED]
+- [[pathlib]] - `imports_from` [EXTRACTED]
+- [[suppression.py]] - `imports_from` [EXTRACTED]
 - [[test_phase11_bitemporal_and_graph_api.py]] - `imports_from` [EXTRACTED]
 - [[test_phase11_bundle_ingestion.py]] - `imports_from` [EXTRACTED]
 - [[test_phase5_customer_workflows.py]] - `imports_from` [EXTRACTED]
@@ -69,4 +85,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[uuid]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

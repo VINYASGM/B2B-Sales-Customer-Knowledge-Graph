@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 22"
-location: "L561"
+community: "Community 7"
+location: "L802"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_7
 ---
 
 # .upsert_account()
@@ -18,4 +18,4 @@ tags:
 - [[_ingest_graph_bundle()]] - `calls` [INFERRED]
 - [[ingest_customer_content()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_7

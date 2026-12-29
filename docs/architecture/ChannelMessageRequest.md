@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/onboarding.py"
 type: "code"
-community: "Community 64"
-location: "L40"
+community: "Community 7"
+location: "L50"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_7
 ---
 
 # ChannelMessageRequest
@@ -16,4 +16,4 @@ tags:
 - [[ingest_channel_message()]] - `references` [EXTRACTED]
 - [[onboarding.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_7

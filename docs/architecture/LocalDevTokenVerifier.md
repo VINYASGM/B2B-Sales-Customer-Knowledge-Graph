@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/mcp/auth.py"
 type: "code"
-community: "Community 20"
+community: "Community 13"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_13
 ---
 
 # LocalDevTokenVerifier
@@ -26,4 +26,4 @@ tags:
 - [[test_phase_g_runtime_wiring.py]] - `imports` [EXTRACTED]
 - [[test_stage2d_prod_claims_and_draft_scope.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_13

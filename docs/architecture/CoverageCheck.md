@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 13"
-location: "L380"
+community: "Community 6"
+location: "L382"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_6
 ---
 
 # CoverageCheck
@@ -24,10 +24,11 @@ tags:
 - [[contracts.py]] - `contains` [EXTRACTED]
 - [[customer_service.py]] - `imports` [EXTRACTED]
 - [[graph__init__.py]] - `imports` [EXTRACTED]
+- [[main()_3]] - `uses` [INFERRED]
 - [[seed.py]] - `imports` [EXTRACTED]
 - [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
 - [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [EXTRACTED]
 - [[test_step7_account_brief_citations_fire_breaker_fallback_and_disclosures()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_6

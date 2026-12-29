@@ -1,35 +1,35 @@
 ---
 type: community
-cohesion: 0.23
+cohesion: 0.10
 members: 20
 ---
 
 # Community 57
 
-**Cohesion:** 0.23 - loosely connected
+**Cohesion:** 0.10 - loosely connected
 **Members:** 20 nodes
 
 ## Members
-- [[Record a tenant-scoped audit event via app.state.audit_logger if configured.]] - rationale - apps/api/app/routers/__init__.py
-- [[Request_5]] - code
-- [[SCIM 2.0 provisioning router (scimv2Users, scimv2Groups) requiring…]] - rationale - apps/api/app/routers/scim.py
-- [[_group_dict()]] - code - apps/api/app/routers/scim.py
-- [[_require_scim_admin()]] - code - apps/api/app/routers/scim.py
-- [[_user_dict()]] - code - apps/api/app/routers/scim.py
-- [[create_scim_group()]] - code - apps/api/app/routers/scim.py
-- [[create_scim_user()]] - code - apps/api/app/routers/scim.py
-- [[delete]] - code
-- [[delete_scim_group()]] - code - apps/api/app/routers/scim.py
-- [[delete_scim_user()]] - code - apps/api/app/routers/scim.py
-- [[get_3]] - code
-- [[list_scim_groups()]] - code - apps/api/app/routers/scim.py
-- [[list_scim_users()]] - code - apps/api/app/routers/scim.py
-- [[post_4]] - code
-- [[put]] - code
-- [[record_audit_event()]] - code - apps/api/app/routers/__init__.py
-- [[routersscim.py]] - code - apps/api/app/routers/scim.py
-- [[update_scim_group()]] - code - apps/api/app/routers/scim.py
-- [[update_scim_user()]] - code - apps/api/app/routers/scim.py
+- [[coderabbit.yml]] - code - .github/workflows/coderabbit.yml
+- [[contents]] - code - .github/workflows/coderabbit.yml
+- [[fetch-depth]] - code - .github/workflows/coderabbit.yml
+- [[jobs]] - code - .github/workflows/coderabbit.yml
+- [[name_8]] - code - .github/workflows/coderabbit.yml
+- [[name_9]] - code - .github/workflows/coderabbit.yml
+- [[name_10]] - code - .github/workflows/coderabbit.yml
+- [[node-version_1]] - code - .github/workflows/coderabbit.yml
+- [[on]] - code - .github/workflows/coderabbit.yml
+- [[permissions]] - code - .github/workflows/coderabbit.yml
+- [[pull-requests]] - code - .github/workflows/coderabbit.yml
+- [[pull_request]] - code - .github/workflows/coderabbit.yml
+- [[run_2]] - code - .github/workflows/coderabbit.yml
+- [[runs-on_4]] - code - .github/workflows/coderabbit.yml
+- [[steps_5]] - code - .github/workflows/coderabbit.yml
+- [[types]] - code - .github/workflows/coderabbit.yml
+- [[uses_1]] - code - .github/workflows/coderabbit.yml
+- [[validate-quality-gate]] - code - .github/workflows/coderabbit.yml
+- [[with_1]] - code - .github/workflows/coderabbit.yml
+- [[workflow_dispatch]] - code - .github/workflows/coderabbit.yml
 
 ## Live Query (requires Dataview plugin)
 
@@ -39,23 +39,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 32]]
-- 10 edges to [[_COMMUNITY_Community 41]]
-- 8 edges to [[_COMMUNITY_Community 5]]
-- 8 edges to [[_COMMUNITY_Community 8]]
-- 7 edges to [[_COMMUNITY_Community 47]]
-- 6 edges to [[_COMMUNITY_Community 63]]
-- 4 edges to [[_COMMUNITY_Community 64]]
-- 4 edges to [[_COMMUNITY_Community 58]]
-- 2 edges to [[_COMMUNITY_Community 54]]
-- 1 edge to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 22]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 1 edge to [[_COMMUNITY_Community 34]]
 
 ## Top bridge nodes
-- [[record_audit_event()]] - degree 45, connects to 8 communities
-- [[routersscim.py]] - degree 24, connects to 6 communities
-- [[create_scim_group()]] - degree 7, connects to 2 communities
-- [[create_scim_user()]] - degree 7, connects to 2 communities
-- [[update_scim_group()]] - degree 7, connects to 2 communities
+- [[coderabbit.yml]] - degree 5, connects to 1 community

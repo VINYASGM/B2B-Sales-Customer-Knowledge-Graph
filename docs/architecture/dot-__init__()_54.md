@@ -1,26 +1,19 @@
 ---
-source_file: "apps/api/app/ingestion/pipeline.py"
+source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 96"
-location: "L115"
+community: "Community 8"
+location: "L121"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_8
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__init__()_53]] - `calls` [EXTRACTED]
-- [[dot-test_all_required_replay_connectors_load_with_zero_network()]] - `calls` [EXTRACTED]
-- [[dot-test_ghost_erasure_batch_and_record_quarantine()]] - `calls` [EXTRACTED]
-- [[dot-test_tombstone_blocks_reingestion_of_erased_contact()]] - `calls` [EXTRACTED]
-- [[EpisodeStore]] - `references` [EXTRACTED]
-- [[GhostErasureGuard]] - `references` [EXTRACTED]
-- [[InMemoryEpisodeStore]] - `calls` [EXTRACTED]
-- [[IngestionPipeline]] - `method` [EXTRACTED]
-- [[SuppressionChecker]] - `references` [EXTRACTED]
-- [[ingest_episode_batch()]] - `calls` [EXTRACTED]
+- [[PostgresSCIMStore]] - `method` [EXTRACTED]
+- [[create_app()]] - `calls` [EXTRACTED]
+- [[get_settings()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_8

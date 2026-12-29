@@ -2,7 +2,7 @@
 source_file: "apps/web/src/types/domain.ts"
 type: "code"
 community: "Community 0"
-location: "L411"
+location: "L413"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -17,6 +17,8 @@ tags:
 - [[AppStoreContextValue]] - `references` [EXTRACTED]
 - [[AppStoreProvider.tsx]] - `imports` [EXTRACTED]
 - [[CachedBriefRow]] - `references` [EXTRACTED]
+- [[HierarchyMatrixHeatmap.tsx]] - `imports` [EXTRACTED]
+- [[HierarchyMatrixHeatmapProps]] - `references` [EXTRACTED]
 - [[client.ts]] - `imports` [EXTRACTED]
 - [[confidence.ts]] - `imports` [EXTRACTED]
 - [[db.ts]] - `imports` [EXTRACTED]

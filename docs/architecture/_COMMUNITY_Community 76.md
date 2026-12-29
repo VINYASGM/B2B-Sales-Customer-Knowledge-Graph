@@ -1,30 +1,29 @@
 ---
 type: community
-cohesion: 0.13
-members: 15
+cohesion: 0.20
+members: 14
 ---
 
 # Community 76
 
-**Cohesion:** 0.13 - loosely connected
-**Members:** 15 nodes
+**Cohesion:** 0.20 - loosely connected
+**Members:** 14 nodes
 
 ## Members
-- [[KC_BOOTSTRAP_ADMIN_PASSWORD]] - code - deploy/docker-compose.yml
-- [[KC_BOOTSTRAP_ADMIN_USERNAME]] - code - deploy/docker-compose.yml
-- [[KC_DB]] - code - deploy/docker-compose.yml
-- [[KC_DB_PASSWORD]] - code - deploy/docker-compose.yml
-- [[KC_DB_URL_DATABASE]] - code - deploy/docker-compose.yml
-- [[KC_DB_URL_HOST]] - code - deploy/docker-compose.yml
-- [[KC_DB_URL_PORT]] - code - deploy/docker-compose.yml
-- [[KC_DB_USERNAME]] - code - deploy/docker-compose.yml
-- [[KC_HEALTH_ENABLED]] - code - deploy/docker-compose.yml
-- [[KC_HOSTNAME]] - code - deploy/docker-compose.yml
-- [[KC_HTTP_ENABLED]] - code - deploy/docker-compose.yml
-- [[KC_LOG_LEVEL]] - code - deploy/docker-compose.yml
-- [[KC_METRICS_ENABLED]] - code - deploy/docker-compose.yml
-- [[KC_PROXY_HEADERS]] - code - deploy/docker-compose.yml
-- [[environment_5]] - code - deploy/docker-compose.yml
+- [[OnboardingExtensionsPanel()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[OnboardingExtensionsPanel.tsx]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[OnboardingPreviewResult]] - code - apps/web/src/types/domain.ts
+- [[SAMPLE_JSON]] - code - apps/web/src/app/onboarding/page.tsx
+- [[ShadowOnboardingPage()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[downloadBlob()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[handleCommit()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[handleDownloadSample()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[handleDownloadSynthetic()]] - code - apps/web/src/components/OnboardingExtensionsPanel.tsx
+- [[handleFileUpload()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[handlePreview()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[onboardingpage.tsx]] - code - apps/web/src/app/onboarding/page.tsx
+- [[triggerBrowserDownload()]] - code - apps/web/src/app/onboarding/page.tsx
+- [[updateContent()]] - code - apps/web/src/app/onboarding/page.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -34,7 +33,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 93]]
+- 9 edges to [[_COMMUNITY_Community 2]]
+- 5 edges to [[_COMMUNITY_Community 0]]
+- 3 edges to [[_COMMUNITY_Community 5]]
 
 ## Top bridge nodes
-- [[environment_5]] - degree 15, connects to 1 community
+- [[onboardingpage.tsx]] - degree 13, connects to 3 communities
+- [[OnboardingExtensionsPanel.tsx]] - degree 8, connects to 2 communities
+- [[ShadowOnboardingPage()]] - degree 8, connects to 1 community
+- [[OnboardingExtensionsPanel()]] - degree 5, connects to 1 community
+- [[OnboardingPreviewResult]] - degree 4, connects to 1 community

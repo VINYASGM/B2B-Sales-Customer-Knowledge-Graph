@@ -1,21 +1,18 @@
 ---
-source_file: "apps/web/src/lib/api/client.ts"
+source_file: "apps/web/src/lib/offline/db.ts"
 type: "code"
-community: "Community 7"
-location: "L72"
+community: "Community 5"
+location: "L35"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_5
 ---
 
 # .constructor()
 
 ## Connections
-- [[AppStoreInner()]] - `calls` [EXTRACTED]
-- [[CkgApiClient]] - `method` [EXTRACTED]
-- [[frontend-invariants.test.ts]] - `calls` [EXTRACTED]
-- [[graph-and-bitemporal.test.ts]] - `calls` [EXTRACTED]
-- [[oidc-auth.test.ts]] - `calls` [EXTRACTED]
+- [[CkgOfflineDatabase]] - `method` [EXTRACTED]
+- [[getDb()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_5

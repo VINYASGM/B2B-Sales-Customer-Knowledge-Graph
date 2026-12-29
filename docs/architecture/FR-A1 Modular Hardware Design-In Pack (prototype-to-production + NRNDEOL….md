@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/packs/hardware_design_in.py"
 type: "rationale"
-community: "Community 28"
+community: "Community 116"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_116
 ---
 
 # FR-A1: Modular Hardware Design-In Pack (prototype-to-production + NRND/EOL…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[hardware_design_in.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_28
+#graphify/rationale #graphify/EXTRACTED #community/Community_116

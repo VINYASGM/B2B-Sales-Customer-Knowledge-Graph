@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase5_customer_workflows.py"
 type: "code"
-community: "Community 4"
+community: "Community 83"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_83
 ---
 
 # test_phase5_customer_workflows.py
@@ -30,4 +30,4 @@ tags:
 - [[test_territory_query_contract_returns_chips_and_results()]] - `contains` [EXTRACTED]
 - [[test_valid_customer_ingestion_normalizes_and_builds_4tier_graph()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_83

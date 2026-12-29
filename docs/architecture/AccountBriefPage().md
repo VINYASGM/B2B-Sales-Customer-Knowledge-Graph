@@ -2,7 +2,7 @@
 source_file: "apps/web/src/app/accounts/[id]/page.tsx"
 type: "code"
 community: "Community 2"
-location: "L30"
+location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,7 @@ tags:
 # AccountBriefPage()
 
 ## Connections
+- [[AccountBriefSections()]] - `calls` [EXTRACTED]
 - [[AccountTimeline()]] - `calls` [EXTRACTED]
 - [[BiTemporalControlBar()]] - `calls` [EXTRACTED]
 - [[CollabAndIntrosPanel()]] - `calls` [EXTRACTED]

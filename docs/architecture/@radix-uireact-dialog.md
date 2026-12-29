@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/package.json"
 type: "concept"
-community: "Community 2"
+community: "Community 16"
 location: "L14"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_16
 ---
 
 # @radix-ui/react-dialog
@@ -18,4 +18,4 @@ tags:
 - [[compliancepage.tsx]] - `imports_from` [EXTRACTED]
 - [[webpackage.json]] - `imports` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_2
+#graphify/concept #graphify/EXTRACTED #community/Community_16

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/decision_logs.py"
 type: "code"
-community: "Community 58"
+community: "Community 22"
 location: "L57"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_22
 ---
 
 # build_decision_entry()
@@ -18,4 +18,4 @@ tags:
 - [[record_decision()]] - `calls` [EXTRACTED]
 - [[signals.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_22

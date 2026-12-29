@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/app/workflows/decision_logs.py"
+source_file: "apps/api/app/main.py"
 type: "code"
-community: "Community 65"
-location: "L125"
+community: "Community 72"
+location: "L82"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_65
+  - community/Community_72
 ---
 
 # .__init__()
 
 ## Connections
-- [[Any_23]] - `references` [EXTRACTED]
-- [[PostgresDecisionLogStore]] - `method` [EXTRACTED]
-- [[_get_decision_store()]] - `calls` [EXTRACTED]
+- [[ASGIApp]] - `references` [EXTRACTED]
+- [[MetricsRegistry]] - `references` [EXTRACTED]
+- [[_SecurityMiddleware]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_65
+#graphify/code #graphify/EXTRACTED #community/Community_72

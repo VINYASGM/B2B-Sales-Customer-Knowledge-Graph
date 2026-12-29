@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/matcher.py"
 type: "code"
-community: "Community 18"
-location: "L36"
+community: "Community 26"
+location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # MatchScore
@@ -21,4 +21,4 @@ tags:
 - [[matcher.py]] - `contains` [EXTRACTED]
 - [[resolution.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_26

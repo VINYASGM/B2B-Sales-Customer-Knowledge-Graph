@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 18"
+community: "Community 26"
 location: "L129"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # resolve_survivorship()
@@ -16,7 +16,7 @@ tags:
 - [[dot-register_record()]] - `calls` [EXTRACTED]
 - [[dot-split_last_merge()]] - `calls` [EXTRACTED]
 - [[dot-test_survivorship_contested_banner_reversible_merge_split_and_sod()]] - `calls` [EXTRACTED]
-- [[Any_4]] - `references` [EXTRACTED]
+- [[Any_11]] - `references` [EXTRACTED]
 - [[EntityRecord]] - `uses` [INFERRED]
 - [[FieldConflict]] - `calls` [EXTRACTED]
 - [[Select winning canonical values by source authority, epistemic rank, and…]] - `rationale_for` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[resolution.py]] - `contains` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_26

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 28"
-location: "L577"
+community: "Community 6"
+location: "L818"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_6
 ---
 
 # .query_global_graph()
@@ -17,4 +17,4 @@ tags:
 - [[GlobalGraphResponse_1]] - `references` [EXTRACTED]
 - [[GraphRepository]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_6

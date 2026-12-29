@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_scim_router.py"
 type: "code"
-community: "Community 26"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_13
 ---
 
 # test_scim_router.py
@@ -24,4 +24,4 @@ tags:
 - [[test_scim_router_requires_ckg_admin_scope()]] - `contains` [EXTRACTED]
 - [[test_scim_users_and_groups_crud_and_deprovision_strips_territories()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_13

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/lib/offline/db.ts"
 type: "code"
-community: "Community 55"
+community: "Community 5"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_5
 ---
 
 # QueuedFieldCaptureRow
@@ -15,4 +15,4 @@ tags:
 - [[db.ts]] - `contains` [EXTRACTED]
 - [[field-capturepage.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_5

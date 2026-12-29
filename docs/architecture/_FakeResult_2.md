@@ -1,23 +1,21 @@
 ---
-source_file: "apps/api/tests/unit/test_phase_g_audit_partition_db.py"
+source_file: "apps/api/tests/unit/test_phase_g_erasure_purge.py"
 type: "code"
-community: "Community 92"
-location: "L25"
+community: "Community 69"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_69
 ---
 
 # _FakeResult
 
 ## Connections
-- [[dot-__init__()_52]] - `method` [EXTRACTED]
-- [[dot-all()_1]] - `method` [EXTRACTED]
+- [[dot-__init__()_43]] - `method` [EXTRACTED]
 - [[dot-execute()_3]] - `references` [EXTRACTED]
-- [[dot-mappings()]] - `method` [EXTRACTED]
-- [[dot-scalar_one()]] - `method` [EXTRACTED]
-- [[dot-scalars()]] - `method` [EXTRACTED]
-- [[test_phase_g_audit_partition_db.py]] - `contains` [EXTRACTED]
+- [[dot-fetchall()]] - `method` [EXTRACTED]
+- [[dot-fetchone()_1]] - `method` [EXTRACTED]
+- [[test_phase_g_erasure_purge.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_69

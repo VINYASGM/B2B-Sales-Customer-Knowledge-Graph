@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "code"
-community: "Community 18"
+community: "Community 26"
 location: "L182"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # ResolutionRegistry
 
 ## Connections
-- [[dot-__init__()_28]] - `method` [EXTRACTED]
+- [[dot-__init__()_19]] - `method` [EXTRACTED]
 - [[dot-_has_pending_match()]] - `method` [EXTRACTED]
 - [[dot-_refresh_contested_flag()]] - `method` [EXTRACTED]
 - [[dot-_resolve_live_cluster_pair()]] - `method` [EXTRACTED]
@@ -33,4 +33,4 @@ tags:
 - [[tasks.py]] - `imports` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_26

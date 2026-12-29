@@ -1,16 +1,17 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 10"
+community: "Community 42"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_42
 ---
 
 # typing
 
 ## Connections
+- [[account_brief.py]] - `imports_from` [EXTRACTED]
 - [[audit.py]] - `imports_from` [EXTRACTED]
 - [[base.py]] - `imports_from` [EXTRACTED]
 - [[bitemporal_query.py]] - `imports_from` [EXTRACTED]
@@ -28,6 +29,7 @@ tags:
 - [[dpdp.py]] - `imports_from` [EXTRACTED]
 - [[enqueue.py]] - `imports_from` [EXTRACTED]
 - [[env.py]] - `imports_from` [EXTRACTED]
+- [[generate_synthetic_b2b_data.py]] - `imports_from` [EXTRACTED]
 - [[ghost_erasure.py]] - `imports_from` [EXTRACTED]
 - [[graph.py]] - `imports_from` [EXTRACTED]
 - [[hardware_design_in.py]] - `imports_from` [EXTRACTED]
@@ -38,6 +40,7 @@ tags:
 - [[models.py]] - `imports_from` [EXTRACTED]
 - [[objection_coach.py]] - `imports_from` [EXTRACTED]
 - [[observability.py]] - `imports_from` [EXTRACTED]
+- [[onboarding.py]] - `imports_from` [EXTRACTED]
 - [[pipeline.py]] - `imports_from` [EXTRACTED]
 - [[postgres_repo.py]] - `imports_from` [EXTRACTED]
 - [[ppr.py]] - `imports_from` [EXTRACTED]
@@ -62,6 +65,7 @@ tags:
 - [[test_stage3b_reversible_rollback.py]] - `imports_from` [EXTRACTED]
 - [[test_suppression_persistence.py]] - `imports_from` [EXTRACTED]
 - [[validate_architecture.py]] - `imports_from` [EXTRACTED]
+- [[verify-objectives-proof.py]] - `imports_from` [EXTRACTED]
 - [[writeback.py]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_10
+#graphify/concept #graphify/EXTRACTED #community/Community_42

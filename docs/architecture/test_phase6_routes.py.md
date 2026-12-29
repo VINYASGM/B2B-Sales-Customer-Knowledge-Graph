@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase6_routes.py"
 type: "code"
-community: "Community 3"
+community: "Community 8"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_8
 ---
 
 # test_phase6_routes.py
@@ -23,4 +23,4 @@ tags:
 - [[test_territory_simulate_route()]] - `contains` [EXTRACTED]
 - [[test_warm_intros_and_readiness_coach_routes()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_8

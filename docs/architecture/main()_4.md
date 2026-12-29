@@ -1,19 +1,20 @@
 ---
-source_file: ".agents/skills/system-design-architect/scripts/validate_architecture.py"
+source_file: ".antigravity/scripts/parse-coderabbit-review.js"
 type: "code"
-community: "Community 4"
-location: "L498"
+community: "Community 34"
+location: "L189"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_34
 ---
 
 # main()
 
 ## Connections
-- [[build_parser()]] - `calls` [EXTRACTED]
-- [[json]] - `calls` [EXTRACTED]
-- [[validate_architecture.py]] - `contains` [EXTRACTED]
+- [[fetchGithubPrComments()]] - `calls` [EXTRACTED]
+- [[parse-coderabbit-review.js]] - `contains` [EXTRACTED]
+- [[parseReviewComments()]] - `calls` [EXTRACTED]
+- [[updatePrdWithRemediations()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_34

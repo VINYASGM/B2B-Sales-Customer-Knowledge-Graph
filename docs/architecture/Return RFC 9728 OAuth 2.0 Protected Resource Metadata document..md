@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "rationale"
-community: "Community 36"
-location: "L44"
+community: "Community 18"
+location: "L45"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # Return RFC 9728 OAuth 2.0 Protected Resource Metadata document.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[build_protected_resource_metadata()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_36
+#graphify/rationale #graphify/EXTRACTED #community/Community_18

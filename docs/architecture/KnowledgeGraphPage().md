@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/graph/page.tsx"
 type: "code"
-community: "Community 14"
-location: "L509"
+community: "Community 15"
+location: "L565"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_15
 ---
 
 # KnowledgeGraphPage()
@@ -16,4 +16,4 @@ tags:
 - [[KnowledgeGraphSkeleton()]] - `calls` [EXTRACTED]
 - [[graphpage.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_15

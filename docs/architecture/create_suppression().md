@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/compliance.py"
 type: "code"
-community: "Community 47"
-location: "L303"
+community: "Community 29"
+location: "L418"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_29
 ---
 
 # create_suppression()
@@ -14,9 +14,9 @@ tags:
 ## Connections
 - [[AuthContext]] - `uses` [INFERRED]
 - [[CreateSuppressionRequest]] - `references` [EXTRACTED]
-- [[Request_2]] - `references` [EXTRACTED]
+- [[Request_5]] - `references` [EXTRACTED]
 - [[compliance.py]] - `contains` [EXTRACTED]
-- [[post_1]] - `references` [EXTRACTED]
+- [[post_3]] - `references` [EXTRACTED]
 - [[record_audit_event()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_29

@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/score-skill-benchmark.js"
+source_file: "scripts/graphify-cli.js"
 type: "code"
-community: "Community 72"
-location: "L22"
+community: "Community 53"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_53
 ---
 
 # fs
 
 ## Connections
-- [[score-skill-benchmark.js]] - `contains` [EXTRACTED]
+- [[graphify-cli.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_53

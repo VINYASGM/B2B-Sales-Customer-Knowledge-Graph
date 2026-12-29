@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/territory.py"
 type: "code"
-community: "Community 54"
-location: "L46"
+community: "Community 28"
+location: "L54"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_28
 ---
 
 # stream_territory_query()
@@ -19,7 +19,7 @@ tags:
 - [[TerritoryQueryWorkflow]] - `uses` [INFERRED]
 - [[event_gen()_1]] - `contains` [EXTRACTED]
 - [[format_sse_event()]] - `calls` [EXTRACTED]
-- [[post_3]] - `references` [EXTRACTED]
+- [[post_2]] - `references` [EXTRACTED]
 - [[territory.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_28

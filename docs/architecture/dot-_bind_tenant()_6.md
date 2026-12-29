@@ -1,20 +1,22 @@
 ---
-source_file: "apps/api/app/workflows/decision_logs.py"
+source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 65"
-location: "L129"
+community: "Community 4"
+location: "L140"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_65
+  - community/Community_4
 ---
 
 # ._bind_tenant()
 
 ## Connections
-- [[dot-list_for_tenant()_4]] - `calls` [EXTRACTED]
-- [[dot-record()_1]] - `calls` [EXTRACTED]
-- [[Any_23]] - `references` [EXTRACTED]
-- [[PostgresDecisionLogStore]] - `method` [EXTRACTED]
+- [[dot-list_notes()_1]] - `calls` [EXTRACTED]
+- [[dot-list_snapshots()_1]] - `calls` [EXTRACTED]
+- [[dot-save_note()_1]] - `calls` [EXTRACTED]
+- [[dot-save_snapshot()_1]] - `calls` [EXTRACTED]
+- [[Any_16]] - `references` [EXTRACTED]
+- [[PostgresCollaborationStore]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_65
+#graphify/code #graphify/EXTRACTED #community/Community_4

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/seed-showcase.py"
 type: "code"
-community: "Community 30"
+community: "Community 32"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_30
+  - community/Community_32
 ---
 
 # seed-showcase.py
@@ -32,10 +32,10 @@ tags:
 - [[build_relational_node_uuid_map()]] - `contains` [EXTRACTED]
 - [[build_signals()]] - `contains` [EXTRACTED]
 - [[build_source_documents()]] - `contains` [EXTRACTED]
-- [[datetime_4]] - `imports_from` [EXTRACTED]
+- [[datetime_7]] - `imports_from` [EXTRACTED]
 - [[hashlib]] - `imports` [EXTRACTED]
 - [[json]] - `imports` [EXTRACTED]
-- [[main()_1]] - `contains` [EXTRACTED]
+- [[main()_3]] - `contains` [EXTRACTED]
 - [[os_1]] - `imports` [EXTRACTED]
 - [[psycopg]] - `imports` [EXTRACTED]
 - [[sha()]] - `contains` [EXTRACTED]
@@ -43,4 +43,4 @@ tags:
 - [[u()]] - `contains` [EXTRACTED]
 - [[uuid]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_30
+#graphify/code #graphify/EXTRACTED #community/Community_32

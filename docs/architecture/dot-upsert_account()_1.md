@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 20"
-location: "L554"
+community: "Community 11"
+location: "L628"
 tags:
   - graphify/code
   - graphify/INFERRED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # .upsert_account()
@@ -23,4 +23,4 @@ tags:
 - [[test_unassigned_accounts_denied_to_restricted_user_but_allowed_for_admin_and_unrestricted_dev()]] - `calls` [INFERRED]
 - [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/INFERRED #community/Community_20
+#graphify/code #graphify/INFERRED #community/Community_11

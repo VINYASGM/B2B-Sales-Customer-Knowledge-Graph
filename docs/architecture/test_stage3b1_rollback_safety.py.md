@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b1_rollback_safety.py"
 type: "code"
-community: "Community 42"
+community: "Community 36"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # test_stage3b1_rollback_safety.py
@@ -20,7 +20,7 @@ tags:
 - [[TokenVerifier]] - `imports` [EXTRACTED]
 - [[_FakePgStore]] - `imports` [EXTRACTED]
 - [[_admin_auth()]] - `contains` [EXTRACTED]
-- [[_make_account()_4]] - `imports` [EXTRACTED]
+- [[_make_account()]] - `imports` [EXTRACTED]
 - [[_make_match()]] - `imports` [EXTRACTED]
 - [[_make_mocked_pg_repo()]] - `imports` [EXTRACTED]
 - [[_steward_auth()]] - `contains` [EXTRACTED]
@@ -41,4 +41,4 @@ tags:
 - [[test_stage3b_reversible_rollback.py]] - `imports_from` [EXTRACTED]
 - [[unittest_mock]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_36

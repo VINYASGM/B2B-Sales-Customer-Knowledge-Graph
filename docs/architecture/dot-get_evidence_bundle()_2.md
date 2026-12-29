@@ -1,19 +1,21 @@
 ---
-source_file: "apps/api/app/graph/contracts.py"
+source_file: "apps/api/app/graph/seed.py"
 type: "code"
-community: "Community 32"
-location: "L599"
+community: "Community 11"
+location: "L874"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_11
 ---
 
 # .get_evidence_bundle()
 
 ## Connections
+- [[dot-get_account()_2]] - `calls` [EXTRACTED]
 - [[AuthContext]] - `references` [EXTRACTED]
 - [[EvidenceInspectorBundle_1]] - `references` [EXTRACTED]
-- [[GraphRepository]] - `method` [EXTRACTED]
+- [[InMemoryGraphRepository]] - `method` [EXTRACTED]
+- [[build_evidence_bundle()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_11

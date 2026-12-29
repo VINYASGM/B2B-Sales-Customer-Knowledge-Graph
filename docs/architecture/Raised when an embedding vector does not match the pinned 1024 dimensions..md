@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "rationale"
-community: "Community 8"
+community: "Community 4"
 location: "L24"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # Raised when an embedding vector does not match the pinned 1024 dimensions.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[EmbeddingDimensionError]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_8
+#graphify/rationale #graphify/EXTRACTED #community/Community_4

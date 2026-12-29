@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/core/observability.py"
 type: "code"
-community: "Community 3"
+community: "Community 72"
 location: "L65"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_72
 ---
 
 # MetricsRegistry
 
 ## Connections
-- [[dot-__init__()_48]] - `references` [EXTRACTED]
-- [[dot-__init__()_25]] - `method` [EXTRACTED]
+- [[dot-__init__()_47]] - `references` [EXTRACTED]
+- [[dot-__init__()_46]] - `method` [EXTRACTED]
 - [[dot-record_bounce_gate_block()]] - `method` [EXTRACTED]
 - [[dot-record_http_request()]] - `method` [EXTRACTED]
 - [[dot-record_llm_spend()]] - `method` [EXTRACTED]
@@ -24,4 +24,4 @@ tags:
 - [[main.py]] - `imports` [EXTRACTED]
 - [[observability.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_72

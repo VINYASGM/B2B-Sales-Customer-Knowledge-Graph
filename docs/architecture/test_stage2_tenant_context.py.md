@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage2_tenant_context.py"
 type: "code"
-community: "Community 21"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_11
 ---
 
 # test_stage2_tenant_context.py
@@ -42,4 +42,4 @@ tags:
 - [[test_territory_restrictions_preserved_for_non_admin_rep()]] - `contains` [EXTRACTED]
 - [[unittest_mock]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_11

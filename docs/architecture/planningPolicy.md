@@ -1,12 +1,12 @@
 ---
 source_file: ".agents/settings.json"
 type: "code"
-community: "Community 43"
+community: "Community 37"
 location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_37
 ---
 
 # planningPolicy
@@ -19,4 +19,4 @@ tags:
 - [[requireGraphTopologyQuery]] - `contains` [EXTRACTED]
 - [[secondaryContextSource]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_37

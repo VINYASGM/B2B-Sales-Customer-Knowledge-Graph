@@ -1,17 +1,17 @@
 ---
-source_file: "deploy/docker-compose.yml"
+source_file: ".agents/settings.json"
 type: "code"
-community: "Community 61"
-location: "L4"
+community: "Community 37"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_61
+  - community/Community_37
 ---
 
 # name
 
 ## Connections
-- [[docker-compose.yml]] - `contains` [EXTRACTED]
+- [[dot-agentssettings.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_61
+#graphify/code #graphify/EXTRACTED #community/Community_37

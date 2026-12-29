@@ -1,20 +1,20 @@
 ---
-source_file: "apps/api/app/ingestion/ghost_erasure.py"
+source_file: "apps/api/app/compliance/suppression.py"
 type: "code"
-community: "Community 96"
-location: "L73"
+community: "Community 8"
+location: "L228"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_8
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__init__()_54]] - `calls` [EXTRACTED]
-- [[dot-test_ghost_erasure_batch_and_record_quarantine()]] - `calls` [EXTRACTED]
-- [[dot-test_ghost_erasure_blocks_slow_baseline_poisoning_and_small_all_null_batch()]] - `calls` [EXTRACTED]
-- [[GhostErasureGuard]] - `method` [EXTRACTED]
+- [[PostgresSuppressionStore]] - `method` [EXTRACTED]
+- [[create_app()]] - `calls` [EXTRACTED]
+- [[get_settings()]] - `calls` [EXTRACTED]
+- [[test_postgres_suppression_store_binds_rls_and_persists_entries()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_8

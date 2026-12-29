@@ -1,17 +1,17 @@
 ---
 source_file: ".github/workflows/coderabbit.yml"
 type: "code"
-community: "Community 59"
+community: "Community 57"
 location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/Community_57
 ---
 
 # fetch-depth
 
 ## Connections
-- [[with]] - `contains` [EXTRACTED]
+- [[with_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_59
+#graphify/code #graphify/EXTRACTED #community/Community_57

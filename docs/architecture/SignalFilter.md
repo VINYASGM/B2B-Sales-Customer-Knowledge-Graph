@@ -2,7 +2,7 @@
 source_file: "apps/web/src/app/signals/page.tsx"
 type: "code"
 community: "Community 2"
-location: "L11"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED

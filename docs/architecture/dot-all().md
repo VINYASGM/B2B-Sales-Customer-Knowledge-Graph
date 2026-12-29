@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_phase_g_audit_partition_db.py"
 type: "code"
-community: "Community 92"
-location: "L21"
+community: "Community 14"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_14
 ---
 
 # .all()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_FakeMappings]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_14

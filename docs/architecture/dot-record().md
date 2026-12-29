@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/decision_logs.py"
 type: "code"
-community: "Community 65"
+community: "Community 22"
 location: "L112"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_65
+  - community/Community_22
 ---
 
 # .record()
@@ -16,4 +16,4 @@ tags:
 - [[InMemoryDecisionLogStore]] - `method` [EXTRACTED]
 - [[test_decision_logs_and_signal_calibration_eu_ai_act_safe()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_65
+#graphify/code #graphify/EXTRACTED #community/Community_22

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/routers/signals.py"
 type: "code"
-community: "Community 58"
+community: "Community 22"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_22
 ---
 
 # signals.py
@@ -28,13 +28,16 @@ tags:
 - [[decision_logs.py]] - `imports_from` [EXTRACTED]
 - [[get_signal_analytics()]] - `contains` [EXTRACTED]
 - [[get_signal_calibration()]] - `contains` [EXTRACTED]
+- [[infer_account_next_needs()]] - `imports` [EXTRACTED]
 - [[list_decisions()]] - `contains` [EXTRACTED]
+- [[list_inferred_signals()]] - `contains` [EXTRACTED]
 - [[list_signals()]] - `contains` [EXTRACTED]
 - [[main.py]] - `imports_from` [EXTRACTED]
+- [[next_need_signals.py]] - `imports_from` [EXTRACTED]
 - [[record_audit_event()]] - `imports` [EXTRACTED]
 - [[record_decision()]] - `contains` [EXTRACTED]
 - [[require_rest_auth()]] - `imports` [EXTRACTED]
 - [[routers__init__.py]] - `imports_from` [EXTRACTED]
 - [[signal_analytics.py]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_22

@@ -1,22 +1,18 @@
 ---
-source_file: "apps/api/app/compliance/suppression.py"
+source_file: "apps/api/tests/unit/test_ingestion_and_er.py"
 type: "code"
-community: "Community 29"
-location: "L139"
+community: "Community 63"
+location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_63
 ---
 
 # .is_suppressed()
 
 ## Connections
-- [[dot-evaluate_pre_send_bounce_gate()_1]] - `calls` [EXTRACTED]
-- [[IdentifierType_2]] - `references` [EXTRACTED]
-- [[SuppressionChannel_2]] - `references` [EXTRACTED]
-- [[UnifiedSuppressionStore]] - `method` [EXTRACTED]
-- [[hash_identifier()]] - `calls` [EXTRACTED]
-- [[test_unified_suppression_tombstone_and_bounce_gate()]] - `calls` [INFERRED]
+- [[dot-is_tombstoned()_3]] - `calls` [EXTRACTED]
+- [[_StubSuppressionChecker]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_63

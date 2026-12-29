@@ -1,19 +1,19 @@
 ---
-source_file: "apps/api/tests/unit/test_phase_g_audit_partition_db.py"
+source_file: "apps/api/app/workflows/decision_logs.py"
 type: "code"
-community: "Community 24"
-location: "L44"
+community: "Community 22"
+location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_22
 ---
 
 # .__init__()
 
 ## Connections
-- [[_FakeAuditEngine]] - `method` [EXTRACTED]
-- [[test_postgres_callbacks_ensure_list_archive_gzip_and_drop()]] - `calls` [EXTRACTED]
-- [[test_postgres_callbacks_reject_invalid_partition_names()]] - `calls` [EXTRACTED]
+- [[InMemoryDecisionLogStore]] - `method` [EXTRACTED]
+- [[_get_decision_store()]] - `calls` [EXTRACTED]
+- [[test_decision_logs_and_signal_calibration_eu_ai_act_safe()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_22

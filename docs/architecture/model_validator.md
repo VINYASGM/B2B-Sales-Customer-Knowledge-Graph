@@ -1,16 +1,16 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 1"
+community: "Community 17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_17
 ---
 
 # model_validator
 
 ## Connections
-- [[dot-validate_residency_and_airgap()]] - `references` [EXTRACTED]
+- [[dot-validate_data_residency_and_security()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_17

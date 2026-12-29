@@ -1,18 +1,18 @@
 ---
-source_file: "apps/api/app/ingestion/connectors.py"
+source_file: "apps/api/app/ingestion/base.py"
 type: "code"
-community: "Community 6"
-location: "L101"
+community: "Community 21"
+location: "L137"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_21
 ---
 
 # .live_endpoint_hint()
 
 ## Connections
-- [[dot-_fetch_live()_1]] - `calls` [EXTRACTED]
-- [[_CursorLiveConnector]] - `method` [EXTRACTED]
+- [[dot-fetch_raw_records()]] - `calls` [EXTRACTED]
+- [[BaseConnector]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_21

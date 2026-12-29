@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/audit.py"
 type: "code"
-community: "Community 38"
-location: "L172"
+community: "Community 60"
+location: "L173"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_60
 ---
 
 # _strip_pii_keys()
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[dot-append()]] - `calls` [EXTRACTED]
 - [[dot-write_event()]] - `calls` [EXTRACTED]
-- [[Any_14]] - `references` [EXTRACTED]
+- [[Any_24]] - `references` [EXTRACTED]
 - [[Defense-in-depth redact any accidental raw PII keys from audit metadata.]] - `rationale_for` [EXTRACTED]
 - [[audit.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_60

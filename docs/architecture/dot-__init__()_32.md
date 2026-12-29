@@ -1,18 +1,21 @@
 ---
-source_file: "apps/api/app/graph/bitemporal.py"
+source_file: "apps/api/app/workflows/llm_router.py"
 type: "code"
-community: "Community 46"
-location: "L106"
+community: "Community 3"
+location: "L285"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_46
+  - community/Community_3
 ---
 
 # .__init__()
 
 ## Connections
-- [[BiTemporalGraphStore]] - `method` [EXTRACTED]
-- [[test_step3_bitemporal_as_of_and_read_your_writes_override()]] - `calls` [EXTRACTED]
+- [[AsyncBaseTransport]] - `references` [EXTRACTED]
+- [[VllmLlmProvider]] - `method` [EXTRACTED]
+- [[_validate_local_endpoint()]] - `calls` [EXTRACTED]
+- [[build_llm_router_from_settings()]] - `calls` [EXTRACTED]
+- [[test_vllm_provider_openai_compat_and_airgap_blocks_external_host()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_46
+#graphify/code #graphify/EXTRACTED #community/Community_3

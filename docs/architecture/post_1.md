@@ -1,21 +1,17 @@
 ---
 source_file: ""
 type: "code"
-community: "Community 47"
+community: "Community 22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_22
 ---
 
 # post
 
 ## Connections
-- [[create_suppression()]] - `references` [EXTRACTED]
-- [[execute_erasure()]] - `references` [EXTRACTED]
-- [[register_notice()]] - `references` [EXTRACTED]
-- [[resolve_grievance()]] - `references` [EXTRACTED]
-- [[schedule_erasure()]] - `references` [EXTRACTED]
-- [[submit_grievance()]] - `references` [EXTRACTED]
+- [[approve_draft()]] - `references` [EXTRACTED]
+- [[record_decision()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_22

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/connectors.py"
 type: "rationale"
-community: "Community 6"
+community: "Community 54"
 location: "L20"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_54
 ---
 
 # Shared cursor pagination + Retry-After backoff helper for live connector sync.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[_LiveHttpMixin]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_6
+#graphify/rationale #graphify/EXTRACTED #community/Community_54

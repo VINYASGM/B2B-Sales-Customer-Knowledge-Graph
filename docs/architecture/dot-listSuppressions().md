@@ -2,7 +2,7 @@
 source_file: "apps/web/src/lib/api/client.ts"
 type: "code"
 community: "Community 0"
-location: "L659"
+location: "L670"
 tags:
   - graphify/code
   - graphify/EXTRACTED

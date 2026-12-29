@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
 type: "code"
-community: "Community 42"
-location: "L213"
+community: "Community 36"
+location: "L214"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # _make_mocked_pg_repo()
 
 ## Connections
-- [[dot-__init__()_12]] - `calls` [EXTRACTED]
+- [[dot-__init__()]] - `calls` [EXTRACTED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
 - [[_FakePgStore]] - `references` [EXTRACTED]
 - [[test_cross_territory_admin_rollback_and_tenant_isolation_mocked()]] - `calls` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[test_stage3b1_rollback_safety.py]] - `imports` [EXTRACTED]
 - [[test_stage3b_reversible_rollback.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_36

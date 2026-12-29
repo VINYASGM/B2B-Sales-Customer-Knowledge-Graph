@@ -1,27 +1,27 @@
 ---
 source_file: "apps/api/app/graph/contracts.py"
 type: "code"
-community: "Community 11"
-location: "L492"
+community: "Community 1"
+location: "L733"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_1
 ---
 
 # FlaggedIssue
 
 ## Connections
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
-- [[dot-create_flag()_2]] - `references` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[dot-create_flag()]] - `references` [EXTRACTED]
 - [[dot-create_flag()_1]] - `references` [EXTRACTED]
-- [[dot-list_flags()_2]] - `references` [EXTRACTED]
+- [[dot-create_flag()_2]] - `references` [EXTRACTED]
 - [[dot-list_flags()]] - `references` [EXTRACTED]
 - [[dot-list_flags()_1]] - `references` [EXTRACTED]
-- [[dot-resolve_flag()_2]] - `references` [EXTRACTED]
+- [[dot-list_flags()_2]] - `references` [EXTRACTED]
 - [[dot-resolve_flag()]] - `references` [EXTRACTED]
 - [[dot-resolve_flag()_1]] - `references` [EXTRACTED]
+- [[dot-resolve_flag()_2]] - `references` [EXTRACTED]
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[InMemoryGraphRepository]] - `uses` [INFERRED]
 - [[PostgresGraphRepository]] - `uses` [INFERRED]
@@ -43,4 +43,4 @@ tags:
 - [[test_unauthorized_stewardship_and_rest_territory_rejection()]] - `calls` [EXTRACTED]
 - [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_1

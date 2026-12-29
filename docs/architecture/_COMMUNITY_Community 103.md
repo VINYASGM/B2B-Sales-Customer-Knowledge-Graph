@@ -1,21 +1,25 @@
 ---
 type: community
-cohesion: 0.33
-members: 6
+cohesion: 0.36
+members: 10
 ---
 
 # Community 103
 
-**Cohesion:** 0.33 - loosely connected
-**Members:** 6 nodes
+**Cohesion:** 0.36 - loosely connected
+**Members:** 10 nodes
 
 ## Members
-- [[dot-make_engine()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[__enter__()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[__exit__()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[__init__()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[commit()]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
-- [[execute()_2]] - code - apps/api/tests/unit/test_stage3b_reversible_rollback.py
+- [[dot-__init__()_4]] - code - apps/api/app/ingestion/writeback.py
+- [[dot-_bind_tenant()_1]] - code - apps/api/app/ingestion/writeback.py
+- [[dot-get()]] - code - apps/api/app/ingestion/writeback.py
+- [[dot-list_for_tenant()]] - code - apps/api/app/ingestion/writeback.py
+- [[dot-save()]] - code - apps/api/app/ingestion/writeback.py
+- [[Any_2]] - code
+- [[PostgreSQL 17 RLS-scoped persistence store for ckg_writeback_plans.]] - rationale - apps/api/app/ingestion/writeback.py
+- [[PostgresWriteBackStore]] - code - apps/api/app/ingestion/writeback.py
+- [[WriteBackPlan_1]] - code - apps/api/app/ingestion/writeback.py
+- [[_wb_get()]] - code - apps/api/app/routers/stewardship.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,7 +29,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 12 edges to [[_COMMUNITY_Community 31]]
+- 5 edges to [[_COMMUNITY_Community 55]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 32]]
 
 ## Top bridge nodes
-- [[dot-make_engine()]] - degree 6, connects to 1 community
+- [[WriteBackPlan_1]] - degree 14, connects to 4 communities
+- [[PostgresWriteBackStore]] - degree 12, connects to 2 communities
+- [[_wb_get()]] - degree 5, connects to 1 community
+- [[dot-__init__()_4]] - degree 3, connects to 1 community

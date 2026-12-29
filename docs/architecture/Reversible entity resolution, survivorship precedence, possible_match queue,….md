@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/resolution.py"
 type: "rationale"
-community: "Community 18"
+community: "Community 26"
 location: "L1"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_26
 ---
 
 # Reversible entity resolution, survivorship precedence, possible_match queue,…
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[resolution.py]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_18
+#graphify/rationale #graphify/EXTRACTED #community/Community_26

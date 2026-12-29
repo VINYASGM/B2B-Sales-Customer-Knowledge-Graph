@@ -1,18 +1,18 @@
 ---
 source_file: "apps/api/tests/unit/test_whitespace_matrix.py"
 type: "code"
-community: "Community 20"
+community: "Community 11"
 location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_20
+  - community/Community_11
 ---
 
 # test_whitespace_matrix_computes_gaps_siblings_and_fire_gates()
 
 ## Connections
-- [[dot-__init__()_19]] - `calls` [EXTRACTED]
+- [[dot-__init__()_7]] - `calls` [EXTRACTED]
 - [[dot-list_accounts()_1]] - `calls` [INFERRED]
 - [[EpistemicKind_1]] - `uses` [INFERRED]
 - [[HierarchyTier_1]] - `uses` [INFERRED]
@@ -21,4 +21,4 @@ tags:
 - [[build_whitespace_matrix()]] - `calls` [EXTRACTED]
 - [[test_whitespace_matrix.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_20
+#graphify/code #graphify/EXTRACTED #community/Community_11

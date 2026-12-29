@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
 type: "code"
-community: "Community 42"
+community: "Community 36"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # test_stage3b_reversible_rollback.py
@@ -29,7 +29,7 @@ tags:
 - [[Stage 3B tests for complete reversible entity resolution rollback (mocked…]] - `rationale_for` [EXTRACTED]
 - [[TokenVerifier]] - `imports` [EXTRACTED]
 - [[_FakePgStore]] - `contains` [EXTRACTED]
-- [[_make_account()_4]] - `contains` [EXTRACTED]
+- [[_make_account()]] - `contains` [EXTRACTED]
 - [[_make_match()]] - `contains` [EXTRACTED]
 - [[_make_mocked_pg_repo()]] - `contains` [EXTRACTED]
 - [[contracts.py]] - `imports_from` [EXTRACTED]
@@ -51,4 +51,4 @@ tags:
 - [[typing]] - `imports_from` [EXTRACTED]
 - [[unittest_mock]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_36

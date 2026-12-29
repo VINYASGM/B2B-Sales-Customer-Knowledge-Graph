@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_stage3b_reversible_rollback.py"
 type: "code"
-community: "Community 42"
-location: "L97"
+community: "Community 36"
+location: "L98"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_36
 ---
 
 # _FakePgStore
@@ -26,4 +26,4 @@ tags:
 - [[test_stage3b1_rollback_safety.py]] - `imports` [EXTRACTED]
 - [[test_stage3b_reversible_rollback.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_36

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workflows/collaboration.py"
 type: "code"
-community: "Community 8"
+community: "Community 4"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_4
 ---
 
 # BriefSnapshot
@@ -19,6 +19,6 @@ tags:
 - [[CamelModel]] - `inherits` [EXTRACTED]
 - [[collaboration.py]] - `contains` [EXTRACTED]
 - [[create_brief_snapshot()]] - `calls` [EXTRACTED]
-- [[main()_1]] - `uses` [INFERRED]
+- [[main()_3]] - `uses` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_4

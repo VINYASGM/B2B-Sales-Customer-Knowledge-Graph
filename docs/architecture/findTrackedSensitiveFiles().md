@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 33"
+community: "Community 23"
 location: "L76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_23
 ---
 
 # findTrackedSensitiveFiles()
@@ -16,7 +16,7 @@ tags:
 - [[checkGitPush()]] - `calls` [EXTRACTED]
 - [[findSensitiveFiles()]] - `calls` [EXTRACTED]
 - [[getGitFileList()]] - `calls` [EXTRACTED]
-- [[main()_14]] - `calls` [EXTRACTED]
+- [[main()_2]] - `calls` [EXTRACTED]
 - [[open-pr-on-goal.js]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_23

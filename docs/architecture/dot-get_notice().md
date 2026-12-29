@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/compliance/dpdp.py"
 type: "code"
-community: "Community 50"
+community: "Community 30"
 location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_50
+  - community/Community_30
 ---
 
 # .get_notice()
@@ -15,4 +15,4 @@ tags:
 - [[DPDPNoticeMetadata]] - `references` [EXTRACTED]
 - [[DPDPNoticeRegistry]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_50
+#graphify/code #graphify/EXTRACTED #community/Community_30

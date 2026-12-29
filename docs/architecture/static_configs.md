@@ -1,12 +1,12 @@
 ---
 source_file: "deploy/monitoring/prometheus.yml"
 type: "code"
-community: "Community 79"
+community: "Community 78"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_79
+  - community/Community_78
 ---
 
 # static_configs
@@ -16,4 +16,4 @@ tags:
 - [[scrape_configs]] - `contains` [EXTRACTED]
 - [[targets]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_79
+#graphify/code #graphify/EXTRACTED #community/Community_78

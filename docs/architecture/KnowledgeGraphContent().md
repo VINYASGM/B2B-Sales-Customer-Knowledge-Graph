@@ -1,12 +1,12 @@
 ---
 source_file: "apps/web/src/app/graph/page.tsx"
 type: "code"
-community: "Community 14"
-location: "L50"
+community: "Community 15"
+location: "L51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_15
 ---
 
 # KnowledgeGraphContent()
@@ -17,6 +17,7 @@ tags:
 - [[ConfidenceSummaryStrip()]] - `calls` [EXTRACTED]
 - [[EvidenceDrawer()]] - `calls` [EXTRACTED]
 - [[GlobalGraphCanvas()]] - `calls` [EXTRACTED]
+- [[HierarchyMatrixHeatmap()]] - `calls` [EXTRACTED]
 - [[KnowledgeGraphPage()]] - `calls` [EXTRACTED]
 - [[KnowledgeGraphSkeleton()]] - `calls` [EXTRACTED]
 - [[LiquidSegmentedControl()]] - `calls` [EXTRACTED]
@@ -30,4 +31,4 @@ tags:
 - [[summarizeGraphConfidence()]] - `calls` [EXTRACTED]
 - [[useAppStore()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_15

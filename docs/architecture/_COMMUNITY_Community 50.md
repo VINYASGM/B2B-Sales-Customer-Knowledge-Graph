@@ -1,38 +1,37 @@
 ---
 type: community
 cohesion: 0.13
-members: 23
+members: 22
 ---
 
 # Community 50
 
 **Cohesion:** 0.13 - loosely connected
-**Members:** 23 nodes
+**Members:** 22 nodes
 
 ## Members
-- [[dot-__init__()_34]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-admit_to_b2b_graph()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-execute_erasure()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-get_notice()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-is_tombstoned()_3]] - code - apps/api/app/compliance/suppression.py
-- [[dot-list_for_tenant()_1]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-list_notices()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-register_notice()]] - code - apps/api/app/compliance/dpdp.py
-- [[dot-store_isolated_minor_record()]] - code - apps/api/app/compliance/dpdp.py
-- [[ComplianceViolationError]] - code - apps/api/app/compliance/dpdp.py
-- [[DPDPNoticeMetadata]] - code - apps/api/app/compliance/dpdp.py
-- [[DPDPNoticeRegistry]] - code - apps/api/app/compliance/dpdp.py
-- [[Enforces 48-hour pre-erasure notice and writes hashed suppression tombstones on…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[ErasureWorkflow]] - code - apps/api/app/compliance/dpdp.py
-- [[Exception]] - code
-- [[LawfulBasis]] - code
-- [[Manages versioned DPDP notices across English + all 22 scheduled Indian…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[MinorStudentPartitionGuard]] - code - apps/api/app/compliance/dpdp.py
-- [[Raised when an operation violates DPDPGDPR invariants.]] - rationale - apps/api/app/compliance/dpdp.py
-- [[Strictly partitions B2C minorstudent accounts out of B2B profiling graphs…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[Tag DPDP Section 3(c)(ii) exclusion for data made publicly available by the…]] - rationale - apps/api/app/compliance/dpdp.py
-- [[classify_dpdp_basis()]] - code - apps/api/app/compliance/dpdp.py
-- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - code - apps/api/tests/unit/test_compliance_and_rls.py
+- [[dot-__post_init__()]] - code - apps/api/app/ingestion/models.py
+- [[dot-create()]] - code - apps/api/app/ingestion/models.py
+- [[dot-insert_if_absent()_2]] - code - apps/api/app/ingestion/pipeline.py
+- [[dot-test_postgres_episode_repository_uses_on_conflict_without_commit()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[dot-test_raw_episode_is_immutable_and_hash_is_order_independent()]] - code - apps/api/tests/unit/test_ingestion_and_er.py
+- [[dot-to_db_params()]] - code - apps/api/app/ingestion/models.py
+- [[Any_20]] - code
+- [[Async SQL repository for P1's `raw_episodes` table (uses active SQLAlchemy…]] - rationale - apps/api/app/ingestion/pipeline.py
+- [[ChannelKind]] - code
+- [[ChannelKind_1]] - code
+- [[Extract deterministic entities, BOM line items, and active-fire signals into a…]] - rationale - apps/api/app/ingestion/bom_rfq.py
+- [[PostgresEpisodeRepository]] - code - apps/api/app/ingestion/pipeline.py
+- [[Receive signed channel webhooks (HMAC-SHA256 + replay window, fail-closed).]] - rationale - apps/api/app/routers/onboarding.py
+- [[Recursively convert JSON-compatible containers into immutable read-only…]] - rationale - apps/api/app/ingestion/models.py
+- [[Recursively convert frozen MappingProxyTypetuple structures back into plain…]] - rationale - apps/api/app/ingestion/models.py
+- [[Return parameter dict aligned with P1's `raw_episodes` table columns.]] - rationale - apps/api/app/ingestion/models.py
+- [[_verify_webhook_hmac()]] - code - apps/api/app/routers/onboarding.py
+- [[freeze_json()]] - code - apps/api/app/ingestion/models.py
+- [[ingest_signed_webhook()]] - code - apps/api/app/routers/onboarding.py
+- [[parse_channel_message()]] - code - apps/api/app/ingestion/bom_rfq.py
+- [[test_parse_bom_rfq_message_extracts_identifiers_parts_and_fire_flag()]] - code - apps/api/tests/unit/test_bom_rfq_parser.py
+- [[thaw_json()]] - code - apps/api/app/ingestion/models.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -42,17 +41,24 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 13 edges to [[_COMMUNITY_Community 29]]
-- 11 edges to [[_COMMUNITY_Community 53]]
-- 6 edges to [[_COMMUNITY_Community 51]]
-- 6 edges to [[_COMMUNITY_Community 38]]
-- 5 edges to [[_COMMUNITY_Community 47]]
-- 4 edges to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 17]]
+- 10 edges to [[_COMMUNITY_Community 7]]
+- 8 edges to [[_COMMUNITY_Community 24]]
+- 8 edges to [[_COMMUNITY_Community 27]]
+- 6 edges to [[_COMMUNITY_Community 10]]
+- 5 edges to [[_COMMUNITY_Community 21]]
+- 4 edges to [[_COMMUNITY_Community 42]]
+- 4 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 43]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_Community 51]]
+- 1 edge to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 60]]
 
 ## Top bridge nodes
-- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - degree 19, connects to 5 communities
-- [[ComplianceViolationError]] - degree 16, connects to 5 communities
-- [[ErasureWorkflow]] - degree 10, connects to 4 communities
-- [[DPDPNoticeRegistry]] - degree 9, connects to 3 communities
-- [[DPDPNoticeMetadata]] - degree 8, connects to 3 communities
+- [[thaw_json()]] - degree 18, connects to 5 communities
+- [[dot-create()]] - degree 16, connects to 5 communities
+- [[parse_channel_message()]] - degree 13, connects to 5 communities
+- [[ingest_signed_webhook()]] - degree 11, connects to 4 communities
+- [[PostgresEpisodeRepository]] - degree 7, connects to 4 communities

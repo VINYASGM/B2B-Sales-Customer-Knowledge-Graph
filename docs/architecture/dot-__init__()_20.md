@@ -1,25 +1,21 @@
 ---
-source_file: "apps/api/app/graph/postgres_repo.py"
+source_file: "apps/api/app/workflows/lead_discovery.py"
 type: "code"
-community: "Community 21"
-location: "L1063"
+community: "Community 20"
+location: "L265"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_20
 ---
 
 # .__init__()
 
 ## Connections
-- [[dot-__init__()_29]] - `calls` [EXTRACTED]
-- [[PostgresAuditLogger]] - `method` [EXTRACTED]
-- [[Settings]] - `references` [EXTRACTED]
-- [[build_async_engine()]] - `calls` [EXTRACTED]
-- [[build_session_factory()]] - `calls` [EXTRACTED]
+- [[LeadDiscoveryWorkflow]] - `method` [EXTRACTED]
+- [[SuppressionChecker_1]] - `references` [EXTRACTED]
 - [[create_app()]] - `calls` [EXTRACTED]
-- [[get_settings()]] - `calls` [EXTRACTED]
-- [[test_postgres_audit_logger_tenant_isolation_and_empty_history_mocked()]] - `calls` [EXTRACTED]
-- [[test_postgres_audit_logger_write_then_read_mocked()]] - `calls` [EXTRACTED]
+- [[test_lead_discovery_enforces_hard_bounce_gate_under_2_percent()]] - `calls` [EXTRACTED]
+- [[test_step9_lead_discovery_dpdp_suppression_minor_exclusion_and_epistemic_labels()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_20

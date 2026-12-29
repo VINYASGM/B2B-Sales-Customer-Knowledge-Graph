@@ -1,33 +1,32 @@
 ---
 type: community
 cohesion: 0.18
-members: 18
+members: 17
 ---
 
 # Community 64
 
 **Cohesion:** 0.18 - loosely connected
-**Members:** 18 nodes
+**Members:** 17 nodes
 
 ## Members
-- [[ChannelMessageRequest]] - code - apps/api/app/routers/onboarding.py
-- [[FieldCaptureRequest]] - code - apps/api/app/routers/onboarding.py
-- [[Ingest mobileoffline trade-show notes or badge transcripts into an idempotent…]] - rationale - apps/api/app/routers/onboarding.py
-- [[OnboardingIngestRequest]] - code - apps/api/app/routers/onboarding.py
-- [[OnboardingPreviewRequest]] - code - apps/api/app/routers/onboarding.py
-- [[Path_13]] - code
-- [[Request_9]] - code
-- [[Serve downloadable showcase import sample packs (rich JSON bundle or flat CSV).]] - rationale - apps/api/app/routers/onboarding.py
-- [[Shadow-mode preview and live customer ingestion endpoints.]] - rationale - apps/api/app/routers/onboarding.py
-- [[_resolve_sample_path()]] - code - apps/api/app/routers/onboarding.py
-- [[download_onboarding_sample()]] - code - apps/api/app/routers/onboarding.py
-- [[get_6]] - code
-- [[ingest_channel_message()]] - code - apps/api/app/routers/onboarding.py
-- [[ingest_field_capture()]] - code - apps/api/app/routers/onboarding.py
-- [[ingest_onboarding()]] - code - apps/api/app/routers/onboarding.py
-- [[onboarding.py]] - code - apps/api/app/routers/onboarding.py
-- [[post_6]] - code
-- [[preview_onboarding()]] - code - apps/api/app/routers/onboarding.py
+- [[Compute deterministic whitespace, buying-committee gaps, and sibling cross-sell…]] - rationale - apps/api/app/workflows/whitespace.py
+- [[FR-A3 Deterministic read-only What-If Territory & Quota Capacity Simulator.]] - rationale - apps/api/app/workflows/territory_simulator.py
+- [[FR-H6 Deterministic Whitespace & Cross-Sell Account Landscape Matrix.]] - rationale - apps/api/app/workflows/whitespace.py
+- [[Model territoryquota realignments without mutating persisted assignments.]] - rationale - apps/api/app/workflows/territory_simulator.py
+- [[RepCapacityRow_1]] - code - apps/api/app/workflows/territory_simulator.py
+- [[Signal-to-Meeting analytics & burn-budget calibration (FR-H7).]] - rationale - apps/api/app/workflows/signal_analytics.py
+- [[SignalAnalyticsResponse_1]] - code - apps/api/app/workflows/signal_analytics.py
+- [[TerritorySimulationResponse_1]] - code - apps/api/app/workflows/territory_simulator.py
+- [[WhitespaceMatrixResponse_1]] - code - apps/api/app/workflows/whitespace.py
+- [[WhitespaceRow_1]] - code - apps/api/app/workflows/whitespace.py
+- [[_summarize()]] - code - apps/api/app/workflows/territory_simulator.py
+- [[build_whitespace_matrix()]] - code - apps/api/app/workflows/whitespace.py
+- [[collections]] - concept
+- [[signal_analytics.py]] - code - apps/api/app/workflows/signal_analytics.py
+- [[simulate_territory_plan()]] - code - apps/api/app/workflows/territory_simulator.py
+- [[territory_simulator.py]] - code - apps/api/app/workflows/territory_simulator.py
+- [[whitespace.py]] - code - apps/api/app/workflows/whitespace.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -37,25 +36,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 34]]
-- 6 edges to [[_COMMUNITY_Community 32]]
-- 5 edges to [[_COMMUNITY_Community 28]]
-- 5 edges to [[_COMMUNITY_Community 22]]
-- 4 edges to [[_COMMUNITY_Community 57]]
-- 3 edges to [[_COMMUNITY_Community 5]]
-- 3 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 4]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 27]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 26]]
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 13 edges to [[_COMMUNITY_Community 6]]
+- 11 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 28]]
+- 4 edges to [[_COMMUNITY_Community 8]]
+- 3 edges to [[_COMMUNITY_Community 117]]
+- 3 edges to [[_COMMUNITY_Community 4]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 22]]
+- 2 edges to [[_COMMUNITY_Community 39]]
+- 1 edge to [[_COMMUNITY_Community 11]]
+- 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 49]]
+- 1 edge to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_Community 62]]
+- 1 edge to [[_COMMUNITY_Community 72]]
 
 ## Top bridge nodes
-- [[onboarding.py]] - degree 36, connects to 15 communities
-- [[ingest_field_capture()]] - degree 9, connects to 3 communities
-- [[ingest_channel_message()]] - degree 8, connects to 3 communities
-- [[ingest_onboarding()]] - degree 7, connects to 3 communities
-- [[download_onboarding_sample()]] - degree 6, connects to 2 communities
+- [[collections]] - degree 14, connects to 10 communities
+- [[whitespace.py]] - degree 14, connects to 5 communities
+- [[signal_analytics.py]] - degree 10, connects to 5 communities
+- [[territory_simulator.py]] - degree 13, connects to 4 communities
+- [[build_whitespace_matrix()]] - degree 13, connects to 4 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/graph/tei.py"
 type: "rationale"
-community: "Community 52"
+community: "Community 4"
 location: "L114"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_4
 ---
 
 # Embed a retrieval query with asymmetric English instruction prefix (ADR-0010).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[dot-embed_query()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_52
+#graphify/rationale #graphify/EXTRACTED #community/Community_4

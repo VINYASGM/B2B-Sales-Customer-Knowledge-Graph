@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/auth.py"
 type: "code"
-community: "Community 36"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_18
 ---
 
 # core/auth.py
@@ -24,7 +24,7 @@ tags:
 - [[build_protected_resource_metadata()]] - `contains` [EXTRACTED]
 - [[config.py]] - `imports_from` [EXTRACTED]
 - [[corescim.py]] - `imports_from` [EXTRACTED]
-- [[datetime_9]] - `imports_from` [EXTRACTED]
+- [[datetime_13]] - `imports_from` [EXTRACTED]
 - [[db.py]] - `imports_from` [EXTRACTED]
 - [[fastapi_security]] - `imports_from` [EXTRACTED]
 - [[get_current_principal()]] - `contains` [EXTRACTED]
@@ -51,4 +51,4 @@ tags:
 - [[urllib_parse]] - `imports_from` [EXTRACTED]
 - [[validate_jwks_url()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_18

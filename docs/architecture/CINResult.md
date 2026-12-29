@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "code"
-community: "Community 19"
-location: "L138"
+community: "Community 12"
+location: "L139"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # CINResult
@@ -16,4 +16,4 @@ tags:
 - [[normalizer.py]] - `contains` [EXTRACTED]
 - [[parse_cin()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_12

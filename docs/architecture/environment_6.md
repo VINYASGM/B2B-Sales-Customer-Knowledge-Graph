@@ -1,22 +1,31 @@
 ---
 source_file: "deploy/docker-compose.yml"
 type: "code"
-community: "Community 78"
-location: "L132"
+community: "Community 70"
+location: "L88"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_70
 ---
 
 # environment
 
 ## Connections
-- [[HF_HOME]] - `contains` [EXTRACTED]
-- [[HF_HUB_OFFLINE]] - `contains` [EXTRACTED]
-- [[MAX_BATCH_TOKENS]] - `contains` [EXTRACTED]
-- [[MODEL_ID]] - `contains` [EXTRACTED]
-- [[RAYON_NUM_THREADS]] - `contains` [EXTRACTED]
-- [[tei_1]] - `contains` [EXTRACTED]
+- [[KC_BOOTSTRAP_ADMIN_PASSWORD]] - `contains` [EXTRACTED]
+- [[KC_BOOTSTRAP_ADMIN_USERNAME]] - `contains` [EXTRACTED]
+- [[KC_DB]] - `contains` [EXTRACTED]
+- [[KC_DB_PASSWORD]] - `contains` [EXTRACTED]
+- [[KC_DB_URL_DATABASE]] - `contains` [EXTRACTED]
+- [[KC_DB_URL_HOST]] - `contains` [EXTRACTED]
+- [[KC_DB_URL_PORT]] - `contains` [EXTRACTED]
+- [[KC_DB_USERNAME]] - `contains` [EXTRACTED]
+- [[KC_HEALTH_ENABLED]] - `contains` [EXTRACTED]
+- [[KC_HOSTNAME]] - `contains` [EXTRACTED]
+- [[KC_HTTP_ENABLED]] - `contains` [EXTRACTED]
+- [[KC_LOG_LEVEL]] - `contains` [EXTRACTED]
+- [[KC_METRICS_ENABLED]] - `contains` [EXTRACTED]
+- [[KC_PROXY_HEADERS]] - `contains` [EXTRACTED]
+- [[keycloak]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_70

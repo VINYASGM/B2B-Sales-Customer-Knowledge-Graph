@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "rationale"
-community: "Community 19"
-location: "L278"
+community: "Community 12"
+location: "L279"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # Parse a 21-character Indian MCA CIN (or 7-char LLPIN).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[parse_cin()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_19
+#graphify/rationale #graphify/EXTRACTED #community/Community_12

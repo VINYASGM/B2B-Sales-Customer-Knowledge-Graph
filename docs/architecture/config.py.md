@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/config.py"
 type: "code"
-community: "Community 10"
+community: "Community 17"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_17
 ---
 
 # config.py
@@ -16,6 +16,7 @@ tags:
 - [[Settings]] - `contains` [EXTRACTED]
 - [[_looks_like_placeholder_secret()]] - `contains` [EXTRACTED]
 - [[audit.py]] - `imports_from` [EXTRACTED]
+- [[compliance.py]] - `imports_from` [EXTRACTED]
 - [[coreauth.py]] - `imports_from` [EXTRACTED]
 - [[db.py]] - `imports_from` [EXTRACTED]
 - [[env.py]] - `imports_from` [EXTRACTED]
@@ -30,6 +31,7 @@ tags:
 - [[test_live_llm_providers.py]] - `imports_from` [EXTRACTED]
 - [[test_phase10_deploy_auth_contract.py]] - `imports_from` [EXTRACTED]
 - [[test_phase11_bitemporal_and_graph_api.py]] - `imports_from` [EXTRACTED]
+- [[test_phase12_dpdp_dsr.py]] - `imports_from` [EXTRACTED]
 - [[test_phase6_stage1_rest_auth.py]] - `imports_from` [EXTRACTED]
 - [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports_from` [EXTRACTED]
 - [[test_phase7b_docker_and_worker.py]] - `imports_from` [EXTRACTED]
@@ -48,4 +50,4 @@ tags:
 - [[test_writeback_gate.py]] - `imports_from` [EXTRACTED]
 - [[typing]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_17

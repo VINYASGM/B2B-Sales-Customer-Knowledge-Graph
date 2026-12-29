@@ -1,19 +1,19 @@
 ---
 source_file: "apps/api/app/mcp/server.py"
 type: "code"
-community: "Community 26"
-location: "L113"
+community: "Community 20"
+location: "L148"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_20
 ---
 
 # mcp_endpoint()
 
 ## Connections
 - [[dot-verify_bearer()_4]] - `calls` [INFERRED]
-- [[AuditLogger]] - `uses` [INFERRED]
+- [[AuditLogger_1]] - `uses` [INFERRED]
 - [[InsufficientScopeError]] - `uses` [INFERRED]
 - [[InvalidTokenError]] - `uses` [INFERRED]
 - [[JSONResponse]] - `references` [EXTRACTED]
@@ -27,4 +27,4 @@ tags:
 - [[post]] - `references` [EXTRACTED]
 - [[server.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_20

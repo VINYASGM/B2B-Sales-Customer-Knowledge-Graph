@@ -1,33 +1,32 @@
 ---
 type: community
-cohesion: 0.18
-members: 18
+cohesion: 0.26
+members: 17
 ---
 
 # Community 62
 
-**Cohesion:** 0.18 - loosely connected
-**Members:** 18 nodes
+**Cohesion:** 0.26 - loosely connected
+**Members:** 17 nodes
 
 ## Members
-- [[Assemble full-canvas company + person graph across authorized accounts with…]] - rationale - apps/api/app/graph/bitemporal_query.py
-- [[BiTemporalDiffSummary_1]] - code - apps/api/app/graph/contracts.py
-- [[DiffState_1]] - code
-- [[Evaluate dual bi-temporal visibility (Valid Time `as_of` + Recorded Time…]] - rationale - apps/api/app/graph/bitemporal_query.py
-- [[GlobalGraphResponse_1]] - code - apps/api/app/graph/contracts.py
-- [[Parse an ISO-8601 date or timestamp prefix (YYYY-MM-DD...) to a UTC date.]] - rationale - apps/api/app/graph/bitemporal.py
-- [[Return an AccountRecord filtered to the requested Valid Time and Recorded Time.]] - rationale - apps/api/app/graph/bitemporal_query.py
-- [[Shared dual bi-temporal filtering, global graph assembly, and evidence bundle…]] - rationale - apps/api/app/graph/bitemporal_query.py
-- [[TimelineMilestone_1]] - code - apps/api/app/graph/contracts.py
-- [[_effective_dates()]] - code - apps/api/app/graph/bitemporal_query.py
-- [[_keep()]] - code - apps/api/app/graph/bitemporal_query.py
-- [[assemble_global_graph()]] - code - apps/api/app/graph/bitemporal_query.py
-- [[bitemporal_query.py]] - code - apps/api/app/graph/bitemporal_query.py
-- [[compute_diff_state()]] - code - apps/api/app/graph/bitemporal_query.py
-- [[date]] - code
-- [[filter_account_bitemporal()]] - code - apps/api/app/graph/bitemporal_query.py
-- [[is_window_active()]] - code - apps/api/app/graph/bitemporal_query.py
-- [[parse_iso_date()]] - code - apps/api/app/graph/bitemporal.py
+- [[Compute reproducible Noisy-OR corroboration, mirror dedup, conflict discount,…]] - rationale - apps/api/app/er/corroboration.py
+- [[CorroborationSummary_1]] - code - apps/api/app/graph/contracts.py
+- [[Deterministic Noisy-OR independence-weighted claim corroboration engine.]] - rationale - apps/api/app/er/corroboration.py
+- [[Phase 12 tests deterministic Noisy-OR independence-weighted corroboration…]] - rationale - apps/api/tests/unit/test_phase12_corroboration.py
+- [[SourceObservation]] - code - apps/api/app/er/corroboration.py
+- [[_normalize_value()]] - code - apps/api/app/er/corroboration.py
+- [[_parse_obs_datetime()]] - code - apps/api/app/er/corroboration.py
+- [[compute_corroboration()]] - code - apps/api/app/er/corroboration.py
+- [[corroboration.py]] - code - apps/api/app/er/corroboration.py
+- [[datetime_12]] - code
+- [[resolve_source_family()]] - code - apps/api/app/er/corroboration.py
+- [[test_conflicting_sources_reduce_confidence_and_flag_disputed()]] - code - apps/api/tests/unit/test_phase12_corroboration.py
+- [[test_independent_sources_boost_confidence()]] - code - apps/api/tests/unit/test_phase12_corroboration.py
+- [[test_mirror_family_does_not_double_count()]] - code - apps/api/tests/unit/test_phase12_corroboration.py
+- [[test_phase12_corroboration.py]] - code - apps/api/tests/unit/test_phase12_corroboration.py
+- [[test_single_weak_source_flagged_uncertain()]] - code - apps/api/tests/unit/test_phase12_corroboration.py
+- [[test_unreachable_source_applies_penalty_without_raising()]] - code - apps/api/tests/unit/test_phase12_corroboration.py
 
 ## Live Query (requires Dataview plugin)
 
@@ -37,20 +36,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 22]]
-- 10 edges to [[_COMMUNITY_Community 13]]
-- 6 edges to [[_COMMUNITY_Community 28]]
-- 6 edges to [[_COMMUNITY_Community 56]]
-- 5 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 11]]
-- 4 edges to [[_COMMUNITY_Community 20]]
-- 3 edges to [[_COMMUNITY_Community 39]]
-- 3 edges to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 36]]
+- 10 edges to [[_COMMUNITY_Community 39]]
+- 3 edges to [[_COMMUNITY_Community 7]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 33]]
 
 ## Top bridge nodes
-- [[bitemporal_query.py]] - degree 27, connects to 8 communities
-- [[assemble_global_graph()]] - degree 15, connects to 7 communities
-- [[filter_account_bitemporal()]] - degree 15, connects to 6 communities
-- [[GlobalGraphResponse_1]] - degree 12, connects to 6 communities
-- [[parse_iso_date()]] - degree 8, connects to 2 communities
+- [[corroboration.py]] - degree 16, connects to 6 communities
+- [[compute_corroboration()]] - degree 19, connects to 2 communities
+- [[SourceObservation]] - degree 12, connects to 1 community
+- [[test_phase12_corroboration.py]] - degree 10, connects to 1 community
+- [[CorroborationSummary_1]] - degree 4, connects to 1 community

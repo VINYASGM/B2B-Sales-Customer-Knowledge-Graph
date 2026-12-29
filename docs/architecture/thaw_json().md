@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/ingestion/models.py"
 type: "code"
-community: "Community 34"
+community: "Community 50"
 location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_50
 ---
 
 # thaw_json()
@@ -15,7 +15,7 @@ tags:
 - [[dot-_load_fixture_file()]] - `calls` [EXTRACTED]
 - [[dot-create()]] - `calls` [EXTRACTED]
 - [[dot-to_db_params()]] - `calls` [EXTRACTED]
-- [[Any_11]] - `references` [EXTRACTED]
+- [[Any_20]] - `references` [EXTRACTED]
 - [[Recursively convert frozen MappingProxyTypetuple structures back into plain…]] - `rationale_for` [EXTRACTED]
 - [[base.py]] - `imports` [EXTRACTED]
 - [[canonical_payload_hash()]] - `calls` [EXTRACTED]
@@ -30,4 +30,4 @@ tags:
 - [[test_parse_channel_message_handles_routine_rfq_and_rejects_empty()]] - `calls` [EXTRACTED]
 - [[thaw_json()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_50

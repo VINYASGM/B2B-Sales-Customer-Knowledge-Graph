@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/workers/enqueue.py"
 type: "rationale"
-community: "Community 45"
+community: "Community 43"
 location: "L115"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_43
 ---
 
 # Enqueue `ckg.ingest_episode_batch` atomically on the active AsyncSession.
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[enqueue_ingest_episode_batch()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_45
+#graphify/rationale #graphify/EXTRACTED #community/Community_43

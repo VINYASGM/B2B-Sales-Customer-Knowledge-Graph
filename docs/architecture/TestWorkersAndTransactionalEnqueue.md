@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/tests/unit/test_ingestion_and_er.py"
 type: "code"
-community: "Community 45"
+community: "Community 43"
 location: "L907"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_43
 ---
 
 # TestWorkersAndTransactionalEnqueue
@@ -19,4 +19,4 @@ tags:
 - [[dot-test_task_handlers_execute_end_to_end()]] - `method` [EXTRACTED]
 - [[test_ingestion_and_er.py]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_43

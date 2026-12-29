@@ -1,17 +1,18 @@
 ---
-source_file: ".agents/settings.json"
+source_file: ".github/workflows/ci.yml"
 type: "code"
-community: "Community 43"
-location: "L3"
+community: "Community 105"
+location: "L89"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_105
 ---
 
 # name
 
 ## Connections
-- [[dot-agentssettings.json]] - `contains` [EXTRACTED]
+- [[steps_2]] - `contains` [EXTRACTED]
+- [[steps_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_105

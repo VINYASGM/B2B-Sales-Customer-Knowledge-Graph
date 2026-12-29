@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/er/normalizer.py"
 type: "rationale"
-community: "Community 19"
-location: "L188"
+community: "Community 12"
+location: "L189"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_12
 ---
 
 # Validate and parse a 10-character Indian Permanent Account Number (PAN).
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[validate_pan()]] - `rationale_for` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Community_19
+#graphify/rationale #graphify/EXTRACTED #community/Community_12

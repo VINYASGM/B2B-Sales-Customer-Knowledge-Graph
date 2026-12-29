@@ -1,12 +1,12 @@
 ---
 source_file: "apps/api/app/core/scim.py"
 type: "code"
-community: "Community 41"
-location: "L79"
+community: "Community 46"
+location: "L80"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_41
+  - community/Community_46
 ---
 
 # .deprovision_user()
@@ -17,4 +17,4 @@ tags:
 - [[SCIMUserRecord]] - `references` [EXTRACTED]
 - [[test_scim_sync_and_offboarding_revokes_territories()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_41
+#graphify/code #graphify/EXTRACTED #community/Community_46
