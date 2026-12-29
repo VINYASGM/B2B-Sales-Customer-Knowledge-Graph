@@ -12,24 +12,30 @@ Every route uses plain, user-centric labels (1–2 words, zero graph/Cypher jarg
 | Route | Nav Label | Primary User(s) | Primary Objective (1 per view) | URL Query State Contract |
 | :--- | :--- | :--- | :--- | :--- |
 | `/` | **Accounts** | Rohan, Karthik, All | Sub-second account search, portfolio overview, & flagship quick-jump | `?q=...&status=all\|fire\|contested&tier=...` |
-| `/accounts/[id]` | **Account Brief** | Rohan, Karthik | 3-layer pre-call brief, scoped 1–2 hop explorer + table, bi-temporal timeline, Evidence Drawer | `?tab=brief\|graph\|timeline&asOf=YYYY-MM-DD&evidence=CLAIM_ID&hop=1\|2` |
-| `/territory` | **Territory** | Vikram, Ananya | NL-to-chip governed multi-hop territory queries & deterministic account counts | `?q=...&chips=...&hops=1\|2&sort=...` |
-| `/signals` | **Signals** | Ananya, Rohan | Next-Need Signals & Lead Discovery triage with suppression & human-approval draft gate | `?filter=all\|actionable\|suppressed&bucket=...` |
-| `/stewardship` | **Stewardship** | Meera | `possible_match` Merge/Split Diff Workbench, Flag-and-Log queue, & 5 Data-Health gauges | `?queue=matches\|flags\|health&case=ID` |
-| `/onboarding` | **Import** | Meera, Vikram | Shadow-Mode read-only CSV/JSON/NDJSON preview → Graph Health Preview → flagship account | `?step=upload\|preview\|ready` |
+| `/accounts/[id]` | **Account Brief** | Rohan, Karthik | 3-layer pre-call brief, `Phone 1-screen` mode, `Why:` explanations, scoped 1–2 hop explorer + table, bi-temporal timeline, Hardware Design-In, Evidence Drawer | `?tab=brief\|graph\|timeline\|...&asOf=YYYY-MM-DD&evidence=CLAIM_ID&hop=1\|2` |
+| `/graph` | **Knowledge Graph** | All | Full-canvas clustered `d3-force`, `Company Tree`, & `Focus` layouts with `Graph \| Heatmap \| Split`, table parity, and dual bi-temporal time travel | *(graph filter / `as_of` / `system_as_of` state)* |
+| `/territory` | **Regions** | Vikram, Ananya | NL-to-chip governed multi-hop territory queries, district/PIN lookup, & what-if quota simulator | `?q=...&chips=...&hops=1\|2&sort=...` |
+| `/leads` | **Find leads** | Ananya, Rohan | Public lookalike discovery (`order_count = 0`) & DPDP-gated buying-committee candidates | *(industry / PIN prefix / ICP filters)* |
+| `/whitespace` | **Sales gaps** | Vikram, Rohan | Account-by-product-category whitespace & cross-sell matrix | *(matrix filter state)* |
+| `/signals` | **Alerts** | Ananya, Rohan | Next-Need Signals triage, active-fire pause, draft approval gate, decisions, & calibration | `?filter=all\|actionable\|suppressed&bucket=...` |
+| `/stewardship` | **Fix data** | Meera | `possible_match` Merge/Split Diff Workbench, rollback, Flag-and-Log queue, preview-gated write-backs, & 5 Data-Health gauges | `?queue=matches\|flags\|health&case=ID` |
+| `/onboarding` | **Import** | Meera, Vikram | Shadow-Mode read-only CSV/JSON/NDJSON/bundle preview, downloadable samples, & incremental events | `?step=upload\|preview\|ready` |
+| `/field-capture` | **Notes** | Rohan, Karthik | Offline-capable Dexie-backed field/expo note capture (purged on logout/`401`/`403`) | *(local capture queue)* |
+| `/compliance` | **Privacy** | DPO, Admin | DPDP 22-language notices, suppressions, DSR lookup (`ip_address`/`device_id`), 48h erasure jobs, & 90-day grievances | *(tab / lookup state)* |
+| `/auth/callback` | *(Callback)* | System | OIDC Authorization Code + PKCE callback handler | `?code=...&state=...` |
 
 ---
 
 ## 2. Navigation Model (Desktop & Mobile)
 
-- **Desktop (`>= 1024px`):** Persistent left navigation rail (`240px` wide, collapsible to icon+label or compact rail) with:
-  - Brand mark + Workspace/Mode indicator (`Shadow Mode` / `Air-Gapped Ready`)
+- **Desktop (`>= 1024px`):** Persistent left navigation rail (`240px` wide) with:
+  - Brand mark + Workspace/Mode indicator (`Demo` / `Live OIDC`)
   - Global `⌘ K` Quick Account Search trigger
-  - 5 primary `<nav>` links (`Accounts`, `Territory`, `Signals`, `Stewardship`, `Import`) using `<a>` + `aria-current="page"` (never `role="menu"`).
-  - Compact Data-Health & Stewardship badge count on `Stewardship` and `Signals`.
+  - 10 primary `<nav>` links matching `apps/web/src/components/AppShell.tsx` (`Accounts`, `Knowledge Graph`, `Regions`, `Find leads`, `Sales gaps`, `Alerts`, `Fix data`, `Import`, `Notes`, `Privacy`) using `<a>` + `aria-current="page"` (never `role="menu"`).
+  - Compact badge counts on `Alerts` (`Signals`) and `Fix data` (`Stewardship`).
 - **Mobile (`320px–1023px`):**
-  - Sticky top header (`56px`) with current page title, `Search` button, and **Skip to main content** link (first focusable element).
-  - Persistent bottom tab bar (`56px` + safe-area inset) with the 4 high-frequency destinations (`Accounts`, `Territory`, `Signals`, `Stewardship`) + `Import` accessible from header/menu. Every tap target `>= 44x44px`.
+  - Sticky top header with current page title, `Search` button, and **Skip to main content** link (first focusable element).
+  - Mobile menu / bottom nav giving `>= 44x44px` tap targets across primary views. *(Note: `Phone 1-screen` mode inside `/accounts/[id]` provides a `100dvh`-fitted call-prep card with `See proof` and `Full brief` toggle.)*
 
 ---
 

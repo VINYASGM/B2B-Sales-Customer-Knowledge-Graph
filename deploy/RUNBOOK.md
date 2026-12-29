@@ -84,12 +84,17 @@ docker exec ckg-postgres dropdb -U ckg_owner ckg_restore_test
 2. If a schema migration caused failure, restore the pre-deploy `pg_dump` backup (migrations follow Expand-and-Contract; avoid destructive `downgrade` against live data).
 3. Verify `https://<host>/ready` returns `200`, smoke-test OIDC login, and verify logout purges IndexedDB.
 
-## 8. Phase H Live Stack Boot Checklist (Requires Docker)
+## 8. Live Stack Boot Checklist (Requires Docker)
 
-1. Copy `deploy/.env.example` -> `deploy/.env` with strong generated secrets.
-2. `bash -n deploy/scripts/*.sh`
+1. Copy `deploy/.env.example` -> `deploy/.env` with strong generated secrets (if enabling signed webhooks via `POST /api/onboarding/webhooks/{channel}`, also pass `CKG_WEBHOOK_SECRET` through `api.environment` in `deploy/docker-compose.yml`).
+2. `bash -n deploy/scripts/*.sh deploy/postgres/01-init-roles.sh`
 3. `bash deploy/scripts/prefetch-tei-model.sh`
-4. `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up --build -d`
-5. Confirm `migrate` exits `0` before `api` and `worker` report healthy.
-6. Run `apps/api/tests/integration` with `TEST_POSTGRES_URL` pointing to `ckg_app` (`NOBYPASSRLS`).
-7. Verify OIDC login/logout, `/admin` blocked, `/ready` 200, `/metrics` internal-only, and backup/restore drill.
+4. `docker compose --env-file deploy/.env -f deploy/docker-compose.yml up --build -d`
+5. Confirm `migrate` exits `0` at Alembic head `0009_commerce_er_prospects_dpdp` before `api` and `worker` report healthy.
+6. Provision at least one login user in Keycloak realm `thinkgraph` (password `>= 12` chars; assign realm role `viewer`/`rep`/`manager`/`steward`/`admin` and attributes `tenant_id` + `territories`). The imported realm starts with zero users.
+7. Optionally load the Indian B2B showcase dataset:
+   ```bash
+   docker exec -i ckg-api /app/.venv/bin/python - < scripts/seed-showcase.py
+   ```
+8. Run `apps/api/tests/integration` with `TEST_POSTGRES_URL` pointing to `ckg_app` (`NOBYPASSRLS`).
+9. Verify OIDC login/logout (Dexie purge), `/admin` blocked (`404`), `/ready` `200`, `/metrics` internal-only, and backup/restore drill.
