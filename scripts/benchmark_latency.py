@@ -14,12 +14,15 @@ API_ROOT = REPO_ROOT / "apps" / "api"
 if str(API_ROOT) not in sys.path:
     sys.path.insert(0, str(API_ROOT))
 
-from app.er.blocking import EntityRecord, SharedIpRegistry  # noqa: E402
-from app.er.matcher import EntityMatcher  # noqa: E402
-from app.graph.contracts import AuthContext  # noqa: E402
-from app.graph.seed import InMemoryGraphRepository  # noqa: E402
-from app.workflows.account_brief import AccountBriefWorkflow, match_accounts_by_lookup  # noqa: E402
-from app.workflows.territory_query import TerritoryQueryWorkflow, TerritoryStructuredFilters  # noqa: E402
+from app.er.blocking import EntityRecord, SharedIpRegistry
+from app.er.matcher import EntityMatcher
+from app.graph.contracts import AuthContext
+from app.graph.seed import InMemoryGraphRepository
+from app.workflows.account_brief import AccountBriefWorkflow, match_accounts_by_lookup
+from app.workflows.territory_query import (
+    TerritoryQueryWorkflow,
+    TerritoryStructuredFilters,
+)
 
 
 def _percentile(samples_ms: list[float], p: float) -> float:

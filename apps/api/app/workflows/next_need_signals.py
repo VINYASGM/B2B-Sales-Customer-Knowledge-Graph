@@ -10,7 +10,13 @@ from datetime import UTC, datetime
 from pydantic import Field
 
 from app.er.corroboration import SourceObservation, compute_corroboration
-from app.graph.contracts import AccountRecord, CamelModel, EpistemicKind, SignalItem, UncertaintyLabel
+from app.graph.contracts import (
+    AccountRecord,
+    CamelModel,
+    EpistemicKind,
+    SignalItem,
+    UncertaintyLabel,
+)
 from app.graph.explanations import explain_next_need, explain_stage_and_industry
 
 _TIER_PRIORITY: dict[str, int] = {

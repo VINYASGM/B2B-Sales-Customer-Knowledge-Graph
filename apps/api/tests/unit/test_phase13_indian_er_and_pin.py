@@ -15,7 +15,14 @@ from app.er.normalizer import (
     resolve_indian_pin_location,
     transliterate_indian_name,
 )
-from app.graph.contracts import AccountRecord, ActiveFireInfo, ContestedClusterInfo, DraftOutreach, HierarchyInfo, PostalAddress
+from app.graph.contracts import (
+    AccountRecord,
+    ActiveFireInfo,
+    ContestedClusterInfo,
+    DraftOutreach,
+    HierarchyInfo,
+    PostalAddress,
+)
 from app.workflows.territory_query import TerritoryQueryWorkflow, TerritoryStructuredFilters
 
 

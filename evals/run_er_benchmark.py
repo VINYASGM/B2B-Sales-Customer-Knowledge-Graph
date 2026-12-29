@@ -12,8 +12,8 @@ API_ROOT = REPO_ROOT / "apps" / "api"
 if str(API_ROOT) not in sys.path:
     sys.path.insert(0, str(API_ROOT))
 
-from app.er.blocking import EntityRecord, SharedIpRegistry  # noqa: E402
-from app.er.matcher import EntityMatcher  # noqa: E402
+from app.er.blocking import EntityRecord, SharedIpRegistry
+from app.er.matcher import EntityMatcher
 
 DEFAULT_FIXTURE = Path(__file__).parent / "fixtures" / "hard_messy_er_benchmark.json"
 
