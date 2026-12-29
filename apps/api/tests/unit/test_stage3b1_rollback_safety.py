@@ -5,12 +5,13 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 
 import pytest
+from fastapi.testclient import TestClient
+
 from app.graph.contracts import AuthContext, TokenVerifier
 from app.graph.postgres_repo import PostgresGraphRepository
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 from app.mcp.auth import InMemoryAuditLogger
-from fastapi.testclient import TestClient
 from tests.unit.test_stage3b_reversible_rollback import (
     _FakePgStore,
     _make_account,

@@ -1,6 +1,8 @@
 """Stage 2C final territory (unassigned account) and draft approval authorization tests."""
 from __future__ import annotations
 
+from fastapi.testclient import TestClient
+
 from app.core.auth import LocalOIDCDevStub
 from app.core.config import Settings
 from app.graph.contracts import (
@@ -18,7 +20,6 @@ from app.graph.contracts import (
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter, _is_account_allowed
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 
 def _make_account(

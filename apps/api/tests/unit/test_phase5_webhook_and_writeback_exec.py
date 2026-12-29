@@ -10,6 +10,8 @@ from pathlib import Path
 
 import httpx
 import pytest
+from fastapi.testclient import TestClient
+
 from app.graph.contracts import (
     AccountRecord,
     ActiveFireInfo,
@@ -23,7 +25,6 @@ from app.ingestion.writeback import (
     build_writeback_plan,
 )
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 API_DIR = Path(__file__).resolve().parents[2]
 

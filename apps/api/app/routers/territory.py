@@ -5,13 +5,14 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from typing import Literal
 
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import StreamingResponse
+from pydantic import Field
+
 from app.graph.contracts import AuthContext, CamelModel, TerritoryChip
 from app.routers import SSE_HEADERS, format_sse_event, record_audit_event, require_rest_auth
 from app.workflows.territory_query import TerritoryQueryWorkflow
 from app.workflows.territory_simulator import simulate_territory_plan
-from fastapi import APIRouter, Depends, Request
-from fastapi.responses import StreamingResponse
-from pydantic import Field
 
 router = APIRouter(prefix="/api/territory", tags=["territory"])
 

@@ -5,6 +5,7 @@ from typing import Self
 from unittest.mock import MagicMock
 
 import pytest
+
 from app.ingestion.connectors import CursorStore, PostgresCursorStore
 from app.workers.tasks import (
     TASK_SYNC_CONNECTOR,

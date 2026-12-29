@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Self
 
 import pytest
+
 from app.workers.tasks import (
     build_postgres_audit_partition_callbacks,
     maintain_audit_partitions,

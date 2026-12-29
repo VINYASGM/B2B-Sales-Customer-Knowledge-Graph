@@ -5,6 +5,8 @@ import inspect
 from unittest.mock import MagicMock
 
 import pytest
+from fastapi.testclient import TestClient
+
 from app.core.auth import LocalOIDCDevStub
 from app.core.config import Settings
 from app.core.db import RLSContext, apply_rls_context
@@ -12,7 +14,6 @@ from app.graph.contracts import AuthContext, PossibleMatchCase, PossibleMatchSid
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter, PostgresGraphRepository
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 
 def _make_client(repo: InMemoryGraphRepository | None = None) -> tuple[TestClient, LocalOIDCDevStub, InMemoryGraphRepository]:

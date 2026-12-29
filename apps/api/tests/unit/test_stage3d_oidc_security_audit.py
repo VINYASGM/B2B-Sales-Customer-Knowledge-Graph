@@ -5,12 +5,13 @@ from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
+from fastapi.testclient import TestClient
+
 from app.core.auth import LocalOIDCDevStub, OIDCResourceServer
 from app.core.config import Settings, get_settings
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 
 def test_staging_memory_requires_oidc_verifier_and_disables_dev_tokens(

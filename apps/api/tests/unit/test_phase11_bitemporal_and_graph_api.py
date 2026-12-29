@@ -1,18 +1,19 @@
 """Phase 11 TDD: Dual bi-temporal query engine, /api/graph & Evidence Review API tests."""
 from __future__ import annotations
 
-from app.core.auth import LocalOIDCDevStub
+from fastapi.testclient import TestClient
+
+from app.core.auth import LocalOIDCDevStub, RoleType
 from app.core.config import Settings
 from app.graph.contracts import EpistemicKind
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 
 def _make_auth_headers(
     *,
-    role: str = "rep",
+    role: RoleType = "rep",
     tenant_id: str = "tenant-demo",
     territories: list[str] | None = None,
     subject_id: str = "user-rep-1",

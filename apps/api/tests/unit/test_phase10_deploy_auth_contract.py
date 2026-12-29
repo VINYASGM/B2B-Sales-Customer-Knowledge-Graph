@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from app.core.config import Settings
 from pydantic import ValidationError
+
+from app.core.config import Settings
 
 ROOT_DIR = Path(__file__).resolve().parents[4]
 DEPLOY_DIR = ROOT_DIR / "deploy"

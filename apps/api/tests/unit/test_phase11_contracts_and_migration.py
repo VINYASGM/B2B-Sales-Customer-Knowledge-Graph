@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from alembic.config import Config
 from alembic.script import ScriptDirectory
+
 from app.graph import contracts as c
 
 API_DIR = Path(__file__).resolve().parents[2]

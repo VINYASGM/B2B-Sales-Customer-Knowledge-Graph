@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import asyncio
 
+from procrastinate import PsycopgConnector
+from sqlalchemy import create_engine
+
 from app.core.config import get_settings
 from app.ingestion.connectors import PostgresCursorStore
 from app.workers.tasks import PROCRASTINATE_SCHEMA, build_procrastinate_app
-from procrastinate import PsycopgConnector
-from sqlalchemy import create_engine
 
 
 def _to_psycopg_conninfo(database_url: str) -> str:

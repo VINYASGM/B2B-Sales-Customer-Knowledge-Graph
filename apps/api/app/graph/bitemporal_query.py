@@ -41,11 +41,10 @@ def is_window_active(
             return False
         if invalidated_at is not None and parse_iso_date(invalidated_at) <= sys_d:
             return False
-    elif as_of is None:
+    elif as_of is None and invalidated_at is not None:
         # Present-day default view hides invalidated facts; pure valid-time scrubbing
         # (`as_of` set without `system_as_of`) keeps facts valid at `as_of`.
-        if invalidated_at is not None:
-            return False
+        return False
 
     # Valid / business time check
     if as_of is not None:
@@ -85,9 +84,12 @@ def compute_diff_state(
         cmp_d = parse_iso_date(compare_as_of)
         if valid_from is not None and parse_iso_date(valid_from) > cmp_d:
             return "added"
-        if ingested_at is not None and parse_iso_date(ingested_at) > cmp_d:
-            if valid_from is None or parse_iso_date(valid_from) <= cmp_d:
-                return "modified"
+        if (
+            ingested_at is not None
+            and parse_iso_date(ingested_at) > cmp_d
+            and (valid_from is None or parse_iso_date(valid_from) <= cmp_d)
+        ):
+            return "modified"
     return "unchanged"
 
 

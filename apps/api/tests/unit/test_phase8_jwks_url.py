@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import pytest
+
 from app.core.auth import OIDCResourceServer, validate_jwks_url
 from app.core.config import Settings
 

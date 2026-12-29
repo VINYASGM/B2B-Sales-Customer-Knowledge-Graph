@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
 from app.graph.contracts import (
     AccountRecord,
     ActiveFireInfo,

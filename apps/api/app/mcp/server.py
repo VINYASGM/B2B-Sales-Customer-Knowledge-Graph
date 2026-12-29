@@ -7,12 +7,13 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
+from fastapi import APIRouter, Request, Response
+from fastapi.responses import JSONResponse
+
 from app.graph.contracts import AuditEvent, AuditLogger, AuthContext, TokenVerifier
 from app.workflows.account_brief import AccountBriefWorkflow
 from app.workflows.lead_discovery import LeadDiscoveryWorkflow
 from app.workflows.territory_query import TerritoryQueryWorkflow
-from fastapi import APIRouter, Request, Response
-from fastapi.responses import JSONResponse
 
 from .auth import InsufficientScopeError, InvalidTokenError
 

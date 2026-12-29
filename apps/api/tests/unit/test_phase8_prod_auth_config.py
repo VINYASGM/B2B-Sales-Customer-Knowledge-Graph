@@ -4,8 +4,9 @@ from __future__ import annotations
 from typing import Literal
 
 import pytest
-from app.core.config import Settings
 from pydantic import ValidationError
+
+from app.core.config import Settings
 
 
 def test_production_rejects_dev_stub_and_missing_jwks() -> None:

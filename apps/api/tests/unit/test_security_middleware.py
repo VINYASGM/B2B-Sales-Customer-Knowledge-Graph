@@ -4,8 +4,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from app.main import create_app
 from httpx import ASGITransport, AsyncClient
+
+from app.main import create_app
 
 ROOT_DIR = Path(__file__).resolve().parents[4]
 CADDYFILE = ROOT_DIR / "deploy" / "Caddyfile"

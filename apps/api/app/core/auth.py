@@ -6,12 +6,13 @@ from typing import Any, Literal
 from urllib.parse import urlparse
 
 import jwt
-from app.core.config import Settings, get_settings
-from app.core.db import RLSContext
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
 from pydantic import BaseModel
+
+from app.core.config import Settings, get_settings
+from app.core.db import RLSContext
 
 RoleType = Literal["admin", "steward", "manager", "rep", "viewer"]
 _KNOWN_ROLES = frozenset({"admin", "steward", "manager", "rep", "viewer"})

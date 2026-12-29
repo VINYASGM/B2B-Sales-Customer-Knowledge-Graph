@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 
+from fastapi.testclient import TestClient
+
 from app.graph.contracts import AuthContext
 from app.graph.seed import InMemoryGraphRepository
 from app.ingestion.customer_service import ingest_customer_content
 from app.main import app
-from fastapi.testclient import TestClient
 
 ADMIN_AUTH = AuthContext(
     subject_id="steward-1",

@@ -9,6 +9,10 @@ from collections.abc import Coroutine
 from datetime import UTC, datetime
 from typing import Any, Literal
 
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
+
 from app.core.audit import AuditLogger as CoreAuditLogger
 from app.core.auth import OIDCResourceServer
 from app.core.config import Settings, get_settings
@@ -36,9 +40,6 @@ from app.graph.contracts import (
     apply_match_decision_to_account,
 )
 from app.graph.tei import EMBEDDING_DIM, TeiEmbeddingClient
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 _logger = logging.getLogger(__name__)
 
@@ -1020,7 +1021,7 @@ class PostgresGraphRepository:
         )
 
     def save_source_document(self, doc: SourceDocumentRecord, auth: AuthContext) -> SourceDocumentRecord:
-        ingested = datetime.fromisoformat(doc.ingested_at.replace("Z", "+00:00")) if doc.ingested_at else datetime.now(UTC)
+        ingested = datetime.fromisoformat(doc.ingested_at) if doc.ingested_at else datetime.now(UTC)
         with self._sync_engine.begin() as conn:
             self._bind_rls(conn, auth)
             conn.execute(

@@ -8,6 +8,9 @@ import os
 from uuid import uuid4
 
 import pytest
+from sqlalchemy import create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
+
 from app.graph.contracts import (
     AccountRecord,
     ActiveFireInfo,
@@ -22,8 +25,6 @@ from app.graph.contracts import (
     PossibleMatchSide,
 )
 from app.graph.postgres_repo import PostgresGraphRepository
-from sqlalchemy import create_engine, text
-from sqlalchemy.exc import SQLAlchemyError
 
 TEST_PG_URL = os.getenv("TEST_POSTGRES_URL", "")
 

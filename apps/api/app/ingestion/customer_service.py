@@ -9,6 +9,8 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import uuid4
 
+from pydantic import Field
+
 from app.er.blocking import EntityRecord
 from app.er.matcher import EntityMatcher
 from app.er.normalizer import (
@@ -56,7 +58,6 @@ from app.graph.contracts import (
 )
 from app.ingestion.models import EpisodeFormat
 from app.ingestion.shadow_parser import parse_shadow_content
-from pydantic import Field
 
 
 class RecordValidationError(CamelModel):
@@ -626,6 +627,8 @@ def _ingest_graph_bundle(
             invalidated_at: str | None = None,
             conflict_with: ProvenanceConflict | None = None,
             doc_id: str | None = default_doc_id,
+            _seed_hash: str = seed_hash,
+            _prov_map: dict[str, ProvenanceRecord] = prov_map,
         ) -> str:
             rec = _item_prov(
                 connector=connector,
@@ -635,12 +638,12 @@ def _ingest_graph_bundle(
                 valid_until=valid_until,
                 ingested_at=ingested_at,
                 invalidated_at=invalidated_at,
-                seed_hash=seed_hash,
+                seed_hash=_seed_hash,
                 epistemic=epistemic,
                 source_doc_id=doc_id,
                 conflict_with=conflict_with,
             )
-            prov_map[rec.id] = rec
+            _prov_map[rec.id] = rec
             return rec.id
 
         conflicts_here = 0

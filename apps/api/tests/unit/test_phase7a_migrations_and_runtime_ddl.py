@@ -8,6 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 from alembic.config import Config
 from alembic.script import ScriptDirectory
+
 from app.core.config import Settings
 from app.graph import postgres_repo as pg_mod
 from app.graph.postgres_repo import PostgresGraphRepository

@@ -90,8 +90,9 @@ class PostgresSpendLedger:
         if engine is not None:
             self._engine = engine
         else:
-            from app.core.config import get_settings
             from sqlalchemy import create_engine
+
+            from app.core.config import get_settings
 
             self._engine = create_engine(database_url or get_settings().database_url, pool_pre_ping=True)
 
