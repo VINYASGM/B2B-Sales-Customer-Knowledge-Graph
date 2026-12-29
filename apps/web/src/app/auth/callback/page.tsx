@@ -24,7 +24,7 @@ function AuthCallbackInner() {
       })
       .catch((err) => {
         if (active) {
-          setError(err instanceof Error ? err.message : "Authentication callback failed.");
+          setError(err instanceof Error ? err.message : "Sign-in did not finish. Try again.");
         }
       });
     return () => {
@@ -35,7 +35,7 @@ function AuthCallbackInner() {
   if (error) {
     return (
       <div className="glass-card p-6 max-w-md mx-auto mt-12 space-y-3">
-        <h1 className="text-lg font-medium text-white">Sign-In Failed</h1>
+        <h1 className="text-lg font-medium text-white">Could not sign in</h1>
         <p role="alert" className="text-xs text-[var(--color-status-danger)]">
           {error}
         </p>
@@ -43,7 +43,7 @@ function AuthCallbackInner() {
           href="/"
           className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
         >
-          Return to Account Hub
+          Back to accounts
         </Link>
       </div>
     );
@@ -51,14 +51,14 @@ function AuthCallbackInner() {
 
   return (
     <div className="glass-card p-6 max-w-md mx-auto mt-12 text-sm text-[var(--color-text-secondary)]">
-      Completing OIDC sign-in…
+      Signing you in…
     </div>
   );
 }
 
 export default function AuthCallbackPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-sm">Completing sign-in…</div>}>
+    <Suspense fallback={<div className="p-8 text-sm">Signing you in…</div>}>
       <AuthCallbackInner />
     </Suspense>
   );

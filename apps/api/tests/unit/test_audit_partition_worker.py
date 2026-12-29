@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 import pytest
+
 from app.workers.tasks import TASK_HANDLERS, TASK_NAMES
 
 

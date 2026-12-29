@@ -5,6 +5,8 @@ from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
+from fastapi import HTTPException
+
 from app.compliance.dpdp import (
     DPDP_SCHEDULED_LANGUAGES,
     ComplianceViolationError,
@@ -26,7 +28,6 @@ from app.core.auth import (
 from app.core.config import Settings
 from app.core.db import RLSContext, build_rls_set_local_statements
 from app.core.scim import SCIMGroupPayload, SCIMSyncService, SCIMUserPayload
-from fastapi import HTTPException
 
 
 def test_rls_context_set_local_and_steward_bypass() -> None:

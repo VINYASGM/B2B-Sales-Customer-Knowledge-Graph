@@ -1,0 +1,8 @@
+{
+  "parts": [
+    { "partNumber": "JETSON-AGX-XAVIER", "quantity": 250 },
+    { "partNumber": "JETSON-NANO-B01", "quantity": 40 },
+    { "partNumber": "STM32F407VG", "quantity": 500 },
+    { "partNumber": "TI-LM2596", "quantity": 1000 }
+  ]
+}

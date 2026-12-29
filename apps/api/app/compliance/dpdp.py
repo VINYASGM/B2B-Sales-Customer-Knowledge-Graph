@@ -318,8 +318,9 @@ class PostgresDPDPStore:
         if engine is not None:
             self._engine = engine
         else:
-            from app.core.config import get_settings
             from sqlalchemy import create_engine
+
+            from app.core.config import get_settings
 
             self._engine = create_engine(database_url or get_settings().database_url, pool_pre_ping=True)
 
@@ -566,8 +567,9 @@ class PostgresDPDPStore:
         suppression_store: object,
         now: datetime | None = None,
     ) -> ErasureJob | None:
-        from app.compliance.suppression import PostgresSuppressionStore
         from sqlalchemy import text
+
+        from app.compliance.suppression import PostgresSuppressionStore
 
         current = now or datetime.now(UTC)
         with self._engine.begin() as conn:  # type: ignore[attr-defined]

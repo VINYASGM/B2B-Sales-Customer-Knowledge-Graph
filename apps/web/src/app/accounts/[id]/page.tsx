@@ -1,8 +1,9 @@
 "use client";
 
-import React, { use, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import * as Tabs from "@radix-ui/react-tabs";
 import {
   AlertOctagon,
@@ -19,7 +20,12 @@ import { useAppStore } from "@/components/AppStoreProvider";
 import { EpistemicBadge } from "@/components/EpistemicBadge";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { ScopedGraphExplorer } from "@/components/ScopedGraphExplorer";
+import { ConfidenceHeatmap } from "@/components/ConfidenceHeatmap";
+import { buildAccountConfidenceStrip } from "@/lib/graph/confidence";
 import { AccountTimeline } from "@/components/AccountTimeline";
+import { BiTemporalControlBar } from "@/components/BiTemporalControlBar";
+import { CollabAndIntrosPanel, DesignInAndCoachPanel } from "@/components/AccountExtensionsPanels";
+import type { EvidenceInspectorBundle, GraphEdgeData, GraphNodeData, HeatmapCell } from "@/types/domain";
 
 export default function AccountBriefPage({
   params,
@@ -29,15 +35,50 @@ export default function AccountBriefPage({
   const { id } = use(params);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { accounts, approvedDraftIds, approveDraft } = useAppStore();
+  const { api, accounts, principal, isDemoMode, approvedDraftIds, approveDraft } = useAppStore();
 
-  const account = accounts.find((a) => a.id === id);
+  const tenantUserKey = principal ? `${principal.tenantId}:${principal.userId}` : isDemoMode ? "demo" : "anon";
   const activeTab = searchParams.get("tab") ?? "brief";
+
+  const [asOf, setAsOf] = useState<string | null>(null);
+  const [systemAsOf, setSystemAsOf] = useState<string | null>(null);
+
+  const accountQuery = useQuery({
+    queryKey: ["account", tenantUserKey, id, asOf, systemAsOf],
+    queryFn: ({ signal }) => api.getAccount(id, { asOf, systemAsOf }, signal),
+    initialData: () => (!asOf && !systemAsOf ? accounts.find((a) => a.id === id) : undefined),
+  });
+  const account = accountQuery.data ?? accounts.find((a) => a.id === id);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedProvId, setSelectedProvId] = useState<string | null>(null);
   const [selectedClaimLabel, setSelectedClaimLabel] = useState<string | undefined>(undefined);
+  const [bundle, setBundle] = useState<EvidenceInspectorBundle | null>(null);
+  const [bundleLoading, setBundleLoading] = useState(false);
   const [fireAcknowledged, setFireAcknowledged] = useState(false);
+  const [selectedCellKey, setSelectedCellKey] = useState<string | null>(null);
+  const [highlightedNodeIds, setHighlightedNodeIds] = useState<Set<string> | null>(null);
+
+  const enrichedGraphNodes: GraphNodeData[] = useMemo(() => {
+    if (!account) return [];
+    return account.graphNodes.map((n) => {
+      const prov = account.provenance[n.provenanceId];
+      return {
+        ...n,
+        accountId: account.id,
+        commercialGroup: account.hierarchy.commercialGroup,
+        confidence: n.confidence ?? prov?.confidence ?? null,
+        epistemic: n.epistemic ?? prov?.epistemic ?? "OBSERVED_FACT",
+        hasConflict: Boolean(n.hasConflict || n.contested || prov?.conflictWith),
+        connector: n.connector ?? prov?.connector ?? null,
+      };
+    });
+  }, [account]);
+
+  const accountHeatmap = useMemo(
+    () => (account ? buildAccountConfidenceStrip(account) : null),
+    [account]
+  );
 
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [tabPill, setTabPill] = useState<{ left: number; width: number; ready: boolean }>({
@@ -64,25 +105,53 @@ export default function AccountBriefPage({
   if (!account) {
     return (
       <div className="glass-card p-8 text-center space-y-3">
-        <h1>Account Not Found</h1>
+        <h1>Account not found</h1>
         <p className="text-sm text-[var(--color-text-secondary)]">
-          The requested account ID could not be located in the current workspace.
+          We could not find this account.
         </p>
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
-          <span>Back to Accounts</span>
+          <span>Back to accounts</span>
         </Link>
       </div>
     );
   }
 
-  const openEvidence = (provId: string, label: string) => {
-    setSelectedProvId(provId);
-    setSelectedClaimLabel(label);
+  const fetchEvidence = async (opts: {
+    provId?: string;
+    nodeId?: string;
+    edgeId?: string;
+    label: string;
+  }) => {
+    setSelectedProvId(opts.provId ?? null);
+    setSelectedClaimLabel(opts.label);
     setDrawerOpen(true);
+    setBundleLoading(true);
+    try {
+      const next = await api.getEvidenceBundle(account.id, {
+        nodeId: opts.nodeId,
+        edgeId: opts.edgeId,
+        provenanceId: opts.provId,
+      });
+      setBundle(next);
+    } finally {
+      setBundleLoading(false);
+    }
+  };
+
+  const openEvidence = (provId: string, label: string, nodeId?: string) => {
+    void fetchEvidence({ provId, nodeId, label });
+  };
+
+  const openEdgeEvidence = (edge: GraphEdgeData) => {
+    void fetchEvidence({
+      edgeId: edge.id,
+      provId: edge.provenanceId ?? undefined,
+      label: `Link: ${edge.label.replaceAll("_", " ")}`,
+    });
   };
 
   const setTab = (tab: string) => {
@@ -91,22 +160,24 @@ export default function AccountBriefPage({
     router.replace(`/accounts/${account.id}?${next.toString()}`, { scroll: false });
   };
 
+  const focalNode = account.graphNodes.find((n) => n.hop === 0) ?? account.graphNodes[0];
   const isDraftApproved = approvedDraftIds.includes(account.id);
   const outreachBlocked = account.activeFire.hasFire && !fireAcknowledged;
-  const activeProvenance = selectedProvId ? account.provenance[selectedProvId] ?? null : null;
+  const activeProvenance =
+    bundle?.sources[0] ?? (selectedProvId ? account.provenance[selectedProvId] ?? null : null);
 
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="text-xs text-white/80 flex flex-wrap items-center gap-1.5">
-        <Link href="/" className="hover:text-white hover:underline inline-flex items-center gap-1">
+      <nav aria-label="Breadcrumb" className="text-xs text-[var(--color-text-secondary)] flex flex-wrap items-center gap-1.5">
+        <Link href="/" className="hover:text-[var(--color-text-primary)] hover:underline inline-flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>Accounts</span>
         </Link>
         <span>/</span>
         <span>{account.hierarchy.commercialGroup}</span>
         <span>/</span>
-        <span className="text-white font-medium">{account.name}</span>
+        <span className="text-[var(--color-text-primary)] font-medium">{account.name}</span>
       </nav>
 
       {/* Layer 1: 5-Second Scan Header */}
@@ -122,7 +193,7 @@ export default function AccountBriefPage({
               <span>Owner: {account.owner}</span>
               <span>·</span>
               <span className="font-mono tabular-nums font-medium text-[var(--color-text-primary)]">
-                FY26 ARR: INR {account.arrInrLakhs.toFixed(1)}L
+                Yearly sales: INR {account.arrInrLakhs.toFixed(1)}L
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -143,11 +214,17 @@ export default function AccountBriefPage({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => openEvidence(account.claims[0]?.provenanceId ?? "", "Account Flag")}
-              className="min-h-[44px] px-4 glass-pill inline-flex items-center gap-1.5 text-sm font-medium hover:bg-[var(--color-surface-raised)]"
+              onClick={() =>
+                openEvidence(
+                  focalNode?.provenanceId ?? account.claims[0]?.provenanceId ?? "",
+                  `${account.name} (Focal Account)`,
+                  focalNode?.id
+                )
+              }
+              className="min-h-[44px] px-4 glass-pill inline-flex items-center gap-1.5 text-sm font-medium"
             >
               <Flag className="w-4 h-4" strokeWidth={1.5} />
-              <span>Flag Issue</span>
+              <span>Report issue</span>
             </button>
           </div>
         </div>
@@ -162,7 +239,7 @@ export default function AccountBriefPage({
               <AlertOctagon className="w-5 h-5 shrink-0 mt-0.5" strokeWidth={1.5} />
               <div className="text-sm">
                 <div className="font-medium">
-                  Active Operational Fire ({account.activeFire.ticketId} · {account.activeFire.severity})
+                  Urgent issue ({account.activeFire.ticketId} · {account.activeFire.severity})
                 </div>
                 <p className="text-xs mt-0.5">{account.activeFire.summary}</p>
               </div>
@@ -172,7 +249,7 @@ export default function AccountBriefPage({
               onClick={() => setFireAcknowledged((v) => !v)}
               className="min-h-[40px] px-4 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium shrink-0 hover:opacity-90"
             >
-              {fireAcknowledged ? "Outreach Unblocked (Ack)" : "Acknowledge Fire"}
+              {fireAcknowledged ? "Unblocked — noted" : "I saw this"}
             </button>
           </div>
         )}
@@ -187,25 +264,36 @@ export default function AccountBriefPage({
               <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" strokeWidth={1.5} />
               <div className="text-sm">
                 <div className="font-medium">
-                  Under Resolution Review — Unverified Rollup (v{account.contestedCluster.resolutionVersion})
+                  Needs review — totals may change (v{account.contestedCluster.resolutionVersion})
                 </div>
                 <p className="text-xs mt-0.5">{account.contestedCluster.reason}</p>
               </div>
             </div>
             <Link
               href="/stewardship"
-              className="min-h-[40px] px-4 inline-flex items-center justify-center rounded-full glass-pill text-[var(--color-text-primary)] text-xs font-medium shrink-0 hover:bg-[var(--color-surface-raised)]"
+              className="min-h-[40px] px-4 inline-flex items-center justify-center rounded-full glass-pill text-[var(--color-text-primary)] text-xs font-medium shrink-0"
             >
-              Review in Stewardship
+              Review in Fix data
             </Link>
           </div>
         )}
       </header>
 
+      {/* Shared Dual Bi-Temporal Bar driving KPIs, claims, mini-graph, history, and activity together */}
+      <BiTemporalControlBar
+        asOf={asOf}
+        systemAsOf={systemAsOf}
+        onAsOfChange={setAsOf}
+        onSystemAsOfChange={setSystemAsOf}
+        milestones={account.milestones ?? []}
+        diffSummary={account.diffSummary ?? null}
+        compact
+      />
+
       {/* Layer 2: Structured Tabs */}
       <Tabs.Root value={activeTab} onValueChange={setTab} className="space-y-4">
         <Tabs.List
-          aria-label="Account brief views"
+          aria-label="Account sections"
           className="liquid-glass-track relative inline-flex items-center gap-1 p-1.5 rounded-full overflow-x-auto max-w-full"
         >
           {tabPill.ready && (
@@ -219,9 +307,12 @@ export default function AccountBriefPage({
             />
           )}
           {[
-            { id: "brief", label: "Brief & Contacts" },
-            { id: "graph", label: "Hierarchy & Table" },
-            { id: "timeline", label: "Bi-Temporal Timeline" },
+            { id: "brief", label: "Summary & people" },
+            { id: "graph", label: "Company tree" },
+            { id: "activity", label: "Commercial & activity" },
+            { id: "timeline", label: "History" },
+            { id: "design-in", label: "Parts & call prep" },
+            { id: "collab", label: "Notes & intros" },
           ].map((tab) => (
             <Tabs.Trigger
               key={tab.id}
@@ -229,7 +320,7 @@ export default function AccountBriefPage({
                 tabRefs.current[tab.id] = el;
               }}
               value={tab.id}
-              className="relative z-10 min-h-[38px] px-4 rounded-full text-sm font-medium data-[state=active]:text-[var(--color-text-on-action)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-white/25 dark:hover:bg-white/10 whitespace-nowrap transition-colors duration-150"
+              className="relative z-10 min-h-[38px] px-4 rounded-full text-sm font-medium data-[state=active]:text-[var(--color-text-on-action)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] whitespace-nowrap transition-colors duration-150"
             >
               {tab.label}
             </Tabs.Trigger>
@@ -239,7 +330,7 @@ export default function AccountBriefPage({
         <Tabs.Content value="brief" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <section className="lg:col-span-2 space-y-3" aria-labelledby="claims-heading">
-              <h2 id="claims-heading">Verified Account Intelligence</h2>
+              <h2 id="claims-heading">Key facts</h2>
               <div className="grid grid-cols-1 gap-3">
                 {account.claims.map((claim) => (
                   <div
@@ -252,38 +343,45 @@ export default function AccountBriefPage({
                           {claim.label}
                         </span>
                         <EpistemicBadge kind={claim.epistemic} />
+                        {claim.diffState && claim.diffState !== "unchanged" && (
+                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)]">
+                            {claim.diffState}
+                          </span>
+                        )}
                         {claim.staleOver90d && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
                             <Clock className="w-3 h-3" strokeWidth={1.5} />
-                            <span>&gt;90d Stale</span>
+                            <span>Over 90 days old</span>
                           </span>
                         )}
                       </div>
                       <p className="text-sm font-medium">{claim.value}</p>
                       <p className="text-xs font-mono text-[var(--color-text-secondary)]">
-                        Last verified: {claim.lastVerifiedAt}
+                        Last checked: {claim.lastVerifiedAt}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => openEvidence(claim.provenanceId, claim.label)}
-                      className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium shrink-0 hover:bg-[var(--color-surface-raised)]"
+                      className="min-h-[40px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium shrink-0"
                     >
                       <FileSearch className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      <span>Evidence</span>
+                      <span>See proof</span>
                     </button>
                   </div>
                 ))}
+                {account.claims.length === 0 && (
+                  <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
+                    No facts recorded on or before the selected time-travel date.
+                  </div>
+                )}
               </div>
             </section>
 
             <div className="space-y-5">
-              <section
-                aria-labelledby="coverage-heading"
-                className="glass-card p-5 space-y-3"
-              >
+              <section aria-labelledby="coverage-heading" className="glass-card p-5 space-y-3">
                 <h2 id="coverage-heading" className="text-sm font-medium">
-                  Source Check Coverage
+                  Sources checked
                 </h2>
                 <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
                   {account.coverageChecks.map((chk) => (
@@ -294,28 +392,25 @@ export default function AccountBriefPage({
                           chk.state === "VERIFIED"
                             ? "bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)]"
                             : chk.state === "CHECKED_NONE_FOUND"
-                            ? "glass-pill text-[var(--color-text-secondary)]"
-                            : "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]"
+                              ? "glass-pill text-[var(--color-text-secondary)]"
+                              : "bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]"
                         }`}
                       >
                         {chk.state === "VERIFIED"
-                          ? "Verified"
+                          ? "Checked"
                           : chk.state === "CHECKED_NONE_FOUND"
-                          ? "Checked — None Found"
-                          : "Not Checked"}
+                            ? "Checked — nothing found"
+                            : "Not checked"}
                       </span>
                     </li>
                   ))}
                 </ul>
               </section>
 
-              <section
-                aria-labelledby="draft-heading"
-                className="glass-card p-5 space-y-3"
-              >
+              <section aria-labelledby="draft-heading" className="glass-card p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h2 id="draft-heading" className="text-sm font-medium">
-                    Draft Outreach (Requires Approval)
+                    Draft email (needs your OK)
                   </h2>
                   <EpistemicBadge kind="AI_INFERENCE" />
                 </div>
@@ -329,7 +424,7 @@ export default function AccountBriefPage({
                 {isDraftApproved ? (
                   <div className="p-3 rounded-2xl bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)] text-xs font-medium flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                    <span>Approved by {account.owner} for manual send.</span>
+                    <span>Approved by {account.owner}. Ready for you to send.</span>
                   </div>
                 ) : (
                   <button
@@ -344,9 +439,7 @@ export default function AccountBriefPage({
                   >
                     <Send className="w-4 h-4" strokeWidth={1.5} />
                     <span>
-                      {outreachBlocked
-                        ? "Blocked by Active Fire"
-                        : "Approve Outreach Draft"}
+                      {outreachBlocked ? "Paused — urgent issue open" : "Approve draft"}
                     </span>
                   </button>
                 )}
@@ -355,16 +448,16 @@ export default function AccountBriefPage({
           </div>
 
           <section aria-labelledby="committee-heading" className="space-y-3">
-            <h2 id="committee-heading">Buying Committee & DPDP Contact Status</h2>
+            <h2 id="committee-heading">Key people & contact rules</h2>
             <div className="glass-card overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)] text-xs">
                   <tr>
-                    <th scope="col" className="px-4 py-3 font-medium">Contact</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Name</th>
                     <th scope="col" className="px-4 py-3 font-medium">Role</th>
                     <th scope="col" className="px-4 py-3 font-medium">Email</th>
-                    <th scope="col" className="px-4 py-3 font-medium">Freshness & DPDP Gate</th>
-                    <th scope="col" className="px-4 py-3 font-medium text-right">Evidence</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Contact status</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Proof</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-subtle)]">
@@ -380,7 +473,7 @@ export default function AccountBriefPage({
                           {stk.suppressed ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
                               <ShieldAlert className="w-3.5 h-3.5" strokeWidth={1.5} />
-                              <span>Suppressed ({stk.suppressionReason})</span>
+                              <span>Do not contact ({stk.suppressionReason})</span>
                             </span>
                           ) : (
                             <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)]">
@@ -389,7 +482,7 @@ export default function AccountBriefPage({
                           )}
                           {stk.staleOver90d && (
                             <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)]">
-                              &gt;90d Stale
+                              Over 90 days old
                             </span>
                           )}
                         </div>
@@ -397,10 +490,10 @@ export default function AccountBriefPage({
                       <td className="px-4 py-3 text-right">
                         <button
                           type="button"
-                          onClick={() => openEvidence(stk.provenanceId, stk.name)}
-                          className="min-h-[34px] px-3 glass-pill text-xs font-medium hover:bg-[var(--color-surface-raised)]"
+                          onClick={() => openEvidence(stk.provenanceId, stk.name, `person:${stk.id}`)}
+                          className="min-h-[34px] px-3 glass-pill text-xs font-medium"
                         >
-                          Inspect
+                          See proof
                         </button>
                       </td>
                     </tr>
@@ -411,19 +504,156 @@ export default function AccountBriefPage({
           </section>
         </Tabs.Content>
 
-        <Tabs.Content value="graph">
+        <Tabs.Content value="graph" className="space-y-4">
+          {accountHeatmap && (
+            <ConfidenceHeatmap
+              model={accountHeatmap}
+              selectedCellKey={selectedCellKey}
+              onSelectCell={(cell: HeatmapCell) => {
+                const same = selectedCellKey === cell.key;
+                setSelectedCellKey(same ? null : cell.key);
+                setHighlightedNodeIds(
+                  same || cell.targetNodeIds.length === 0 ? null : new Set(cell.targetNodeIds)
+                );
+                if (!same && cell.primaryProvenanceId) {
+                  openEvidence(cell.primaryProvenanceId, cell.label, cell.targetNodeIds[0]);
+                }
+              }}
+              compact
+              hideToolbar
+            />
+          )}
           <ScopedGraphExplorer
-            nodesData={account.graphNodes}
+            nodesData={enrichedGraphNodes}
             edgesData={account.graphEdges}
             onInspectProvenance={openEvidence}
+            onInspectEdge={openEdgeEvidence}
+            highlightedNodeIds={highlightedNodeIds}
           />
+        </Tabs.Content>
+
+        <Tabs.Content value="activity" className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Invoices */}
+            <section className="glass-card p-5 space-y-3">
+              <h2 className="text-sm font-medium">Invoices ({account.invoices?.length ?? 0})</h2>
+              {(account.invoices ?? []).length === 0 ? (
+                <p className="text-xs text-[var(--color-text-secondary)]">No invoices active at this date.</p>
+              ) : (
+                <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+                  {(account.invoices ?? []).map((inv) => (
+                    <li key={inv.id} className="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="font-medium font-mono">{inv.number} · INR {inv.amountInrLakhs.toFixed(1)}L</div>
+                        <div className="text-[var(--color-text-secondary)]">{inv.status} · issued {inv.issuedAt}</div>
+                      </div>
+                      <button type="button" onClick={() => openEvidence(inv.provenanceId, `Invoice ${inv.number}`)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            {/* Contracts */}
+            <section className="glass-card p-5 space-y-3">
+              <h2 className="text-sm font-medium">Contracts ({account.contracts?.length ?? 0})</h2>
+              {(account.contracts ?? []).length === 0 ? (
+                <p className="text-xs text-[var(--color-text-secondary)]">No contracts active at this date.</p>
+              ) : (
+                <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+                  {(account.contracts ?? []).map((ctr) => (
+                    <li key={ctr.id} className="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="font-medium">{ctr.title}</div>
+                        <div className="text-[var(--color-text-secondary)]">{ctr.status} · INR {ctr.valueInrLakhs.toFixed(1)}L · {ctr.paymentTerms}</div>
+                      </div>
+                      <button type="button" onClick={() => openEvidence(ctr.provenanceId, ctr.title)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            {/* Deals & Tenders */}
+            <section className="glass-card p-5 space-y-3">
+              <h2 className="text-sm font-medium">Deals ({account.deals?.length ?? 0}) & Tenders ({account.tenders?.length ?? 0})</h2>
+              <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+                {(account.deals ?? []).map((dl) => (
+                  <li key={dl.id} className="py-2.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-medium">{dl.title}</div>
+                      <div className="text-[var(--color-text-secondary)]">{dl.stage} · INR {dl.amountInrLakhs.toFixed(1)}L</div>
+                    </div>
+                    <button type="button" onClick={() => openEvidence(dl.provenanceId, dl.title)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                  </li>
+                ))}
+                {(account.tenders ?? []).map((tn) => (
+                  <li key={tn.id} className="py-2.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-medium font-mono">{tn.referenceId} ({tn.portal})</div>
+                      <div className="text-[var(--color-text-secondary)]">{tn.title} · INR {tn.valueInrLakhs.toFixed(1)}L</div>
+                    </div>
+                    <button type="button" onClick={() => openEvidence(tn.provenanceId, tn.referenceId)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Tickets, BOM & Communications */}
+            <section className="glass-card p-5 space-y-3">
+              <h2 className="text-sm font-medium">Tickets, BOM & Messages</h2>
+              <ul className="divide-y divide-[var(--color-border-subtle)] text-xs">
+                {(account.tickets ?? []).map((tk) => (
+                  <li key={tk.id} className="py-2.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-medium font-mono">{tk.ticketRef} · {tk.severity} ({tk.status})</div>
+                      <div className="text-[var(--color-text-secondary)]">{tk.summary}</div>
+                    </div>
+                    <button type="button" onClick={() => openEvidence(tk.provenanceId, tk.ticketRef)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                  </li>
+                ))}
+                {(account.bomItems ?? []).map((bm) => (
+                  <li key={bm.id} className="py-2.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-medium font-mono">{bm.partNumber} ({bm.lifecycleStatus}) × {bm.quantity}</div>
+                      <div className="text-[var(--color-text-secondary)]">{bm.description}{bm.replacementPart ? ` → ${bm.replacementPart}` : ""}</div>
+                    </div>
+                    <button type="button" onClick={() => openEvidence(bm.provenanceId, bm.partNumber)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                  </li>
+                ))}
+                {(account.communications ?? []).map((cm) => (
+                  <li key={cm.id} className="py-2.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-medium">{cm.channel.toUpperCase()} · {cm.subject}</div>
+                      <div className="text-[var(--color-text-secondary)]">{cm.excerpt}</div>
+                    </div>
+                    <button type="button" onClick={() => openEvidence(cm.provenanceId, cm.subject)} className="min-h-[30px] px-3 glass-pill text-xs">See proof</button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
         </Tabs.Content>
 
         <Tabs.Content value="timeline">
           <AccountTimeline
             events={account.timeline}
+            asOf={asOf}
+            systemAsOf={systemAsOf}
+            onAsOfChange={setAsOf}
+            onSystemAsOfChange={setSystemAsOf}
+            milestones={account.milestones ?? []}
+            diffSummary={account.diffSummary ?? null}
             onInspectProvenance={openEvidence}
           />
+        </Tabs.Content>
+
+        <Tabs.Content value="design-in">
+          <DesignInAndCoachPanel accountId={account.id} />
+        </Tabs.Content>
+
+        <Tabs.Content value="collab">
+          <CollabAndIntrosPanel accountId={account.id} />
         </Tabs.Content>
       </Tabs.Root>
 
@@ -431,9 +661,20 @@ export default function AccountBriefPage({
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
         provenance={activeProvenance}
+        bundle={bundle}
+        bundleLoading={bundleLoading}
         claimLabel={selectedClaimLabel}
         accountId={account.id}
         accountName={account.name}
+        onBundleRefresh={() => {
+          if (bundle?.subjectKind === "node") {
+            void api.getEvidenceBundle(account.id, { nodeId: bundle.subjectId }).then(setBundle);
+          } else if (bundle?.subjectKind === "edge") {
+            void api.getEvidenceBundle(account.id, { edgeId: bundle.subjectId }).then(setBundle);
+          } else if (selectedProvId) {
+            void api.getEvidenceBundle(account.id, { provenanceId: selectedProvId }).then(setBundle);
+          }
+        }}
       />
     </div>
   );

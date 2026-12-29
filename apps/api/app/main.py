@@ -14,6 +14,11 @@ from uuid import uuid4
 
 import httpx
 import structlog
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse, PlainTextResponse
+from sqlalchemy import text
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
 from app.compliance.dpdp import (
     DPDPNoticeRegistry,
     ErasureWorkflow,
@@ -34,7 +39,16 @@ from app.graph.postgres_repo import (
 from app.graph.seed import InMemoryGraphRepository
 from app.mcp import InMemoryAuditLogger, LocalDevTokenVerifier
 from app.mcp import router as mcp_router
-from app.routers import accounts, compliance, onboarding, scim, signals, stewardship, territory
+from app.routers import (
+    accounts,
+    compliance,
+    graph,
+    onboarding,
+    scim,
+    signals,
+    stewardship,
+    territory,
+)
 from app.workflows.account_brief import AccountBriefWorkflow
 from app.workflows.lead_discovery import LeadDiscoveryWorkflow
 from app.workflows.llm_router import (
@@ -44,10 +58,6 @@ from app.workflows.llm_router import (
     build_llm_router_from_settings,
 )
 from app.workflows.territory_query import TerritoryQueryWorkflow
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse, PlainTextResponse
-from sqlalchemy import text
-from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 HealthCheckFn = Callable[[], Awaitable[tuple[bool, str]]]
 
@@ -441,6 +451,7 @@ def create_app(
         return {"accessToken": token, "expiresIn": 7200, "tokenType": "Bearer"}
 
     app.include_router(accounts.router)
+    app.include_router(graph.router)
     app.include_router(territory.router)
     app.include_router(signals.router)
     app.include_router(stewardship.router)

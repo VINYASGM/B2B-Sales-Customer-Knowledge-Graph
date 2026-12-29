@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import pytest
+from httpx import ASGITransport, AsyncClient
+
 from app.graph.contracts import AuthContext
 from app.main import create_app
-from httpx import ASGITransport, AsyncClient
 
 
 class _ScopedTokenVerifier:

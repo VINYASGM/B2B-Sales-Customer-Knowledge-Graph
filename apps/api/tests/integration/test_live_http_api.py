@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import pytest
-from app.main import create_app
 from httpx import ASGITransport, AsyncClient
+
+from app.main import create_app
 
 
 @pytest.mark.asyncio

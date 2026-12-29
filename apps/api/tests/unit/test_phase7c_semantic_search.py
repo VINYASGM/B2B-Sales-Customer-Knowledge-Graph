@@ -7,13 +7,14 @@ import time
 import httpx
 import jwt
 import pytest
+from httpx import ASGITransport, AsyncClient
+
 from app.core.config import Settings
 from app.graph.contracts import AuthContext, SemanticSearchHit
 from app.graph.postgres_repo import OIDCTokenVerifierAdapter
 from app.graph.seed import InMemoryGraphRepository
 from app.graph.tei import EmbeddingDimensionError, TeiEmbeddingClient
 from app.main import create_app
-from httpx import ASGITransport, AsyncClient
 
 
 def _auth_test_settings() -> Settings:

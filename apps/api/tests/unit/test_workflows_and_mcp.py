@@ -249,6 +249,7 @@ async def test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard() -> No
     import json
 
     import httpx
+
     from app.graph.tei import (
         AirgapViolationError,
         EmbeddingDimensionError,
@@ -583,6 +584,8 @@ def test_step5_hipporag2_ppr_rls_prefilter_hop_cap_and_25_node_limit() -> None:
 
 @pytest.mark.asyncio
 async def test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap() -> None:
+    from pydantic import ValidationError
+
     from app.workflows.llm_router import (
         LlmRouter,
         LlmRouterConfig,
@@ -590,7 +593,6 @@ async def test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap() 
         SpendCapExceededError,
         StubLlmProvider,
     )
-    from pydantic import ValidationError
 
     # Cross-region / non-India endpoints MUST be rejected
     with pytest.raises(ValidationError):
@@ -1140,8 +1142,9 @@ def test_step10_next_need_signals_dedupe_burn_budget_and_suppression() -> None:
 
 
 def test_step11_fastapi_rest_and_sse_endpoints_match_frontend_contract() -> None:
-    from app.main import create_app
     from fastapi.testclient import TestClient
+
+    from app.main import create_app
 
     app = create_app()
     client = TestClient(app)
@@ -1242,10 +1245,11 @@ def test_step11_fastapi_rest_and_sse_endpoints_match_frontend_contract() -> None
 
 
 def test_step12_stateless_mcp_oauth_rls_readonly_tools_and_pseudonymous_audit() -> None:
+    from fastapi.testclient import TestClient
+
     from app.graph.contracts import AuditEvent, AuthContext
     from app.main import create_app
     from app.mcp.auth import InsufficientScopeError, InvalidTokenError
-    from fastapi.testclient import TestClient
 
     audit_events: list[AuditEvent] = []
 

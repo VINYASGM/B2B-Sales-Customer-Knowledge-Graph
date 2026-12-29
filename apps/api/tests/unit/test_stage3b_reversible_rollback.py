@@ -8,6 +8,8 @@ from typing import Any, Self
 from unittest.mock import MagicMock, patch
 
 import pytest
+from fastapi.testclient import TestClient
+
 from app.graph.contracts import (
     AccountRecord,
     ActiveFireInfo,
@@ -25,7 +27,6 @@ from app.graph.postgres_repo import PostgresGraphRepository
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 from app.mcp.auth import InMemoryAuditLogger, InsufficientScopeError
-from fastapi.testclient import TestClient
 
 
 def _make_account(account_id: str, tenant_id: str, pan: str, gstin: str, territory: str = "West") -> AccountRecord:

@@ -8,9 +8,10 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import uuid4
 
+from fastapi import HTTPException, Request, status
+
 from app.graph.contracts import AuditEvent, AuthContext, TokenVerifier
 from app.mcp.auth import InsufficientScopeError, InvalidTokenError
-from fastapi import HTTPException, Request, status
 
 SSE_HEADERS = {
     "Cache-Control": "no-cache",

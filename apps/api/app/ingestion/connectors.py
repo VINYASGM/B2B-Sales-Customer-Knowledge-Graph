@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
+
 from app.ingestion.base import BaseConnector
 from app.ingestion.models import ConnectorMode
 
@@ -59,6 +60,65 @@ class _LiveHttpMixin:
                     raise TypeError(f"Expected JSON object from {url}")
                 return data
         raise RuntimeError(f"Exhausted retries for {url}")
+
+
+class _CursorLiveConnector(_LiveHttpMixin, BaseConnector):
+    """Reusable live HTTP adapter for bearer-authenticated cursor-paginated endpoints."""
+
+    token_env_var: str = ""
+    endpoint_env_var: str = ""
+    default_endpoint_hint: str = ""
+    payload_keys: tuple[str, ...] = ("results", "data")
+
+    def __init__(
+        self,
+        *,
+        mode: ConnectorMode = "replay",
+        airgapped_mode: bool | None = None,
+        allow_live_http: bool = False,
+        stale_after_hours: float | None = None,
+        fixture_path: str | Path | None = None,
+        api_token: str | None = None,
+        endpoint_url: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+        max_retries: int = 2,
+    ) -> None:
+        super().__init__(
+            mode=mode,
+            airgapped_mode=airgapped_mode,
+            allow_live_http=allow_live_http,
+            stale_after_hours=stale_after_hours,
+            fixture_path=fixture_path,
+        )
+        self._init_live_http(
+            api_token=api_token or (os.getenv(self.token_env_var) if self.token_env_var else None),
+            endpoint_url=endpoint_url
+            or (os.getenv(self.endpoint_env_var) if self.endpoint_env_var else None),
+            transport=transport,
+            max_retries=max_retries,
+        )
+
+    def live_endpoint_hint(self) -> str:
+        return self.endpoint_url or self.default_endpoint_hint
+
+    def _fetch_live(self, *, since: datetime | None = None) -> list[dict[str, Any]]:
+        if not self.endpoint_url and self._transport is None:
+            raise NotImplementedError(
+                f"Live HTTP transport for connector '{self.source_system}' is not configured. "
+                f"Set {self.endpoint_env_var} or pass endpoint_url before disabling replay mode."
+            )
+        url = self.live_endpoint_hint()
+        headers = {"Authorization": f"Bearer {self.api_token}"} if self.api_token else None
+        params = {"since": since.isoformat()} if since is not None else None
+        data = self._get_json_with_backoff(url, headers=headers, params=params)
+        items: Any = []
+        for key in self.payload_keys:
+            if isinstance(data.get(key), list):
+                items = data[key]
+                break
+        next_cursor = data.get("next_cursor")
+        self.last_cursor = None if next_cursor is None else str(next_cursor)
+        return [dict(item) for item in items if isinstance(item, dict)]
 
 
 class TallyPrimeConnector(_LiveHttpMixin, BaseConnector):
@@ -322,12 +382,85 @@ class ZohoCrmConnector(_LiveHttpMixin, BaseConnector):
         )
 
 
-class ZendeskConnector(BaseConnector):
-    """Zendesk helpdesk replay connector surfacing active operational fire signals."""
+class ZendeskConnector(_LiveHttpMixin, BaseConnector):
+    """Zendesk helpdesk connector surfacing active operational fire signals (replay + live)."""
 
     source_system = "zendesk"
     default_stale_after_hours = 1.0
     id_field_candidates = ("ticket_id", "id")
+
+    def __init__(
+        self,
+        *,
+        mode: ConnectorMode = "replay",
+        airgapped_mode: bool | None = None,
+        allow_live_http: bool = False,
+        stale_after_hours: float | None = None,
+        fixture_path: str | Path | None = None,
+        api_token: str | None = None,
+        endpoint_url: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+        max_retries: int = 2,
+    ) -> None:
+        super().__init__(
+            mode=mode,
+            airgapped_mode=airgapped_mode,
+            allow_live_http=allow_live_http,
+            stale_after_hours=stale_after_hours,
+            fixture_path=fixture_path,
+        )
+        self._init_live_http(
+            api_token=api_token or os.getenv("ZENDESK_API_TOKEN"),
+            endpoint_url=endpoint_url or os.getenv("ZENDESK_ENDPOINT_URL"),
+            transport=transport,
+            max_retries=max_retries,
+        )
+
+    def live_endpoint_hint(self) -> str:
+        return self.endpoint_url or "https://zendesk.internal.invalid/api/v2/tickets.json"
+
+    def _fetch_live(self, *, since: datetime | None = None) -> list[dict[str, Any]]:
+        if not self.endpoint_url and self._transport is None:
+            raise NotImplementedError(
+                f"Live HTTP transport for connector '{self.source_system}' is not configured. "
+                "Set ZENDESK_ENDPOINT_URL or pass endpoint_url before disabling replay mode."
+            )
+        url = self.live_endpoint_hint()
+        headers = {"Authorization": f"Bearer {self.api_token}"} if self.api_token else None
+        results: list[dict[str, Any]] = []
+        cursor: str | None = None
+        for _ in range(50):
+            params: dict[str, str] = {}
+            if cursor:
+                params["page[after]"] = cursor
+            elif since is not None:
+                params["since"] = since.isoformat()
+            data = self._get_json_with_backoff(url, headers=headers, params=params or None)
+            tickets = data.get("tickets") or []
+            for ticket in tickets:
+                if not isinstance(ticket, dict):
+                    continue
+                priority = str(ticket.get("priority") or "").lower()
+                ticket_status = str(ticket.get("status") or "").lower()
+                is_open = ticket_status not in {"solved", "closed"}
+                is_urgent = priority in {"urgent", "p1"}
+                raw_id = ticket.get("id")
+                results.append(
+                    {
+                        **ticket,
+                        "ticket_id": f"ZD-{raw_id}" if raw_id is not None else ticket.get("ticket_id"),
+                        "severity": "P1" if is_urgent else str(ticket.get("severity") or priority or "normal"),
+                        "active_fire": bool(ticket.get("active_fire", is_open and is_urgent)),
+                    }
+                )
+            meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
+            next_cursor = meta.get("after_cursor") if isinstance(meta, dict) else None
+            if next_cursor:
+                self.last_cursor = str(next_cursor)
+            if not (isinstance(meta, dict) and meta.get("has_more") and next_cursor):
+                break
+            cursor = str(next_cursor)
+        return results
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -345,12 +478,16 @@ class ZendeskConnector(BaseConnector):
         )
 
 
-class Probe42Connector(BaseConnector):
-    """Probe42 MCA/CIN/DIN statutory registry replay connector."""
+class Probe42Connector(_CursorLiveConnector):
+    """Probe42 MCA/CIN/DIN statutory registry connector (replay + live HTTP)."""
 
     source_system = "probe42"
     default_stale_after_hours = 168.0
     id_field_candidates = ("cin", "id")
+    token_env_var = "PROBE42_API_TOKEN"
+    endpoint_env_var = "PROBE42_ENDPOINT_URL"
+    default_endpoint_hint = "https://api.probe42.in/probe_pro_sandbox/companies"
+    payload_keys = ("companies", "results", "data")
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -366,12 +503,16 @@ class Probe42Connector(BaseConnector):
         )
 
 
-class ToflerConnector(BaseConnector):
-    """Tofler MCA statutory registry replay connector."""
+class ToflerConnector(_CursorLiveConnector):
+    """Tofler MCA statutory registry connector (replay + live HTTP)."""
 
     source_system = "tofler"
     default_stale_after_hours = 168.0
     id_field_candidates = ("cin", "id")
+    token_env_var = "TOFLER_API_TOKEN"
+    endpoint_env_var = "TOFLER_ENDPOINT_URL"
+    default_endpoint_hint = "https://api.tofler.in/v1/companies"
+    payload_keys = ("companies", "results", "data")
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -386,12 +527,16 @@ class ToflerConnector(BaseConnector):
         )
 
 
-class GstnConnector(BaseConnector):
-    """GSTN tax-unit status replay connector."""
+class GstnConnector(_CursorLiveConnector):
+    """GSTN tax-unit status connector (replay + live HTTP)."""
 
     source_system = "gstn"
     default_stale_after_hours = 72.0
     id_field_candidates = ("gstin", "id")
+    token_env_var = "GSTN_API_TOKEN"
+    endpoint_env_var = "GSTN_ENDPOINT_URL"
+    default_endpoint_hint = "https://gstn.internal.invalid/v1/taxpayers"
+    payload_keys = ("taxpayers", "results", "data")
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -414,12 +559,16 @@ class GstnConnector(BaseConnector):
         )
 
 
-class GemConnector(BaseConnector):
-    """Government e-Marketplace (GeM) public procurement tender replay connector."""
+class GemConnector(_CursorLiveConnector):
+    """Government e-Marketplace (GeM) public procurement tender connector (replay + live HTTP)."""
 
     source_system = "gem"
     default_stale_after_hours = 4.0
     id_field_candidates = ("tender_id", "bid_number", "id")
+    token_env_var = "GEM_API_TOKEN"
+    endpoint_env_var = "GEM_ENDPOINT_URL"
+    default_endpoint_hint = "https://gem.internal.invalid/api/v1/tenders"
+    payload_keys = ("tenders", "bids", "results", "data")
 
     def replay_records(self) -> Sequence[dict[str, Any]]:
         return (
@@ -457,8 +606,9 @@ class PostgresCursorStore:
         if engine is not None:
             self._engine = engine
         else:
-            from app.core.config import get_settings
             from sqlalchemy import create_engine
+
+            from app.core.config import get_settings
 
             self._engine = create_engine(
                 database_url or get_settings().database_url,

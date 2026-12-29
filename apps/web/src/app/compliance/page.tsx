@@ -47,15 +47,50 @@ const SCHEDULED_LANGUAGES: Array<{ code: string; label: string }> = [
   { code: "ur", label: "Urdu (ur)" },
 ];
 
-const IDENTIFIER_TYPES: ComplianceIdentifierType[] = ["email", "phone", "pan", "external_id"];
-const SUPPRESSION_CHANNELS: SuppressionChannel[] = [
-  "all",
-  "email",
-  "whatsapp",
-  "phone",
-  "linkedin",
-  "lead_discovery",
+const IDENTIFIER_TYPES: Array<{ value: ComplianceIdentifierType; label: string }> = [
+  { value: "email", label: "Email" },
+  { value: "phone", label: "Phone" },
+  { value: "pan", label: "PAN" },
+  { value: "external_id", label: "Work ID" },
 ];
+const SUPPRESSION_CHANNELS: Array<{ value: SuppressionChannel; label: string }> = [
+  { value: "all", label: "All ways" },
+  { value: "email", label: "Email" },
+  { value: "whatsapp", label: "WhatsApp" },
+  { value: "phone", label: "Phone" },
+  { value: "linkedin", label: "LinkedIn" },
+  { value: "lead_discovery", label: "New lead search" },
+];
+const REQUEST_TYPE_LABELS: Record<GrievanceTicket["requestType"], string> = {
+  grievance: "Complaint",
+  access: "See my data",
+  correction: "Fix my data",
+  erasure: "Delete my data",
+  withdrawal: "Stop using my data",
+};
+const IDENTIFIER_TYPE_LABELS: Record<ComplianceIdentifierType, string> = {
+  email: "Email",
+  phone: "Phone",
+  pan: "PAN",
+  external_id: "Work ID",
+};
+const CHANNEL_LABELS: Record<SuppressionChannel, string> = {
+  all: "All ways",
+  email: "Email",
+  whatsapp: "WhatsApp",
+  phone: "Phone",
+  linkedin: "LinkedIn",
+  lead_discovery: "New lead search",
+};
+const ERASURE_STATUS_LABELS: Record<string, string> = {
+  scheduled_notice: "Waiting (48 hrs)",
+  executed: "Deleted",
+  cancelled: "Cancelled",
+};
+const GRIEVANCE_STATUS_LABELS: Record<string, string> = {
+  open: "Open",
+  resolved: "Done",
+};
 
 function formatDate(iso: string | null | undefined): string {
   if (!iso) return "Never";
@@ -192,13 +227,13 @@ export default function ComplianceAdminPage() {
       }),
     onSuccess: () => {
       setNoticeErr(null);
-      setNoticeMsg("Notice registered.");
+      setNoticeMsg("Notice saved.");
       setNoticeText("");
       void qc.invalidateQueries({ queryKey: ["compliance-notices"] });
     },
     onError: (err) => {
       setNoticeMsg(null);
-      setNoticeErr(err instanceof Error ? err.message : "Failed to register notice.");
+      setNoticeErr(err instanceof Error ? err.message : "Could not save notice.");
     },
   });
 
@@ -211,13 +246,13 @@ export default function ComplianceAdminPage() {
       }),
     onSuccess: () => {
       setGrvErr(null);
-      setGrvMsg("Grievance recorded with 90-day SLA.");
+      setGrvMsg("Request saved. Due in 90 days.");
       setGrvIdentifier("");
       void qc.invalidateQueries({ queryKey: ["compliance-grievances"] });
     },
     onError: (err) => {
       setGrvMsg(null);
-      setGrvErr(err instanceof Error ? err.message : "Failed to submit grievance.");
+      setGrvErr(err instanceof Error ? err.message : "Could not send request.");
     },
   });
 
@@ -236,13 +271,13 @@ export default function ComplianceAdminPage() {
       }),
     onSuccess: () => {
       setEraErr(null);
-      setEraMsg("Erasure scheduled with 48-hour notice wait.");
+      setEraMsg("Delete planned. Ready in 48 hours.");
       setEraIdentifier("");
       void qc.invalidateQueries({ queryKey: ["compliance-erasures"] });
     },
     onError: (err) => {
       setEraMsg(null);
-      setEraErr(err instanceof Error ? err.message : "Failed to schedule erasure.");
+      setEraErr(err instanceof Error ? err.message : "Could not plan delete.");
     },
   });
 
@@ -253,12 +288,12 @@ export default function ComplianceAdminPage() {
       setExecErr(null);
       setExecTarget(null);
       setExecIdentifier("");
-      setEraMsg("Erasure executed and suppression tombstone recorded.");
+      setEraMsg("Data deleted and contact blocked.");
       void qc.invalidateQueries({ queryKey: ["compliance-erasures"] });
       void qc.invalidateQueries({ queryKey: ["compliance-suppressions"] });
     },
     onError: (err) => {
-      setExecErr(err instanceof Error ? err.message : "Erasure execution blocked.");
+      setExecErr(err instanceof Error ? err.message : "Could not delete data yet.");
     },
   });
 
@@ -272,13 +307,13 @@ export default function ComplianceAdminPage() {
       }),
     onSuccess: () => {
       setSupErr(null);
-      setSupMsg("Identifier suppressed.");
+      setSupMsg("Contact blocked.");
       setSupIdentifier("");
       void qc.invalidateQueries({ queryKey: ["compliance-suppressions"] });
     },
     onError: (err) => {
       setSupMsg(null);
-      setSupErr(err instanceof Error ? err.message : "Failed to add suppression.");
+      setSupErr(err instanceof Error ? err.message : "Could not block contact.");
     },
   });
 
@@ -290,15 +325,15 @@ export default function ComplianceAdminPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1>Compliance & Connector Operations</h1>
+          <h1>Privacy & app sync</h1>
           <p className="mt-1 text-sm text-[var(--color-text-secondary)] max-w-[68ch]">
-            DPDP Act 2023 / Rules 2025 notices (22 scheduled languages), 90-day grievance queue, 48-hour erasure workflow, suppression tombstones, and connector staleness.
+            Manage privacy notices, customer requests, data deletes, blocked contacts, and app sync health.
           </p>
         </div>
         {!canSteward && (
           <div className="px-3.5 py-2 rounded-2xl bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning)] text-xs font-medium inline-flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-            <span>Read-only view (steward or admin role required for mutations)</span>
+            <span>View only. Ask an admin to make changes.</span>
           </div>
         )}
       </div>
@@ -306,41 +341,41 @@ export default function ComplianceAdminPage() {
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="glass-card p-4 space-y-1">
-          <div className="text-xs text-[var(--color-text-secondary)]">Stale Connectors</div>
+          <div className="text-xs text-[var(--color-text-secondary)]">Apps needing sync</div>
           <div className="text-2xl kpi-number">
             {connectorsQuery.isLoading ? "…" : staleConnectorCount}
           </div>
           <div className="text-xs font-mono text-[var(--color-text-muted)]">
-            {connectorsQuery.data?.length ?? 0} registered
+            {connectorsQuery.data?.length ?? 0} total
           </div>
         </div>
         <div className="glass-card p-4 space-y-1">
-          <div className="text-xs text-[var(--color-text-secondary)]">Open Grievances</div>
+          <div className="text-xs text-[var(--color-text-secondary)]">Open requests</div>
           <div className="text-2xl kpi-number">
             {grievancesQuery.isLoading ? "…" : openGrievanceCount}
           </div>
-          <div className="text-xs font-mono text-[var(--color-text-muted)]">90-day statutory SLA</div>
+          <div className="text-xs font-mono text-[var(--color-text-muted)]">90-day limit</div>
         </div>
         <div className="glass-card p-4 space-y-1">
-          <div className="text-xs text-[var(--color-text-secondary)]">Scheduled Erasures</div>
+          <div className="text-xs text-[var(--color-text-secondary)]">Planned deletes</div>
           <div className="text-2xl kpi-number">
             {erasuresQuery.isLoading ? "…" : pendingErasureCount}
           </div>
-          <div className="text-xs font-mono text-[var(--color-text-muted)]">48-hour notice wait</div>
+          <div className="text-xs font-mono text-[var(--color-text-muted)]">48-hour wait</div>
         </div>
       </div>
 
       <Tabs.Root defaultValue="connectors" className="space-y-4">
         <Tabs.List
-          aria-label="Compliance sections"
+          aria-label="Privacy sections"
           className="flex flex-wrap gap-2 p-1.5 rounded-2xl liquid-glass-track"
         >
           {[
-            { id: "connectors", label: "Connectors" },
+            { id: "connectors", label: "Apps" },
             { id: "notices", label: "Notices" },
-            { id: "grievances", label: "Grievances" },
-            { id: "erasure", label: "Erasure" },
-            { id: "suppressions", label: "Suppressions" },
+            { id: "grievances", label: "Requests" },
+            { id: "erasure", label: "Delete data" },
+            { id: "suppressions", label: "Blocked" },
           ].map((tab) => (
             <Tabs.Trigger
               key={tab.id}
@@ -358,12 +393,12 @@ export default function ComplianceAdminPage() {
             <SkeletonRows count={4} />
           ) : connectorsQuery.isError ? (
             <ErrorBanner
-              message={connectorsQuery.error instanceof Error ? connectorsQuery.error.message : "Failed to load connectors."}
+              message={connectorsQuery.error instanceof Error ? connectorsQuery.error.message : "Could not load apps."}
               onRetry={() => void connectorsQuery.refetch()}
             />
           ) : (connectorsQuery.data ?? []).length === 0 ? (
             <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-              No connectors configured yet. Trigger a connector sync from the worker queue to populate cursor health.
+              No apps are connected yet. Run a sync to see status here.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -385,13 +420,13 @@ export default function ComplianceAdminPage() {
                       ) : (
                         <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                       )}
-                      <span>{c.isStale ? "Stale" : "Healthy"}</span>
+                      <span>{c.isStale ? "Out of date" : "OK"}</span>
                     </span>
                   </div>
                   <dl className="grid grid-cols-2 gap-y-1 text-xs text-[var(--color-text-secondary)]">
                     <dt>Mode</dt>
                     <dd className="text-right font-mono text-[var(--color-text-primary)]">{c.mode}</dd>
-                    <dt>Threshold</dt>
+                    <dt>Warn after</dt>
                     <dd className="text-right font-mono tabular-nums">{c.staleAfterHours}h</dd>
                     <dt>Last sync</dt>
                     <dd className="text-right truncate">{formatDate(c.lastSyncedAt)}</dd>
@@ -417,13 +452,13 @@ export default function ComplianceAdminPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!noticeVersion.trim() || !noticeText.trim()) {
-                  setNoticeErr("Version and notice text are required.");
+                  setNoticeErr("Add a version and notice text.");
                   return;
                 }
                 registerNoticeMutation.mutate();
               }}
             >
-              <h2>Register DPDP Notice</h2>
+              <h2>Add privacy notice (DPDP)</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="notice-version" className="block text-xs font-medium text-[var(--color-text-secondary)]">
@@ -441,7 +476,7 @@ export default function ComplianceAdminPage() {
                 </div>
                 <div className="space-y-1">
                   <label htmlFor="notice-lang" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                    Language (Eighth Schedule)
+                    Language (22 Indian languages)
                   </label>
                   <select
                     id="notice-lang"
@@ -476,7 +511,7 @@ export default function ComplianceAdminPage() {
                   checked={noticeExempt}
                   onChange={(e) => setNoticeExempt(e.target.checked)}
                 />
-                <span>Section 3(c)(ii) publicly available data exemption</span>
+                <span>Public business info rule (Sec 3(c)(ii))</span>
               </label>
               <div aria-live="polite" className="text-xs">
                 {noticeErr && <p className="text-[var(--color-status-danger)]">{noticeErr}</p>}
@@ -487,7 +522,7 @@ export default function ComplianceAdminPage() {
                 disabled={registerNoticeMutation.isPending}
                 className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
               >
-                {registerNoticeMutation.isPending ? "Saving…" : "Register Notice"}
+                {registerNoticeMutation.isPending ? "Saving…" : "Save notice"}
               </button>
             </form>
           )}
@@ -496,12 +531,12 @@ export default function ComplianceAdminPage() {
             <SkeletonRows />
           ) : noticesQuery.isError ? (
             <ErrorBanner
-              message={noticesQuery.error instanceof Error ? noticesQuery.error.message : "Failed to load notices."}
+              message={noticesQuery.error instanceof Error ? noticesQuery.error.message : "Could not load notices."}
               onRetry={() => void noticesQuery.refetch()}
             />
           ) : (noticesQuery.data ?? []).length === 0 ? (
             <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-              No DPDP notices published for this tenant yet. Register an English or regional-language notice above.
+              No privacy notices added yet. Add one above.
             </div>
           ) : (
             <div className="glass-card overflow-x-auto">
@@ -510,9 +545,9 @@ export default function ComplianceAdminPage() {
                   <tr>
                     <th className="p-3 font-medium">Version</th>
                     <th className="p-3 font-medium">Language</th>
-                    <th className="p-3 font-medium">Sec 3(c)(ii)</th>
-                    <th className="p-3 font-medium">SHA-256</th>
-                    <th className="p-3 font-medium">Published</th>
+                    <th className="p-3 font-medium">Public rule</th>
+                    <th className="p-3 font-medium">Check code</th>
+                    <th className="p-3 font-medium">Added on</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-subtle)]">
@@ -540,17 +575,17 @@ export default function ComplianceAdminPage() {
             onSubmit={(e) => {
               e.preventDefault();
               if (!grvIdentifier.trim()) {
-                setGrvErr("Principal identifier is required.");
+                setGrvErr("Enter an email, phone, PAN, or ID.");
                 return;
               }
               submitGrievanceMutation.mutate();
             }}
           >
-            <h2>Submit Grievance Request</h2>
+            <h2>Add customer request</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
                 <label htmlFor="grv-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                  Principal Identifier (stored hashed)
+                  Email, phone, PAN, or ID (kept hidden)
                 </label>
                 <input
                   id="grv-id"
@@ -565,7 +600,7 @@ export default function ComplianceAdminPage() {
               </div>
               <div className="space-y-1">
                 <label htmlFor="grv-type" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                  Identifier Type
+                  Kind of info
                 </label>
                 <select
                   id="grv-type"
@@ -574,15 +609,15 @@ export default function ComplianceAdminPage() {
                   className="w-full min-h-[44px] px-3.5 glass-input text-sm"
                 >
                   {IDENTIFIER_TYPES.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
+                    <option key={t.value} value={t.value}>
+                      {t.label}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1">
                 <label htmlFor="grv-req" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                  Request Type
+                  Request type
                 </label>
                 <select
                   id="grv-req"
@@ -592,7 +627,7 @@ export default function ComplianceAdminPage() {
                 >
                   {(["grievance", "access", "correction", "erasure", "withdrawal"] as const).map((r) => (
                     <option key={r} value={r}>
-                      {r}
+                      {REQUEST_TYPE_LABELS[r]}
                     </option>
                   ))}
                 </select>
@@ -607,19 +642,19 @@ export default function ComplianceAdminPage() {
               disabled={submitGrievanceMutation.isPending}
               className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
             >
-              {submitGrievanceMutation.isPending ? "Submitting…" : "Submit Grievance"}
+              {submitGrievanceMutation.isPending ? "Sending…" : "Send request"}
             </button>
           </form>
 
           <div className="flex items-center justify-between gap-2">
-            <h2>Grievance Queue (90-Day SLA)</h2>
+            <h2>Open requests (90-day limit)</h2>
             <label className="inline-flex items-center gap-2 text-xs text-[var(--color-text-secondary)] cursor-pointer min-h-[44px]">
               <input
                 type="checkbox"
                 checked={overdueOnly}
                 onChange={(e) => setOverdueOnly(e.target.checked)}
               />
-              <span>Overdue only</span>
+              <span>Late only</span>
             </label>
           </div>
 
@@ -627,12 +662,12 @@ export default function ComplianceAdminPage() {
             <SkeletonRows />
           ) : grievancesQuery.isError ? (
             <ErrorBanner
-              message={grievancesQuery.error instanceof Error ? grievancesQuery.error.message : "Failed to load grievances."}
+              message={grievancesQuery.error instanceof Error ? grievancesQuery.error.message : "Could not load requests."}
               onRetry={() => void grievancesQuery.refetch()}
             />
           ) : (grievancesQuery.data ?? []).length === 0 ? (
             <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-              No grievance tickets match the current filter.
+              No requests match this filter.
             </div>
           ) : (
             <div className="glass-card overflow-x-auto">
@@ -640,9 +675,9 @@ export default function ComplianceAdminPage() {
                 <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
                   <tr>
                     <th className="p-3 font-medium">Type</th>
-                    <th className="p-3 font-medium">Principal Hash</th>
+                    <th className="p-3 font-medium">Hidden ID</th>
                     <th className="p-3 font-medium">Status</th>
-                    <th className="p-3 font-medium">SLA Remaining</th>
+                    <th className="p-3 font-medium">Days left</th>
                     <th className="p-3 font-medium">Action</th>
                   </tr>
                 </thead>
@@ -651,9 +686,9 @@ export default function ComplianceAdminPage() {
                     const remaining = daysUntil(g.dueAt);
                     return (
                       <tr key={g.grievanceId}>
-                        <td className="p-3 font-mono">{g.requestType}</td>
+                        <td className="p-3">{REQUEST_TYPE_LABELS[g.requestType] ?? g.requestType}</td>
                         <td className="p-3 font-mono">{g.principalHash.slice(0, 12)}…</td>
-                        <td className="p-3">{g.status}</td>
+                        <td className="p-3">{GRIEVANCE_STATUS_LABELS[g.status] ?? g.status}</td>
                         <td
                           className={`p-3 font-mono tabular-nums ${
                             g.status === "open" && remaining <= 10
@@ -671,7 +706,7 @@ export default function ComplianceAdminPage() {
                               onClick={() => resolveGrievanceMutation.mutate(g.grievanceId)}
                               className="min-h-[36px] px-3 glass-pill text-xs font-medium"
                             >
-                              Resolve
+                              Mark done
                             </button>
                           ) : (
                             <span className="text-[var(--color-text-muted)]">—</span>
@@ -694,17 +729,17 @@ export default function ComplianceAdminPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!eraIdentifier.trim()) {
-                  setEraErr("Principal identifier is required.");
+                  setEraErr("Enter an email, phone, PAN, or ID.");
                   return;
                 }
                 scheduleErasureMutation.mutate();
               }}
             >
-              <h2>Schedule Erasure (48-Hour Notice Window)</h2>
+              <h2>Plan data delete (48-hour wait)</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="era-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                    Principal Identifier
+                    Email, phone, PAN, or ID
                   </label>
                   <input
                     id="era-id"
@@ -713,13 +748,13 @@ export default function ComplianceAdminPage() {
                     spellCheck={false}
                     value={eraIdentifier}
                     onChange={(e) => setEraIdentifier(e.target.value)}
-                    placeholder="erase.me@company.in"
+                    placeholder="person@company.in"
                     className="w-full min-h-[44px] px-3.5 glass-input text-sm"
                   />
                 </div>
                 <div className="space-y-1">
                   <label htmlFor="era-type" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                    Identifier Type
+                    Kind of info
                   </label>
                   <select
                     id="era-type"
@@ -728,8 +763,8 @@ export default function ComplianceAdminPage() {
                     className="w-full min-h-[44px] px-3.5 glass-input text-sm"
                   >
                     {IDENTIFIER_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
+                      <option key={t.value} value={t.value}>
+                        {t.label}
                       </option>
                     ))}
                   </select>
@@ -744,7 +779,7 @@ export default function ComplianceAdminPage() {
                 disabled={scheduleErasureMutation.isPending}
                 className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
               >
-                {scheduleErasureMutation.isPending ? "Scheduling…" : "Schedule Erasure"}
+                {scheduleErasureMutation.isPending ? "Saving…" : "Plan delete"}
               </button>
             </form>
           )}
@@ -753,22 +788,22 @@ export default function ComplianceAdminPage() {
             <SkeletonRows />
           ) : erasuresQuery.isError ? (
             <ErrorBanner
-              message={erasuresQuery.error instanceof Error ? erasuresQuery.error.message : "Failed to load erasure jobs."}
+              message={erasuresQuery.error instanceof Error ? erasuresQuery.error.message : "Could not load delete list."}
               onRetry={() => void erasuresQuery.refetch()}
             />
           ) : (erasuresQuery.data ?? []).length === 0 ? (
             <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-              No erasure jobs scheduled.
+              No deletes planned.
             </div>
           ) : (
             <div className="glass-card overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
                   <tr>
-                    <th className="p-3 font-medium">Principal Hash</th>
+                    <th className="p-3 font-medium">Hidden ID</th>
                     <th className="p-3 font-medium">Type</th>
                     <th className="p-3 font-medium">Status</th>
-                    <th className="p-3 font-medium">Executable After</th>
+                    <th className="p-3 font-medium">Ready after</th>
                     <th className="p-3 font-medium">Action</th>
                   </tr>
                 </thead>
@@ -778,8 +813,8 @@ export default function ComplianceAdminPage() {
                     return (
                       <tr key={j.erasureJobId}>
                         <td className="p-3 font-mono">{j.principalHash.slice(0, 12)}…</td>
-                        <td className="p-3 font-mono">{j.identifierType}</td>
-                        <td className="p-3">{j.status}</td>
+                        <td className="p-3">{IDENTIFIER_TYPE_LABELS[j.identifierType] ?? j.identifierType}</td>
+                        <td className="p-3">{ERASURE_STATUS_LABELS[j.status] ?? j.status}</td>
                         <td className="p-3">{formatDate(j.executeAfter)}</td>
                         <td className="p-3">
                           {canSteward && j.status === "scheduled_notice" ? (
@@ -793,7 +828,7 @@ export default function ComplianceAdminPage() {
                               className="min-h-[36px] px-3 glass-pill text-xs font-medium inline-flex items-center gap-1.5 text-[var(--color-status-danger)]"
                             >
                               <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                              <span>{ready ? "Execute" : "Pending Wait"}</span>
+                              <span>{ready ? "Delete now" : "Waiting"}</span>
                             </button>
                           ) : (
                             <span className="text-[var(--color-text-muted)]">—</span>
@@ -816,17 +851,17 @@ export default function ComplianceAdminPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!supIdentifier.trim()) {
-                  setSupErr("Identifier is required.");
+                  setSupErr("Enter an email, phone, PAN, or ID.");
                   return;
                 }
                 createSuppressionMutation.mutate();
               }}
             >
-              <h2>Add Suppression Entry</h2>
+              <h2>Block a contact</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="space-y-1">
                   <label htmlFor="sup-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                    Identifier
+                    Email, phone, PAN, or ID
                   </label>
                   <input
                     id="sup-id"
@@ -850,8 +885,8 @@ export default function ComplianceAdminPage() {
                     className="w-full min-h-[44px] px-3.5 glass-input text-sm"
                   >
                     {IDENTIFIER_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
+                      <option key={t.value} value={t.value}>
+                        {t.label}
                       </option>
                     ))}
                   </select>
@@ -867,8 +902,8 @@ export default function ComplianceAdminPage() {
                     className="w-full min-h-[44px] px-3.5 glass-input text-sm"
                   >
                     {SUPPRESSION_CHANNELS.map((ch) => (
-                      <option key={ch} value={ch}>
-                        {ch}
+                      <option key={ch.value} value={ch.value}>
+                        {ch.label}
                       </option>
                     ))}
                   </select>
@@ -895,7 +930,7 @@ export default function ComplianceAdminPage() {
                 disabled={createSuppressionMutation.isPending}
                 className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
               >
-                {createSuppressionMutation.isPending ? "Adding…" : "Add Suppression"}
+                {createSuppressionMutation.isPending ? "Blocking…" : "Block contact"}
               </button>
             </form>
           )}
@@ -904,29 +939,29 @@ export default function ComplianceAdminPage() {
             <SkeletonRows />
           ) : suppressionsQuery.isError ? (
             <ErrorBanner
-              message={suppressionsQuery.error instanceof Error ? suppressionsQuery.error.message : "Failed to load suppressions."}
+              message={suppressionsQuery.error instanceof Error ? suppressionsQuery.error.message : "Could not load blocked contacts."}
               onRetry={() => void suppressionsQuery.refetch()}
             />
           ) : (suppressionsQuery.data ?? []).length === 0 ? (
             <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-              No suppressed identifiers recorded.
+              No blocked contacts yet.
             </div>
           ) : (
             <div className="glass-card overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
                   <tr>
-                    <th className="p-3 font-medium">Identifier Hash</th>
+                    <th className="p-3 font-medium">Hidden ID</th>
                     <th className="p-3 font-medium">Channel</th>
                     <th className="p-3 font-medium">Source</th>
-                    <th className="p-3 font-medium">Suppressed At</th>
+                    <th className="p-3 font-medium">Blocked on</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-subtle)]">
                   {(suppressionsQuery.data ?? []).map((s) => (
                     <tr key={s.suppressionId}>
                       <td className="p-3 font-mono">{s.identifierHash.slice(0, 12)}…</td>
-                      <td className="p-3 font-mono">{s.channel}</td>
+                      <td className="p-3">{CHANNEL_LABELS[s.channel] ?? s.channel}</td>
                       <td className="p-3">{s.source}</td>
                       <td className="p-3">{formatDate(s.suppressedAt)}</td>
                     </tr>
@@ -944,11 +979,11 @@ export default function ComplianceAdminPage() {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-[var(--color-canvas-bg)]/75 backdrop-blur-sm" />
           <Dialog.Content className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-md glass-card p-5 space-y-4">
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--color-border-subtle)]">
-              <Dialog.Title className="text-sm font-medium">Confirm Permanent Erasure</Dialog.Title>
+              <Dialog.Title className="text-sm font-medium">Delete data for good?</Dialog.Title>
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  aria-label="Cancel erasure"
+                  aria-label="Close"
                   className="w-9 h-9 rounded-full glass-pill inline-flex items-center justify-center"
                 >
                   <X className="w-4 h-4" strokeWidth={1.5} />
@@ -956,14 +991,14 @@ export default function ComplianceAdminPage() {
               </Dialog.Close>
             </div>
             <Dialog.Description className="text-xs text-[var(--color-text-secondary)]">
-              Re-enter the exact principal identifier to verify hash match. This pseudonymizes matching contacts, strips stakeholder PII from projections, and inserts a suppression tombstone.
+              Type the exact email, phone, PAN, or ID again to be sure. This removes personal details from contacts and blocks future messages.
             </Dialog.Description>
             <form
               className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!execTarget || !execIdentifier.trim()) {
-                  setExecErr("Principal identifier is required to confirm.");
+                  setExecErr("Type the exact value to confirm.");
                   return;
                 }
                 executeErasureMutation.mutate({
@@ -973,7 +1008,7 @@ export default function ComplianceAdminPage() {
               }}
             >
               <label htmlFor="confirm-erasure-id" className="block text-xs font-medium text-[var(--color-text-secondary)]">
-                Principal Identifier ({execTarget?.identifierType})
+                Type again ({execTarget ? IDENTIFIER_TYPE_LABELS[execTarget.identifierType] ?? execTarget.identifierType : ""})
               </label>
               <input
                 id="confirm-erasure-id"
@@ -1003,7 +1038,7 @@ export default function ComplianceAdminPage() {
                   disabled={executeErasureMutation.isPending}
                   className="min-h-[40px] px-4 rounded-full bg-[var(--color-status-danger-bg)] border border-[var(--color-status-danger)]/50 text-[var(--color-status-danger)] text-xs font-medium"
                 >
-                  {executeErasureMutation.isPending ? "Executing…" : "Confirm Erasure"}
+                  {executeErasureMutation.isPending ? "Deleting…" : "Yes, delete data"}
                 </button>
               </div>
             </form>

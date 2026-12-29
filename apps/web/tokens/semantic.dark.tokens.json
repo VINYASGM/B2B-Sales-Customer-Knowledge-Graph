@@ -2,27 +2,45 @@
   "color": {
     "$type": "color",
     "surface": {
-      "canvas": { "$value": "{color.neutral.950}", "$description": "Primary dark page background" },
+      "canvas": { "$value": "{color.neutral.950}", "$description": "Primary dark deep-indigo page background" },
       "raised": { "$value": "{color.neutral.850}", "$description": "Dark card and drawer background" },
-      "subtle": { "$value": "{color.neutral.800}", "$description": "Dark muted chip and table header surface" }
+      "subtle": { "$value": "{color.neutral.800}", "$description": "Dark elevated pill and table header surface" }
     },
     "text": {
-      "primary": { "$value": "{color.neutral.50}", "$description": "Primary readable dark mode ink" },
-      "secondary": { "$value": "{color.neutral.200}", "$description": "Secondary dark mode ink (APCA Lc 75+)" },
-      "onAction": { "$value": "{color.neutral.950}", "$description": "Dark ink on bright primary button" }
+      "primary": { "$value": "{color.neutral.lightInk}", "$description": "Primary readable dark mode ink" },
+      "secondary": { "$value": "{color.neutral.lightInkSec}", "$description": "Secondary dark mode ink" },
+      "muted": { "$value": "{color.neutral.lightInkMuted}", "$description": "Muted metadata ink (WCAG AA)" },
+      "onAction": { "$value": "{color.neutral.950}", "$description": "Dark ink on bright primary violet CTA" }
     },
     "border": {
-      "subtle": { "$value": "{color.neutral.800}", "$description": "Dark hairline dividers" },
-      "strong": { "$value": "{color.neutral.400}", "$description": "Dark interactive control borders" }
+      "subtle": { "$value": "{color.neutral.700}", "$description": "Dark frosted hairline divider" }
     },
     "action": {
-      "primary": { "$value": "{color.cobalt.400}", "$description": "Primary interactive button in dark mode" }
+      "primary": { "$value": "{color.violet.400}", "$description": "Primary interactive violet button in dark mode" }
     },
     "status": {
-      "observed": { "$value": "{color.emerald.300}", "$description": "Observed Fact dark ink" },
-      "inference": { "$value": "{color.indigo.300}", "$description": "AI Inference dark ink" },
+      "observed": { "$value": "{color.mint.400}", "$description": "Observed Fact dark ink" },
+      "inference": { "$value": "{color.cyan.300}", "$description": "AI Inference dark ink" },
       "warning": { "$value": "{color.amber.300}", "$description": "Contested/stale warning dark ink" },
-      "danger": { "$value": "{color.crimson.300}", "$description": "Active Fire and suppression dark ink" }
+      "danger": { "$value": "{color.rose.300}", "$description": "Active Fire and suppression dark ink" }
+    },
+    "heatmap": {
+      "veryLowBg": { "$value": "{color.heatDark.0Bg}", "$description": "Confidence <60% cell fill" },
+      "veryLowBorder": { "$value": "{color.heatDark.0Bd}" },
+      "lowBg": { "$value": "{color.heatDark.1Bg}", "$description": "Confidence 60-74% cell fill" },
+      "lowBorder": { "$value": "{color.heatDark.1Bd}" },
+      "moderateBg": { "$value": "{color.heatDark.2Bg}", "$description": "Confidence 75-84% cell fill" },
+      "moderateBorder": { "$value": "{color.heatDark.2Bd}" },
+      "highBg": { "$value": "{color.heatDark.3Bg}", "$description": "Confidence 85-94% cell fill" },
+      "highBorder": { "$value": "{color.heatDark.3Bd}" },
+      "verifiedBg": { "$value": "{color.heatDark.4Bg}", "$description": "Confidence 95-100% cell fill" },
+      "verifiedBorder": { "$value": "{color.heatDark.4Bd}" },
+      "conflictInk": { "$value": "{color.heatDark.conflictInk}" },
+      "conflictBg": { "$value": "{color.heatDark.conflictBg}" },
+      "conflictBorder": { "$value": "{color.heatDark.conflictBd}" },
+      "fireInk": { "$value": "{color.heatDark.fireInk}" },
+      "fireBg": { "$value": "{color.heatDark.fireBg}" },
+      "fireBorder": { "$value": "{color.heatDark.fireBd}" }
     }
   }
 }

@@ -1,10 +1,11 @@
 """SCIM 2.0 provisioning router (/scim/v2/Users, /scim/v2/Groups) requiring ckg:admin scope."""
 from __future__ import annotations
 
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+
 from app.core.scim import SCIMGroupPayload, SCIMGroupRecord, SCIMUserPayload, SCIMUserRecord
 from app.graph.contracts import AuthContext
 from app.routers import record_audit_event, require_rest_auth
-from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 router = APIRouter(prefix="/scim/v2", tags=["scim"])
 

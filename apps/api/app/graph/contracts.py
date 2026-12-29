@@ -46,6 +46,9 @@ class ProvenanceConflict(CamelModel):
     excerpt: str
 
 
+DiffState = Literal["unchanged", "added", "modified", "superseded", "disputed"]
+
+
 class ProvenanceRecord(CamelModel):
     id: str
     epistemic: EpistemicKind
@@ -56,9 +59,11 @@ class ProvenanceRecord(CamelModel):
     valid_from: str
     valid_until: str | None = None
     ingested_at: str
+    invalidated_at: str | None = None
     excerpt: str
     confidence: float = Field(ge=0.0, le=1.0)
     conflict_with: ProvenanceConflict | None = None
+    source_doc_id: str | None = None
 
 
 class ClaimItem(CamelModel):
@@ -70,6 +75,11 @@ class ClaimItem(CamelModel):
     stale_over_90d: bool = False
     last_verified_at: str
     provenance_id: str
+    valid_from: str | None = None
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    diff_state: DiffState = "unchanged"
 
 
 class Stakeholder(CamelModel):
@@ -86,21 +96,52 @@ class Stakeholder(CamelModel):
     consent_tag: str
     provenance_id: str
     is_minor_or_b2c_student: bool = False
+    is_champion: bool = False
+    is_blocker: bool = False
+    job_changed: bool = False
+    valid_from: str | None = None
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    diff_state: DiffState = "unchanged"
 
 
 class GraphNodeData(CamelModel):
     id: str
     label: str
-    tier: HierarchyTier
+    tier: HierarchyTier | Literal["PERSON"]
+    entity_kind: Literal["company", "person"] = "company"
     statutory_id: str | None = None
     state_code: str | None = None
     hop: Literal[0, 1, 2]
     relationship: str
+    account_id: str | None = None
+    role: str | None = None
+    department: str | None = None
+    email: str | None = None
+    is_champion: bool = False
+    is_blocker: bool = False
+    job_changed: bool = False
+    stale_over_90d: bool = False
+    suppressed: bool = False
     contested: bool = False
     active_fire: bool = False
     provenance_id: str
+    direct_claim_ids: list[str] = Field(default_factory=list)
+    inherited_provenance_ids: list[str] = Field(default_factory=list)
+    valid_from: str | None = None
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    diff_state: DiffState = "unchanged"
     tenant_id: str | None = None
     territory: str | None = None
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    epistemic: EpistemicKind | None = None
+    has_conflict: bool = False
+    commercial_group: str | None = None
+    connector: str | None = None
+    source_label: str | None = None
 
 
 class GraphEdgeData(CamelModel):
@@ -109,6 +150,14 @@ class GraphEdgeData(CamelModel):
     target: str
     label: str
     epistemic: EpistemicKind
+    relationship_kind: str | None = None
+    provenance_id: str | None = None
+    confidence: float = Field(default=0.95, ge=0.0, le=1.0)
+    valid_from: str | None = None
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    diff_state: DiffState = "unchanged"
 
 
 class TimelineEvent(CamelModel):
@@ -119,6 +168,191 @@ class TimelineEvent(CamelModel):
     summary: str
     epistemic: EpistemicKind
     provenance_id: str
+    valid_from: str | None = None
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    diff_state: DiffState = "unchanged"
+
+
+class InvoiceRecord(CamelModel):
+    id: str
+    number: str
+    amount_inr_lakhs: float = Field(ge=0.0)
+    status: Literal["paid", "open", "overdue", "disputed"]
+    issued_at: str
+    due_at: str
+    gstin: str | None = None
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class ContractRecord(CamelModel):
+    id: str
+    title: str
+    value_inr_lakhs: float = Field(ge=0.0)
+    status: Literal["active", "renewal_due", "expired", "superseded"]
+    start_date: str
+    end_date: str
+    payment_terms: str
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class DealRecord(CamelModel):
+    id: str
+    title: str
+    stage: Literal["discovery", "qualification", "proposal", "negotiation", "closed_won", "closed_lost"]
+    amount_inr_lakhs: float = Field(ge=0.0)
+    expected_close: str
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class SupportTicketRecord(CamelModel):
+    id: str
+    ticket_ref: str
+    severity: Literal["P1", "P2", "P3"]
+    status: Literal["open", "mitigated", "resolved"]
+    summary: str
+    opened_at: str
+    resolved_at: str | None = None
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class BomItemRecord(CamelModel):
+    id: str
+    part_number: str
+    description: str
+    quantity: int = Field(ge=1)
+    lifecycle_status: Literal["ACTIVE", "NRND", "EOL"]
+    replacement_part: str | None = None
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class TenderRecord(CamelModel):
+    id: str
+    reference_id: str
+    portal: str
+    title: str
+    value_inr_lakhs: float = Field(ge=0.0)
+    status: Literal["active", "awarded", "closed"]
+    published_at: str
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class CommunicationRecord(CamelModel):
+    id: str
+    channel: Literal["email", "call", "meeting", "whatsapp"]
+    direction: Literal["inbound", "outbound"]
+    subject: str
+    excerpt: str
+    contact_id: str | None = None
+    occurred_at: str
+    valid_from: str
+    valid_until: str | None = None
+    ingested_at: str | None = None
+    invalidated_at: str | None = None
+    provenance_id: str
+    epistemic: EpistemicKind = EpistemicKind.OBSERVED_FACT
+
+
+class SourceDocumentRecord(CamelModel):
+    doc_id: str
+    episode_id: str | None = None
+    source_system: str
+    title: str
+    mime_type: str = "text/plain"
+    body_text: str
+    payload_hash: str
+    valid_from: str
+    ingested_at: str
+
+
+EvidenceReviewAction = Literal["verified", "conflict_resolved", "disputed"]
+
+
+class EvidenceReviewRecord(CamelModel):
+    review_id: str
+    account_id: str
+    provenance_id: str
+    action: EvidenceReviewAction
+    winning_source: str | None = None
+    note: str | None = None
+    actor_id: str
+    created_at: str
+
+
+class EvidenceInspectorBundle(CamelModel):
+    account_id: str
+    subject_kind: Literal["node", "edge", "claim", "stakeholder", "timeline", "record", "account"]
+    subject_id: str
+    subject_label: str
+    direct_claims: list[ClaimItem] = Field(default_factory=list)
+    inherited_claims: list[ClaimItem] = Field(default_factory=list)
+    inherited_from_label: str | None = None
+    inherited_from_node_id: str | None = None
+    sources: list[ProvenanceRecord] = Field(default_factory=list)
+    conflicts: list[ProvenanceRecord] = Field(default_factory=list)
+    source_document: SourceDocumentRecord | None = None
+    reviews: list[EvidenceReviewRecord] = Field(default_factory=list)
+
+
+class BiTemporalDiffSummary(CamelModel):
+    added: int = 0
+    modified: int = 0
+    superseded: int = 0
+    disputed: int = 0
+    unchanged: int = 0
+
+
+class TimelineMilestone(CamelModel):
+    id: str
+    date: str
+    label: str
+    category: Literal["Commercial", "Support", "Statutory", "Stewardship"]
+    account_id: str
+    ingested_at: str | None = None
+
+
+class GlobalGraphResponse(CamelModel):
+    nodes: list[GraphNodeData] = Field(default_factory=list)
+    edges: list[GraphEdgeData] = Field(default_factory=list)
+    milestones: list[TimelineMilestone] = Field(default_factory=list)
+    diff_summary: BiTemporalDiffSummary = Field(default_factory=BiTemporalDiffSummary)
+    as_of: str | None = None
+    system_as_of: str | None = None
+    compare_as_of: str | None = None
+    total_conglomerates: int = 0
+    total_company_nodes: int = 0
+    total_person_nodes: int = 0
 
 
 class HierarchyInfo(CamelModel):
@@ -176,6 +410,16 @@ class AccountRecord(CamelModel):
     timeline: list[TimelineEvent] = Field(default_factory=list)
     provenance: dict[str, ProvenanceRecord] = Field(default_factory=dict)
     draft_outreach: DraftOutreach
+    invoices: list[InvoiceRecord] = Field(default_factory=list)
+    contracts: list[ContractRecord] = Field(default_factory=list)
+    deals: list[DealRecord] = Field(default_factory=list)
+    tickets: list[SupportTicketRecord] = Field(default_factory=list)
+    bom_items: list[BomItemRecord] = Field(default_factory=list)
+    tenders: list[TenderRecord] = Field(default_factory=list)
+    communications: list[CommunicationRecord] = Field(default_factory=list)
+    source_documents: dict[str, SourceDocumentRecord] = Field(default_factory=dict)
+    diff_summary: BiTemporalDiffSummary | None = None
+    milestones: list[TimelineMilestone] = Field(default_factory=list)
 
 
 class BiTemporalAssertion(CamelModel):
@@ -330,6 +574,48 @@ class GraphRepository(Protocol):
     def resolve_flag(self, flag_id: str, auth: AuthContext) -> FlaggedIssue | None: ...
     def approve_draft(self, draft_id: str, auth: AuthContext) -> bool: ...
     def semantic_search(self, query: str, auth: AuthContext, *, limit: int = 10) -> list[SemanticSearchHit]: ...
+    def query_global_graph(
+        self,
+        auth: AuthContext,
+        *,
+        as_of: str | None = None,
+        system_as_of: str | None = None,
+        compare_as_of: str | None = None,
+        conglomerate: str | None = None,
+        territory: str | None = None,
+        entity_kind: Literal["all", "company", "person"] = "all",
+        epistemic: EpistemicKind | None = None,
+        only_conflicts: bool = False,
+        only_fires: bool = False,
+    ) -> GlobalGraphResponse: ...
+    def get_account_at_time(
+        self,
+        account_id: str,
+        auth: AuthContext,
+        *,
+        as_of: str | None = None,
+        system_as_of: str | None = None,
+    ) -> AccountRecord | None: ...
+    def get_evidence_bundle(
+        self,
+        account_id: str,
+        auth: AuthContext,
+        *,
+        node_id: str | None = None,
+        edge_id: str | None = None,
+        provenance_id: str | None = None,
+    ) -> EvidenceInspectorBundle | None: ...
+    def review_evidence(
+        self,
+        account_id: str,
+        provenance_id: str,
+        action: EvidenceReviewAction,
+        auth: AuthContext,
+        *,
+        winning_source: str | None = None,
+        note: str | None = None,
+    ) -> EvidenceReviewRecord: ...
+    def save_source_document(self, doc: SourceDocumentRecord, auth: AuthContext) -> SourceDocumentRecord: ...
 
 
 def apply_match_decision_to_account(

@@ -3,6 +3,7 @@
 import React from "react";
 import { AlertTriangle, CheckCircle2, GitMerge, GitPullRequest, RotateCcw, ShieldCheck } from "lucide-react";
 import { useAppStore } from "@/components/AppStoreProvider";
+import { WriteBackPlansPanel } from "@/components/WriteBackPlansPanel";
 
 export default function StewardshipWorkbenchPage() {
   const {
@@ -18,18 +19,18 @@ export default function StewardshipWorkbenchPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-white">RevOps Stewardship Workbench</h1>
-        <p className="mt-1 text-sm text-white/80 max-w-[68ch]">
-          Reversible entity merge/split adjudication, Flag-and-Log resolution queue, continuous Data-Health gauges, and audit history.
+        <h1 className="text-[var(--color-text-primary)]">Fix data</h1>
+        <p className="mt-1 text-sm text-[var(--color-text-secondary)] max-w-[68ch]">
+          Review possible duplicates, fix reported issues, check data health, and see past changes. You can undo any merge.
         </p>
       </div>
 
       {/* 5 Data-Health Gauges */}
       <section aria-labelledby="health-gauges-heading" className="space-y-3">
-        <h2 id="health-gauges-heading">5 Continuous Data-Health Gauges</h2>
+        <h2 id="health-gauges-heading">Data health</h2>
         {healthGauges.length === 0 ? (
           <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-            Loading live Data-Health metrics…
+            Loading data health…
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -44,7 +45,7 @@ export default function StewardshipWorkbenchPage() {
                       : "text-[var(--color-status-warning)]"
                   }`}
                 >
-                  Target {g.target}
+                  Goal {g.target}
                 </div>
               </div>
             ))}
@@ -54,10 +55,10 @@ export default function StewardshipWorkbenchPage() {
 
       {/* Possible Match Merge/Split Workbench */}
       <section aria-labelledby="matches-heading" className="space-y-3">
-        <h2 id="matches-heading">Possible Match Queue (Reversible Merge / Split)</h2>
+        <h2 id="matches-heading">Possible duplicates</h2>
         {matches.length === 0 ? (
           <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-            No possible match candidates queued.
+            No possible duplicates to check.
           </div>
         ) : (
           <div className="space-y-4">
@@ -66,7 +67,7 @@ export default function StewardshipWorkbenchPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="glass-pill text-xs font-mono px-2.5 py-0.5">
-                      Splink Score {(m.confidence * 100).toFixed(0)}%
+                      Match score {(m.confidence * 100).toFixed(0)}%
                     </span>
                     <span className="text-xs text-[var(--color-text-secondary)]">{m.reason}</span>
                   </div>
@@ -74,7 +75,7 @@ export default function StewardshipWorkbenchPage() {
                     <div className="flex items-center gap-2">
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-status-observed-bg)] text-[var(--color-status-observed)]">
                         <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        <span>{m.status === "merged" ? "Merged (Reversible)" : "Split & Rollup Invalidated"}</span>
+                        <span>{m.status === "merged" ? "Combined (can undo)" : "Kept separate"}</span>
                       </span>
                       <button
                         type="button"
@@ -82,7 +83,7 @@ export default function StewardshipWorkbenchPage() {
                         className="min-h-[36px] px-3.5 glass-pill inline-flex items-center gap-1.5 text-xs font-medium hover:bg-[var(--color-surface-raised)]"
                       >
                         <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        <span>Rollback</span>
+                        <span>Undo</span>
                       </button>
                     </div>
                   )}
@@ -97,8 +98,8 @@ export default function StewardshipWorkbenchPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   {[
-                    { side: "Left (Survivorship Winner)", data: m.left },
-                    { side: "Right (Candidate Record)", data: m.right },
+                    { side: "Main record to keep", data: m.left },
+                    { side: "Other record", data: m.right },
                   ].map((col) => (
                     <div
                       key={col.side}
@@ -126,7 +127,7 @@ export default function StewardshipWorkbenchPage() {
                       className="min-h-[44px] px-5 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-xs font-medium hover:opacity-90"
                     >
                       <GitMerge className="w-4 h-4" strokeWidth={1.5} />
-                      <span>Approve Merge</span>
+                      <span>Combine records</span>
                     </button>
                     <button
                       type="button"
@@ -134,7 +135,7 @@ export default function StewardshipWorkbenchPage() {
                       className="min-h-[44px] px-5 glass-pill inline-flex items-center gap-1.5 text-xs font-medium hover:bg-[var(--color-surface-raised)]"
                     >
                       <GitPullRequest className="w-4 h-4" strokeWidth={1.5} />
-                      <span>Split & Invalidate Rollup</span>
+                      <span>Keep separate</span>
                     </button>
                   </div>
                 )}
@@ -146,10 +147,10 @@ export default function StewardshipWorkbenchPage() {
 
       {/* Flag-and-Log Queue */}
       <section aria-labelledby="flags-heading" className="space-y-3">
-        <h2 id="flags-heading">Frontline Flag-and-Log Queue</h2>
+        <h2 id="flags-heading">Reported issues</h2>
         {flags.length === 0 ? (
           <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-            No conflicts or flagged issues open.
+            No open issues right now.
           </div>
         ) : (
           <div className="glass-card divide-y divide-[var(--color-border-subtle)] overflow-hidden">
@@ -162,7 +163,7 @@ export default function StewardshipWorkbenchPage() {
                   </div>
                   <p className="text-sm text-[var(--color-text-secondary)]">{f.note}</p>
                   <div className="text-xs font-mono text-[var(--color-text-secondary)]">
-                    Reported by {f.reportedBy} on {f.reportedAt}
+                    Reported by {f.reportedBy} · {f.reportedAt}
                   </div>
                 </div>
                 {f.status === "open" ? (
@@ -172,11 +173,11 @@ export default function StewardshipWorkbenchPage() {
                     className="min-h-[44px] px-4 glass-pill inline-flex items-center gap-1.5 text-xs font-medium hover:bg-[var(--color-surface-raised)] shrink-0"
                   >
                     <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
-                    <span>Mark Resolved</span>
+                    <span>Mark done</span>
                   </button>
                 ) : (
                   <span className="text-xs font-medium text-[var(--color-status-observed)] shrink-0">
-                    Resolved
+                    Done
                   </span>
                 )}
               </div>
@@ -186,22 +187,24 @@ export default function StewardshipWorkbenchPage() {
       </section>
 
       {/* Audit History */}
+      <WriteBackPlansPanel />
+
       <section aria-labelledby="audit-heading" className="space-y-3">
-        <h2 id="audit-heading">Audit History</h2>
+        <h2 id="audit-heading">Change history</h2>
         {auditEvents.length === 0 ? (
           <div className="glass-card p-6 text-sm text-[var(--color-text-secondary)]">
-            No audit events recorded in this session yet. Actions like ingestion, merge, rollback, and flag resolution appear here.
+            No changes yet. Imports, merges, undos, and fixed issues show up here.
           </div>
         ) : (
           <div className="glass-card overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead className="bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-subtle)]">
                 <tr>
-                  <th scope="col" className="px-4 py-2.5 font-medium">Timestamp</th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">When</th>
                   <th scope="col" className="px-4 py-2.5 font-medium">Action</th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">Resource</th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">Actor</th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">Outcome</th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">Item</th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">By</th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">Result</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--color-border-subtle)]">

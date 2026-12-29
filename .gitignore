@@ -23,6 +23,11 @@ graphify-out/
 out/
 dist/
 build/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.tsbuildinfo
+apps/web/next-env.d.ts
 
 # Temporary / Scratch Tests & Coverage
 tests/temp/

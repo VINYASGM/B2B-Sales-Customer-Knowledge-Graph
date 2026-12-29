@@ -8,6 +8,8 @@ export type HierarchyTier =
   | "TAX_UNIT"
   | "SITE_OR_LAB";
 
+export type DiffState = "unchanged" | "added" | "modified" | "superseded" | "disputed";
+
 export interface ProvenanceRecord {
   id: string;
   epistemic: EpistemicKind;
@@ -18,8 +20,10 @@ export interface ProvenanceRecord {
   validFrom: string;
   validUntil: string | null;
   ingestedAt: string;
+  invalidatedAt?: string | null;
   excerpt: string;
   confidence: number;
+  sourceDocId?: string | null;
   conflictWith?: {
     sourceLabel: string;
     value: string;
@@ -37,6 +41,11 @@ export interface ClaimItem {
   staleOver90d: boolean;
   lastVerifiedAt: string;
   provenanceId: string;
+  validFrom?: string | null;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  diffState?: DiffState;
 }
 
 export interface Stakeholder {
@@ -52,19 +61,141 @@ export interface Stakeholder {
   suppressionReason?: string;
   consentTag: string;
   provenanceId: string;
+  isMinorOrB2cStudent?: boolean;
+  isChampion?: boolean;
+  isBlocker?: boolean;
+  jobChanged?: boolean;
+  validFrom?: string | null;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  diffState?: DiffState;
 }
 
 export interface GraphNodeData {
   id: string;
   label: string;
-  tier: HierarchyTier;
+  tier: HierarchyTier | "PERSON";
+  entityKind?: "company" | "person";
   statutoryId?: string;
   stateCode?: string;
   hop: 0 | 1 | 2;
   relationship: string;
+  accountId?: string | null;
+  role?: string | null;
+  department?: string | null;
+  email?: string | null;
+  isChampion?: boolean;
+  isBlocker?: boolean;
+  jobChanged?: boolean;
+  staleOver90d?: boolean;
+  suppressed?: boolean;
   contested?: boolean;
   activeFire?: boolean;
   provenanceId: string;
+  directClaimIds?: string[];
+  inheritedProvenanceIds?: string[];
+  validFrom?: string | null;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  diffState?: DiffState;
+  tenantId?: string | null;
+  territory?: string | null;
+  confidence?: number | null;
+  epistemic?: EpistemicKind | null;
+  hasConflict?: boolean;
+  commercialGroup?: string | null;
+  connector?: string | null;
+  sourceLabel?: string | null;
+}
+
+export type ConfidenceBucket =
+  | "fire"
+  | "conflict"
+  | "not_checked"
+  | "none_found"
+  | "very_low"
+  | "low"
+  | "moderate"
+  | "high"
+  | "verified";
+
+export type ConfidenceFilterBucket =
+  | "all"
+  | "low"
+  | "moderate"
+  | "high"
+  | "verified"
+  | "conflict"
+  | "fire"
+  | "stale"
+  | "ai";
+
+export type HeatmapAxis = "dimensions" | "connectors" | "tiers";
+
+export interface ConfidenceSummary {
+  totalScored: number;
+  avgConfidence: number;
+  veryLowCount: number;
+  lowCount: number;
+  moderateCount: number;
+  highCount: number;
+  verifiedCount: number;
+  conflictCount: number;
+  fireCount: number;
+  staleCount: number;
+  aiInferenceCount: number;
+}
+
+export interface HeatmapColumn {
+  id: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export interface HeatmapCell {
+  key: string;
+  rowId: string;
+  colId: string;
+  label: string;
+  score: number | null;
+  bucket: ConfidenceBucket;
+  coverageState: CheckCoverageState;
+  itemCount: number;
+  aiCount: number;
+  staleCount: number;
+  conflictCount: number;
+  fireCount: number;
+  delta?: number | null;
+  accountId?: string;
+  targetNodeIds: string[];
+  primaryProvenanceId?: string;
+  connector?: string;
+}
+
+export interface HeatmapRow {
+  id: string;
+  label: string;
+  subLabel?: string;
+  accountId?: string;
+  commercialGroup?: string;
+  arrInrLakhs?: number;
+  overallScore: number | null;
+  overallBucket: ConfidenceBucket;
+  conflictCount: number;
+  fireCount: number;
+  staleCount: number;
+  aiCount: number;
+  cells: Record<string, HeatmapCell>;
+  children?: HeatmapRow[];
+}
+
+export interface HeatmapModel {
+  axis: HeatmapAxis;
+  columns: HeatmapColumn[];
+  rows: HeatmapRow[];
 }
 
 export interface GraphEdgeData {
@@ -73,6 +204,14 @@ export interface GraphEdgeData {
   target: string;
   label: string;
   epistemic: EpistemicKind;
+  relationshipKind?: string | null;
+  provenanceId?: string | null;
+  confidence?: number;
+  validFrom?: string | null;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  diffState?: DiffState;
 }
 
 export interface TimelineEvent {
@@ -83,6 +222,190 @@ export interface TimelineEvent {
   summary: string;
   epistemic: EpistemicKind;
   provenanceId: string;
+  validFrom?: string | null;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  diffState?: DiffState;
+}
+
+export interface InvoiceRecord {
+  id: string;
+  number: string;
+  amountInrLakhs: number;
+  status: "paid" | "open" | "overdue" | "disputed";
+  issuedAt: string;
+  dueAt: string;
+  gstin?: string | null;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface ContractRecord {
+  id: string;
+  title: string;
+  valueInrLakhs: number;
+  status: "active" | "renewal_due" | "expired" | "superseded";
+  startDate: string;
+  endDate: string;
+  paymentTerms: string;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface DealRecord {
+  id: string;
+  title: string;
+  stage: "discovery" | "qualification" | "proposal" | "negotiation" | "closed_won" | "closed_lost";
+  amountInrLakhs: number;
+  expectedClose: string;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface SupportTicketRecord {
+  id: string;
+  ticketRef: string;
+  severity: "P1" | "P2" | "P3";
+  status: "open" | "mitigated" | "resolved";
+  summary: string;
+  openedAt: string;
+  resolvedAt?: string | null;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface BomItemRecord {
+  id: string;
+  partNumber: string;
+  description: string;
+  quantity: number;
+  lifecycleStatus: "ACTIVE" | "NRND" | "EOL";
+  replacementPart?: string | null;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface TenderRecord {
+  id: string;
+  referenceId: string;
+  portal: string;
+  title: string;
+  valueInrLakhs: number;
+  status: "active" | "awarded" | "closed";
+  publishedAt: string;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface CommunicationRecord {
+  id: string;
+  channel: "email" | "call" | "meeting" | "whatsapp";
+  direction: "inbound" | "outbound";
+  subject: string;
+  excerpt: string;
+  contactId?: string | null;
+  occurredAt: string;
+  validFrom: string;
+  validUntil?: string | null;
+  ingestedAt?: string | null;
+  invalidatedAt?: string | null;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface SourceDocumentRecord {
+  docId: string;
+  episodeId?: string | null;
+  sourceSystem: string;
+  title: string;
+  mimeType: string;
+  bodyText: string;
+  payloadHash: string;
+  validFrom: string;
+  ingestedAt: string;
+}
+
+export type EvidenceReviewAction = "verified" | "conflict_resolved" | "disputed";
+
+export interface EvidenceReviewRecord {
+  reviewId: string;
+  accountId: string;
+  provenanceId: string;
+  action: EvidenceReviewAction;
+  winningSource?: string | null;
+  note?: string | null;
+  actorId: string;
+  createdAt: string;
+}
+
+export interface EvidenceInspectorBundle {
+  accountId: string;
+  subjectKind: "node" | "edge" | "claim" | "stakeholder" | "timeline" | "record" | "account";
+  subjectId: string;
+  subjectLabel: string;
+  directClaims: ClaimItem[];
+  inheritedClaims: ClaimItem[];
+  inheritedFromLabel?: string | null;
+  inheritedFromNodeId?: string | null;
+  sources: ProvenanceRecord[];
+  conflicts: ProvenanceRecord[];
+  sourceDocument?: SourceDocumentRecord | null;
+  reviews: EvidenceReviewRecord[];
+}
+
+export interface BiTemporalDiffSummary {
+  added: number;
+  modified: number;
+  superseded: number;
+  disputed: number;
+  unchanged: number;
+}
+
+export interface TimelineMilestone {
+  id: string;
+  date: string;
+  label: string;
+  category: "Commercial" | "Support" | "Statutory" | "Stewardship";
+  accountId: string;
+  ingestedAt?: string | null;
+}
+
+export interface GlobalGraphResponse {
+  nodes: GraphNodeData[];
+  edges: GraphEdgeData[];
+  milestones: TimelineMilestone[];
+  diffSummary: BiTemporalDiffSummary;
+  asOf?: string | null;
+  systemAsOf?: string | null;
+  compareAsOf?: string | null;
+  totalConglomerates: number;
+  totalCompanyNodes: number;
+  totalPersonNodes: number;
 }
 
 export interface AccountRecord {
@@ -129,6 +452,16 @@ export interface AccountRecord {
     body: string;
     targetStakeholderId: string;
   };
+  invoices?: InvoiceRecord[];
+  contracts?: ContractRecord[];
+  deals?: DealRecord[];
+  tickets?: SupportTicketRecord[];
+  bomItems?: BomItemRecord[];
+  tenders?: TenderRecord[];
+  communications?: CommunicationRecord[];
+  sourceDocuments?: Record<string, SourceDocumentRecord>;
+  diffSummary?: BiTemporalDiffSummary | null;
+  milestones?: TimelineMilestone[];
 }
 
 export interface TerritoryChip {
@@ -151,6 +484,7 @@ export interface SignalItem {
   suppressedByDpdp: boolean;
   suppressionReason?: string;
   epistemic: EpistemicKind;
+  severityTier?: "critical_push" | "daily_digest" | "weekly_review";
   recommendedAction: string;
   draftSubject: string;
   draftBody: string;
@@ -245,6 +579,18 @@ export interface CustomerIngestionSummary {
   previews: NormalizedCustomerPreview[];
   createdAccountIds: string[];
   mergedAccountIds?: string[];
+  hierarchyNodesCount?: number;
+  contactsCount?: number;
+  invoicesCount?: number;
+  contractsCount?: number;
+  dealsCount?: number;
+  ticketsCount?: number;
+  bomItemsCount?: number;
+  tendersCount?: number;
+  communicationsCount?: number;
+  edgesCount?: number;
+  provenanceCount?: number;
+  episodesPersisted?: number;
 }
 
 export interface OnboardingPreviewResult extends Partial<CustomerIngestionSummary> {
@@ -338,4 +684,237 @@ export interface ConnectorStatus {
   lastError: string | null;
   cursorValue: string | null;
   isStale: boolean;
+}
+
+export interface WhitespaceRow {
+  accountId: string;
+  accountName: string;
+  commercialGroup: string;
+  region: string;
+  owner: string;
+  arrInrLakhs: number;
+  activeCategories: string[];
+  missingCategories: string[];
+  presentDepartments: string[];
+  missingBuyingCommittee: string[];
+  siblingUnits: number;
+  peerGroupOpportunities: string[];
+  whitespaceScore: number;
+  blockedByFire: boolean;
+  contested: boolean;
+  recommendedPlay: string;
+  epistemic: EpistemicKind;
+}
+
+export interface WhitespaceMatrixResponse {
+  totalAccounts: number;
+  totalArrInrLakhs: number;
+  blockedByFireCount: number;
+  contestedCount: number;
+  highOpportunityCount: number;
+  rows: WhitespaceRow[];
+}
+
+export interface SignalAnalyticsResponse {
+  totalSignals: number;
+  actionableCount: number;
+  actionabilityRate: number;
+  targetActionabilityRate: number;
+  meetsActionabilityTarget: boolean;
+  suppressedByFireCount: number;
+  suppressedByDpdpCount: number;
+  approvedOutreachCount: number;
+  signalToMeetingRate: number;
+  bySeverityTier: Record<string, number>;
+  byBucket: Record<string, number>;
+}
+
+export type WriteBackTarget =
+  | "salesforce"
+  | "hubspot"
+  | "zoho_crm"
+  | "tally_prime"
+  | "zendesk"
+  | "shopify";
+
+export interface WriteBackFieldDiff {
+  field: string;
+  before?: string | null;
+  after?: string | null;
+  allowClear?: boolean;
+}
+
+export interface WriteBackPlan {
+  planId: string;
+  tenantId: string;
+  targetSystem: WriteBackTarget;
+  accountId: string;
+  diffs: WriteBackFieldDiff[];
+  planSha256: string;
+  status: "previewed" | "approved" | "blocked" | "executed";
+  blockedReasons: string[];
+  resolutionVersion: number;
+  createdAt: string;
+  approvedBy?: string | null;
+  approvedAt?: string | null;
+  executionMode?: "replay" | "live" | null;
+  executedAt?: string | null;
+  remoteId?: string | null;
+}
+
+export interface ObsolescenceAlert {
+  partNumber: string;
+  quantity: number;
+  lifecycleStatus: "NRND" | "EOL";
+  replacementPart: string;
+  lastTimeBuyDate: string;
+  provenanceSource: string;
+}
+
+export interface HardwareDesignInReport {
+  accountId: string;
+  currentStage:
+    | "none"
+    | "datasheet_sample"
+    | "dev_kit"
+    | "custom_pcb_3d"
+    | "dfm_review"
+    | "volume_bom";
+  detectedStages: string[];
+  nextStage: string | null;
+  obsolescenceAlerts: ObsolescenceAlert[];
+  upsellPausedByFire: boolean;
+  recommendedAction: string;
+  epistemic: EpistemicKind;
+}
+
+export interface BriefSnapshot {
+  snapshotId: string;
+  tenantId: string;
+  accountId: string;
+  accountName: string;
+  resolutionVersion: number;
+  summary: string;
+  claimCount: number;
+  activeFireOpen: boolean;
+  snapshotSha256: string;
+  createdBy: string;
+  createdAt: string;
+  expiresAt?: string | null;
+  epistemic: "SNAPSHOT_POINT_IN_TIME";
+}
+
+export interface AccountNote {
+  noteId: string;
+  tenantId: string;
+  accountId: string;
+  authorId: string;
+  body: string;
+  mentions: string[];
+  createdAt: string;
+  epistemic: "INTERNAL_NOTE";
+}
+
+export interface WarmIntroPath {
+  contactName: string;
+  relationType: "champion_move" | "commercial_group_peer";
+  hopCount: 1 | 2;
+  sourceAccountId: string;
+  sourceAccountName: string;
+  targetAccountId: string;
+  staleOver90d: boolean;
+  provenanceId: string;
+  epistemic: EpistemicKind;
+}
+
+export interface WarmIntroResponse {
+  accountId: string;
+  paths: WarmIntroPath[];
+  excludedSuppressedCount: number;
+  excludedMinorCount: number;
+  complianceNote: string;
+}
+
+export interface RepCapacityRow {
+  owner: string;
+  accountCount: number;
+  arrInrLakhs: number;
+  avgWhitespaceScore: number;
+  overloaded: boolean;
+  meetsQuota: boolean;
+  quotaAttainmentPct: number | null;
+}
+
+export interface TerritorySimulationResponse {
+  baseline: RepCapacityRow[];
+  simulated: RepCapacityRow[];
+  reassignedCount: number;
+  excludedCount: number;
+  repAccountCeiling: number;
+  repQuotaInrLakhs: number | null;
+}
+
+export type DecisionOutcome =
+  | "brief_viewed"
+  | "territory_query"
+  | "signal_accepted"
+  | "meeting_booked"
+  | "pipeline_created"
+  | "closed_won"
+  | "closed_lost";
+
+export interface DecisionLogEntry {
+  decisionId: string;
+  tenantId: string;
+  accountId: string;
+  actorId: string;
+  outcome: DecisionOutcome;
+  signalBucket?: string | null;
+  resolutionVersion: number;
+  note?: string | null;
+  createdAt: string;
+}
+
+export interface BucketCalibrationRow {
+  signalBucket: string;
+  totalLogged: number;
+  positiveCount: number;
+  closedLostCount: number;
+  positiveRate: number;
+  suggestedWeight: number;
+}
+
+export interface SignalCalibrationResponse {
+  totalDecisions: number;
+  buckets: BucketCalibrationRow[];
+  disclosure: string;
+}
+
+export interface ObjectionPrompt {
+  topic: string;
+  evidenceBasis: string;
+  suggestedResponse: string;
+  severity: "high" | "medium" | "low";
+}
+
+export interface ReadinessCoachResponse {
+  accountId: string;
+  status: "ready" | "insufficient_evidence";
+  objections: ObjectionPrompt[];
+  epistemic: EpistemicKind;
+  disclosure: string;
+}
+
+export interface FieldCaptureResult {
+  episodeId: string;
+  sourceSystem: string;
+  sourceRecordId: string;
+  payloadHash: string;
+  location?: string | null;
+  messageKind: string;
+  activeFire: boolean;
+  gstins: string[];
+  emails: string[];
+  phones: string[];
+  bomItems: Array<{ part_number: string; quantity: number }>;
 }

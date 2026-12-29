@@ -18,15 +18,30 @@ export interface QueuedFlagRow {
   createdAt: number;
 }
 
+export interface QueuedFieldCaptureRow {
+  id: string;
+  tenantUserKey: string;
+  captureId: string;
+  body: string;
+  location?: string;
+  createdAt: number;
+}
+
 class CkgOfflineDatabase extends Dexie {
   briefs!: Table<CachedBriefRow, string>;
   queuedFlags!: Table<QueuedFlagRow, string>;
+  fieldCaptures!: Table<QueuedFieldCaptureRow, string>;
 
   constructor() {
     super("ckg_offline_v1");
     this.version(1).stores({
       briefs: "id, tenantUserKey, expiresAt",
       queuedFlags: "id, tenantUserKey, createdAt",
+    });
+    this.version(2).stores({
+      briefs: "id, tenantUserKey, expiresAt",
+      queuedFlags: "id, tenantUserKey, createdAt",
+      fieldCaptures: "id, tenantUserKey, createdAt",
     });
   }
 }
@@ -90,12 +105,43 @@ export async function enqueueOfflineFlag(
   });
 }
 
+export async function enqueueFieldCapture(
+  tenantUserKey: string,
+  capture: { captureId: string; body: string; location?: string }
+): Promise<void> {
+  const db = getDb();
+  if (!db) return;
+  await db.fieldCaptures.put({
+    id: `${tenantUserKey}:${capture.captureId}`,
+    tenantUserKey,
+    captureId: capture.captureId,
+    body: capture.body,
+    location: capture.location,
+    createdAt: Date.now(),
+  });
+}
+
+export async function listFieldCaptures(
+  tenantUserKey: string
+): Promise<QueuedFieldCaptureRow[]> {
+  const db = getDb();
+  if (!db) return [];
+  return db.fieldCaptures.where("tenantUserKey").equals(tenantUserKey).toArray();
+}
+
+export async function deleteFieldCapture(id: string): Promise<void> {
+  const db = getDb();
+  if (!db) return;
+  await db.fieldCaptures.delete(id);
+}
+
 export async function purgeTenantUserCache(tenantUserKey: string): Promise<void> {
   const db = getDb();
   if (!db) return;
-  await db.transaction("rw", db.briefs, db.queuedFlags, async () => {
+  await db.transaction("rw", db.briefs, db.queuedFlags, db.fieldCaptures, async () => {
     await db.briefs.where("tenantUserKey").equals(tenantUserKey).delete();
     await db.queuedFlags.where("tenantUserKey").equals(tenantUserKey).delete();
+    await db.fieldCaptures.where("tenantUserKey").equals(tenantUserKey).delete();
   });
 }
 
@@ -105,8 +151,9 @@ export async function purgeTenantUserCache(tenantUserKey: string): Promise<void>
 export async function purgeAllOfflineData(): Promise<void> {
   const db = getDb();
   if (!db) return;
-  await db.transaction("rw", db.briefs, db.queuedFlags, async () => {
+  await db.transaction("rw", db.briefs, db.queuedFlags, db.fieldCaptures, async () => {
     await db.briefs.clear();
     await db.queuedFlags.clear();
+    await db.fieldCaptures.clear();
   });
 }

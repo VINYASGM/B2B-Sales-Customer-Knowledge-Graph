@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Literal
+from uuid import uuid4
 
+from .bitemporal_query import (
+    assemble_global_graph,
+    build_evidence_bundle,
+    filter_account_bitemporal,
+)
 from .contracts import (
     AccountRecord,
     ActiveFireInfo,
@@ -14,7 +21,11 @@ from .contracts import (
     CoverageCheck,
     DraftOutreach,
     EpistemicKind,
+    EvidenceInspectorBundle,
+    EvidenceReviewAction,
+    EvidenceReviewRecord,
     FlaggedIssue,
+    GlobalGraphResponse,
     GraphEdgeData,
     GraphNodeData,
     HierarchyInfo,
@@ -24,6 +35,7 @@ from .contracts import (
     ProvenanceRecord,
     SemanticSearchHit,
     SignalItem,
+    SourceDocumentRecord,
     Stakeholder,
     TimelineEvent,
     apply_match_decision_to_account,
@@ -53,6 +65,52 @@ def _seed_accounts() -> list[AccountRecord]:
         excerpt="INR 48.5 Lakhs invoiced across 3 GSTIN branches (MH, KA, TN)",
         confidence=0.99,
     )
+    bpr_prov_grp = ProvenanceRecord(
+        id="prov-bpr-node-grp",
+        epistemic=EpistemicKind.OBSERVED_FACT,
+        connector="probe42",
+        source_label="MCA Holding Registry",
+        sha256_prefix="11a2b3c4",
+        valid_from="2024-04-01",
+        ingested_at="2026-12-20T08:00:00Z",
+        excerpt="Bajaj Engineering Holdings ultimate parent filing covering robotics subsidiaries.",
+        confidence=0.98,
+    )
+    bpr_prov_leg = ProvenanceRecord(
+        id="prov-bpr-node-leg",
+        epistemic=EpistemicKind.OBSERVED_FACT,
+        connector="probe42",
+        source_label="MCA CIN U29100PN2018PTC176420",
+        sha256_prefix="22a2b3c4",
+        valid_from="2024-04-01",
+        ingested_at="2026-12-20T08:00:00Z",
+        excerpt="Active legal entity incorporated 2018 in Pune, PAN AABCB4821K.",
+        confidence=0.99,
+    )
+    bpr_prov_gst_ka = ProvenanceRecord(
+        id="prov-bpr-node-gst-ka",
+        epistemic=EpistemicKind.OBSERVED_FACT,
+        connector="gstn",
+        source_label="GSTN 29AABCB4821K1Z0",
+        sha256_prefix="33a2b3c4",
+        valid_from="2025-10-08",
+        ingested_at="2025-10-10T08:00:00Z",
+        excerpt="Karnataka branch GSTIN linked deterministically via PAN AABCB4821K.",
+        confidence=0.98,
+    )
+    bpr_prov_old = ProvenanceRecord(
+        id="prov-bpr-hist-fy24",
+        epistemic=EpistemicKind.OBSERVED_FACT,
+        connector="tally",
+        source_label="Tally Prime FY24 Baseline",
+        sha256_prefix="44a2b3c4",
+        valid_from="2024-04-01",
+        valid_until="2026-03-31",
+        ingested_at="2025-07-15T10:00:00Z",
+        invalidated_at="2026-04-01T00:00:00Z",
+        excerpt="Superseded FY24-25 baseline INR 34.0 Lakhs (Net 45).",
+        confidence=0.95,
+    )
     ather_prov_1 = ProvenanceRecord(
         id="prov-ath-1",
         epistemic=EpistemicKind.OBSERVED_FACT,
@@ -63,6 +121,19 @@ def _seed_accounts() -> list[AccountRecord]:
         ingested_at="2026-12-25T10:00:00Z",
         excerpt="INR 62.0 Lakhs invoiced to Hosur TN-33 GSTIN unit",
         confidence=0.99,
+    )
+    ather_prov_old = ProvenanceRecord(
+        id="prov-ath-hist-fy24",
+        epistemic=EpistemicKind.OBSERVED_FACT,
+        connector="tally",
+        source_label="Tally Prime FY24 Rate Card",
+        sha256_prefix="d9d0e1f2",
+        valid_from="2024-04-01",
+        valid_until="2026-03-31",
+        ingested_at="2025-06-20T10:00:00Z",
+        invalidated_at="2026-04-01T00:00:00Z",
+        excerpt="Superseded FY24 rate card INR 41.0 Lakhs.",
+        confidence=0.94,
     )
     return [
         AccountRecord(
@@ -151,7 +222,8 @@ def _seed_accounts() -> list[AccountRecord]:
                     tier=HierarchyTier.COMMERCIAL_GROUP,
                     hop=1,
                     relationship="parent_group",
-                    provenance_id="prov-bpr-2",
+                    provenance_id="prov-bpr-node-grp",
+                    direct_claim_ids=["claim-bpr-erp"],
                     tenant_id="tenant-demo",
                     territory="MH-27",
                 ),
@@ -164,7 +236,9 @@ def _seed_accounts() -> list[AccountRecord]:
                     hop=0,
                     relationship="focal",
                     active_fire=True,
-                    provenance_id="prov-bpr-2",
+                    provenance_id="prov-bpr-node-leg",
+                    direct_claim_ids=["claim-bpr-bom"],
+                    inherited_provenance_ids=["prov-bpr-node-grp"],
                     tenant_id="tenant-demo",
                     territory="MH-27",
                 ),
@@ -176,7 +250,10 @@ def _seed_accounts() -> list[AccountRecord]:
                     state_code="29",
                     hop=1,
                     relationship="tax_unit",
-                    provenance_id="prov-bpr-2",
+                    provenance_id="prov-bpr-node-gst-ka",
+                    inherited_provenance_ids=["prov-bpr-node-grp"],
+                    valid_from="2025-10-08",
+                    ingested_at="2025-10-10T08:00:00Z",
                     tenant_id="tenant-demo",
                     territory="MH-27",
                 ),
@@ -188,6 +265,9 @@ def _seed_accounts() -> list[AccountRecord]:
                     target="bpr-legal",
                     label="owns",
                     epistemic=EpistemicKind.OBSERVED_FACT,
+                    provenance_id="prov-bpr-node-grp",
+                    valid_from="2024-04-01",
+                    ingested_at="2026-12-20T08:00:00Z",
                 ),
                 GraphEdgeData(
                     id="e-bpr-2",
@@ -195,9 +275,25 @@ def _seed_accounts() -> list[AccountRecord]:
                     target="bpr-gst-ka",
                     label="has_tax_unit",
                     epistemic=EpistemicKind.OBSERVED_FACT,
+                    provenance_id="prov-bpr-node-gst-ka",
+                    valid_from="2025-10-08",
+                    ingested_at="2025-10-10T08:00:00Z",
                 ),
             ],
             timeline=[
+                TimelineEvent(
+                    id="tl-bpr-0",
+                    date="2024-04-01",
+                    category="Commercial",
+                    title="FY24-25 baseline agreement",
+                    summary="INR 34.0L initial supply contract (superseded FY26)",
+                    epistemic=EpistemicKind.OBSERVED_FACT,
+                    provenance_id="prov-bpr-hist-fy24",
+                    valid_from="2024-04-01",
+                    valid_until="2026-03-31",
+                    ingested_at="2025-07-15T10:00:00Z",
+                    invalidated_at="2026-04-01T00:00:00Z",
+                ),
                 TimelineEvent(
                     id="tl-bpr-1",
                     date="2026-12-26",
@@ -206,9 +302,18 @@ def _seed_accounts() -> list[AccountRecord]:
                     summary="INR 48.5L across 3 GSTIN branches",
                     epistemic=EpistemicKind.OBSERVED_FACT,
                     provenance_id="prov-bpr-2",
-                )
+                    valid_from="2026-04-01",
+                    ingested_at="2026-12-26T08:00:00Z",
+                ),
             ],
-            provenance={"prov-bpr-1": bpr_prov_1, "prov-bpr-2": bpr_prov_2},
+            provenance={
+                "prov-bpr-1": bpr_prov_1,
+                "prov-bpr-2": bpr_prov_2,
+                "prov-bpr-node-grp": bpr_prov_grp,
+                "prov-bpr-node-leg": bpr_prov_leg,
+                "prov-bpr-node-gst-ka": bpr_prov_gst_ka,
+                "prov-bpr-hist-fy24": bpr_prov_old,
+            },
             draft_outreach=DraftOutreach(
                 subject="Hold pending ZENDESK-8841 resolution",
                 body="Checking in after Chakan thermal fault closure.",
@@ -279,8 +384,22 @@ def _seed_accounts() -> list[AccountRecord]:
                 )
             ],
             graph_edges=[],
-            timeline=[],
-            provenance={"prov-ath-1": ather_prov_1},
+            timeline=[
+                TimelineEvent(
+                    id="tl-ath-0",
+                    date="2024-04-01",
+                    category="Commercial",
+                    title="FY24 pilot rate card",
+                    summary="INR 41.0L baseline (superseded FY26)",
+                    epistemic=EpistemicKind.OBSERVED_FACT,
+                    provenance_id="prov-ath-hist-fy24",
+                    valid_from="2024-04-01",
+                    valid_until="2026-03-31",
+                    ingested_at="2025-06-20T10:00:00Z",
+                    invalidated_at="2026-04-01T00:00:00Z",
+                ),
+            ],
+            provenance={"prov-ath-1": ather_prov_1, "prov-ath-hist-fy24": ather_prov_old},
             draft_outreach=DraftOutreach(
                 subject="Q1 48V Motor Controller Volume Pricing",
                 body="Sharing GeM-aligned pricing schedule.",
@@ -388,6 +507,8 @@ class InMemoryGraphRepository:
         self._match_tenants: dict[str, str] = {m.id: "tenant-demo" for m in self._matches}
         self._flag_tenants: dict[str, str] = {f.id: "tenant-demo" for f in self._flags}
         self._merge_snapshots: dict[str, tuple[list[AccountRecord], PossibleMatchCase]] = {}
+        self._evidence_reviews: dict[str, list[EvidenceReviewRecord]] = {}
+        self._source_docs: dict[tuple[str, str], SourceDocumentRecord] = {}
 
     def _allowed(self, acc: AccountRecord, auth: AuthContext) -> bool:
         if acc.tenant_id != auth.tenant_id:
@@ -635,3 +756,103 @@ class InMemoryGraphRepository:
                 )
         hits.sort(key=lambda h: (-h.similarity, -h.confidence, h.assertion_id))
         return hits[:bounded_limit]
+
+    def query_global_graph(
+        self,
+        auth: AuthContext,
+        *,
+        as_of: str | None = None,
+        system_as_of: str | None = None,
+        compare_as_of: str | None = None,
+        conglomerate: str | None = None,
+        territory: str | None = None,
+        entity_kind: Literal["all", "company", "person"] = "all",
+        epistemic: EpistemicKind | None = None,
+        only_conflicts: bool = False,
+        only_fires: bool = False,
+    ) -> GlobalGraphResponse:
+        return assemble_global_graph(
+            self.list_accounts(auth),
+            as_of=as_of,
+            system_as_of=system_as_of,
+            compare_as_of=compare_as_of,
+            conglomerate=conglomerate,
+            territory=territory,
+            entity_kind=entity_kind,
+            epistemic=epistemic,
+            only_conflicts=only_conflicts,
+            only_fires=only_fires,
+        )
+
+    def get_account_at_time(
+        self,
+        account_id: str,
+        auth: AuthContext,
+        *,
+        as_of: str | None = None,
+        system_as_of: str | None = None,
+    ) -> AccountRecord | None:
+        acc = self.get_account(account_id, auth)
+        if acc is None:
+            return None
+        return filter_account_bitemporal(acc, as_of=as_of, system_as_of=system_as_of)
+
+    def get_evidence_bundle(
+        self,
+        account_id: str,
+        auth: AuthContext,
+        *,
+        node_id: str | None = None,
+        edge_id: str | None = None,
+        provenance_id: str | None = None,
+    ) -> EvidenceInspectorBundle | None:
+        acc = self.get_account(account_id, auth)
+        if acc is None:
+            return None
+        reviews = [
+            r for r in self._evidence_reviews.get(auth.tenant_id, [])
+            if r.account_id == account_id
+        ]
+        tenant_docs = {
+            doc_id: doc
+            for (tid, doc_id), doc in self._source_docs.items()
+            if tid == auth.tenant_id
+        }
+        return build_evidence_bundle(
+            acc,
+            node_id=node_id,
+            edge_id=edge_id,
+            provenance_id=provenance_id,
+            reviews=reviews,
+            source_docs=tenant_docs,
+        )
+
+    def review_evidence(
+        self,
+        account_id: str,
+        provenance_id: str,
+        action: EvidenceReviewAction,
+        auth: AuthContext,
+        *,
+        winning_source: str | None = None,
+        note: str | None = None,
+    ) -> EvidenceReviewRecord:
+        acc = self.get_account(account_id, auth)
+        if acc is None:
+            raise LookupError(f"Account {account_id!r} not found or unauthorized.")
+        rec = EvidenceReviewRecord(
+            review_id=f"rev-{uuid4().hex[:10]}",
+            account_id=account_id,
+            provenance_id=provenance_id,
+            action=action,
+            winning_source=winning_source,
+            note=note,
+            actor_id=auth.subject_id,
+            created_at=datetime.now(UTC).isoformat(),
+        )
+        self._evidence_reviews.setdefault(auth.tenant_id, []).insert(0, rec)
+        return rec
+
+    def save_source_document(self, doc: SourceDocumentRecord, auth: AuthContext) -> SourceDocumentRecord:
+        self._source_docs[(auth.tenant_id, doc.doc_id)] = doc
+        return doc

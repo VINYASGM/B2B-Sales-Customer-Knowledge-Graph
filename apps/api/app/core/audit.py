@@ -11,9 +11,10 @@ from typing import Any
 from uuid import uuid4
 
 import structlog
-from app.core.config import get_settings
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.config import get_settings
 
 GENESIS_HASH = "0" * 64
 

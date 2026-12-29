@@ -28,6 +28,7 @@ Autonomous agents consume significant context windows when reading raw codebases
 | [[0012-system-design-architect-skill-bundle\|ADR-0012]] | System Design Architect 24-File Skill Bundle & Ecosystem Wiring *(Ecosystem)* | Accepted | 2026-12-26 |
 | [[0013-ecosystem-refactoring-and-context-optimization\|ADR-0013]] | Ecosystem Refactoring, Consolidation of `many/` Suite & Context-Budget Optimization *(Ecosystem)* | Accepted | 2026-12-26 |
 | [[0014-cybersecurity-skill-ecosystem\|ADR-0014]] | Modular Cybersecurity Skill Ecosystem and Deterministic Safety Controls *(Ecosystem)* | Accepted | 2026-12-26 |
+| [[0015-full-graph-explorer-bitemporal-bundle-and-theme\|ADR-0015]] | Full-Canvas `/graph` Explorer, Multi-Entity Bundle Format & Dark-Default Theme *(Amends ADR-0008, ADR-0010)* | Accepted | 2026-12-29 |
 
 ---
 

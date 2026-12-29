@@ -1,7 +1,7 @@
 # Project State
 
-## Current Phase: Phase 2 — Contracts, Compliance & Ingestion Substrate (Stack Locked via ADR-0010)
-**Last Updated**: 2026-12-02
+## Current Phase: Phases 0–6 & Phase H Complete (Live External Credentials / Pilot Traffic Pending)
+**Last Updated**: 2026-12-29
 
 ### Status Overview
 - **Product Definition**: Evidence-Backed, Bi-Temporal Customer Knowledge Graph and Revenue Intelligence Layer built around 4 interlocking pillars (Reversible ER & Hierarchy Resolution, Bi-Temporal Provenance Memory, 4 Workflow-Native Sales Loops, Ambient Capture & Frontline Micro-Stewardship).
@@ -18,7 +18,14 @@
   3. **Auth, ER & AI**: OIDC / OAuth 2.1 Resource Server (RFC 9728 / RFC 8707) + SCIM 2.0; DuckDB + Splink + Indian statutory normalizer + HippoRAG 2 PPR; PydanticAI (Bedrock Mumbai/Hyderabad or Vertex `asia-south1` vs. local `vLLM`/`Ollama`); HuggingFace TEI serving `Qwen/Qwen3-Embedding-0.6B` (1024 dims, `HF_HUB_OFFLINE=1`).
   4. **Frontend, Surfaces & Ingestion**: Next.js standalone (`apps/web`) + Tailwind + `shadcn/ui` + TanStack Query/Table + React Flow/Dagre (`<=25` nodes) + Serwist (static shell) + Dexie.js (purged on logout/`401`/`403`); Stateless Streamable-HTTP MCP Server in FastAPI; Expanded Shadow-Mode CSV/JSON/NDJSON + pluggable `BaseConnector` interfaces + Gold Eval fixtures (`evals/`).
 - **Next Action**:
-  - Create feature branch (never commit directly to `main` per `branch-guard`) and execute Phase 2 scaffold (`deploy/`, `apps/api/`, `apps/web/`, `evals/`) + interface contracts (`design-an-interface` skill).
+  - Enable Chrome remote debugging (`chrome://inspect/#remote-debugging`) and provision a `thinkgraph` realm user (currently `0` users; only `admin` in `master`) to run the interactive browser SSO login/logout check against `https://localhost`.
+  - When moving to external/pilot rollout, configure live third-party connector tokens (`Probe42`/`Tofler`/`GSTN`/`GeM`/CRM), add `CKG_WEBHOOK_SECRET` (if enabling signed webhooks; also pass it through `deploy/docker-compose.yml`), and capture pilot p50/p95 SLA telemetry.
 - **Git & Verification Status**:
-  - Baseline commit `84144c6` on `main` (`52 / 52` guardrail hook tests passing).
-  - Phase 1 specifications and `ADR-0007`–`ADR-0010` harmonized; ready for Phase 2 branching and implementation.
+  - Active branch: `feature/production-readiness` (HEAD `44e7e46` + uncommitted Phase 5/6/H/11 changes + refreshed `.antigravity/graph.json` and `docs/architecture/`).
+  - Phase 11 (Full-Canvas `/graph`, 6-Conglomerate Dataset, Unique Per-Node Evidence, Dual Bi-Temporal Time-Travel & `ckg.bundle.v1` Ingestion) completed & deployed live on PostgreSQL 17:
+    - Alembic head: **`0008_evidence_reviews_docs`** (26 chars <= `VARCHAR(32)` `alembic_version.version_num`), **`33`** RLS-forced tables (`ckg_evidence_reviews`, `ckg_source_documents` `t/t`, `ckg_app rolbypassrls = f`).
+    - Reseeded live stack (`scripts/seed-showcase.py`): `6` conglomerates, `14` accounts (`15` rows incl. pre-existing account in DB), `114` unique showcase nodes (`64` company + `50` person), `287` relational `graph_edges` (`0` orphan endpoints, `0` orphan `evidence_ids`), `370` unique provenance records, `28` `ckg_source_documents`, `406` `raw_episodes`.
+    - Live `PostgresGraphRepository` checks: Sahyadri distinct hashes (`5d364844` vs `c9db1e70`), cross-tenant fail-closed (`None`), dual bi-temporal (`48.5L` present vs `34.0L` at `2025-05-01`, `1` timeline event at `system_as_of=2025-01-01`), `ckg_evidence_reviews` RLS write+read smoke verified & cleaned.
+    - Verified tests: API unit `232/232` (227 + 5 compose contract tests), web unit `20/20`, root hooks `103/103`, web `typecheck`/`lint`/`build` exit `0` (13 routes incl. `/graph`).
+    - Graphify refreshed: `.antigravity/graph.json` (`2898` AST nodes, `8210` edges), `docs/architecture/` (`3022` notes + `graph.canvas`).
+    - Browser visual QA pending: Chrome remote debugging port (`chrome://inspect/#remote-debugging`) is not enabled (`DevToolsActivePort` ENOENT).

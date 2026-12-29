@@ -4,6 +4,9 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Literal
 
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from pydantic import Field
+
 from app.compliance.dpdp import (
     ComplianceViolationError,
     DPDPNoticeMetadata,
@@ -14,8 +17,6 @@ from app.compliance.dpdp import (
 from app.compliance.suppression import IdentifierType, SuppressionChannel
 from app.graph.contracts import AuthContext, CamelModel
 from app.routers import STEWARD_ROLES, record_audit_event, require_rest_auth
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from pydantic import Field
 
 router = APIRouter(prefix="/api/compliance", tags=["compliance"])
 

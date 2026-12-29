@@ -5,12 +5,13 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from unittest.mock import AsyncMock, MagicMock, patch
 
+from fastapi.testclient import TestClient
+
 from app.graph.contracts import AuditEvent, AuthContext, TokenVerifier
 from app.graph.postgres_repo import PostgresAuditLogger
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
 from app.mcp.auth import InMemoryAuditLogger
-from fastapi.testclient import TestClient
 
 
 class _TenantTokenVerifier(TokenVerifier):

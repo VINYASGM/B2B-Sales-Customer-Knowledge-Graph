@@ -4,6 +4,7 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 
 import pytest
+
 from app.core.config import get_settings
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app

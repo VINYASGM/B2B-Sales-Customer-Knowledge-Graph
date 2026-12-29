@@ -8,7 +8,10 @@ import {
   Activity,
   Building2,
   Compass,
+  LayoutGrid,
+  Mic,
   Moon,
+  Network,
   Scale,
   Search,
   ShieldCheck,
@@ -21,11 +24,14 @@ import { isDevStubAuthEnabled } from "@/lib/auth/oidc";
 
 const NAV_ITEMS = [
   { href: "/", label: "Accounts", icon: Building2 },
-  { href: "/territory", label: "Territory", icon: Compass },
-  { href: "/signals", label: "Signals", icon: Activity },
-  { href: "/stewardship", label: "Stewardship", icon: ShieldCheck },
+  { href: "/graph", label: "Knowledge Graph", icon: Network },
+  { href: "/territory", label: "Regions", icon: Compass },
+  { href: "/whitespace", label: "Sales gaps", icon: LayoutGrid },
+  { href: "/signals", label: "Alerts", icon: Activity },
+  { href: "/stewardship", label: "Fix data", icon: ShieldCheck },
   { href: "/onboarding", label: "Import", icon: UploadCloud },
-  { href: "/compliance", label: "Compliance", icon: Scale },
+  { href: "/field-capture", label: "Notes", icon: Mic },
+  { href: "/compliance", label: "Privacy", icon: Scale },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -95,7 +101,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--color-action-primary)] focus:text-[var(--color-text-on-action)] focus:font-medium"
       >
-        Skip to main content
+        Skip to main area
       </a>
 
       {/* Desktop Left Frosted Glass Rail */}
@@ -108,12 +114,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: "var(--color-brand-spot)" }}
               />
-              <span className="truncate">Knowledge Graph</span>
+              <span className="truncate">Customer Hub</span>
             </Link>
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+              aria-label={theme === "light" ? "Use dark mode" : "Use light mode"}
               className="w-9 h-9 rounded-full inline-flex items-center justify-center bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] hover:opacity-90 shrink-0"
             >
               {theme === "light" ? (
@@ -124,7 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <p className="mt-1.5 text-xs text-[var(--color-text-secondary)]">
-            Shadow Mode · Air-Gapped Ready
+            Safe mode · Works offline
           </p>
           {principal ? (
             <div className="mt-2 pt-2 border-t border-[var(--color-border-subtle)] flex items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
@@ -134,7 +140,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => void logoutAndPurge()}
-                className="underline hover:text-white shrink-0"
+                className="underline hover:text-[var(--color-text-primary)] shrink-0"
               >
                 Sign out
               </button>
@@ -150,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           >
             <span className="inline-flex items-center gap-2 truncate">
               <Search className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              <span className="truncate">Search accounts, PAN…</span>
+              <span className="truncate">Find account or PAN…</span>
             </span>
             <kbd className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)]">
               ⌘K
@@ -158,7 +164,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <nav aria-label="Primary navigation" className="relative flex-1 px-3 py-1 space-y-1">
+        <nav aria-label="Main menu" className="relative flex-1 px-3 py-1 space-y-1">
           {navPill.ready && (
             <span
               aria-hidden="true"
@@ -212,7 +218,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="p-4 m-3 rounded-2xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-subtle)] text-xs">
           <div className="font-medium text-[var(--color-text-primary)]">Rohan Deshmukh</div>
           <div className="text-[var(--color-text-secondary)] mt-0.5">
-            Technical AE · West & South India
+            Sales · West & South India
           </div>
         </div>
       </aside>
@@ -229,11 +235,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            href="/compliance"
-            aria-label="Compliance and connectors"
+            href="/graph"
+            aria-label="Knowledge Graph"
             className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
           >
-            <Scale className="w-4 h-4" strokeWidth={1.5} />
+            <Network className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
+          <Link
+            href="/whitespace"
+            aria-label="Sales gaps"
+            className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
+          >
+            <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
           </Link>
           <Link
             href="/onboarding"
@@ -245,7 +258,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search accounts"
+            aria-label="Find accounts"
             className="w-10 h-10 rounded-full glass-pill inline-flex items-center justify-center"
           >
             <Search className="w-4 h-4" strokeWidth={1.5} />
@@ -253,7 +266,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            aria-label={theme === "light" ? "Use dark mode" : "Use light mode"}
             className="w-10 h-10 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] inline-flex items-center justify-center"
           >
             {theme === "light" ? (
@@ -272,9 +285,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {!isDemoMode && authStatus === "unauthenticated" && !pathname.startsWith("/auth/") ? (
           <div className="glass-card p-6 max-w-lg mx-auto mt-12 space-y-4">
-            <h1 className="text-lg font-medium text-white">Sign in to ThinkGraph</h1>
+            <h1 className="text-lg font-medium text-[var(--color-text-primary)]">Sign in to Customer Hub</h1>
             <p className="text-xs text-[var(--color-text-secondary)]">
-              Authenticate with your organization OIDC identity provider to access tenant-scoped customer knowledge graph data.
+              Sign in with your work account to see your company’s customers.
             </p>
             {authError ? (
               <p role="alert" className="text-xs text-[var(--color-status-danger)]">
@@ -287,7 +300,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => void login()}
                 className="min-h-[44px] px-5 rounded-full bg-[var(--color-action-primary)] text-[var(--color-text-on-action)] text-sm font-medium"
               >
-                Sign in with SSO
+                Sign in with work email
               </button>
               {isDevStubAuthEnabled() ? (
                 <button
@@ -295,7 +308,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => void loginWithDevStub()}
                   className="min-h-[44px] px-5 rounded-full border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] text-sm font-medium hover:bg-[var(--color-surface-elevated)]"
                 >
-                  Sign in (Local Dev)
+                  Test sign-in (local)
                 </button>
               ) : null}
             </div>
@@ -307,7 +320,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Bottom Frosted Tab Bar */}
       <nav
-        aria-label="Mobile navigation"
+        aria-label="Phone menu"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-[var(--color-border-frosted)] grid grid-cols-4"
         style={{ paddingBottom: "max(0.25rem, env(safe-area-inset-bottom))" }}
       >
@@ -339,7 +352,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Dialog.Content className="fixed z-50 top-[12%] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-lg glass-card p-5">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--color-border-subtle)]">
               <Dialog.Title className="text-sm font-medium">
-                Quick Jump to Account
+                Jump to an Account
               </Dialog.Title>
               <Dialog.Close asChild>
                 <button
@@ -352,7 +365,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Dialog.Close>
             </div>
             <label htmlFor="global-quick-search" className="sr-only">
-              Search by account name, PAN, GSTIN, or city
+              Find by name, PAN, GSTIN, or city
             </label>
             <input
               id="global-quick-search"
@@ -360,7 +373,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               autoFocus
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="Type account name, PAN (AABCB4821K), or GSTIN…"
+              placeholder="Type a name, PAN, GSTIN, or city…"
               className="mt-3 w-full min-h-[44px] px-3.5 glass-input text-sm"
             />
             <ul className="mt-3 max-h-64 overflow-y-auto divide-y divide-[var(--color-border-subtle)]">
@@ -383,7 +396,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     </div>
                     {acc.activeFire.hasFire && (
                       <span className="shrink-0 text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger)]">
-                        Active Fire
+                        Urgent issue
                       </span>
                     )}
                   </button>
@@ -391,7 +404,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ))}
               {filteredAccounts.length === 0 && (
                 <li className="py-6 text-center text-sm text-[var(--color-text-secondary)]">
-                  No matching accounts found.
+                  No matching accounts.
                 </li>
               )}
             </ul>

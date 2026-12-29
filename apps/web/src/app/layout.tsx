@@ -4,9 +4,9 @@ import { AppStoreProvider } from "@/components/AppStoreProvider";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "B2B Sales Customer Knowledge Graph",
+  title: "Customer Hub for B2B Sales",
   description:
-    "Evidence-backed, bi-temporal customer knowledge graph and revenue intelligence hub.",
+    "See clear, backed-up facts about your B2B customers in one place.",
 };
 
 export const viewport: Viewport = {

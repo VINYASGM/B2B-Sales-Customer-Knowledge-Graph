@@ -11,7 +11,7 @@ export function EpistemicBadge({ kind }: { kind: EpistemicKind }) {
           : "bg-[var(--color-status-inference-bg)] text-[var(--color-status-inference)]"
       }`}
     >
-      {isObserved ? "Observed Fact" : "AI Inference"}
+      {isObserved ? "Source fact" : "AI guess"}
     </span>
   );
 }

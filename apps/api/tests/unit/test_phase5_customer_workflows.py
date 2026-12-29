@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 
+from fastapi.testclient import TestClient
+
 from app.graph.seed import InMemoryGraphRepository
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 
 def _make_disposable_client() -> TestClient:
