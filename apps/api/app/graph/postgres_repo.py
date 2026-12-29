@@ -432,7 +432,7 @@ class PostgresGraphRepository:
         cleaned = query.strip()
         if not cleaned:
             raise ValueError("Semantic search query must be non-empty.")
-        bounded_limit = max(1, min(int(limit), 50))
+        bounded_limit = max(1, min(limit, 50))
         q_vec = _run_sync(self._embedding_client.embed_query(cleaned))
         if len(q_vec) != EMBEDDING_DIM:
             raise ValueError(f"Expected {EMBEDDING_DIM}-dim query vector, got {len(q_vec)}")

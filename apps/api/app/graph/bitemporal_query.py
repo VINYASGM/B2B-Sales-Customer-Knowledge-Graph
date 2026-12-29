@@ -361,7 +361,7 @@ def assemble_global_graph(
                             else (prov.confidence if prov is not None else None)
                         ),
                         "epistemic": gn.epistemic or (prov.epistemic if prov is not None else None),
-                        "has_conflict": bool(
+                        "has_conflict": (
                             gn.has_conflict
                             or gn.contested
                             or (prov is not None and prov.conflict_with is not None)
@@ -436,7 +436,7 @@ def assemble_global_graph(
                     job_changed=stk.job_changed,
                     stale_over_90d=stk.stale_over_90d,
                     suppressed=stk.suppressed,
-                    active_fire=bool(acc.active_fire.has_fire and stk.is_champion),
+                    active_fire=acc.active_fire.has_fire and stk.is_champion,
                     provenance_id=stk.provenance_id,
                     valid_from=stk.valid_from,
                     valid_until=stk.valid_until,
@@ -448,7 +448,7 @@ def assemble_global_graph(
                     commercial_group=acc.hierarchy.commercial_group,
                     confidence=s_conf,
                     epistemic=s_prov.epistemic if s_prov is not None else EpistemicKind.OBSERVED_FACT,
-                    has_conflict=bool(s_prov is not None and s_prov.conflict_with is not None),
+                    has_conflict=s_prov is not None and s_prov.conflict_with is not None,
                     connector=s_prov.connector if s_prov is not None else None,
                     source_label=s_prov.source_label if s_prov is not None else None,
                 ),
