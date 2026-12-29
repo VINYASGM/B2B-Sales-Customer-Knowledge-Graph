@@ -1,21 +1,21 @@
 ---
 source_file: ".agents/settings.json"
 type: "code"
-community: "Community 3"
+community: "Community 43"
 location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_43
 ---
 
 # goalPolicy
 
 ## Connections
-- [[.agentssettings.json]] - `contains` [EXTRACTED]
+- [[dot-agentssettings.json]] - `contains` [EXTRACTED]
 - [[automatedReviewer]] - `contains` [EXTRACTED]
 - [[baseBranch]] - `contains` [EXTRACTED]
-- [[instructions_1]] - `contains` [EXTRACTED]
+- [[instructions]] - `contains` [EXTRACTED]
 - [[openPrOnExhaustion]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_43

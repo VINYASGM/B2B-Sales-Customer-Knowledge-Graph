@@ -1,12 +1,12 @@
 ---
 source_file: "tests/test-hooks.js"
 type: "code"
-community: "Community 1"
-location: "L397"
+community: "Community 37"
+location: "L408"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_37
 ---
 
 # testTempDir
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test-hooks.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_37

@@ -1,0 +1,82 @@
+---
+source_file: ""
+type: "concept"
+community: "Community 4"
+tags:
+  - graphify/concept
+  - graphify/EXTRACTED
+  - community/Community_4
+---
+
+# json
+
+## Connections
+- [[_compute_plan_sha256()]] - `calls` [EXTRACTED]
+- [[_decode_json_records()]] - `calls` [EXTRACTED]
+- [[_decode_ndjson_records()]] - `calls` [EXTRACTED]
+- [[_handle_tool_call()]] - `calls` [EXTRACTED]
+- [[_ingest_graph_bundle()]] - `calls` [EXTRACTED]
+- [[_load_realm()]] - `calls` [EXTRACTED]
+- [[_try_parse_bundle()]] - `calls` [EXTRACTED]
+- [[accounts.py]] - `imports` [EXTRACTED]
+- [[audit.py]] - `imports` [EXTRACTED]
+- [[canonical_payload_hash()]] - `calls` [EXTRACTED]
+- [[collaboration.py]] - `imports` [EXTRACTED]
+- [[compose()]] - `calls` [EXTRACTED]
+- [[compute_audit_row_hash()]] - `calls` [EXTRACTED]
+- [[create_account()]] - `calls` [EXTRACTED]
+- [[create_brief_snapshot()]] - `calls` [EXTRACTED]
+- [[customer_service.py]] - `imports` [EXTRACTED]
+- [[db.py]] - `imports` [EXTRACTED]
+- [[decision_logs.py]] - `imports` [EXTRACTED]
+- [[defer_job_in_session()]] - `calls` [EXTRACTED]
+- [[defer_procrastinate_job()]] - `calls` [EXTRACTED]
+- [[download_onboarding_sample()]] - `calls` [EXTRACTED]
+- [[dpdp.py]] - `imports` [EXTRACTED]
+- [[enqueue.py]] - `imports` [EXTRACTED]
+- [[format_sse_event()]] - `calls` [EXTRACTED]
+- [[ingest_signed_webhook()]] - `calls` [EXTRACTED]
+- [[load_work_packages()]] - `calls` [EXTRACTED]
+- [[main()_5]] - `calls` [EXTRACTED]
+- [[main()_1]] - `calls` [EXTRACTED]
+- [[main()_4]] - `calls` [EXTRACTED]
+- [[main.py]] - `imports` [EXTRACTED]
+- [[models.py]] - `imports` [EXTRACTED]
+- [[onboarding.py]] - `imports` [EXTRACTED]
+- [[parse_shadow_content()]] - `calls` [EXTRACTED]
+- [[postgres_repo.py]] - `imports` [EXTRACTED]
+- [[routers__init__.py]] - `imports` [EXTRACTED]
+- [[seed-demo.py]] - `imports` [EXTRACTED]
+- [[seed-showcase.py]] - `imports` [EXTRACTED]
+- [[server.py]] - `imports` [EXTRACTED]
+- [[shadow_parser.py]] - `imports` [EXTRACTED]
+- [[tasks.py]] - `imports` [EXTRACTED]
+- [[test_bitemporal_contradiction_detected()]] - `calls` [EXTRACTED]
+- [[test_bundle_commit_persists_unique_per_item_provenance_and_source_docs()]] - `calls` [EXTRACTED]
+- [[test_bundle_dry_run_zero_mutations_and_rich_counts()]] - `calls` [EXTRACTED]
+- [[test_gold_eval_precision_recall_thresholds()]] - `calls` [EXTRACTED]
+- [[test_gold_evals.py]] - `imports` [EXTRACTED]
+- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
+- [[test_invalid_customer_rejection_preserves_empty_repo()]] - `calls` [EXTRACTED]
+- [[test_live_llm_providers.py]] - `imports` [EXTRACTED]
+- [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
+- [[test_phase10_keycloak_realm_contract.py]] - `imports` [EXTRACTED]
+- [[test_phase11_bundle_ingestion.py]] - `imports` [EXTRACTED]
+- [[test_phase5_customer_workflows.py]] - `imports` [EXTRACTED]
+- [[test_phase5_webhook_and_writeback_exec.py]] - `imports` [EXTRACTED]
+- [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
+- [[test_phase_g_audit_partition_db.py]] - `imports` [EXTRACTED]
+- [[test_phase_g_erasure_purge.py]] - `imports` [EXTRACTED]
+- [[test_postgres_callbacks_ensure_list_archive_gzip_and_drop()]] - `calls` [EXTRACTED]
+- [[test_semantic_search_endpoint_auth_validation_audit_and_tei_errors()]] - `calls` [EXTRACTED]
+- [[test_stage3b_reversible_rollback.py]] - `imports` [EXTRACTED]
+- [[test_statutory_pan_linkage_and_legacy_codes()]] - `calls` [EXTRACTED]
+- [[test_supernode_webmail_never_auto_merges()]] - `calls` [EXTRACTED]
+- [[test_tenant_claims_are_admin_managed_user_profile_attributes()]] - `calls` [EXTRACTED]
+- [[test_valid_customer_ingestion_normalizes_and_builds_4tier_graph()]] - `calls` [EXTRACTED]
+- [[test_web_build_args_wire_oidc_and_disable_dev_stub_by_default()]] - `calls` [EXTRACTED]
+- [[test_webhook_accepts_valid_hmac_and_parses_bom_fire()]] - `calls` [EXTRACTED]
+- [[validate_architecture.py]] - `imports` [EXTRACTED]
+- [[writeback.py]] - `imports` [EXTRACTED]
+
+#graphify/concept #graphify/EXTRACTED #community/Community_4

@@ -1,12 +1,12 @@
 ---
 source_file: "tests/test-hooks.js"
 type: "code"
-community: "Community 1"
+community: "Community 37"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_37
 ---
 
 # test-hooks.js
@@ -14,18 +14,32 @@ tags:
 ## Connections
 - [[ADR-0005]] - `cites` [EXTRACTED]
 - [[ADR-0006]] - `cites` [EXTRACTED]
+- [[ADR-0011]] - `cites` [EXTRACTED]
+- [[ADR-0012]] - `cites` [EXTRACTED]
 - [[SCRIPTS_DIR]] - `contains` [EXTRACTED]
 - [[WORKSPACE_DIR]] - `contains` [EXTRACTED]
 - [[assert()]] - `contains` [EXTRACTED]
-- [[fs_4]] - `contains` [EXTRACTED]
+- [[audit-skills.js]] - `imports_from` [EXTRACTED]
+- [[ci.yml]] - `invokes` [INFERRED]
+- [[coderabbit.yml]] - `invokes` [INFERRED]
+- [[fs_1]] - `contains` [EXTRACTED]
 - [[isPathWithinWorkspace()]] - `imports` [EXTRACTED]
 - [[parse-coderabbit-review.js]] - `imports_from` [EXTRACTED]
 - [[parseReviewComments()]] - `imports` [EXTRACTED]
-- [[path_7]] - `contains` [EXTRACTED]
+- [[path_5]] - `contains` [EXTRACTED]
+- [[ref_child_process]] - `imports_from` [EXTRACTED]
+- [[ref_fs]] - `imports_from` [EXTRACTED]
+- [[ref_path]] - `imports_from` [EXTRACTED]
 - [[runHook()]] - `contains` [EXTRACTED]
+- [[runStaticAudit()]] - `imports` [EXTRACTED]
+- [[scanContent()]] - `imports` [EXTRACTED]
+- [[score-skill-benchmark.js]] - `imports_from` [EXTRACTED]
+- [[security-guard-hook.js]] - `imports_from` [EXTRACTED]
 - [[shell-sandbox.js]] - `imports_from` [EXTRACTED]
 - [[testTempDir]] - `contains` [EXTRACTED]
+- [[ui-lint-hook.js]] - `imports_from` [EXTRACTED]
 - [[updatePrdWithRemediations()]] - `imports` [EXTRACTED]
-- [[{ spawnSync }_1]] - `contains` [EXTRACTED]
+- [[validateBenchmark()]] - `imports` [EXTRACTED]
+- [[{ spawnSync }]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_37

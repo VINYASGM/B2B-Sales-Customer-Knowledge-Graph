@@ -1,0 +1,30 @@
+---
+source_file: "apps/api/app/er/normalizer.py"
+type: "code"
+community: "Community 19"
+location: "L277"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_19
+---
+
+# parse_cin()
+
+## Connections
+- [[dot-score_pair()]] - `calls` [EXTRACTED]
+- [[dot-test_pan_cin_llpin_phone_and_legal_suffix_normalization()]] - `calls` [EXTRACTED]
+- [[CINResult]] - `calls` [EXTRACTED]
+- [[Parse a 21-character Indian MCA CIN (or 7-char LLPIN).]] - `rationale_for` [EXTRACTED]
+- [[_validate_and_normalize_row()]] - `calls` [EXTRACTED]
+- [[blocking.py]] - `imports` [EXTRACTED]
+- [[build_blocking_keys()]] - `calls` [EXTRACTED]
+- [[customer_service.py]] - `imports` [EXTRACTED]
+- [[er__init__.py]] - `imports` [EXTRACTED]
+- [[generate_candidate_pairs_duckdb()]] - `calls` [EXTRACTED]
+- [[matcher.py]] - `imports` [EXTRACTED]
+- [[normalizer.py]] - `contains` [EXTRACTED]
+- [[re]] - `calls` [EXTRACTED]
+- [[test_ingestion_and_er.py]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_19

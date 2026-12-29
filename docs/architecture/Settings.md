@@ -1,0 +1,86 @@
+---
+source_file: "apps/api/app/core/config.py"
+type: "code"
+community: "Community 17"
+location: "L28"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_17
+---
+
+# Settings
+
+## Connections
+- [[dot-__init__()_13]] - `references` [EXTRACTED]
+- [[dot-__init__()_18]] - `references` [EXTRACTED]
+- [[dot-__init__()_14]] - `references` [EXTRACTED]
+- [[dot-__init__()_20]] - `references` [EXTRACTED]
+- [[dot-__init__()_12]] - `references` [EXTRACTED]
+- [[dot-validate_data_residency_and_security()]] - `method` [EXTRACTED]
+- [[Application settings loaded from environment variables.]] - `rationale_for` [EXTRACTED]
+- [[BaseSettings]] - `inherits` [EXTRACTED]
+- [[LocalOIDCDevStub]] - `uses` [INFERRED]
+- [[OIDCResourceServer]] - `uses` [INFERRED]
+- [[OIDCTokenVerifierAdapter]] - `uses` [INFERRED]
+- [[PostgresAuditLogger]] - `uses` [INFERRED]
+- [[PostgresGraphRepository]] - `uses` [INFERRED]
+- [[_auth_test_settings()]] - `calls` [EXTRACTED]
+- [[_make_auth_client()]] - `calls` [EXTRACTED]
+- [[_make_auth_client()_1]] - `calls` [EXTRACTED]
+- [[_make_auth_enforced_client()]] - `calls` [EXTRACTED]
+- [[_make_auth_headers()]] - `calls` [EXTRACTED]
+- [[_make_client()]] - `calls` [EXTRACTED]
+- [[_setup()]] - `calls` [EXTRACTED]
+- [[_setup_app()]] - `calls` [EXTRACTED]
+- [[build_async_engine()]] - `uses` [INFERRED]
+- [[build_protected_resource_metadata()]] - `uses` [INFERRED]
+- [[config.py]] - `contains` [EXTRACTED]
+- [[coreauth.py]] - `imports` [EXTRACTED]
+- [[db.py]] - `imports` [EXTRACTED]
+- [[get_current_principal()]] - `uses` [INFERRED]
+- [[get_settings()]] - `calls` [EXTRACTED]
+- [[postgres_repo.py]] - `imports` [EXTRACTED]
+- [[test_bom_rfq_parser.py]] - `imports` [EXTRACTED]
+- [[test_build_llm_router_from_settings_never_uses_stub_in_production()]] - `calls` [EXTRACTED]
+- [[test_channel_message_endpoint_auth_validation_and_extraction()]] - `calls` [EXTRACTED]
+- [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
+- [[test_dev_stub_defaults_off()]] - `calls` [EXTRACTED]
+- [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - `calls` [EXTRACTED]
+- [[test_jwks_mode_rejects_hs256_algorithm_confusion()]] - `calls` [EXTRACTED]
+- [[test_jwt_rejects_expired_wrong_aud_wrong_iss_and_alg_none()]] - `calls` [EXTRACTED]
+- [[test_live_llm_providers.py]] - `imports` [EXTRACTED]
+- [[test_non_development_environments_reject_dev_stub()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_allows_explicit_development_stub()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycloak()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `calls` [EXTRACTED]
+- [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
+- [[test_phase11_bitemporal_and_graph_api.py]] - `imports` [EXTRACTED]
+- [[test_phase6_stage1_rest_auth.py]] - `imports` [EXTRACTED]
+- [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports` [EXTRACTED]
+- [[test_phase7b_docker_and_worker.py]] - `imports` [EXTRACTED]
+- [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
+- [[test_phase8_jwks_url.py]] - `imports` [EXTRACTED]
+- [[test_phase8_prod_auth_config.py]] - `imports` [EXTRACTED]
+- [[test_phase9_role_scope_boundary.py]] - `imports` [EXTRACTED]
+- [[test_postgres_repo_default_init_skips_privileged_ddl()]] - `calls` [EXTRACTED]
+- [[test_postgres_repo_explicit_ensure_schema_runs_ddl()]] - `calls` [EXTRACTED]
+- [[test_production_accepts_valid_jwks_and_overridden_secrets()]] - `calls` [EXTRACTED]
+- [[test_production_rejects_dev_stub_and_missing_jwks()]] - `calls` [EXTRACTED]
+- [[test_production_rejects_placeholder_audit_hmac_secret()]] - `calls` [EXTRACTED]
+- [[test_production_requires_jwks_even_when_airgapped()]] - `calls` [EXTRACTED]
+- [[test_signal_analytics.py]] - `imports` [EXTRACTED]
+- [[test_signals_analytics_endpoint_requires_auth_and_returns_camel_json()]] - `calls` [EXTRACTED]
+- [[test_stage2_tenant_context.py]] - `imports` [EXTRACTED]
+- [[test_stage2b_territory_auth.py]] - `imports` [EXTRACTED]
+- [[test_stage2c_final_auth.py]] - `imports` [EXTRACTED]
+- [[test_stage2d_prod_claims_and_draft_scope.py]] - `imports` [EXTRACTED]
+- [[test_stage3d_oidc_security_audit.py]] - `imports` [EXTRACTED]
+- [[test_whitespace_endpoint_respects_auth_and_territory_scope()]] - `calls` [EXTRACTED]
+- [[test_whitespace_matrix.py]] - `imports` [EXTRACTED]
+- [[test_worker_runner_builds_procrastinate_app()]] - `calls` [EXTRACTED]
+- [[test_writeback_endpoints_enforce_roles_tenant_and_preview_hash()]] - `calls` [EXTRACTED]
+- [[test_writeback_gate.py]] - `imports` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_17

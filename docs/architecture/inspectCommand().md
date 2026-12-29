@@ -1,12 +1,12 @@
 ---
 source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 0"
-location: "L327"
+community: "Community 33"
+location: "L358"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_33
 ---
 
 # inspectCommand()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[branch-guard.js]] - `indirect_call` [INFERRED]
 - [[extractGitInvocation()]] - `calls` [EXTRACTED]
-- [[main()]] - `calls` [EXTRACTED]
+- [[main()_2]] - `calls` [EXTRACTED]
 - [[splitShellCommands()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_33

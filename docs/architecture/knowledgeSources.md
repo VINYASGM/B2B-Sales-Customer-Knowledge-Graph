@@ -1,17 +1,17 @@
 ---
 source_file: ".agents/settings.json"
 type: "code"
-community: "Community 3"
+community: "Community 43"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_43
 ---
 
 # knowledgeSources
 
 ## Connections
-- [[.agentssettings.json]] - `contains` [EXTRACTED]
+- [[dot-agentssettings.json]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_43

@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/parse-coderabbit-review.js"
+source_file: ".antigravity/scripts/knowledge-injector.js"
 type: "code"
-community: "Community 1"
-location: "L14"
+community: "Community 49"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_49
 ---
 
 # fs
 
 ## Connections
-- [[parse-coderabbit-review.js]] - `contains` [EXTRACTED]
+- [[knowledge-injector.js]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_49

@@ -1,0 +1,40 @@
+---
+type: community
+cohesion: 0.18
+members: 11
+---
+
+# Community 89
+
+**Cohesion:** 0.18 - loosely connected
+**Members:** 11 nodes
+
+## Members
+- [[API_INTERNAL_URL]] - code - deploy/docker-compose.yml
+- [[HOSTNAME]] - code - deploy/docker-compose.yml
+- [[NEXT_PUBLIC_DEMO_FIXTURES]] - code - deploy/docker-compose.yml
+- [[NODE_ENV]] - code - deploy/docker-compose.yml
+- [[PORT]] - code - deploy/docker-compose.yml
+- [[container_name_7]] - code - deploy/docker-compose.yml
+- [[deploy_8]] - code - deploy/docker-compose.yml
+- [[environment_9]] - code - deploy/docker-compose.yml
+- [[networks_8]] - code - deploy/docker-compose.yml
+- [[restart_7]] - code - deploy/docker-compose.yml
+- [[web_2]] - code - deploy/docker-compose.yml
+
+## Live Query (requires Dataview plugin)
+
+```dataview
+TABLE source_file, type FROM #community/Community_89
+SORT file.name ASC
+```
+
+## Connections to other communities
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 85]]
+- 1 edge to [[_COMMUNITY_Community 88]]
+
+## Top bridge nodes
+- [[web_2]] - degree 8, connects to 3 communities
+- [[deploy_8]] - degree 2, connects to 1 community

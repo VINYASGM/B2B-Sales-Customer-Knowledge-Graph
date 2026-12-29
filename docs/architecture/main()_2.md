@@ -1,20 +1,18 @@
 ---
-source_file: ".antigravity/scripts/lint-enforcer.js"
+source_file: ".antigravity/scripts/branch-guard.js"
 type: "code"
-community: "Community 4"
-location: "L201"
+community: "Community 33"
+location: "L381"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_33
 ---
 
 # main()
 
 ## Connections
-- [[handlePostTool()]] - `calls` [EXTRACTED]
-- [[handlePreTool()]] - `calls` [EXTRACTED]
-- [[handleStop()]] - `calls` [EXTRACTED]
-- [[lint-enforcer.js]] - `contains` [EXTRACTED]
+- [[branch-guard.js]] - `contains` [EXTRACTED]
+- [[inspectCommand()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_33

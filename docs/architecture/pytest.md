@@ -1,0 +1,81 @@
+---
+source_file: ""
+type: "concept"
+community: "Community 17"
+tags:
+  - graphify/concept
+  - graphify/EXTRACTED
+  - community/Community_17
+---
+
+# pytest
+
+## Connections
+- [[compose()]] - `calls` [EXTRACTED]
+- [[test_apply_rls_context_rejects_empty_tenant_id()]] - `calls` [EXTRACTED]
+- [[test_audit_partition_worker.py]] - `imports` [EXTRACTED]
+- [[test_bind_rls_rejects_missing_or_empty_tenant_id()]] - `calls` [EXTRACTED]
+- [[test_bom_rfq_parser.py]] - `imports` [EXTRACTED]
+- [[test_compliance_and_rls.py]] - `imports` [EXTRACTED]
+- [[test_compliance_router.py]] - `imports` [EXTRACTED]
+- [[test_create_app_auth_configuration_matrix()]] - `calls` [EXTRACTED]
+- [[test_cross_territory_merge_authorized_and_unauthorized_rollback_mocked()]] - `calls` [EXTRACTED]
+- [[test_dpdp_22_languages_90d_grievance_48h_erasure_and_minor_partition()]] - `calls` [EXTRACTED]
+- [[test_env_example_is_production_keycloak_template_not_dev_stub_template()]] - `calls` [EXTRACTED]
+- [[test_execute_writeback_plan_replay_and_live_http()]] - `calls` [EXTRACTED]
+- [[test_in_memory_semantic_search_deterministic_and_scoped()]] - `calls` [EXTRACTED]
+- [[test_legacy_match_without_snapshot_rejected_without_state_change_mocked()]] - `calls` [EXTRACTED]
+- [[test_live_connectors.py]] - `imports` [EXTRACTED]
+- [[test_live_http_api.py]] - `imports` [EXTRACTED]
+- [[test_live_llm_providers.py]] - `imports` [EXTRACTED]
+- [[test_llm_router_invokes_on_spend_only_after_ledger_write()]] - `calls` [EXTRACTED]
+- [[test_non_development_environments_reject_dev_stub()]] - `calls` [EXTRACTED]
+- [[test_observability.py]] - `imports` [EXTRACTED]
+- [[test_oidc_resource_server_initializes_jwk_client_in_airgapped_mode_for_keycloak()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_refuses_missing_verifier_when_stub_disabled()]] - `calls` [EXTRACTED]
+- [[test_oidc_resource_server_rfc9728_rfc8707_and_sod()]] - `calls` [EXTRACTED]
+- [[test_parse_channel_message_handles_routine_rfq_and_rejects_empty()]] - `calls` [EXTRACTED]
+- [[test_phase10_deploy_auth_contract.py]] - `imports` [EXTRACTED]
+- [[test_phase11_contracts_and_migration.py]] - `imports` [EXTRACTED]
+- [[test_phase5_webhook_and_writeback_exec.py]] - `imports` [EXTRACTED]
+- [[test_phase6_extensions.py]] - `imports` [EXTRACTED]
+- [[test_phase6_stage1_rest_auth.py]] - `imports` [EXTRACTED]
+- [[test_phase7a_migrations_and_runtime_ddl.py]] - `imports` [EXTRACTED]
+- [[test_phase7c_semantic_search.py]] - `imports` [EXTRACTED]
+- [[test_phase8_jwks_url.py]] - `imports` [EXTRACTED]
+- [[test_phase8_prod_auth_config.py]] - `imports` [EXTRACTED]
+- [[test_phase_g_audit_partition_db.py]] - `imports` [EXTRACTED]
+- [[test_phase_g_cursor_store.py]] - `imports` [EXTRACTED]
+- [[test_phase_g_erasure_purge.py]] - `imports` [EXTRACTED]
+- [[test_phase_g_runtime_wiring.py]] - `imports` [EXTRACTED]
+- [[test_postgres_backend_fails_loudly_without_silent_memory_fallback()]] - `calls` [EXTRACTED]
+- [[test_postgres_callbacks_reject_invalid_partition_names()]] - `calls` [EXTRACTED]
+- [[test_postgres_dpdp_execute_erasure_rejects_mismatched_identifier()]] - `calls` [EXTRACTED]
+- [[test_postgres_repo.py]] - `imports` [EXTRACTED]
+- [[test_postgres_rls_two_tenant_isolation_all_runtime_tables()]] - `calls` [EXTRACTED]
+- [[test_postgres_rollback_transaction_atomicity_on_failure_mocked()]] - `calls` [EXTRACTED]
+- [[test_postgres_runtime_account_and_stewardship_territory_isolation()]] - `calls` [EXTRACTED]
+- [[test_postgres_territory_restrictions_preserved()]] - `calls` [EXTRACTED]
+- [[test_production_rejects_dev_stub_and_missing_jwks()]] - `calls` [EXTRACTED]
+- [[test_production_rejects_placeholder_audit_hmac_secret()]] - `calls` [EXTRACTED]
+- [[test_production_requires_jwks_even_when_airgapped()]] - `calls` [EXTRACTED]
+- [[test_readiness_and_migrations.py]] - `imports` [EXTRACTED]
+- [[test_scim_router.py]] - `imports` [EXTRACTED]
+- [[test_security_middleware.py]] - `imports` [EXTRACTED]
+- [[test_stage2_tenant_context.py]] - `imports` [EXTRACTED]
+- [[test_stage3b1_rollback_safety.py]] - `imports` [EXTRACTED]
+- [[test_stage3b_reversible_rollback.py]] - `imports` [EXTRACTED]
+- [[test_stage3d_oidc_security_audit.py]] - `imports` [EXTRACTED]
+- [[test_step1_contracts_camel_case_serialization_and_validation()]] - `calls` [EXTRACTED]
+- [[test_step2_tei_raw_documents_asymmetric_query_and_airgap_guard()]] - `calls` [EXTRACTED]
+- [[test_step5_hipporag2_ppr_rls_prefilter_hop_cap_and_25_node_limit()]] - `calls` [EXTRACTED]
+- [[test_step6_llm_router_india_only_airgap_tiering_cache_and_spend_cap()]] - `calls` [EXTRACTED]
+- [[test_tei_client_validates_1024_dim_and_rejects_bad_dim()]] - `calls` [EXTRACTED]
+- [[test_validate_jwks_url_rejects_untrusted_or_malformed_urls()]] - `calls` [EXTRACTED]
+- [[test_workflow_llm_integration.py]] - `imports` [EXTRACTED]
+- [[test_workflows_and_mcp.py]] - `imports` [EXTRACTED]
+- [[test_writeback_gate.py]] - `imports` [EXTRACTED]
+- [[test_writeback_plan_approves_clean_diff_and_rejects_stale_hash_or_version()]] - `calls` [EXTRACTED]
+- [[test_writeback_plan_blocks_fire_contested_ghost_erasure_and_suppressed_email()]] - `calls` [EXTRACTED]
+
+#graphify/concept #graphify/EXTRACTED #community/Community_17

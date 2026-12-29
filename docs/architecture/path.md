@@ -1,17 +1,17 @@
 ---
-source_file: ".antigravity/scripts/branch-guard.js"
+source_file: ""
 type: "code"
-community: "Community 0"
-location: "L13"
+community: "Community 24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_0
+  - community/Community_24
 ---
 
-# path
+# Path
 
 ## Connections
-- [[branch-guard.js]] - `contains` [EXTRACTED]
+- [[build_postgres_audit_partition_callbacks()]] - `references` [EXTRACTED]
+- [[build_procrastinate_app()]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_0
+#graphify/code #graphify/EXTRACTED #community/Community_24

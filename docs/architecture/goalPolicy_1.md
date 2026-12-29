@@ -1,21 +1,21 @@
 ---
 source_file: ".antigravity/settings.json"
 type: "code"
-community: "Community 5"
+community: "Community 44"
 location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_44
 ---
 
 # goalPolicy
 
 ## Connections
-- [[.antigravitysettings.json]] - `contains` [EXTRACTED]
+- [[dot-antigravitysettings.json]] - `contains` [EXTRACTED]
 - [[automatedReviewer_1]] - `contains` [EXTRACTED]
 - [[baseBranch_1]] - `contains` [EXTRACTED]
-- [[instructions_3]] - `contains` [EXTRACTED]
+- [[instructions_2]] - `contains` [EXTRACTED]
 - [[openPrOnExhaustion_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_44
