@@ -258,3 +258,12 @@ Sellers operate in high-interruption workflows (pings every ~2 minutes / 275 pin
   - **India DPDP Act 2023 & Rules 2025** (May 13, 2027 enforcement): 22-language notice versioning, global suppression list, 90-day grievance & 48-hour pre-erasure workflows, 1-year security/access log retention, 72-hour breach reporting readiness, and strict partitioning of B2C minor/student data from B2B profiling.
   - **Global Privacy & EU AI Act**: CCPA B2B notice/opt-out, GDPR Art. 17 hashed tombstones + financial retention split, zero unauthorized scraping, Article 50 AI disclosure, and zero workplace emotion recognition or individual credit scoring.
   - **WCAG 2.2 Level AA**: Non-color redundant encoding, synchronized accessible HTML tables, roving-tabindex keyboard navigation, `>= 24×24 px` targets, `>= 4.5:1` / `>= 3:1` contrast, reduced-motion, and `200%–400%` zoom reflow.
+
+---
+
+### 15. Phase 13 Additions: Pre-Evals & 6 Bonus Capabilities (`ADR-0017`)
+- **Indian Naming Edge Cases**: Transliteration folding (`Laxmi`/`Lakshmi`, `Shri`/`Shree`/`Sri`, `Vishnu`/`Bishnu`, `Bharat`/`Bharath`, `ph`/`f`, `v`/`w`, double-vowel collapse) and B2B abbreviation/city-code expansion (`Engg.`, `Mfg.`, `Tech.`, `Inds.`, `Auto.`, `Elec.`, `Sys.`, `Ent.`, `Sol.`, `BLR`/`BOM`/`PNQ`/`HYD`/`MAA`) with core-brand false-merge guards.
+- **Resilient PIN-to-District Reasoning**: Deterministic `PIN[:3]` district / `PIN[:2]` postal-region lookup with Hamming-distance-1 typo repair (`repaired_from_typo`, `confidence_penalty`, warning) and fail-closed `district=None` / `unknown` on invalid leading digits (`0`, `9`) or `>= 2` conflicting digits.
+- **Harder Adversarial ER Benchmark**: 128-pair labelled messy fixture across 8 adversarial categories (`Match Rate >= 92%`, `False-Merge Rate <= 2%`, `0%` supernode/PIN-only false merges) plus reproducible p50/p95 latency harness.
+- **Plain-English Explanations & Explicit `"unknown"` State**: Every inferred object (`AI_INFERENCE` claims, `CorroborationSummary`, `NextNeedItem`, `AccountNeedInference`, `LookalikeLeadCandidate`, `ReadinessCoachResponse`) carries a non-empty plain-English `explanation`. Thin-evidence accounts explicitly output `"unknown"` instead of guessing `"Awareness"` at `0.65`.
+- **One-Screen Mobile Call Prep**: `100dvh`-fitted single-screen mobile brief mode with `>= 44px` tap targets, DPDP-filtered primary contact, status pill (fire/contested/`unknown`), top pitch with explanation, 1-tap `See proof`, and `Phone 1-screen` / `Full brief` toggle.

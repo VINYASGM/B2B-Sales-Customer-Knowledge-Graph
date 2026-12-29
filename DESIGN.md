@@ -65,3 +65,11 @@ Both themes share identical semantic CSS variables (`apps/web/src/app/globals.cs
   - `95–100%` Verified: Solid Teal (`#147d78` / `#fff` light, `#3cb4ac` / `#0c1320` dark) + `✓`
   - Conflict: Dashed amber hatched cell (`▲`) | Active P1 Fire: Double crimson border (`!`) | Not Checked: Dotted neutral hatch (`—`) | Checked — None Found: Solid slate neutral (`0`).
 - **Accessibility & Motion:** `2px` teal focus ring (`offset 2px`), calm `120–180ms` color/border transitions (no button bounce), and `@media (prefers-reduced-motion: reduce)` parity.
+
+---
+
+## 4. Phase 13 Additions: Single-Screen Mobile Prep & Explicit `Unknown` State (`ADR-0017`)
+
+- **Mobile 1-Screen Call Prep (`MobileOneScreenBrief.tsx`):** `100dvh`-fitted vertical layout (`min-h-[calc(100dvh-10rem)] max-h-[100dvh] overflow-y-auto` + `env(safe-area-inset-bottom)` padding) with `max-w-[440px]`, zero decorative clutter, `min-h-[44px]`/`min-w-[44px]` touch targets (call/email primary contact, 1-tap `See proof`, `Full brief` toggle), and DPDP suppression/minor exclusion.
+- **Explicit `Unknown` Uncertainty Badge:** Neutral slate surface (`--color-surface-subtle` fill, `--color-text-secondary` ink, `--color-border-strong` border) paired with `Unknown` text and `HelpCircle` icon (never raw color alone), distinguishing thin-evidence accounts (`0` orders/sessions/signals/claims or single weak source `< 45%`) from `degraded_stale` and `disputed`.
+- **Plain-English Rationale Callout (`Why:`):** Inferred items (corroboration summaries, next-need items, stage/industry rubrics, AI-inferred claims) render concise `Why:` explanations directly inside recessed `--color-surface-recessed` blocks with hairline borders.

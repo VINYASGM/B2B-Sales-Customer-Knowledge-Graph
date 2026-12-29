@@ -46,6 +46,7 @@ export interface ClaimItem {
   ingestedAt?: string | null;
   invalidatedAt?: string | null;
   diffState?: DiffState;
+  explanation?: string | null;
 }
 
 export interface Stakeholder {
@@ -485,7 +486,8 @@ export type UncertaintyLabel =
   | "moderate_confidence"
   | "uncertain_single_weak"
   | "disputed"
-  | "degraded_stale";
+  | "degraded_stale"
+  | "unknown";
 
 export interface PurposeMetadata {
   purpose: string;
@@ -590,6 +592,7 @@ export interface CorroborationSummary {
   degradedByMissingSource: boolean;
   lastSeenAt: string;
   uncertaintyLabel: UncertaintyLabel;
+  explanation?: string | null;
 }
 
 export interface ExternalSignalRecord {
@@ -703,10 +706,16 @@ export interface AccountBriefPayload {
   } | null;
   publicProjects?: ExternalSignalRecord[];
   whatToPitch?: {
+    status?: "ready" | "suppressed_by_fire" | "unknown";
     suppressedByFire: boolean;
     buyingStage: string;
     projectActivity: string;
     inferredIndustry: string;
+    inferredIndustryConfidence?: number;
+    uncertaintyLabel?: UncertaintyLabel;
+    stageExplanation?: string;
+    industryExplanation?: string;
+    explanation?: string;
     likelyNextNeeds: NextNeedItem[];
     degraded: boolean;
     epistemic: EpistemicKind;
@@ -775,6 +784,7 @@ export interface LookalikeLeadCandidate {
   orderCount: number;
   lastSeenAt: string;
   epistemic: EpistemicKind;
+  explanation?: string | null;
 }
 
 export interface PublicLeadDiscoveryResult {
@@ -792,6 +802,7 @@ export interface NextNeedItem {
   sources: string[];
   evidencePillars: string[];
   degraded: boolean;
+  explanation?: string | null;
 }
 
 export interface AccountNeedInference {
@@ -805,6 +816,9 @@ export interface AccountNeedInference {
   evidencePillarsUsed: string[];
   degraded: boolean;
   suppressedByFire: boolean;
+  uncertaintyLabel?: UncertaintyLabel;
+  stageExplanation?: string;
+  industryExplanation?: string;
 }
 
 export interface DsrLookupResult {
@@ -1262,6 +1276,7 @@ export interface ObjectionPrompt {
   evidenceBasis: string;
   suggestedResponse: string;
   severity: "high" | "medium" | "low";
+  explanation?: string | null;
 }
 
 export interface ReadinessCoachResponse {
@@ -1269,6 +1284,7 @@ export interface ReadinessCoachResponse {
   status: "ready" | "insufficient_evidence";
   objections: ObjectionPrompt[];
   epistemic: EpistemicKind;
+  explanation?: string | null;
   disclosure: string;
 }
 

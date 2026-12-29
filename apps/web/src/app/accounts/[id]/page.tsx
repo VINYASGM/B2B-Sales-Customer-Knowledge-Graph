@@ -26,6 +26,7 @@ import { AccountTimeline } from "@/components/AccountTimeline";
 import { BiTemporalControlBar } from "@/components/BiTemporalControlBar";
 import { CollabAndIntrosPanel, DesignInAndCoachPanel } from "@/components/AccountExtensionsPanels";
 import { AccountBriefSections } from "@/components/AccountBriefSections";
+import { MobileOneScreenBrief } from "@/components/MobileOneScreenBrief";
 import type { EvidenceInspectorBundle, GraphEdgeData, GraphNodeData, HeatmapCell } from "@/types/domain";
 
 export default function AccountBriefPage({
@@ -59,6 +60,7 @@ export default function AccountBriefPage({
   const [fireAcknowledged, setFireAcknowledged] = useState(false);
   const [selectedCellKey, setSelectedCellKey] = useState<string | null>(null);
   const [highlightedNodeIds, setHighlightedNodeIds] = useState<Set<string> | null>(null);
+  const [viewMode, setViewMode] = useState<"full" | "phone">("full");
 
   const enrichedGraphNodes: GraphNodeData[] = useMemo(() => {
     if (!account) return [];
@@ -146,19 +148,56 @@ export default function AccountBriefPage({
     bundle?.sources[0] ?? (selectedProvId ? account.provenance[selectedProvId] ?? null : null);
 
   return (
-    <div className="space-y-5">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="text-[13px] text-[var(--color-text-secondary)] flex flex-wrap items-center gap-1.5">
-        <Link href="/" className="hover:text-[var(--color-text-primary)] hover:underline inline-flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.6} />
-          <span>Accounts</span>
-        </Link>
-        <span>/</span>
-        <span>{account.hierarchy.commercialGroup}</span>
-        <span>/</span>
-        <span className="text-[var(--color-text-primary)] font-medium">{account.name}</span>
-      </nav>
+    <div className="space-y-4">
+      {/* Breadcrumb + layout mode toggle (always visible, compact in Phone 1-screen mode) */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-[var(--color-text-secondary)] flex flex-wrap items-center gap-1.5 min-w-0">
+          <Link href="/" className="hover:text-[var(--color-text-primary)] hover:underline inline-flex items-center gap-1">
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.6} />
+            <span>Accounts</span>
+          </Link>
+          <span>/</span>
+          <span className="truncate max-w-[140px] sm:max-w-none">{account.hierarchy.commercialGroup}</span>
+          <span>/</span>
+          <span className="text-[var(--color-text-primary)] font-medium truncate max-w-[180px] sm:max-w-none">{account.name}</span>
+        </nav>
 
+        {viewMode === "phone" && (
+          <div
+            role="group"
+            aria-label="Brief layout mode"
+            className="inline-flex rounded-lg border border-[var(--color-border-frosted)] bg-[var(--color-surface-subtle)] p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              aria-pressed
+              onClick={() => setViewMode("phone")}
+              className="min-h-[36px] px-3 rounded-md text-xs font-medium bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] shadow-sm"
+            >
+              Phone 1-screen
+            </button>
+            <button
+              type="button"
+              aria-pressed={false}
+              onClick={() => setViewMode("full")}
+              className="min-h-[36px] px-3 rounded-md text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+            >
+              Full brief
+            </button>
+          </div>
+        )}
+      </div>
+
+      {viewMode === "phone" ? (
+        <MobileOneScreenBrief
+          account={account}
+          asOf={asOf}
+          systemAsOf={systemAsOf}
+          onOpenEvidence={openEvidence}
+          onOpenFullBrief={() => setViewMode("full")}
+        />
+      ) : (
+        <>
       {/* Layer 1: Crisp Customer Identity Header */}
       <header className="glass-card p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
@@ -192,6 +231,28 @@ export default function AccountBriefPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div
+              role="group"
+              aria-label="Brief layout mode"
+              className="inline-flex rounded-lg border border-[var(--color-border-frosted)] bg-[var(--color-surface-subtle)] p-0.5"
+            >
+              <button
+                type="button"
+                aria-pressed={false}
+                onClick={() => setViewMode("phone")}
+                className="min-h-[36px] px-3 rounded-md text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+              >
+                Phone 1-screen
+              </button>
+              <button
+                type="button"
+                aria-pressed
+                onClick={() => setViewMode("full")}
+                className="min-h-[36px] px-3 rounded-md text-xs font-medium bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] shadow-sm"
+              >
+                Full brief
+              </button>
+            </div>
             <button
               type="button"
               onClick={() =>
@@ -344,6 +405,11 @@ export default function AccountBriefPage({
                           )}
                         </div>
                         <p className="text-[15.5px] font-medium text-[var(--color-text-primary)]">{claim.value}</p>
+                        {claim.explanation && (
+                          <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                            Why: {claim.explanation}
+                          </p>
+                        )}
                         <p className="text-[13px] font-mono text-[var(--color-text-secondary)]">
                           Last checked: {claim.lastVerifiedAt}
                         </p>
@@ -679,6 +745,8 @@ export default function AccountBriefPage({
           <CollabAndIntrosPanel accountId={account.id} />
         </Tabs.Content>
       </Tabs.Root>
+        </>
+      )}
 
       <EvidenceDrawer
         open={drawerOpen}

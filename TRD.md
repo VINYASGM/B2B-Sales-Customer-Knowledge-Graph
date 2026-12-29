@@ -177,3 +177,12 @@
 ### 10. Workspace Runtime & Guardrail Contracts (Active)
 - Antigravity hooks run synchronously via `cmd /c` on Windows (`.antigravity/hooks.json`).
 - Verification commands: `npm test` (`node ./tests/test-hooks.js`), `npm run graphify` (`node ./scripts/graphify-cli.js`).
+
+---
+
+### 11. Phase 13 Technical Contracts (`ADR-0017`)
+- **Indian ER Normalizer & Phonetic Blocking** (`apps/api/app/er/normalizer.py`, `blocking.py`, `matcher.py`): `_ABBREVIATION_MAP`, `_INDIAN_TOKEN_ALIASES`, `_PHONETIC_RULES`, `GENERIC_COMPANY_TOKENS`, `transliterate_indian_name`, `phonetic_company_key`, `core_brand_tokens`, `phonetic:<key>` blocking keys, guarded `phonetic_name` scoring, and role-email domain exclusion (prevents bypassing `shared_email_blocked` via `sales@sharedcorp.in`).
+- **PIN-to-District Repair** (`normalizer.py`, `territory_query.py`, `matcher.py`): `PIN_PREFIX3_DISTRICTS`, `PIN_PREFIX2_REGIONS`, `PinLocationResult`, and `resolve_indian_pin_location(raw_pin, *, city_hint=None, known_pins=())`; enriches territory district queries and adds weak `postal_district` corroboration (never auto-merges alone).
+- **Pre-Eval Benchmarks & Latency Harness**: `evals/fixtures/hard_messy_er_benchmark.json` (128 pairs, 8 categories), `evals/run_er_benchmark.py`, `evals/test_hard_er_benchmark.py`, and `scripts/benchmark_latency.py`.
+- **Explainability & Explicit `"unknown"` Contracts** (`contracts.py`, `apps/api/app/graph/explanations.py`, `corroboration.py`, `next_need_signals.py`, `account_brief.py`, `lead_discovery.py`, `objection_coach.py`, `apps/web/src/types/domain.ts`): `"unknown"` added to `UncertaintyLabel`; `explanation: str | None = None` on `ClaimItem`, `CorroborationSummary`, `NextNeedItem`, `LookalikeLeadCandidate`, `ObjectionPrompt`, and `ReadinessCoachResponse`; `uncertainty_label`, `stage_explanation`, and `industry_explanation` on `AccountNeedInference` and `what_to_pitch` (`status: "ready" | "suppressed_by_fire" | "unknown"`).
+- **Single-Screen Mobile Brief** (`apps/web/src/components/MobileOneScreenBrief.tsx`): `100dvh` safe-area layout, `>= 44px` tap targets, DPDP-filtered contact, `See proof` trigger opening `EvidenceDrawer`, and `Phone 1-screen` / `Full brief` toggle in `apps/web/src/app/accounts/[id]/page.tsx`.
