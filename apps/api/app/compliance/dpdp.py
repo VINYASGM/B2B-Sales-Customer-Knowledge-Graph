@@ -310,7 +310,8 @@ def find_personal_data_in_account_payloads(
         if isinstance(invoices, list):
             business_records_retained += len(invoices)
 
-        for stk in payload.get("stakeholders") or []:
+        stakeholders_raw = payload.get("stakeholders")
+        for stk in stakeholders_raw if isinstance(stakeholders_raw, list) else ():
             if not isinstance(stk, dict):
                 continue
             cand = (
@@ -329,7 +330,8 @@ def find_personal_data_in_account_payloads(
                     }
                 )
 
-        for dev in payload.get("devices") or []:
+        devices_raw = payload.get("devices")
+        for dev in devices_raw if isinstance(devices_raw, list) else ():
             if not isinstance(dev, dict):
                 continue
             cand = None
@@ -357,7 +359,8 @@ def find_personal_data_in_account_payloads(
                     }
                 )
 
-        for sess in payload.get("webSessions") or []:
+        sessions_raw = payload.get("webSessions")
+        for sess in sessions_raw if isinstance(sessions_raw, list) else ():
             if not isinstance(sess, dict):
                 continue
             cand = None
